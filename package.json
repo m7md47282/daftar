@@ -4,9 +4,13 @@
   "scripts": {
     "db:up": "docker compose up -d",
     "db:setup": "node server/scripts/setup.ts",
+    "db:migrate": "node server/scripts/migrate.ts",
     "dev:api": "node --watch server/src/main.ts",
     "dev:web": "pnpm --filter web dev",
     "deploy:demo": "bash deploy/demo.sh",
+    "typecheck:server": "node web/node_modules/typescript/bin/tsc --noEmit -p server/tsconfig.json",
+    "typecheck:web": "node web/node_modules/typescript/bin/tsc --noEmit -p web/tsconfig.app.json",
+    "build:web": "cd web && node node_modules/@angular/cli/bin/ng.js build --configuration development",
     "test": "node --test --test-concurrency=1 server/test/*.test.ts"
   },
   "packageManager": "pnpm@12.3.4"

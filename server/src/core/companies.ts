@@ -5,6 +5,7 @@ import { requireManager } from './types.ts';
 import { fail } from './errors.ts';
 import { audit } from './audit.ts';
 import { INITIAL_PIH } from './zatca.ts';
+import { optionalId, assertOwnedDimension } from './command-validation.ts';
 
 const sha = (s: string) => createHash('sha256').update(s).digest('hex');
 export function hashPassword(pw: string) {
@@ -76,6 +77,7 @@ export async function setSeatLimit(tx: Tx, platformUserId: number, companyId: nu
 
 // ---------- invitations (§6.2) ----------
 export async function createInvitation(tx: Tx, companyId: number, byUserId: number, input: { role: 'manager' | 'employee'; email: string; display_name: string; branch_id?: number | null }) {
+  optionalId(input.branch_id, 'الفرع');
   const email = input.email?.trim().toLowerCase();
   if (!email || !/^\S+@\S+\.\S+$/.test(email)) fail('البريد الإلكتروني غير صالح');
   if (!input.display_name?.trim()) fail('الاسم مطلوب');
@@ -120,6 +122,10 @@ export async function invitationInfo(tx: Tx, token: string) {
 export async function acceptInvitation(tx: Tx, token: string, by: { userId?: number; username?: string; password?: string; full_name?: string }) {
   const { rows: [i] } = await tx.query('select * from invitations where token_hash = $1 for update', [sha(token)]);
   if (!i || i.status !== 'pending' || new Date(i.expires_at) < new Date()) fail('الدعوة غير صالحة أو منتهية أو مستخدمة', 404);
+  if (i.branch_id !== null) {
+    const { rows } = await tx.query('select id from branches where id = $1 and company_id = $2', [i.branch_id, i.company_id]);
+    if (!rows.length) fail('فرع الدعوة لا يخص الشركة');
+  }
   let userId = by.userId;
   if (userId) {
     const { rows: [u] } = await tx.query('select * from users where id = $1 and active', [userId]);
@@ -174,6 +180,7 @@ export async function setMemberStatus(tx: Tx, c: Ctx, membershipId: number, stat
 
 export async function setMemberBranch(tx: Tx, c: Ctx, membershipId: number, branchId: number | null) {
   requireManager(c);
+  await assertOwnedDimension(tx, c, 'branches', branchId);
   const { rowCount } = await tx.query(`update memberships set branch_id = $2 where id = $1 and company_id = $3 and role = 'employee'`, [membershipId, branchId, c.companyId]);
   if (!rowCount) fail('العضوية غير موجودة', 404);
   await audit(tx, c, 'member.branch', 'membership', membershipId, { after: { branch_id: branchId } });

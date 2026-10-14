@@ -25,10 +25,12 @@ let C: Ctx;               // the company manager
 const acc = new Map<string, number>();
 let batch26 = 0;
 const years: Record<string, number> = {};
+// Synthetic credentials are generated for this new throwaway database only.
+const fixturePassword = process.env.AUDIT_FIXTURE_PASSWORD ?? randomBytes(24).toString('base64url');
 
 const T = <X>(fn: (t: any) => Promise<X>, opts?: any) => tx({ companyId: C.companyId, branchScope: 'all', userId: C.userId }, fn, opts);
 const reauth = async (action: string) => {
-  const t = await T((x) => issueReauth(x, C.userId, C.companyId, action, 'manager-pass-1'));
+  const t = await T((x) => issueReauth(x, C.userId, C.companyId, action, fixturePassword));
   assert.ok(t, 'reauth issued');
   return t!;
 };
@@ -37,10 +39,10 @@ const post = (ref: string, date: string, purpose: any, lines: [string, number, n
 
 before(async () => {
   await ensureDatabase(process.env.PG_DATABASE, { fresh: true });
-  const { rows: [admin] } = await pool.query(`insert into users(username, password_hash, full_name, is_platform_admin) values ('root', $1, 'مدير المنصة', true) returning id`, [hashPassword('root-pass-1')]);
+  const { rows: [admin] } = await pool.query(`insert into users(username, password_hash, full_name, is_platform_admin) values ('root', $1, 'مدير المنصة', true) returning id`, [hashPassword(fixturePassword)]);
   const tpl = await platformTx((x) => publishTemplate(x, admin.id, fabricTemplateContent()));
   const { company, manager_invite_token } = await platformTx((x) => createCompany(x, admin.id, { code: 'ORACLE', name: 'شركة المرجع المالي', manager_email: 'm@oracle.test', manager_name: 'مدير المرجع' }));
-  const { user_id } = await platformTx((x) => acceptInvitation(x, manager_invite_token!, { username: 'oracle-manager', password: 'manager-pass-1' }));
+  const { user_id } = await platformTx((x) => acceptInvitation(x, manager_invite_token!, { username: 'oracle-manager', password: fixturePassword }));
   C = { userId: user_id, userName: 'مدير المرجع', companyId: company.id, role: 'manager', branchId: null, via: 'web' };
   const P: Ctx = { ...C, userId: admin.id, userName: 'مدير المنصة', role: 'platform' };
   await tx({ companyId: company.id, branchScope: 'all' }, (x) => applyTemplate(x, P, tpl.id, '2026-01-01', true));

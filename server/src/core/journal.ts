@@ -3,10 +3,12 @@ import type { Tx } from '../db/pools.ts';
 import type { Ctx } from './types.ts';
 import { isManager, PURPOSE_LABEL } from './types.ts';
 import { fail, DomainError } from './errors.ts';
-import { audit, bumpBook, isDate, today } from './audit.ts';
+import { audit, isDate, today } from './audit.ts';
 import { parseAmount, toStr, fromDb } from './money.ts';
 import { assertCanPost, yearForDate } from './fiscal.ts';
 import { definitionsAsOf } from './accounts.ts';
+import { lockCompanyWrite } from './write-lock.ts';
+import { commandObject, optionalId, optionalText, assertOwnedDimension, resolveBranch } from './command-validation.ts';
 
 export type Purpose = 'normal' | 'adjustment' | 'opening' | 'closing';
 export type EquityClass = 'contribution' | 'distribution' | 'reserve_transfer' | 'prior_adjustment' | 'other';
@@ -16,17 +18,63 @@ export type LineIn = { account_id: number; debit?: unknown; credit?: unknown; de
 export type EntryIn = {
   date: string; description: string; purpose: Purpose; batch_id?: number | null; reference?: string | null; equity_class?: EquityClass | null;
   source_entry_id?: number | null; reverses_entry_id?: number | null; branch_id?: number | null;
-  origin?: 'journal' | 'invoice' | 'voucher' | 'closing'; request_id?: string | null; draft_id?: number | null;
-  closing_run_id?: number | null; created_by?: number; created_by_name?: string;
+  request_id?: string | null;
   lines: LineIn[];
 };
 
 const hashOf = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
 
+const ENTRY_FIELDS = ['date', 'description', 'purpose', 'batch_id', 'reference', 'equity_class', 'source_entry_id', 'reverses_entry_id', 'branch_id', 'request_id', 'lines'];
+const LINE_FIELDS = ['account_id', 'debit', 'credit', 'description', 'party_id', 'cost_center_id', 'branch_id'];
+const DRAFT_FIELDS = ['date', 'description', 'purpose', 'batch_id', 'reference', 'equity_class', 'branch_id', 'lines', 'version', 'request_id'];
+type PostingContext = { origin: 'journal' | 'invoice' | 'voucher' | 'closing'; system?: boolean; closing_run_id?: number | null;
+  draft_id?: number; author?: { id: number | null; name: string | null } };
+
+function validateCommand(e: EntryIn | DraftIn, draft = false) {
+  commandObject(e, draft ? DRAFT_FIELDS : ENTRY_FIELDS, draft ? 'المسودة' : 'القيد');
+  optionalText(e.date, 10, 'التاريخ'); optionalText(e.description, 500, 'البيان'); optionalText(e.reference, 200, 'المرجع');
+  optionalText(e.purpose, 20, 'الغرض'); optionalText(e.equity_class, 30, 'تصنيف حركة الملكية');
+  if (e.equity_class !== undefined && e.equity_class !== null && !Object.hasOwn(EQUITY_CLASS_LABEL, e.equity_class)) fail('تصنيف حركة الملكية غير صالح');
+  for (const key of ['batch_id', 'branch_id', ...(!draft ? ['source_entry_id', 'reverses_entry_id'] : [])]) optionalId((e as any)[key], key);
+  optionalText(e.request_id, 200, 'رقم الطلب');
+  if (e.request_id !== undefined && e.request_id !== null && !e.request_id?.trim()) fail('رقم الطلب لا يكون فارغًا');
+  if (draft && 'version' in e) optionalId((e as any).version, 'نسخة المسودة');
+  if (e.lines !== undefined && !Array.isArray(e.lines)) fail('أسطر القيد يجب أن تكون مصفوفة');
+  if (!draft && !Array.isArray(e.lines)) fail('أسطر القيد مطلوبة');
+  if ((e.lines?.length ?? 0) > 200) fail('حد صفوف الإدخال 200');
+  for (const l of e.lines ?? []) {
+    commandObject(l, LINE_FIELDS, 'السطر');
+    for (const key of ['account_id', 'party_id', 'cost_center_id', 'branch_id'] as const) optionalId(l[key], key);
+    optionalText(l.description, 500, 'بيان السطر');
+  }
+}
+
+async function validateLineDimensions(tx: Tx, c: Ctx, l: { party_id?: number | null; cost_center_id?: number | null; branch_id?: number | null }) {
+  await assertOwnedDimension(tx, c, 'parties', l.party_id);
+  await assertOwnedDimension(tx, c, 'cost_centers', l.cost_center_id);
+  await resolveBranch(tx, c, l.branch_id);
+}
+
+// A stable content contract, including every financial dimension, excludes actor
+// names/timestamps. Legacy request hashes are retained by migration; an unmatched
+// legacy request safely conflicts rather than creating an additional effect.
+function requestContent(e: EntryIn, branchId: number | null, context: PostingContext) {
+  return {
+    date: e.date, description: e.description.trim(), purpose: e.purpose, batch_id: e.batch_id ?? null,
+    reference: e.reference?.trim() || null, equity_class: e.equity_class ?? null,
+    source_entry_id: e.source_entry_id ?? null, reverses_entry_id: e.reverses_entry_id ?? null,
+    branch_id: branchId, origin: context.origin, closing_run_id: context.closing_run_id ?? null, draft_id: context.draft_id ?? null,
+    lines: e.lines.map((l) => ({ account_id: l.account_id ?? null,
+      debit: toStr(parseAmount(l.debit) ?? 0n), credit: toStr(parseAmount(l.credit) ?? 0n), description: l.description?.trim() || null,
+      party_id: l.party_id ?? null, cost_center_id: l.cost_center_id ?? null, branch_id: l.branch_id ?? branchId })),
+  };
+}
+
 // Normalizes and validates lines. Blank rows are dropped; a row with an amount must be one-sided and positive.
 async function normalizeLines(tx: Tx, c: Ctx, date: string, lines: LineIn[], opts: { allowInactive?: boolean; branchId: number | null }) {
   const out: { account_id: number; debit: bigint; credit: bigint; description: string | null; party_id: number | null; cost_center_id: number | null; branch_id: number | null }[] = [];
   for (const [i, l] of (lines ?? []).entries()) {
+    await validateLineDimensions(tx, c, l);
     const d = parseAmount(l.debit, `السطر ${i + 1} مدين`) ?? 0n;
     const cr = parseAmount(l.credit, `السطر ${i + 1} دائن`) ?? 0n;
     if (!l.account_id && d === 0n && cr === 0n) continue; // empty row
@@ -50,7 +98,7 @@ async function normalizeLines(tx: Tx, c: Ctx, date: string, lines: LineIn[], opt
       if (date < a.start_date) fail(`الحساب ${def.code} - ${def.name} يبدأ استخدامه في ${a.start_date}`);
       if (a.stop_date && date > a.stop_date) fail(`الحساب ${def.code} - ${def.name} موقوف عن الاستخدام الجديد منذ ${a.stop_date}`);
     }
-    if (a.branch_id && l.branch_id && a.branch_id !== l.branch_id) fail(`الحساب ${def.code} - ${def.name} يخص فرعًا آخر`);
+    if (a.branch_id && a.branch_id !== l.branch_id) fail(`الحساب ${def.code} - ${def.name} يخص فرعًا آخر أو يحتاج تحديد فرعه`);
     (l as any).code = def.code; (l as any).name = def.name;
   }
   const td = out.reduce((s, l) => s + l.debit, 0n), tc = out.reduce((s, l) => s + l.credit, 0n);
@@ -69,8 +117,29 @@ async function checkBatch(tx: Tx, c: Ctx, batchId: number | null | undefined, da
   if (b.year_id !== yearId || date < b.start_date || date > b.end_date) fail('تاريخ التسوية خارج مدى دورة المراجعة أو سنتها');
 }
 
-// The single posting path. Invoices, vouchers, drafts and closing all come through here (§15).
-export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boolean } = {}) {
+// The public command accepts financial fields only. Ownership metadata is never
+// copied from a request. All callers still use the same private posting path.
+export async function postEntry(tx: Tx, c: Ctx, e: EntryIn) {
+  return post(tx, c, e, { origin: 'journal' });
+}
+
+// Internal document/closing services supply this context explicitly. HTTP and AI
+// journal commands call postEntry, not this function and never spread a body here.
+export async function postOwnedEntry(tx: Tx, c: Ctx, e: EntryIn,
+  trusted: { origin: 'invoice' | 'voucher' | 'closing'; system?: boolean; closing_run_id?: number | null }) {
+  if (!trusted || !['invoice', 'voucher', 'closing'].includes(trusted.origin)) fail('مصدر نظامي غير صالح');
+  if (trusted.origin === 'closing') {
+    if (!trusted.system || e.purpose !== 'closing' || !trusted.closing_run_id) fail('مصدر الإقفال يحتاج إجراء إقفال نظاميًا مثبتًا');
+  } else if (trusted.system || trusted.closing_run_id) fail('امتياز الإقفال خاص بإجراء الإقفال');
+  return post(tx, c, e, trusted);
+}
+
+// The single financial path. The company lock precedes reads/row locks, protects
+// chart usage and opening policy, and makes same-request replay deterministic.
+async function post(tx: Tx, c: Ctx, e: EntryIn, opts: PostingContext) {
+  await lockCompanyWrite(tx, c.companyId);
+  validateCommand(e);
+  if (e.request_id?.startsWith('draft:') && !opts.draft_id) fail('رقم الطلب محجوز لمسار المسودات');
   const purpose = e.purpose;
   if (purpose === 'closing' && !opts.system) fail('غرض الإقفال النظامي يولده إجراء إقفال السنة فقط');
   if (!['normal', 'adjustment', 'opening', 'closing'].includes(purpose)) fail('غرض القيد غير صالح');
@@ -81,10 +150,11 @@ export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boo
   if (!isDate(e.date)) fail('التاريخ المحاسبي غير صالح');
 
   // idempotency (§2.4): the same request never creates a second entry
-  const reqHash = hashOf({ ...e, lines: e.lines.map((l) => ({ ...l, debit: String(l.debit ?? ''), credit: String(l.credit ?? '') })) });
+  const branchId = await resolveBranch(tx, c, e.branch_id);
+  const reqHash = `s3a:${hashOf(requestContent(e, branchId, opts))}`;
   if (e.request_id) {
     const { rows: [ex] } = await tx.query('select id, request_hash from journal_entries where company_id = $1 and request_id = $2', [c.companyId, e.request_id]);
-    if (ex) { if (ex.request_hash !== reqHash) fail('رقم الطلب مستخدم لمحتوى مختلف — لا يُستبدل الطلب الأول'); return getEntry(tx, c, ex.id); }
+    if (ex) { if (ex.request_hash !== reqHash) fail('رقم الطلب مستخدم لمحتوى مختلف أو بعقد سابق غير قابل للإثبات — لا يُستبدل الطلب الأول', 409); return getEntry(tx, c, ex.id); }
   }
 
   const { rows: [co] } = await tx.query('select chart_state from companies where id = $1', [c.companyId]);
@@ -100,11 +170,14 @@ export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boo
     const { rows } = await tx.query(`select 1 from journal_entries where company_id = $1 and purpose = 'opening' limit 1`, [c.companyId]);
     if (rows.length) fail('افتتاح التأسيس يسجل مرة واحدة لبدء الدفتر — استخدم قيدًا عاديًا');
   }
-  // employees post in their own branch (extension D2)
-  let branchId = e.branch_id ?? null;
-  if (c.role === 'employee' && c.branchId) {
-    if (branchId && branchId !== c.branchId) fail('لا تملك صلاحية على هذا الفرع', 403);
-    branchId = c.branchId;
+  if (e.source_entry_id) {
+    const { rows } = await tx.query('select id from journal_entries where id = $1 and company_id = $2', [e.source_entry_id, c.companyId]);
+    if (!rows.length) fail('قيد الأصل غير موجود أو غير مخول في هذه الشركة', 403);
+  }
+  if (opts.closing_run_id !== undefined && opts.closing_run_id !== null) {
+    optionalId(opts.closing_run_id, 'إجراء الإقفال');
+    const { rows } = await tx.query('select id from closing_runs where id = $1 and company_id = $2 and year_id = $3', [opts.closing_run_id, c.companyId, year.id]);
+    if (!rows.length || purpose !== 'closing' || !opts.system) fail('مرجع إجراء الإقفال غير صالح');
   }
 
   const lines = await normalizeLines(tx, c, e.date, e.lines, { allowInactive: purpose === 'closing', branchId });
@@ -113,8 +186,11 @@ export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boo
     const { rows: [orig] } = await tx.query('select * from journal_entries where id = $1 and company_id = $2', [e.reverses_entry_id, c.companyId]);
     if (!orig) fail('القيد المراد عكسه غير موجود');
     if (orig.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
-    const { rows: ol } = await tx.query('select account_id, debit, credit from journal_lines where entry_id = $1 order by line_no', [orig.id]);
-    const mirror = ol.length === lines.length && ol.every((o, i) => o.account_id === lines[i].account_id && fromDb(o.debit) === lines[i].credit && fromDb(o.credit) === lines[i].debit);
+    const { rows: ol } = await tx.query('select account_id, debit, credit, party_id, cost_center_id, branch_id from journal_lines where entry_id = $1 order by line_no', [orig.id]);
+    const mirror = purpose === (orig.purpose === 'adjustment' ? 'adjustment' : 'normal')
+      && orig.branch_id === branchId && (orig.equity_class ?? null) === (e.equity_class ?? null)
+      && ol.length === lines.length && ol.every((o, i) => o.account_id === lines[i].account_id && fromDb(o.debit) === lines[i].credit && fromDb(o.credit) === lines[i].debit
+        && o.party_id === lines[i].party_id && o.cost_center_id === lines[i].cost_center_id && o.branch_id === lines[i].branch_id);
     if (!mirror) fail('العكس المرتبط يجب أن يطابق القيد الأصلي عكسًا كاملًا — للتعديل الجزئي استخدم قيدًا مستقلًا');
     const { rows: dup } = await tx.query('select number from journal_entries where reverses_entry_id = $1', [orig.id]);
     if (dup.length) fail(`القيد معكوس مسبقًا بالقيد رقم ${dup[0].number}`);
@@ -126,8 +202,8 @@ export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boo
        branch_id, origin, closing_run_id, request_id, request_hash, draft_id, created_by, created_by_name, posted_by, posted_by_name, via)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22) returning id`,
     [c.companyId, next, e.date, year.id, desc, purpose, e.batch_id ?? null, e.reference?.trim() || null, e.equity_class ?? null, e.source_entry_id ?? null,
-      e.reverses_entry_id ?? null, branchId, e.origin ?? 'journal', e.closing_run_id ?? null, e.request_id ?? null, e.request_id ? reqHash : null, e.draft_id ?? null,
-      e.created_by ?? c.userId, e.created_by_name ?? c.userName, c.userId, c.role === 'platform' ? `${c.userName} (إدارة المنصة)` : c.userName, c.via]);
+      e.reverses_entry_id ?? null, branchId, opts.origin, opts.closing_run_id ?? null, e.request_id ?? null, e.request_id ? reqHash : null, opts.draft_id ?? null,
+      opts.author ? opts.author.id : c.userId, opts.author ? opts.author.name : c.userName, c.userId, c.role === 'platform' ? `${c.userName} (إدارة المنصة)` : c.userName, c.via]);
   for (const [i, l] of lines.entries()) {
     await tx.query(
       `insert into journal_lines(company_id, entry_id, line_no, account_id, account_code, account_name, description, debit, credit, date, purpose, batch_id, branch_id, party_id, cost_center_id)
@@ -139,7 +215,8 @@ export async function postEntry(tx: Tx, c: Ctx, e: EntryIn, opts: { system?: boo
     await tx.query(`update fiscal_years set status = 'needs_supplementary' where id = $1 and last_closing_run_id is not null and status = 'under_review'
       and exists (select 1 from journal_lines jl join accounts a on a.id = jl.account_id where jl.entry_id = $2 and a.closing = 'temporary')`, [year.id, je.id]);
   }
-  await bumpBook(tx, c.companyId);
+  // The protected journal-header trigger advances book_version in this same
+  // transaction, including valid raw-role writes. A rejected build rolls it back.
   await audit(tx, c, 'entry.post', 'journal_entry', je.id, { after: { number: next, date: e.date, purpose, total: toStr(lines.reduce((s, l) => s + l.debit, 0n)) } });
   return getEntry(tx, c, je.id);
 }
@@ -164,7 +241,7 @@ export async function getEntry(tx: Tx, c: Ctx, id: number) {
     reversed_by_number: e.reversed_by_number, branch_id: e.branch_id, origin: e.origin, closing_run_id: e.closing_run_id,
     created_by_name: e.created_by_name ?? 'غير معلوم في السجل السابق', posted_by_name: e.posted_by_name, via: e.via,
     created_at: e.created_at, posted_at: e.posted_at, total: toStr(td),
-    lines: lines.map((l) => ({ line_no: l.line_no, account_id: l.account_id, account_code: l.account_code, account_name: l.account_name,
+    lines: lines.map((l) => ({ id: l.id, line_no: l.line_no, account_id: l.account_id, account_code: l.account_code, account_name: l.account_name,
       description: l.description, debit: l.debit, credit: l.credit, party_id: l.party_id, party_name: l.party_name, branch_id: l.branch_id, cost_center_id: l.cost_center_id })),
     attachments: atts,
   };
@@ -193,21 +270,24 @@ export async function listEntries(tx: Tx, c: Ctx, f: { from?: string; to?: strin
 // ================================================================ drafts (§16)
 export type DraftIn = {
   purpose?: 'normal' | 'adjustment' | 'opening'; date?: string | null; description?: string | null; reference?: string | null;
-  batch_id?: number | null; equity_class?: EquityClass | null; branch_id?: number | null;
-  lines?: { account_id?: number | null; debit?: unknown; credit?: unknown; description?: string | null; party_id?: number | null; cost_center_id?: number | null }[];
+  batch_id?: number | null; equity_class?: EquityClass | null; branch_id?: number | null; request_id?: string | null;
+  lines?: { account_id?: number | null; debit?: unknown; credit?: unknown; description?: string | null; party_id?: number | null; cost_center_id?: number | null; branch_id?: number | null }[];
 };
 
 // A draft may be incomplete or unbalanced, but never holds an invalid amount or a foreign account.
 async function cleanDraft(tx: Tx, c: Ctx, d: DraftIn) {
+  validateCommand(d, true);
+  const branchId = await resolveBranch(tx, c, d.branch_id);
   if (d.date && !isDate(d.date)) fail('التاريخ غير صالح');
   if (d.description && d.description.length > 500) fail('البيان حتى 500 حرف');
   if (d.reference && d.reference.length > 200) fail('المرجع حتى 200 حرف');
-  if (d.purpose && !['normal', 'adjustment', 'opening'].includes(d.purpose)) fail('غرض غير صالح للمسودة');
+  if (d.purpose !== undefined && d.purpose !== null && !['normal', 'adjustment', 'opening'].includes(d.purpose)) fail('غرض غير صالح للمسودة');
   const lines = (d.lines ?? []).slice(0, 200).map((l, i) => {
     const debit = parseAmount(l.debit, `السطر ${i + 1} مدين`), credit = parseAmount(l.credit, `السطر ${i + 1} دائن`);
     return { account_id: l.account_id ? Number(l.account_id) : null, debit: debit === null ? '' : toStr(debit), credit: credit === null ? '' : toStr(credit),
-      description: l.description ?? null, party_id: l.party_id ?? null, cost_center_id: l.cost_center_id ?? null };
+      description: l.description?.trim() || null, party_id: l.party_id ?? null, cost_center_id: l.cost_center_id ?? null, branch_id: l.branch_id ?? branchId };
   });
+  for (const l of lines) await validateLineDimensions(tx, c, l);
   if ((d.lines ?? []).length > 200) fail('حد صفوف الإدخال 200');
   const ids = [...new Set(lines.map((l) => l.account_id).filter(Boolean))];
   if (ids.length) {
@@ -222,16 +302,27 @@ async function cleanDraft(tx: Tx, c: Ctx, d: DraftIn) {
 }
 
 export async function saveDraft(tx: Tx, c: Ctx, d: DraftIn, id?: number, expectedVersion?: number) {
+  await lockCompanyWrite(tx, c.companyId);
   const lines = await cleanDraft(tx, c, d);
-  const branchId = c.role === 'employee' && c.branchId ? c.branchId : d.branch_id ?? null;
+  const branchId = await resolveBranch(tx, c, d.branch_id);
+  const requestHash = d.request_id ? `s3a:${hashOf({ purpose: d.purpose ?? 'normal', date: d.date ?? null, description: d.description ?? null,
+    reference: d.reference ?? null, batch_id: d.batch_id ?? null, equity_class: d.equity_class ?? null, branch_id: branchId, lines })}` : null;
   if (!id) {
+    if (d.request_id) {
+      const { rows: [previous] } = await tx.query('select id, request_hash from drafts where company_id = $1 and request_id = $2', [c.companyId, d.request_id]);
+      if (previous) {
+        if (previous.request_hash !== requestHash) fail('رقم طلب المسودة مستخدم لمحتوى مختلف — لا يُستبدل الطلب الأول', 409);
+        return getDraft(tx, c, previous.id);
+      }
+    }
     const { rows: [r] } = await tx.query(
-      `insert into drafts(company_id, purpose, date, description, reference, batch_id, equity_class, branch_id, lines, created_by, updated_by)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10) returning id`,
-      [c.companyId, d.purpose ?? 'normal', d.date ?? null, d.description ?? null, d.reference ?? null, d.batch_id ?? null, d.equity_class ?? null, branchId, JSON.stringify(lines), c.userId]);
+      `insert into drafts(company_id, purpose, date, description, reference, batch_id, equity_class, branch_id, lines, created_by, updated_by, request_id, request_hash)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11,$12) returning id`,
+      [c.companyId, d.purpose ?? 'normal', d.date ?? null, d.description ?? null, d.reference ?? null, d.batch_id ?? null, d.equity_class ?? null, branchId, JSON.stringify(lines), c.userId, d.request_id ?? null, requestHash]);
     await audit(tx, c, 'draft.create', 'draft', r.id);
     return getDraft(tx, c, r.id);
   }
+  if (d.request_id !== undefined && d.request_id !== null) fail('تعديل المسودة يستخدم معرفها ونسختها، دون رقم إنشاء جديد', 409);
   const { rows: [cur] } = await tx.query('select * from drafts where id = $1 and company_id = $2 for update', [id, c.companyId]);
   if (!cur) fail('المسودة غير موجودة', 404);
   if (cur.status !== 'draft') fail(`المسودة بحالة ${cur.status === 'posted' ? 'مرحّلة' : cur.status === 'cancelled' ? 'ملغاة' : 'مؤجلة'} ولا تُعدّل`);
@@ -266,6 +357,7 @@ export async function listDrafts(tx: Tx, c: Ctx, status = 'draft') {
 
 // Posting a draft is idempotent: a posted draft returns its entry (§2.4, JRN-02).
 export async function postDraft(tx: Tx, c: Ctx, id: number, expectedVersion?: number) {
+  await lockCompanyWrite(tx, c.companyId);
   const { rows: [d] } = await tx.query('select * from drafts where id = $1 and company_id = $2 for update', [id, c.companyId]);
   if (!d) fail('المسودة غير موجودة', 404);
   if (d.status === 'posted') return getEntry(tx, c, d.entry_id);
@@ -273,17 +365,18 @@ export async function postDraft(tx: Tx, c: Ctx, id: number, expectedVersion?: nu
   if (expectedVersion !== undefined && d.version !== expectedVersion) throw new DomainError('تغيرت المسودة بعد فتحك لها — أعد تحميلها وراجعها قبل الترحيل', 409);
   if (!d.date) fail('حدد التاريخ المحاسبي');
   const { rows: [creator] } = await tx.query('select full_name from users where id = $1', [d.created_by]);
-  const entry = await postEntry(tx, c, {
+  const entry = await post(tx, c, {
     date: d.date, description: d.description ?? '', purpose: d.purpose, batch_id: d.batch_id, reference: d.reference, equity_class: d.equity_class,
-    source_entry_id: d.source_entry_id, reverses_entry_id: d.reverses_entry_id, branch_id: d.branch_id, draft_id: d.id,
-    request_id: `draft:${d.id}`, created_by: d.created_by, created_by_name: creator?.full_name, lines: d.lines,
-  });
+    source_entry_id: d.source_entry_id, reverses_entry_id: d.reverses_entry_id, branch_id: d.branch_id,
+    request_id: `draft:${d.id}`, lines: d.lines,
+  }, { origin: 'journal', draft_id: d.id, author: { id: d.created_by, name: creator?.full_name ?? null } });
   await tx.query(`update drafts set status = 'posted', entry_id = $2, updated_by = $3, updated_at = now() where id = $1`, [id, entry.id, c.userId]);
   await tx.query('update attachments set entry_id = $2 where draft_id = $1', [id, entry.id]);
   return getEntry(tx, c, entry.id);
 }
 
 export async function setDraftStatus(tx: Tx, c: Ctx, id: number, status: 'cancelled' | 'deferred', reason: string) {
+  await lockCompanyWrite(tx, c.companyId);
   if (!reason?.trim()) fail('اذكر السبب');
   const { rows: [d] } = await tx.query('select status from drafts where id = $1 and company_id = $2 for update', [id, c.companyId]);
   if (!d) fail('المسودة غير موجودة', 404);
@@ -294,19 +387,21 @@ export async function setDraftStatus(tx: Tx, c: Ctx, id: number, status: 'cancel
 
 // §17.1 copy → independent draft (opening becomes normal; closing can't be copied; batch is re-chosen)
 export async function copyEntry(tx: Tx, c: Ctx, entryId: number) {
+  await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
   if (e.purpose === 'closing') fail('لا يُنسخ قيد إقفال نظامي إلى اليومية');
   const { rows: [r] } = await tx.query(
     `insert into drafts(company_id, purpose, date, description, reference, equity_class, branch_id, source_entry_id, lines, created_by, updated_by)
      values ($1,$2,null,$3,$4,$5,$6,$7,$8,$9,$9) returning id`,
     [c.companyId, e.purpose === 'adjustment' ? 'adjustment' : 'normal', e.description, e.reference, e.equity_class, e.branch_id, e.id,
-      JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.debit === '0.00' ? '' : l.debit, credit: l.credit === '0.00' ? '' : l.credit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id }))), c.userId]);
+      JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.debit === '0.00' ? '' : l.debit, credit: l.credit === '0.00' ? '' : l.credit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id }))), c.userId]);
   await audit(tx, c, 'entry.copy', 'journal_entry', entryId, { after: { draft_id: r.id } });
   return getDraft(tx, c, r.id);
 }
 
 // §17.2 linked full reversal as a draft; one open reversal draft per entry
 export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: string) {
+  await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
   if (e.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
   if (e.reversed_by_number) fail(`القيد معكوس مسبقًا بالقيد رقم ${e.reversed_by_number}`);
@@ -320,22 +415,23 @@ export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: strin
     batchId = y && y.id === e.year_id ? e.batch_id : null;
   }
   const { rows: [r] } = await tx.query(
-    `insert into drafts(company_id, purpose, date, description, reference, batch_id, branch_id, reverses_entry_id, lines, created_by, updated_by)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10) returning id`,
+    `insert into drafts(company_id, purpose, date, description, reference, batch_id, branch_id, reverses_entry_id, lines, created_by, updated_by, equity_class)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11) returning id`,
     [c.companyId, e.purpose === 'adjustment' ? 'adjustment' : 'normal', d, `عكس القيد رقم ${e.number}: ${e.description}`.slice(0, 500), e.reference,
-      batchId, e.branch_id, e.id, JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.credit === '0.00' ? '' : l.credit, credit: l.debit === '0.00' ? '' : l.debit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id }))), c.userId]);
+      batchId, e.branch_id, e.id, JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.credit === '0.00' ? '' : l.credit, credit: l.debit === '0.00' ? '' : l.debit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id }))), c.userId, e.equity_class]);
   await audit(tx, c, 'entry.reverse_draft', 'journal_entry', entryId, { after: { draft_id: r.id } });
   return getDraft(tx, c, r.id);
 }
 
 // direct linked reversal (used by trader-pack voids): reverse + post in one step
 export async function reverseAndPost(tx: Tx, c: Ctx, entryId: number, date: string, description: string, requestId?: string) {
+  await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
-  return postEntry(tx, c, {
+  return postOwnedEntry(tx, c, {
     date, description, purpose: e.purpose === 'adjustment' ? 'adjustment' : 'normal', batch_id: e.purpose === 'adjustment' ? e.batch_id : null,
-    reference: e.reference, reverses_entry_id: e.id, branch_id: e.branch_id, origin: 'voucher', request_id: requestId ?? null,
+    reference: e.reference, equity_class: e.equity_class, reverses_entry_id: e.id, branch_id: e.branch_id, request_id: requestId ?? null,
     lines: e.lines.map((l) => ({ account_id: l.account_id, debit: l.credit, credit: l.debit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id })),
-  });
+  }, { origin: 'voucher' });
 }
 
 export const canDecideDrafts = isManager;

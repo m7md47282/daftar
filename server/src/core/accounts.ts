@@ -3,10 +3,52 @@ import type { Ctx } from './types.ts';
 import { requireManager } from './types.ts';
 import { fail } from './errors.ts';
 import { audit, bumpBook, isDate, addDays, today } from './audit.ts';
+import { lockCompanyWrite } from './write-lock.ts';
 
 export type Presentation = { type: 'fixed'; line: number } | { type: 'by_balance'; debit_line: number; credit_line: number } | null;
 export type Def = { code: string; name: string; presentation: Presentation; valid_from: string };
 const CLASSES = ['asset', 'liability', 'equity', 'revenue', 'expense'];
+
+// Date.parse alone normalizes impossible calendar dates, such as 2026-02-30.
+const validDate = (date: unknown): date is string => isDate(date) && date >= '0001-01-01' && new Date(date + 'T00:00:00Z').toISOString().slice(0, 10) === date;
+
+// Validate the complete next state, not merely the fields included in a patch.
+// The caller holds the company write lock, shared with the posting path.
+async function assertAccountState(tx: Tx, companyId: number, next: any) {
+  if (!CLASSES.includes(next.classification)) fail('حدد تصنيف الحساب');
+  if (typeof next.is_group !== 'boolean') fail('نوع الحساب يجب أن يكون تجميعيًا أو قابلًا للترحيل');
+  if (!validDate(next.start_date)) fail('تاريخ بداية الاستخدام غير صالح');
+  if (next.stop_date !== null && next.stop_date !== undefined && (!validDate(next.stop_date) || next.stop_date < next.start_date))
+    fail('تاريخ الإيقاف غير صالح أو يسبق بداية الاستخدام');
+  if (!next.is_group) {
+    if (!['debit', 'credit', 'variable'].includes(next.nature) || !['permanent', 'temporary'].includes(next.closing))
+      fail('الحساب القابل للترحيل يحتاج طبيعة وسلوك إقفال صالحين');
+    const temporary = ['revenue', 'expense'].includes(next.classification);
+    if ((next.closing === 'temporary') !== temporary)
+      fail('حساب الإيراد أو المصروف مؤقت؛ وحساب الأصل أو الالتزام أو حقوق الملكية دائم');
+  }
+  if (next.parent_id !== null && next.parent_id !== undefined) {
+    if (!Number.isSafeInteger(next.parent_id) || next.parent_id <= 0) fail('معرف الحساب الأب غير صالح');
+    const { rows: [parent] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [next.parent_id, companyId]);
+    if (!parent || !parent.is_group) fail('الأب يجب أن يكون حسابًا تجميعيًا من الشركة نفسها');
+    if (parent.classification !== next.classification) fail('التصنيف يجب أن يطابق تصنيف الأب');
+    if (next.id) {
+      const { rows: [cycle] } = await tx.query(
+        `with recursive t as (select id from accounts where id = $1 and company_id = $3
+         union select a.id from accounts a join t on a.parent_id = t.id where a.company_id = $3)
+         select exists (select 1 from t where id = $2) as bad`, [next.id, next.parent_id, companyId]);
+      if (cycle.bad) fail('لا يصبح الحساب أبًا لنفسه أو لأحد أحفاده');
+    }
+  }
+  if (next.id) {
+    const { rows: children } = await tx.query('select classification from accounts where parent_id = $1 and deleted_at is null', [next.id]);
+    if (!next.is_group && children.length) fail('الحساب القابل للترحيل لا يحتوي أبناء');
+    if (children.some((child) => child.classification !== next.classification)) fail('التصنيف يجب أن يطابق تصنيف جميع الأبناء');
+    const { rows: [co] } = await tx.query('select result_account_id from companies where id = $1', [companyId]);
+    if (co.result_account_id === next.id && (next.is_group || next.classification !== 'equity' || next.closing !== 'permanent'))
+      fail('حساب تحويل النتيجة يبقى حساب حقوق ملكية دائمًا قابلًا للترحيل');
+  }
+}
 
 function checkPresentation(p: unknown): Presentation {
   if (p === null || p === undefined) return null;
@@ -97,6 +139,7 @@ export type NewAccount = {
 
 export async function createAccount(tx: Tx, c: Ctx, input: NewAccount, opts: { skipStateCheck?: boolean; skipAudit?: boolean } = {}) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   if (!opts.skipStateCheck) {
     const st = await chartState(tx, c.companyId);
     if (st.chart_state === 'pending_template') fail('أسس دليل الحسابات أولًا: اختر قالبًا أو حدد أن الدليل يدوي');
@@ -112,10 +155,13 @@ export async function createAccount(tx: Tx, c: Ctx, input: NewAccount, opts: { s
     if (classification && classification !== p.classification) fail('تصنيف الحساب يجب أن يطابق تصنيف الأب');
     classification = p.classification;
   }
-  if (!classification || !CLASSES.includes(classification)) fail('حدد تصنيف الحساب');
-  if (!input.is_group && (!input.nature || !input.closing)) fail('الحساب القابل للترحيل يحتاج طبيعة وسلوك إقفال');
   const start = input.start_date ?? today();
-  if (!isDate(start)) fail('تاريخ بداية الاستخدام غير صالح');
+  await assertAccountState(tx, c.companyId, { ...input, parent_id: input.parent_id ?? null, classification, start_date: start, stop_date: null });
+  if (input.branch_id !== undefined && input.branch_id !== null) {
+    if (!Number.isSafeInteger(input.branch_id) || input.branch_id <= 0) fail('معرف فرع الحساب غير صالح');
+    const { rows } = await tx.query('select id from branches where id = $1 and company_id = $2', [input.branch_id, c.companyId]);
+    if (!rows.length) fail('فرع الحساب غير موجود في هذه الشركة');
+  }
   const pres = input.is_group ? null : checkPresentation(input.presentation);
   const { rows: [a] } = await tx.query(
     `insert into accounts(company_id, parent_id, classification, is_group, nature, closing, start_date, ref_function, template_origin, branch_id)
@@ -132,7 +178,8 @@ export async function createAccount(tx: Tx, c: Ctx, input: NewAccount, opts: { s
 // §10: a new dated definition (name/code/presentation). Identity and balance never move.
 export async function addDefinition(tx: Tx, c: Ctx, accountId: number, input: { code?: string; name?: string; presentation?: Presentation; valid_from: string; reason?: string }) {
   requireManager(c);
-  if (!isDate(input.valid_from)) fail('تاريخ السريان غير صالح');
+  await lockCompanyWrite(tx, c.companyId);
+  if (!validDate(input.valid_from)) fail('تاريخ السريان غير صالح');
   const { rows: [a] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [accountId, c.companyId]);
   if (!a) fail('الحساب غير موجود', 404);
   const { rows: [last] } = await tx.query('select * from account_definitions where account_id = $1 order by valid_from desc limit 1', [accountId]);
@@ -154,7 +201,7 @@ export async function addDefinition(tx: Tx, c: Ctx, accountId: number, input: { 
 
 async function isUsedDeep(tx: Tx, accountId: number) {
   const { rows: [r] } = await tx.query(
-    `with recursive t as (select id from accounts where id = $1 union all select a.id from accounts a join t on a.parent_id = t.id)
+    `with recursive t as (select id from accounts where id = $1 union select a.id from accounts a join t on a.parent_id = t.id)
      select exists (select 1 from journal_lines where account_id in (select id from t)) as used`, [accountId]);
   return r.used as boolean;
 }
@@ -162,39 +209,36 @@ async function isUsedDeep(tx: Tx, accountId: number) {
 // Structural changes are only allowed while no entry (on it or below it) exists (§9.3).
 export async function updateStructure(tx: Tx, c: Ctx, accountId: number, patch: { parent_id?: number | null; classification?: string; is_group?: boolean; closing?: 'permanent' | 'temporary'; nature?: 'debit' | 'credit' | 'variable'; start_date?: string }) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
+  if (!patch || typeof patch !== 'object' || Array.isArray(patch)) fail('تعديل بنية الحساب غير صالح');
+  const allowed = ['parent_id', 'classification', 'is_group', 'closing', 'nature', 'start_date'];
+  if (Object.keys(patch).some((key) => !allowed.includes(key))) fail('تعديل البنية يحتوي حقولًا غير مسموحة');
+  const changes = Object.fromEntries(Object.entries(patch).filter(([, value]) => value !== undefined));
   const { rows: [a] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [accountId, c.companyId]);
   if (!a) fail('الحساب غير موجود', 404);
-  const structural = ['parent_id', 'classification', 'is_group', 'closing', 'start_date'].filter((k) => k in patch && (patch as any)[k] !== a[k]);
+  const next = { ...a, ...changes };
+  // Preserve the existing group convention: descriptive leaf fields are null.
+  if (next.is_group) { next.nature = null; next.closing = null; }
+  const structural = ['parent_id', 'classification', 'is_group', 'closing', 'start_date'].filter((key) => next[key] !== a[key]);
   if (structural.length && (await isUsedDeep(tx, accountId)))
     fail('لا يتغير الأب أو التصنيف أو النوع أو سلوك الإقفال أو بداية الاستخدام لحساب عليه حركات (أو تحته حركات)');
-  if (patch.parent_id !== undefined && patch.parent_id !== a.parent_id && patch.parent_id !== null) {
-    const { rows: [p] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [patch.parent_id, c.companyId]);
-    if (!p || !p.is_group) fail('الأب يجب أن يكون حسابًا تجميعيًا من الشركة نفسها');
-    const { rows: [cyc] } = await tx.query(
-      `with recursive t as (select id from accounts where id = $1 union all select a.id from accounts a join t on a.parent_id = t.id) select exists (select 1 from t where id = $2) as bad`, [accountId, patch.parent_id]);
-    if (cyc.bad) fail('لا يصبح الحساب أبًا لنفسه أو لأحد أحفاده');
-    if (p.classification !== (patch.classification ?? a.classification)) fail('التصنيف يجب أن يطابق تصنيف الأب');
-  }
-  if (patch.is_group === false) {
-    const { rows } = await tx.query('select 1 from accounts where parent_id = $1 and deleted_at is null limit 1', [accountId]);
-    if (rows.length) fail('الحساب القابل للترحيل لا يحتوي أبناء');
-  }
-  const next = { ...a, ...patch };
-  if (!next.is_group && (!next.nature || !next.closing)) fail('الحساب القابل للترحيل يحتاج طبيعة وسلوك إقفال');
+  await assertAccountState(tx, c.companyId, next);
   await tx.query(`update accounts set parent_id = $2, classification = $3, is_group = $4, closing = $5, nature = $6, start_date = $7 where id = $1`,
     [accountId, next.parent_id, next.classification, next.is_group, next.is_group ? null : next.closing, next.is_group ? null : next.nature, next.start_date]);
   await bumpBook(tx, c.companyId);
-  await audit(tx, c, 'account.structure', 'account', accountId, { before: a, after: patch });
+  await audit(tx, c, 'account.structure', 'account', accountId, { before: a, after: Object.fromEntries(allowed.map((key) => [key, next[key]])) });
   return getAccount(tx, c, accountId);
 }
 
 // Stop new everyday entries after a date (null = re-activate). Reports keep the account.
 export async function setStopDate(tx: Tx, c: Ctx, accountId: number, stop: string | null, reason?: string) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   const { rows: [a] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [accountId, c.companyId]);
   if (!a) fail('الحساب غير موجود', 404);
-  if (stop !== null && (!isDate(stop) || stop < a.start_date)) fail('تاريخ الإيقاف غير صالح');
+  await assertAccountState(tx, c.companyId, { ...a, stop_date: stop });
   await tx.query('update accounts set stop_date = $2 where id = $1', [accountId, stop]);
+  await bumpBook(tx, c.companyId);
   await audit(tx, c, stop ? 'account.stop' : 'account.reactivate', 'account', accountId, { reason, before: { stop_date: a.stop_date }, after: { stop_date: stop } });
   return getAccount(tx, c, accountId);
 }
@@ -202,6 +246,7 @@ export async function setStopDate(tx: Tx, c: Ctx, accountId: number, stop: strin
 // Only an unused leaf with no protected role can go. Its codes stay reserved forever.
 export async function deleteAccount(tx: Tx, c: Ctx, accountId: number) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   const { rows: [a] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [accountId, c.companyId]);
   if (!a) fail('الحساب غير موجود', 404);
   if (await isUsedDeep(tx, accountId)) fail('لا يحذف حساب مستخدم في قيد — يمكنك إيقاف استخدامه الجديد');
@@ -222,6 +267,7 @@ export async function deleteAccount(tx: Tx, c: Ctx, accountId: number) {
 
 export async function setResultAccount(tx: Tx, c: Ctx, accountId: number) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   const { rows: [a] } = await tx.query('select * from accounts where id = $1 and company_id = $2 and deleted_at is null', [accountId, c.companyId]);
   if (!a || a.is_group || a.classification !== 'equity' || a.closing !== 'permanent') fail('حساب تحويل النتيجة يجب أن يكون حساب حقوق ملكية دائمًا قابلًا للترحيل');
   const { rows: runs } = await tx.query('select 1 from closing_runs where company_id = $1 limit 1', [c.companyId]);

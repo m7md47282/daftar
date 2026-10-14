@@ -74,6 +74,7 @@ export async function templatePreview(tx: Tx, id: number) {
 
 // §8.3 apply to an empty company: all or nothing, once.
 export async function applyTemplate(tx: Tx, c: Ctx, templateId: number, startDate: string, acceptPolicy: boolean) {
+  if (typeof acceptPolicy !== 'boolean') fail('إقرار سياسة العرض يجب أن يكون قيمة منطقية صريحة');
   const { rows: [co] } = await tx.query('select * from companies where id = $1 for update', [c.companyId]);
   if (c.role !== 'platform' && !(c.role === 'manager' && co.template_choice === 'manager')) fail('اختيار القالب من صلاحية إدارة المنصة لهذه الشركة', 403);
   if (co.chart_state === 'from_template' && co.template_id === templateId) return { already: true };

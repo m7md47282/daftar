@@ -30,6 +30,40 @@ export function toCsv(type: string, d: any): string {
     out.push(row(['التاريخ', 'القيد', 'البيان', 'مدين', 'دائن', 'الرصيد', 'الجهة']));
     out.push(row(['', '', 'رصيد قبل المدة', '', '', d.opening, d.opening_side], N(7, 5)));
     for (const l of d.lines) out.push(row([l.date, l.number, l.description, l.debit, l.credit, l.balance, l.balance_side], N(7, 3, 4, 5)));
+  } else if (type === 'cash_flow') {
+    const cur = d.current ?? d, cmp = d.comparison?.data;
+    out.push(row(['قائمة التدفقات النقدية', `${cur.from} إلى ${cur.to}`, cur.currency, cur.method, 'أساس IAS 7 تصميمي؛ لا شهادة امتثال IFRS كاملة']));
+    out.push(row(['النطاق', cur.partial_scope ? 'تحليل فرع جزئي' : 'الشركة الموحدة']));
+    if (cmp) out.push(row(['المقارنة', d.comparison.label, `${cmp.from} إلى ${cmp.to}`, d.comparison.profile_version]));
+    if (cur.policy) {
+      out.push(row(['فترة السياسة', cur.policy.valid_from, cur.policy.valid_to, 'بداية السنة المالية', cur.policy.annual_period_start]));
+      out.push(row(['أساس النشاط المعلن', cur.policy.entity_basis, 'نظام السياسة', cur.policy.regime]));
+      const activityNames: Record<string, string> = { operating: 'تشغيل', investing: 'استثمار', financing: 'تمويل' };
+      for (const [key, label] of Object.entries({ interest_paid: 'فوائد مدفوعة', interest_received: 'فوائد مقبوضة',
+        dividends_received: 'توزيعات مقبوضة', dividends_paid: 'توزيعات مدفوعة', income_taxes: 'ضرائب دخل' })) {
+        out.push(row([label, activityNames[cur.policy[key]]]));
+      }
+      out.push(row(['مبرر السياسة', cur.policy.rationale]));
+    }
+    out.push(row(['مشكلات تمنع الاعتماد', ...(cur.issues ?? []).map((x: any) => x.message)]));
+    out.push(row(['النشاط', 'مقبوضات', 'مدفوعات', 'صافي', ...(cmp ? ['صافي المقارنة'] : [])]));
+    cur.sections.forEach((s: any, i: number) => out.push(row([s.name ?? s.activity, s.receipts, s.payments, s.net, ...(cmp ? [cmp.sections[i]?.net ?? ''] : [])], [false, true, true, true, true])));
+    out.push(row(['تسوية النقد', 'المبلغ']));
+    const reconciliationLabels: Record<string, string> = {
+      opening_cash: 'النقد قبل بداية المدة', foundational_opening: 'أرصدة التأسيس داخل المدة',
+      cash_closing_entries: 'نقد في قيود الإقفال — يحتاج مراجعة', net_cash_flow: 'صافي التدفقات',
+      expected_closing: 'النقد الختامي المحسوب', closing_cash: 'النقد الختامي في الدفتر', difference: 'فرق المطابقة',
+    };
+    for (const [key, value] of Object.entries(cur.reconciliation)) {
+      if (typeof value === 'string') out.push(row([reconciliationLabels[key] ?? key, value], [false, true]));
+    }
+    out.push(row(['النقد وما في حكمه', 'افتتاح', 'ختام', 'بند المركز المالي']));
+    cur.cash_accounts.forEach((a: any) => out.push(row([a.name, a.opening, a.closing, a.balance_sheet_amount], [false, true, true, true])));
+    out.push(row(['تتبع التدفقات', 'القيد', 'معرّف القيد', 'معرّف السطر', 'ترتيب السطر', 'التاريخ', 'الحساب', 'المبلغ', 'الأسطر المقابلة']));
+    for (const s of cur.sections) for (const l of s.lines) {
+      out.push(row([s.name, l.number, l.entry_id, l.line_id, l.line_no, l.date, l.account_code, l.amount,
+        l.counterpart_line_ids.join(' / ')], N(9, 7)));
+    }
   } else {
     // statements with optional comparison: both periods, the comparison type and the profile version
     const cur = d.current, cmp = d.comparison;

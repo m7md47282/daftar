@@ -4,6 +4,7 @@ import { requireManager } from './types.ts';
 import { fail } from './errors.ts';
 import { audit, bumpBook, isDate, addDays } from './audit.ts';
 import { consumeReauth } from './reauth.ts';
+import { lockCompanyWrite } from './write-lock.ts';
 
 export const YEAR_LABEL: Record<string, string> = { open: 'مفتوحة', under_review: 'تحت المراجعة', needs_supplementary: 'تحتاج إقفالًا تكميليًا', final: 'معتمدة نهائيًا' };
 export const PERIOD_LABEL: Record<string, string> = { open: 'مفتوحة', adjustments_only: 'تسويات المدير فقط', locked: 'مقفلة' };
@@ -41,6 +42,7 @@ export async function listYears(tx: Tx, c: Ctx) {
 
 export async function createYear(tx: Tx, c: Ctx, input: { name?: string; start_date: string; end_date: string; gap_reason?: string }) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   const { start_date: s, end_date: e } = input;
   if (!isDate(s) || !isDate(e)) fail('تواريخ السنة غير صالحة');
   if (e < s) fail('لا تنتهي السنة قبل بدايتها');
@@ -54,6 +56,7 @@ export async function createYear(tx: Tx, c: Ctx, input: { name?: string; start_d
   const { rows: [y] } = await tx.query(`insert into fiscal_years(company_id, name, start_date, end_date, gap_reason) values ($1,$2,$3,$4,$5) returning *`,
     [c.companyId, name, s, e, gap ? input.gap_reason!.trim() : null]);
   for (const p of monthlyPeriods(s, e)) await tx.query('insert into periods(company_id, year_id, start_date, end_date) values ($1,$2,$3,$4)', [c.companyId, y.id, p.start, p.end]);
+  await bumpBook(tx, c.companyId);
   await audit(tx, c, 'year.create', 'fiscal_year', y.id, { after: { name, s, e } });
   return y;
 }
@@ -76,6 +79,8 @@ async function event(tx: Tx, c: Ctx, e: { year_id?: number; period_id?: number; 
 // Tightening a period (open → adjustments_only → locked). Needs personal re-confirmation.
 export async function lockPeriod(tx: Tx, c: Ctx, periodId: number, to: 'adjustments_only' | 'locked', reauth?: string) {
   requireManager(c);
+  if (to !== 'adjustments_only' && to !== 'locked') fail('حالة قفل الفترة غير صالحة');
+  await lockCompanyWrite(tx, c.companyId);
   await consumeReauth(tx, reauth, c.userId, c.companyId, 'period.lock');
   const { rows: [p] } = await tx.query('select * from periods where id = $1 and company_id = $2 for update', [periodId, c.companyId]);
   if (!p) fail('الفترة غير موجودة', 404);
@@ -83,12 +88,15 @@ export async function lockPeriod(tx: Tx, c: Ctx, periodId: number, to: 'adjustme
   if (rank[to] <= rank[p.status as keyof typeof rank]) fail('هذا ليس تشديدًا للفترة — استخدم إعادة الفتح');
   await tx.query('update periods set status = $2 where id = $1', [periodId, to]);
   await event(tx, c, { year_id: p.year_id, period_id: p.id, action: 'lock', from: p.status, to });
+  await bumpBook(tx, c.companyId);
   await audit(tx, c, 'period.lock', 'period', p.id, { before: p.status, after: to });
 }
 
 // Loosening needs a reason + re-confirmation (§13.2). Never edits entries.
 export async function reopenPeriod(tx: Tx, c: Ctx, periodId: number, to: 'open' | 'adjustments_only', reason: string, reauth?: string) {
   requireManager(c);
+  if (to !== 'open' && to !== 'adjustments_only') fail('حالة إعادة فتح الفترة غير صالحة');
+  await lockCompanyWrite(tx, c.companyId);
   if (!reason?.trim()) fail('سبب إعادة الفتح مطلوب');
   await consumeReauth(tx, reauth, c.userId, c.companyId, 'period.reopen');
   const { rows: [p] } = await tx.query('select * from periods where id = $1 and company_id = $2 for update', [periodId, c.companyId]);
@@ -99,23 +107,30 @@ export async function reopenPeriod(tx: Tx, c: Ctx, periodId: number, to: 'open' 
   if (rank[to] >= rank[p.status as keyof typeof rank]) fail('هذا ليس تخفيفًا للفترة');
   await tx.query('update periods set status = $2 where id = $1', [periodId, to]);
   await event(tx, c, { year_id: p.year_id, period_id: p.id, action: 'reopen', from: p.status, to, reason });
+  await bumpBook(tx, c.companyId);
   await audit(tx, c, 'period.reopen', 'period', p.id, { reason, before: p.status, after: to });
 }
 
 // open → under_review (no posting of normal entries; adjustments only).
 export async function startReview(tx: Tx, c: Ctx, yearId: number) {
   requireManager(c);
+  await lockCompanyWrite(tx, c.companyId);
   const { rows: [y] } = await tx.query('select * from fiscal_years where id = $1 and company_id = $2 for update', [yearId, c.companyId]);
   if (!y) fail('السنة غير موجودة', 404);
   if (y.status !== 'open') fail('السنة ليست مفتوحة');
   await tx.query(`update fiscal_years set status = 'under_review' where id = $1`, [yearId]);
   await event(tx, c, { year_id: yearId, action: 'review', from: y.status, to: 'under_review' });
+  await bumpBook(tx, c.companyId);
   await audit(tx, c, 'year.review', 'fiscal_year', yearId, { before: y.status, after: 'under_review' });
 }
 
 // Reopening a closed/final year (§13.2, §26.3): later final years get a dependency flag; nothing is rewritten.
 export async function reopenYear(tx: Tx, c: Ctx, yearId: number, to: 'open' | 'under_review', periodsTo: 'open' | 'adjustments_only', reason: string, reauth?: string) {
   requireManager(c);
+  // HTTP callers are untyped at runtime. Reopening can never manufacture a final year.
+  if (to !== 'open' && to !== 'under_review') fail('إعادة فتح السنة تقبل مفتوحة أو تحت المراجعة فقط');
+  if (periodsTo !== 'open' && periodsTo !== 'adjustments_only') fail('حالة فترات إعادة فتح السنة غير صالحة');
+  await lockCompanyWrite(tx, c.companyId);
   if (!reason?.trim()) fail('سبب إعادة الفتح مطلوب');
   await consumeReauth(tx, reauth, c.userId, c.companyId, 'year.reopen');
   const { rows: [y] } = await tx.query('select * from fiscal_years where id = $1 and company_id = $2 for update', [yearId, c.companyId]);
@@ -132,6 +147,7 @@ export async function reopenYear(tx: Tx, c: Ctx, yearId: number, to: 'open' | 'u
 
 // Posting gate shared by every write path (§12.3–12.4, §15.2). Closing runs bypass it (special procedure).
 export async function assertCanPost(tx: Tx, c: Ctx, date: string, purpose: 'normal' | 'adjustment' | 'opening') {
+  await lockCompanyWrite(tx, c.companyId);
   if (!isDate(date)) fail('التاريخ المحاسبي غير صالح');
   const y = await yearForDate(tx, c.companyId, date);
   if (!y) fail(`لا توجد سنة مالية مهيأة تشمل التاريخ ${date}`);

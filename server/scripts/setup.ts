@@ -12,7 +12,7 @@ import { hashPassword } from '../src/core/companies.ts';
 
 const fresh = process.argv.includes('--fresh');
 const r = await ensureDatabase(undefined, { fresh });
-console.log(r.created ? 'database created' : 'database exists — schema left as is');
+console.log(r.created ? 'database created and migrations verified' : 'database exists — numbered migrations verified');
 const username = process.env.SUPERADMIN_USERNAME ?? 'superadmin';
 const { rows: [admin] } = await pool.query(
   `insert into users(username, password_hash, full_name, is_platform_admin) values ($1, $2, 'مدير المنصة', true)

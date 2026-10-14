@@ -5,6 +5,10 @@ import { fail } from './errors.ts';
 // ("1234.56") on the wire and in Postgres numeric(20,2).
 
 export const LINE_MAX = 999999999999999999n; // 9,999,999,999,999,999.99 SAR in halalas (§15.1)
+const SAFE_HALALAS = BigInt(Number.MAX_SAFE_INTEGER);
+// At 2^46 SAR the Number spacing reaches 0.015625, larger than one halala.
+// Stay below that boundary so distinct two-decimal amounts cannot collapse to one Number.
+export const NUMBER_AMOUNT_MAX = (1n << 46n) * 100n - 1n;
 
 const AR = '٠١٢٣٤٥٦٧٨٩', FA = '۰۱۲۳۴۵۶۷۸۹';
 
@@ -13,7 +17,12 @@ const AR = '٠١٢٣٤٥٦٧٨٩', FA = '۰۱۲۳۴۵۶۷۸۹';
 // separators such as "1,234" (could be 1.234) or "1.234,56". Returns halalas, or null for blank.
 export function parseAmount(input: unknown, field = 'المبلغ'): bigint | null {
   if (input === null || input === undefined) return null;
-  if (typeof input === 'bigint') return input;
+  // Internal bigint values are already halalas; they obey the same nonnegative line domain.
+  if (typeof input === 'bigint') {
+    if (input < 0n || input > LINE_MAX) fail(`${field}: خارج مجال المبلغ المقبول`);
+    return input;
+  }
+  const numericInput = typeof input === 'number';
   if (typeof input === 'number') {
     if (!Number.isFinite(input)) fail(`${field}: قيمة غير صالحة`);
     input = String(input);
@@ -39,6 +48,8 @@ export function parseAmount(input: unknown, field = 'المبلغ'): bigint | nu
   if (frac.length > 2) fail(`${field}: الحد الأقصى منزلتان عشريتان (لا يتم التقريب تلقائيًا)`);
   const h = BigInt(int) * 100n + BigInt((frac + '00').slice(0, 2));
   if (h > LINE_MAX) fail(`${field}: يتجاوز الحد الأقصى للسطر 9,999,999,999,999,999.99`);
+  // Large decimal text remains exact. A Number cannot carry every halala beyond this boundary.
+  if (numericInput && h > NUMBER_AMOUNT_MAX) fail(`${field}: اكتب المبلغ الكبير كنص عشري لحفظ كل هللة`);
   return h;
 }
 
@@ -68,9 +79,35 @@ export const toHalala = (sar: number) => Math.round(Number(sar) * 100);
 export const toMilli = (q: number) => Math.round(Number(q) * 1000);
 export const sar = (h: number) => Math.round(h) / 100;
 export const qty = (m: number) => m / 1000;
+// Quantity precision is part of a submitted financial intent. Parse its decimal
+// text before any multiplication/epsilon rounding can erase an extra digit.
+export function strictMilli(value: unknown, field = 'الكمية'): number {
+  if (typeof value !== 'string' && typeof value !== 'number') fail(`${field}: كمية غير صالحة`);
+  const source = String(value).trim();
+  if (!/^\d+(?:\.\d{1,3})?$/.test(source)) fail(`${field}: كمية غير سالبة حتى ثلاث منازل عشرية`);
+  const [whole, fraction = ''] = source.split('.');
+  const milli = BigInt(whole) * 1000n + BigInt((fraction + '000').slice(0, 3));
+  if (milli >= (1n << 42n) * 1000n) fail(`${field}: الكمية خارج مجال حفظ كل جزء من ألف`);
+  return Number(milli);
+}
 export const mulDiv = (a: number, b: number, d: number) => {
-  const v = (a * b) / d;
-  return v < 0 ? -Math.round(-v) : Math.round(v);
+  if (![a, b, d].every(Number.isSafeInteger) || d <= 0) fail('معاملات الحساب خارج مجال الأعداد الصحيحة الدقيقة');
+  const product = BigInt(a) * BigInt(b), divisor = BigInt(d);
+  const magnitude = product < 0n ? -product : product;
+  const rounded = (magnitude + divisor / 2n) / divisor;
+  if (rounded > SAFE_HALALAS) fail('ناتج الحساب يتجاوز المجال العددي الدقيق لهذه الوحدة');
+  return Number(product < 0n ? -rounded : rounded);
 };
 // trader pack amount (number SAR) → exact halalas, rejecting >2 decimals like the core
-export const strictHalala = (v: unknown, field?: string) => Number(parseAmount(v as any, field) ?? 0n);
+export const strictHalala = (v: unknown, field = 'المبلغ') => {
+  const exact = parseAmount(v, field) ?? 0n;
+  if (exact > SAFE_HALALAS) fail(`${field}: يتجاوز مجال الحساب العددي لهذه الوحدة؛ استخدم النواة ذات المبالغ النصية`);
+  return Number(exact);
+};
+
+// Existing numeric document adapters must pass integer halalas directly to the exact core.
+// Dividing by 100 and formatting a Number can lose a halala even for a safe integer input.
+export function numberHalalasToStr(h: number, field = 'المبلغ'): string {
+  if (!Number.isSafeInteger(h) || h < 0) fail(`${field}: مبلغ بالهللات خارج المجال العددي الدقيق`);
+  return toStr(BigInt(h));
+}

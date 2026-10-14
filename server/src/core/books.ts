@@ -5,6 +5,7 @@ import { isDate, today } from './audit.ts';
 import { fromDb, toStr } from './money.ts';
 import { definitionsAsOf } from './accounts.ts';
 import { yearForDate } from './fiscal.ts';
+import { resolveBranch } from './command-validation.ts';
 
 // ---------------------------------------------------------------- report modes (§21.3)
 export type Mode = 'raw' | 'before_adjustments' | 'adjustments_only' | 'after_adjustments' | 'after_close';
@@ -23,6 +24,8 @@ async function scope(tx: Tx, c: Ctx, r: Range) {
   if (!isDate(r.from) || !isDate(r.to)) fail('حدد تاريخ البداية والنهاية');
   if (r.from > r.to) fail('تاريخ البداية بعد تاريخ النهاية');
   const mode: Mode = r.mode ?? 'raw';
+  if (!Object.hasOwn(MODE_LABEL, mode)) fail('وضع التقرير غير صالح');
+  const branchId = await resolveBranch(tx, c, r.branch_id);
   let year: any = null;
   if (mode !== 'raw') {
     year = await yearForDate(tx, c.companyId, r.from);
@@ -46,7 +49,7 @@ async function scope(tx: Tx, c: Ctx, r: Range) {
     before_adjustments: `not ${closingY} and not ${adjIn}`,
     adjustments_only: adjIn,
   };
-  return { mode, year, params: [c.companyId, r.from, r.to, ys, ye, batchIds, r.branch_id ?? null], periodSql: period[mode], openingSql: mode === 'adjustments_only' ? 'false' : 'true' };
+  return { mode, year, branchId, params: [c.companyId, r.from, r.to, ys, ye, batchIds, branchId], periodSql: period[mode], openingSql: mode === 'adjustments_only' ? 'false' : 'true' };
 }
 
 async function sums(tx: Tx, c: Ctx, r: Range, accountId?: number) {
@@ -101,7 +104,7 @@ export async function trialBalance(tx: Tx, c: Ctx, r: Range & { include_zero?: b
     .sort((x, y) => x.code.localeCompare(y.code, 'en'));
   return {
     from: r.from, to: r.to, mode: s.mode, mode_label: MODE_LABEL[s.mode], year: s.year ? { id: s.year.id, name: s.year.name, status: s.year.status } : null,
-    cycle_id: r.cycle_id ?? null, finality: finality(s.mode, s.year, r.to), currency: 'SAR', rows,
+    cycle_id: r.cycle_id ?? null, branch_id: s.branchId, finality: finality(s.mode, s.year, r.to), currency: 'SAR', rows,
     totals: { opening_debit: toStr(tot.od), opening_credit: toStr(tot.oc), debit: toStr(tot.d), credit: toStr(tot.cr), closing_debit: toStr(tot.cd), closing_credit: toStr(tot.cc) },
     balanced: tot.cd === tot.cc && tot.d === tot.cr,
   };
@@ -118,39 +121,48 @@ export async function ledger(tx: Tx, c: Ctx, accountId: number, r: Range) {
      where jl.company_id = $1 and jl.account_id = ${Number(accountId)} and jl.date < $2 and (${s.openingSql}) and ($7::int is null or jl.branch_id = $7)
        and $3::date is not null ${ALL_ARGS}`, s.params);
   const { rows } = await tx.query(
-    `select jl.date, e.id as entry_id, e.number, e.purpose, e.origin, jl.line_no, coalesce(jl.description, e.description) as description, jl.debit, jl.credit, p.name as party_name
-     from journal_lines jl join journal_entries e on e.id = jl.entry_id left join parties p on p.id = jl.party_id
+    `select jl.date, jl.entry_id, e.number, jl.purpose, e.origin, jl.id as line_id, jl.line_no,
+       (e.id is not null) as entry_metadata_available, coalesce(jl.description, e.description) as description, jl.debit, jl.credit, p.name as party_name
+     from journal_lines jl left join journal_entries e on e.id = jl.entry_id and e.company_id = jl.company_id left join parties p on p.id = jl.party_id
      where jl.company_id = $1 and jl.account_id = ${Number(accountId)} and jl.date between $2 and $3 and (${s.periodSql}) and ($7::int is null or jl.branch_id = $7)
        ${ALL_ARGS}
-     order by jl.date, e.id, jl.line_no`, s.params);
+     order by jl.date, jl.entry_id, jl.line_no`, s.params);
   let bal = fromDb(op.v), td = 0n, tc = 0n;
   const opening = bal;
   const lines = rows.map((x) => {
     const d = fromDb(x.debit), cr = fromDb(x.credit);
     bal += d - cr; td += d; tc += cr;
-    return { date: x.date, entry_id: x.entry_id, number: x.number, purpose: x.purpose, origin: x.origin, description: x.description, party_name: x.party_name,
+    return { date: x.date, entry_id: x.entry_id, line_id: x.line_id, line_no: x.line_no, number: x.number, purpose: x.purpose, origin: x.origin,
+      entry_metadata_available: x.entry_metadata_available, description: x.description, party_name: x.party_name,
       debit: toStr(d), credit: toStr(cr), balance: toStr(bal < 0n ? -bal : bal), balance_side: bal > 0n ? 'مدين' : bal < 0n ? 'دائن' : '' };
   });
   const def = (await definitionsAsOf(tx, c.companyId, r.definitions_date ?? r.to)).get(a.id)!;
   return { account: { id: a.id, code: def.code, name: def.name, classification: a.classification }, from: r.from, to: r.to, mode: s.mode, mode_label: MODE_LABEL[s.mode],
+    branch_id: s.branchId, year: s.year ? { id: s.year.id, name: s.year.name, status: s.year.status, start_date: s.year.start_date, end_date: s.year.end_date } : null,
     currency: 'SAR', finality: finality(s.mode, s.year, r.to),
     opening: toStr(opening < 0n ? -opening : opening), opening_side: opening > 0n ? 'مدين' : opening < 0n ? 'دائن' : '',
     total_debit: toStr(td), total_credit: toStr(tc), closing: toStr(bal < 0n ? -bal : bal), closing_side: bal > 0n ? 'مدين' : bal < 0n ? 'دائن' : '', lines };
 }
 
 // subsidiary ledger by party (trader extension)
-export async function partyStatement(tx: Tx, c: Ctx, partyId: number, r: { from: string; to: string }) {
+export async function partyStatement(tx: Tx, c: Ctx, partyId: number, r: Range) {
+  const s = await scope(tx, c, r);
   const { rows: [p] } = await tx.query('select * from parties where id = $1 and company_id = $2', [partyId, c.companyId]);
   if (!p) fail('الطرف غير موجود', 404);
-  const { rows: [op] } = await tx.query(`select coalesce(sum(debit - credit),0)::text as v from journal_lines where company_id = $1 and party_id = $2 and date < $3`, [c.companyId, partyId, r.from]);
+  const { rows: [op] } = await tx.query(`select coalesce(sum(jl.debit - jl.credit),0)::text as v from journal_lines jl
+    where jl.company_id = $1 and jl.party_id = $8 and jl.date < $2 and (${s.openingSql}) and ($7::int is null or jl.branch_id = $7)
+      and $3::date is not null ${ALL_ARGS}`, [...s.params, partyId]);
   const { rows } = await tx.query(
-    `select jl.date, e.id as entry_id, e.number, e.origin, coalesce(jl.description, e.description) as description, jl.debit, jl.credit, jl.account_code, jl.account_name
-     from journal_lines jl join journal_entries e on e.id = jl.entry_id where jl.company_id = $1 and jl.party_id = $2 and jl.date between $3 and $4
-     order by jl.date, e.id, jl.line_no`, [c.companyId, partyId, r.from, r.to]);
+    `select jl.date, jl.entry_id, jl.id as line_id, jl.line_no, jl.purpose, e.number, e.origin, (e.id is not null) as entry_metadata_available,
+       coalesce(jl.description, e.description) as description, jl.debit, jl.credit, jl.account_id, jl.account_code, jl.account_name
+     from journal_lines jl left join journal_entries e on e.id = jl.entry_id and e.company_id = jl.company_id
+     where jl.company_id = $1 and jl.party_id = $8 and jl.date between $2 and $3 and (${s.periodSql}) and ($7::int is null or jl.branch_id = $7)
+       ${ALL_ARGS} order by jl.date, jl.entry_id, jl.line_no`, [...s.params, partyId]);
   let bal = fromDb(op.v), td = 0n, tc = 0n;
   const opening = bal;
   const lines = rows.map((x) => { const d = fromDb(x.debit), cr = fromDb(x.credit); bal += d - cr; td += d; tc += cr; return { ...x, debit: toStr(d), credit: toStr(cr), balance: toStr(bal) }; });
-  return { party: { id: p.id, name: p.name, kind: p.kind }, from: r.from, to: r.to, opening: toStr(opening), total_debit: toStr(td), total_credit: toStr(tc), closing: toStr(bal), lines };
+  return { party: { id: p.id, name: p.name, kind: p.kind }, from: r.from, to: r.to, mode: s.mode, branch_id: s.branchId,
+    opening: toStr(opening), total_debit: toStr(td), total_credit: toStr(tc), closing: toStr(bal), lines };
 }
 
 export async function partyBalances(tx: Tx, c: Ctx, kind: 'customer' | 'supplier') {

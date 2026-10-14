@@ -92,13 +92,13 @@ export const TOOLS: Tool[] = [
   // ----- writes (preview first, human confirms) -----
   { name: 'create_invoice', write: true,
     description: `Create and post an invoice. kind: ${kindDesc}. Posts a journal entry, so the date must be in an open period.`,
-    input: z.object({ kind: invoiceKind, branch_id: id.optional(), date: date.optional(), party_id: id, party_name: z.string().optional(), party_phone: z.string().optional(),
+    input: z.object({ request_id: z.string().min(1).max(200).optional(), kind: invoiceKind, branch_id: id.optional(), date: date.optional(), party_id: id, party_name: z.string().optional(), party_phone: z.string().optional(),
       sales_rep_id: id.optional(), cost_center_id: id.optional(), payment_method: z.enum(['cash', 'credit']), paid: money.optional(), ref: z.string().optional(), notes: z.string().optional(),
       original_invoice_number: z.number().int().optional(), discount_pct: z.number().min(0).max(100).optional(), lines: z.array(invoiceLine).min(1) }),
     run: (t, c, i) => inv.createInvoice(t, c, i), summarize: (r) => `${r.label} للطرف ${r.party_name} — ${r.lines.length} صنف — الصافي ${r.total} ر.س شامل الضريبة ${r.vat}` },
   { name: 'create_voucher', write: true,
     description: 'Receipt (سند قبض: money in; each line credits an account or a customer via party_id) or payment (سند صرف: money out; each line debits an expense account or a supplier via party_id).',
-    input: z.object({ kind: z.enum(['receipt', 'payment']), branch_id: id.optional(), date: date.optional(), counterparty: z.string().optional(), method: z.enum(['cash', 'cheque']).optional(),
+    input: z.object({ request_id: z.string().min(1).max(200).optional(), kind: z.enum(['receipt', 'payment']), branch_id: id.optional(), date: date.optional(), counterparty: z.string().optional(), method: z.enum(['cash', 'cheque']).optional(),
       cheque_no: z.string().optional(), about: z.string().optional(), cash_account_id: id.optional(), notes: z.string().optional(),
       lines: z.array(z.object({ account_id: id.optional(), party_id: id.optional(), amount: money, description: z.string().optional() })).min(1) }),
     run: (t, c, i) => vch.createVoucher(t, c, i), summarize: (r) => `${r.label} — ${r.counterparty ?? r.about ?? ''} — ${r.total} ر.س` },
@@ -108,11 +108,11 @@ export const TOOLS: Tool[] = [
     summarize: (r) => `إلغاء ${r.label} رقم ${r.number} بمبلغ ${r.total} ر.س` },
   { name: 'create_journal_entry', write: true,
     description: 'Post a manual journal entry (سند قيد): balanced lines, one side per line, postable accounts. purpose normal or adjustment (adjustment needs batch_id of an open review batch). equity_class when it touches equity directly.',
-    input: z.object({ date, description: z.string().min(1).max(500), purpose: z.enum(['normal', 'adjustment']).optional(), batch_id: id.optional(), reference: z.string().max(200).optional(),
+    input: z.object({ request_id: z.string().min(1).max(200).optional(), date, description: z.string().min(1).max(500), purpose: z.enum(['normal', 'adjustment']).optional(), batch_id: id.optional(), reference: z.string().max(200).optional(),
       equity_class: z.enum(['contribution', 'distribution', 'reserve_transfer', 'prior_adjustment', 'other']).optional(), lines: z.array(journalLine).min(2) }),
     run: (t, c, i) => J.postEntry(t, c, { ...i, purpose: i.purpose ?? 'normal' }), summarize: (r) => `قيد يومية رقم ${r.number} — ${r.description} — ${r.total} ر.س` },
   { name: 'save_journal_draft', write: true, description: 'Save a journal entry as a draft (no financial effect) for the owner to review and post later.',
-    input: z.object({ date: date.optional(), description: z.string().max(500).optional(), purpose: z.enum(['normal', 'adjustment']).optional(), batch_id: id.optional(), lines: z.array(journalLine).min(1) }),
+    input: z.object({ request_id: z.string().min(1).max(200).optional(), date: date.optional(), description: z.string().max(500).optional(), purpose: z.enum(['normal', 'adjustment']).optional(), batch_id: id.optional(), lines: z.array(journalLine).min(1) }),
     run: (t, c, i) => J.saveDraft(t, c, i), summarize: (r) => `مسودة قيد رقم ${r.id} — ${r.description ?? ''}` },
   { name: 'post_draft', write: true, description: 'Post an existing draft as a journal entry.', input: z.object({ draft_id: id }),
     run: (t, c, i) => J.postDraft(t, c, i.draft_id), summarize: (r) => `ترحيل المسودة كقيد رقم ${r.number} — ${r.total} ر.س` },
@@ -136,7 +136,12 @@ export function jsonSchema(t: Tool) {
 }
 
 // ----- pending confirmations (stored with the company, so any server instance can confirm) -----
-const hashInput = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex');
+export function canonicalToolValue(value: any): any {
+  if (Array.isArray(value)) return value.map(canonicalToolValue);
+  if (value !== null && typeof value === 'object') return Object.fromEntries(Object.keys(value).sort().map((key) => [key, canonicalToolValue(value[key])]));
+  return value;
+}
+const hashInput = (x: unknown) => createHash('sha256').update(JSON.stringify(canonicalToolValue(x))).digest('hex');
 export async function addPending(t: Tx, c: Ctx, p: { tool: string; input: unknown; summary: string }) {
   const pid = randomBytes(9).toString('base64url');
   await t.query(`delete from ai_pending where company_id = $1 and expires_at < now()`, [c.companyId]);
@@ -148,5 +153,6 @@ export async function addPending(t: Tx, c: Ctx, p: { tool: string; input: unknow
 export async function takePending(t: Tx, c: Ctx, pid: string) {
   const { rows: [p] } = await t.query(`delete from ai_pending where id = $1 and company_id = $2 and user_id = $3 and expires_at > now() returning *`, [pid, c.companyId, c.userId]);
   if (!p) return fail('رمز التأكيد غير صالح أو منتهي — أعد المعاينة');
+  if (p.input_hash !== hashInput(p.input)) fail('تغير محتوى طلب التأكيد — أعد المعاينة', 409);
   return p as { tool: string; input: any; summary: string };
 }

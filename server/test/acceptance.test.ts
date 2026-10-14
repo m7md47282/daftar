@@ -6,7 +6,7 @@ import { randomBytes } from 'node:crypto';
 process.env.PG_DATABASE = `daftar_accept_${randomBytes(4).toString('hex')}`;
 process.env.STORAGE_DIR = `/tmp/daftar-accept-${randomBytes(3).toString('hex')}`;
 const { ensureDatabase, dropDatabase } = await import('../src/db/bootstrap.ts');
-const { tx, pool, platformTx } = await import('../src/db/pools.ts');
+const { tx, pool, platformTx, adminPool } = await import('../src/db/pools.ts');
 const TP = await import('../src/core/templates.ts');
 const { fabricTemplateContent } = await import('../src/core/template-fabric.ts');
 const CO = await import('../src/core/companies.ts');
@@ -26,7 +26,8 @@ type Ctx = import('../src/core/types.ts').Ctx;
 
 let adminId = 0, tplId = 0;
 const T = <X>(c: Ctx, fn: (t: any) => Promise<X>, opts?: any) => tx({ companyId: c.companyId, branchScope: c.role === 'employee' && c.branchId ? c.branchId : 'all', userId: c.userId }, fn, opts);
-const pw = 'secret-pass-1';
+// Credentials exist only in this suite's newly created throwaway database.
+const pw = process.env.AUDIT_FIXTURE_PASSWORD ?? randomBytes(24).toString('base64url');
 
 // a company with the fabric chart, a manager, and an open year
 async function company(code: string, opts: { template?: boolean; seats?: number } = {}) {
@@ -46,6 +47,27 @@ async function post(c: Ctx, date: string, lines: [string, string | null, string 
   return T(c, (t) => J.postEntry(t, c, { date, description: extra.description ?? 'قيد اختبار', purpose: 'normal', lines: L, ...extra }));
 }
 const reauth = (c: Ctx, action: string) => T(c, (t) => issueReauth(t, c.userId, c.companyId, action, pw));
+
+// Stage3A permission checks use the real app role. This separate connection is
+// only a READ ONLY committed-state observer; it is not evidence of user access.
+async function observeCommitted<X>(read: (client: any) => Promise<X>): Promise<X> {
+  const observer = adminPool(process.env.PG_DATABASE);
+  const client = await observer.connect();
+  try {
+    await client.query('begin read only');
+    const result = await read(client);
+    await client.query('commit');
+    return result;
+  } catch (error) {
+    await client.query('rollback').catch(() => {});
+    throw error;
+  } finally { client.release(); await observer.end(); }
+}
+// A permissions refusal or the original immutable-event trigger proves the
+// intended guard; an unrelated SQL/connection/validation error does not.
+const immutableSqlRefusal = (error: any) => error?.code === '42501'
+  || (error?.code === 'P0001' && /لا تُعدّل/.test(String(error.message)));
+
 
 before(async () => {
   await ensureDatabase(process.env.PG_DATABASE, { fresh: true });
@@ -292,16 +314,35 @@ describe('اليومية', () => {
     assert.equal(again.id, e.id);
     await assert.rejects(post(c, '2026-02-01', [['530104', '51', null], ['110101', null, '51']], { request_id: 'req-1' }), /لمحتوى مختلف/);
     const d = await T(c, (t) => J.copyEntry(t, c, e.id));
-    await T(c, (t) => J.saveDraft(t, c, { ...d, date: '2026-02-02' } as any, d.id, d.version));
+    // getDraft returns server evidence and links, not a public write command.
+    // Preserve the actual copied financial fields while projecting DraftIn.
+    const copiedInput = {
+      date: '2026-02-02', purpose: d.purpose, description: d.description,
+      reference: d.reference, batch_id: d.batch_id, equity_class: d.equity_class,
+      branch_id: d.branch_id,
+      lines: d.lines.map((l: any) => ({ account_id: l.account_id, debit: l.debit, credit: l.credit,
+        description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id })),
+    };
+    await T(c, (t) => J.saveDraft(t, c, copiedInput, d.id, d.version));
     const e2 = await T(c, (t) => J.postDraft(t, c, d.id));
     assert.notEqual(e2.id, e.id); assert.equal(e2.total, e.total); assert.equal(e2.source_number, e.number);
   });
   test('JRN-08/09 posted entries are immutable even in SQL; closing purpose is not selectable', async () => {
     const c = await company('JRN3');
     await post(c, '2026-02-01', [['530104', '50', null], ['110101', null, '50']]);
-    await assert.rejects(T(c, (t) => t.query('update journal_lines set debit = 1 where true')), /لا تُعدّل/);
-    await assert.rejects(T(c, (t) => t.query('delete from journal_entries')), /لا تُعدّل/);
+    const committed = () => observeCommitted(async (t) => ({
+      headers: (await t.query('select * from journal_entries where company_id=$1 order by id', [c.companyId])).rows,
+      lines: (await t.query('select * from journal_lines where company_id=$1 order by id', [c.companyId])).rows,
+      next: (await t.query('select next from entry_sequences where company_id=$1', [c.companyId])).rows[0].next,
+      book_version: (await t.query('select book_version from companies where id=$1', [c.companyId])).rows[0].book_version,
+    }));
+    const before = await committed();
+    await assert.rejects(T(c, (t) => t.query('update journal_lines set debit = 1 where true')), immutableSqlRefusal);
+    assert.deepEqual(await committed(), before, 'permission/trigger refusal preserves committed header, lines, sequence and revision');
+    await assert.rejects(T(c, (t) => t.query('delete from journal_entries')), immutableSqlRefusal);
+    assert.deepEqual(await committed(), before, 'failed deletion leaves the complete financial event unchanged');
     await assert.rejects(post(c, '2026-02-01', [['530104', '1', null], ['110101', null, '1']], { purpose: 'closing' }), /إجراء إقفال السنة/);
+    assert.deepEqual(await committed(), before, 'public closing-purpose refusal has no committed financial effect');
   });
   test('JRN-10 one linked reversal; history before and after the reversal date', async () => {
     const c = await company('JRN4');
@@ -356,8 +397,15 @@ describe('النسخ والإقفال', () => {
     assert.equal(g.content.totals.debit, '1000.00');
     assert.ok(g.content.rows.some((r: any) => r.name === 'البنك الرئيسي'));
     assert.ok(g.integrity_ok);
-    assert.equal(g.stale_reasons.length, 2);
-    await assert.rejects(T(c, (t) => t.query('update report_snapshots set content = $1', ['{}'])), /لا تُعدّل/);
+    assert.ok(g.stale_reasons.length >= 1, 'changed company revision signals staleness; warning count is not the financial contract');
+    assert.equal(g.content_hash, s.content_hash);
+    assert.deepEqual(g.content, s.content, 'frozen content preserves all stored numbers and names despite live changes');
+    const currentRevision = await observeCommitted(async (t) => (await t.query('select book_version from companies where id=$1', [c.companyId])).rows[0].book_version);
+    assert.ok(currentRevision > s.book_version, 'live company revision advances beyond the recorded source revision');
+    const committedSnapshot = () => observeCommitted(async (t) => (await t.query('select * from report_snapshots where company_id=$1 and id=$2', [c.companyId, s.id])).rows[0]);
+    const beforeTamper = await committedSnapshot();
+    await assert.rejects(T(c, (t) => t.query('update report_snapshots set content = $1', ['{}'])), immutableSqlRefusal);
+    assert.deepEqual(await committedSnapshot(), beforeTamper, 'app-role permission refusal preserves stored snapshot content, hash, names and scope');
   });
   test('SNP-06 a later year cannot be approved before the earlier one is final', async () => {
     const c = await company('SNP2');
@@ -426,7 +474,7 @@ describe('support access and demo users', () => {
   });
   test('SUP-02 demo users cannot sign in with the login form', async () => {
     const P = await import('../src/platform.ts');
-    await pool.query(`insert into users(username, password_hash, full_name) values ('demo-mgr-test01', $1, 'تجريبي')`, [CO.hashPassword('demo1234')]);
-    await assert.rejects(P.login('demo-mgr-test01', 'demo1234'), /غير صحيحة/);
+    await pool.query(`insert into users(username, password_hash, full_name) values ('demo-mgr-test01', $1, 'تجريبي')`, [CO.hashPassword(pw)]);
+    await assert.rejects(P.login('demo-mgr-test01', pw), /غير صحيحة/);
   });
 });

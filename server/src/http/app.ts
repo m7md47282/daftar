@@ -16,6 +16,7 @@ import * as J from '../core/journal.ts';
 import * as AT from '../core/attachments.ts';
 import * as B from '../core/books.ts';
 import * as S from '../core/statements.ts';
+import * as CF from '../core/cashflow.ts';
 import * as SN from '../core/snapshots.ts';
 import * as CL from '../core/closing.ts';
 import { issueReauth } from '../core/reauth.ts';
@@ -28,6 +29,7 @@ import { chat, aiConfigured, noteOutcome } from '../ai/chat.ts';
 import { confirmTool, rejectTool } from '../ai/layer.ts';
 import * as credits from '../ai/credits.ts';
 import { toCsv } from './export.ts';
+import { parseRequestJson } from './json.ts';
 import { seedDemo } from '../demo.ts';
 
 const COOKIE = 'daftar_session';
@@ -41,9 +43,18 @@ const INV_KINDS = ['sale', 'sale_return', 'purchase', 'purchase_return'];
 export function buildApp() {
   const app = Fastify({ logger: { level: 'warn' }, bodyLimit: 16 * 1024 * 1024, trustProxy: true });
   app.register(cookie);
+  app.removeContentTypeParser('application/json');
+  app.addContentTypeParser('application/json', { parseAs: 'string' }, (_request, body, done) => {
+    try { done(null, parseRequestJson(String(body))); }
+    catch (error) {
+      const invalid = error instanceof Error ? error : new Error('JSON غير صالح');
+      if (!(invalid instanceof DomainError)) Object.assign(invalid, { statusCode: 400 });
+      done(invalid, undefined);
+    }
+  });
 
   app.setErrorHandler((err: any, _req, reply) => {
-    if (err instanceof DomainError) return reply.status(err.status).send({ error: err.message });
+    if (err instanceof DomainError) return reply.status(err.status).send({ error: err.message, ...(err.details ? { details: err.details } : {}) });
     if (err instanceof ZodError) return reply.status(400).send({ error: 'بيانات غير صحيحة: ' + err.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('، ') });
     if (err?.code === 'P0001') return reply.status(400).send({ error: err.message });                 // rules raised by the database
     if (err?.code === '23505') return reply.status(409).send({ error: 'القيمة مستخدمة مسبقاً' });
@@ -146,7 +157,8 @@ export function buildApp() {
 
   app.get('/api/templates', (req: Req) => T(req, (t) => TP.listTemplates(t)));
   app.get('/api/templates/:id', (req: Req) => T(req, (t) => TP.templatePreview(t, Number(p(req).id))));
-  app.post('/api/company/template', (req: Req) => T(req, (t, c) => TP.applyTemplate(t, c, Number(b(req).template_id), b(req).start_date, !!b(req).accept_policy)));
+  app.post('/api/company/template', (req: Req) => T(req, (t, c) => TP.applyTemplate(t, c, Number(b(req).template_id), b(req).start_date,
+    z.boolean().optional().default(false).parse(b(req).accept_policy))));
   app.post('/api/company/manual-chart', (req: Req) => T(req, (t, c) => TP.setManualChart(t, c)));
   app.post('/api/company/result-account', (req: Req) => T(req, (t, c) => A.setResultAccount(t, c, Number(b(req).account_id))));
 
@@ -212,14 +224,19 @@ export function buildApp() {
   app.get('/api/books/ledger', (req: Req) => T(req, (t, c) => B.ledger(t, c, Number(q(req).account_id), range(req))));
   app.get('/api/books/trial-balance', (req: Req) => T(req, (t, c) => B.trialBalance(t, c, { ...range(req), include_zero: q(req).include_zero === '1' })));
   app.get('/api/books/worksheet', (req: Req) => T(req, (t, c) => B.worksheet(t, c, range(req))));
-  app.get('/api/books/party-statement', (req: Req) => T(req, (t, c) => B.partyStatement(t, c, Number(q(req).party_id), { from: q(req).from!, to: q(req).to! })));
+  app.get('/api/books/party-statement', (req: Req) => T(req, (t, c) => B.partyStatement(t, c, Number(q(req).party_id), range(req))));
   app.get('/api/statements/:type', (req: Req) => T(req, async (t, c) => {
-    const type = z.enum(['income_statement', 'balance_sheet', 'equity_changes']).parse(p(req).type);
+    const type = z.enum(['income_statement', 'balance_sheet', 'equity_changes', 'cash_flow']).parse(p(req).type);
     const params = { from: q(req).from, to: q(req).to!, branch_id: n(q(req).branch_id), definitions_date: q(req).definitions_date || undefined };
     const ct = q(req).compare_type;
     const compare = ct ? { type: ct, from: q(req).compare_from, to: q(req).compare_to, snapshot_id: q(req).snapshot_id } : undefined;
     return SN.withComparison(t, c, type, params, compare);
   }));
+  app.get('/api/reports/cash-flow', (req: Req) => T(req, (t, c) => CF.cashFlowStatement(t, c,
+    { from: q(req).from!, to: q(req).to!, branch_id: n(q(req).branch_id) })));
+  app.post('/api/cash-flow/policies', (req: Req) => T(req, (t, c) => CF.configureCashFlowPolicy(t, c, b(req))));
+  app.post('/api/cash-flow/account-definitions', (req: Req) => T(req, (t, c) => CF.defineCashFlowAccount(t, c, b(req))));
+  app.post('/api/cash-flow/entry-classifications', (req: Req) => T(req, (t, c) => CF.classifyCashFlowEntry(t, c, b(req))));
   app.get('/api/snapshots', (req: Req) => T(req, (t, c) => SN.listSnapshots(t, c, { report_type: q(req).report_type, year_id: n(q(req).year_id) })));
   app.get('/api/snapshots/:id', (req: Req) => T(req, (t, c) => SN.getSnapshot(t, c, Number(p(req).id))));
   app.post('/api/snapshots', (req: Req) => T(req, (t, c) => SN.freeze(t, c, b(req)), { serializable: true }));
@@ -298,7 +315,7 @@ export function buildApp() {
       if (type === 'trial_balance') return B.trialBalance(t, c, range(req));
       if (type === 'worksheet') return B.worksheet(t, c, range(req));
       if (type === 'ledger') return B.ledger(t, c, Number(q(req).account_id), range(req));
-      if (['income_statement', 'balance_sheet', 'equity_changes'].includes(type)) {
+      if (['income_statement', 'balance_sheet', 'equity_changes', 'cash_flow'].includes(type)) {
         const ct = q(req).compare_type;
         return SN.withComparison(t, c, type as any, { from: q(req).from, to: q(req).to!, branch_id: n(q(req).branch_id) },
           ct ? { type: ct, from: q(req).compare_from, to: q(req).compare_to, snapshot_id: q(req).snapshot_id } : undefined);

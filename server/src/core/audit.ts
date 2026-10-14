@@ -18,5 +18,9 @@ export async function bumpBook(tx: Tx, companyId: number): Promise<number> {
 }
 
 export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' });
-export const isDate = (d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d + 'T00:00:00Z'));
+export const isDate = (d: unknown): d is string => {
+  if (typeof d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(d) || Number(d.slice(0, 4)) < 1) return false;
+  const value = new Date(d + 'T00:00:00Z');
+  return !isNaN(value.getTime()) && value.toISOString().slice(0, 10) === d;
+};
 export const addDays = (d: string, n: number) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
