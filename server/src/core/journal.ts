@@ -186,6 +186,8 @@ async function post(tx: Tx, c: Ctx, e: EntryIn, opts: PostingContext) {
     const { rows: [orig] } = await tx.query('select * from journal_entries where id = $1 and company_id = $2', [e.reverses_entry_id, c.companyId]);
     if (!orig) fail('القيد المراد عكسه غير موجود');
     if (orig.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
+    // settlement rule: a document-owned entry is corrected only by its own document
+    if (isDocumentOwned(orig.origin) && opts.origin !== orig.origin) documentOwned(orig.origin);
     const { rows: ol } = await tx.query('select account_id, debit, credit, party_id, cost_center_id, branch_id from journal_lines where entry_id = $1 order by line_no', [orig.id]);
     const mirror = purpose === (orig.purpose === 'adjustment' ? 'adjustment' : 'normal')
       && orig.branch_id === branchId && (orig.equity_class ?? null) === (e.equity_class ?? null)
@@ -399,11 +401,23 @@ export async function copyEntry(tx: Tx, c: Ctx, entryId: number) {
   return getDraft(tx, c, r.id);
 }
 
+// Settlement rule: an invoice or voucher entry belongs to its document. A ledger-only
+// undo would leave the document's VAT, stock and party balance behind, so the
+// correction goes through the document (a return invoice, or voiding the voucher),
+// which moves the document, stock, VAT and a new journal in one transaction.
+const isDocumentOwned = (origin: string) => origin === 'invoice' || origin === 'voucher';
+function documentOwned(origin: string): never {
+  return fail(origin === 'invoice'
+    ? 'قيد الفاتورة مملوك للفاتورة ولا يُعكس من اليومية — صحّح بمرتجع مبيعات أو مرتجع مشتريات يذكر الفاتورة الأساسية'
+    : 'قيد السند مملوك للسند ولا يُعكس من اليومية — ألغِ السند نفسه', 409);
+}
+
 // §17.2 linked full reversal as a draft; one open reversal draft per entry
 export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: string) {
   await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
   if (e.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
+  if (isDocumentOwned(e.origin)) documentOwned(e.origin);
   if (e.reversed_by_number) fail(`القيد معكوس مسبقًا بالقيد رقم ${e.reversed_by_number}`);
   const { rows: [open] } = await tx.query(`select id from drafts where company_id = $1 and reverses_entry_id = $2 and status = 'draft'`, [c.companyId, entryId]);
   if (open) return getDraft(tx, c, open.id);

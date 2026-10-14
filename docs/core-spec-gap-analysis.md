@@ -1,6 +1,6 @@
 # Coverage — daftar vs. «وثيقة التحليل الوظيفي والمحاسبي للنظام» v1.0
 
-Updated 2026-10-14, after the core rebuild. Legend: ✅ covered · 🟡 partial · ❌ not built.
+Updated 2026-10-14, after merging the audited core (handoff 968abb15) and the commercial settlement phase. Legend: ✅ covered · 🟡 partial · ❌ not built.
 Decisions applied: D1 support access (built visible, see below) · D2 branches kept as an extension ·
 D3 invoices/stock/AI kept as the trader pack · D4 one shared database isolated by row-level security.
 
@@ -29,14 +29,14 @@ D3 invoices/stock/AI kept as the trader pack · D4 one shared database isolated 
 | 20 | Ledger | ✅ | Report modes, falls back to the entry description, ordered by date → entry → line. |
 | 21 | Trial balance | ✅ | Five modes, finality check, totals from posting accounts only. |
 | 22 | Review & worksheet | ✅ | Cycles, batches, worksheet (before → adjustments → after). |
-| 23 | Three statements | ✅ | Income, financial position, changes in equity. 37-line profile + 2 derived lines. Blocking issues shown. Drill-down to accounts and the ledger. |
+| 23 | Four statements | ✅ | Income, financial position, changes in equity, and the direct cash-flow statement (API and CSV only; no screen yet). 37-line profile + 2 derived lines. Blocking issues shown. Drill-down to accounts and the ledger. |
 | 24 | Comparisons & snapshots | ✅ | Historical / as issued / restated. Frozen and approved copies with a hash and a "stale" marker. |
 | 25 | Year-end close | ✅ | Preliminary and final close, supplementary close moves only the difference, five snapshots on final close. |
 | 26 | New year before closing | ✅ | Prior unclosed result line; reopening an earlier year flags the later ones. |
 | 27 | Screens | ✅ | Every core screen exists in the Rowad-style menus (company picker, members, chart, years, drafts, review, worksheet, statements, snapshots, closing). |
 | 28 | Audit / concurrency / backup / export | 🟡 | Audit log with before/after ✅. Concurrency (versions, serializable close) ✅. Formula-safe CSV export ✅. **XLSX export ❌.** **Attachment backup ❌** (Cloud SQL backups cover the database only). |
 | 29 | Data migration | ❌ | No import tooling for an old chart or old entries. |
-| 30 | Out of scope | ✅ (D3) | Cash-flow statement not built, as the spec says. Trader features are outside the core. |
+| 30 | Out of scope | ✅ (D3) | Direct cash flow is built (IAS 7 as a design basis, SAR only); the indirect method and the rest of full IFRS stay out. Trader features are outside the core. |
 | 31 | Acceptance | 🟡 | Appendix D fully automated. Appendix F: 57 of 112 cases automated (list below). |
 
 ## Appendices
@@ -60,6 +60,22 @@ Plus SUP-01/02 (support access, demo users), which are ours and not from the spe
 2. Data migration tooling (§29).
 3. Attachments on Google Cloud Storage, and backing them up (§18, §28).
 4. The remaining 55 Appendix F cases as automated tests. Most are behaviours already built, but nothing checks them automatically yet.
+5. A cash-flow screen, and exact display of very large amounts on older screens that still format balances with `Number`.
+6. Full IFRS: foreign currency, overdraft presentation, sectors, OCI, supplier-finance notes, and an asset engine. A cash-composition change inside a period blocks approval on purpose.
+
+## Commercial settlement rule
+
+- An entry with origin `invoice` or `voucher` belongs to its document. `POST /api/entries/:id/reverse`, a linked
+  reversal through the journal command, and any reversal draft saved earlier are all refused with 409. Manual
+  entries still reverse. Closing entries stay refused.
+- An invoice is corrected by its return document, in one transaction that moves stock quantity, stock value, VAT,
+  the party balance, and a new journal. A voucher is corrected by voiding it. The original document stays.
+- Costing is the moving weighted average. A purchase adds its net cost. A sale issues average cost. A sale return
+  puts back the source line's cost. A purchase return must name the source invoice and removes the source line's
+  cost. An issue that empties the stock takes all remaining value, and stock value never goes below zero while
+  quantity remains. When a purchase return's net differs from the cost it removes, the difference goes to cost of sales.
+- Proven by `server/test/commercial-cycle.test.ts` and by IT-06 in the handoff suite. No FIFO, standard cost, or
+  ZATCA legal certificate.
 
 ## Deviation from the user's decision
 

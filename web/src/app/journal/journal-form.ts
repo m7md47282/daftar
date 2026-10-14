@@ -145,7 +145,9 @@ const toH = (s: string) => { const t = (s || '').replace(/[٠-٩]/g, (d) => Stri
       <button class="btn" (click)="searchByNumber()">بحث <span class="k">F5</span></button>
       @if (entry()) {
         <button class="btn" (click)="copy()">نسخ إلى مسودة</button>
-        @if (entry().purpose !== 'closing' && !entry().reversed_by_number) { <button class="btn" (click)="reverse()">عكس القيد</button> }
+        @if (entry().purpose !== 'closing' && entry().origin !== 'invoice' && entry().origin !== 'voucher' && !entry().reversed_by_number) { <button class="btn" (click)="reverse()">عكس القيد</button> }
+        @if (entry().origin === 'invoice') { <span class="chip">يُصحّح بمرتجع على الفاتورة</span> }
+        @if (entry().origin === 'voucher' && !entry().reversed_by_number) { <span class="chip">يُصحّح بإلغاء السند</span> }
         <button class="btn" (click)="print()">طباعة <span class="k">F7</span></button>
       }
       @if (draft()?.status === 'draft') {

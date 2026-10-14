@@ -146,7 +146,7 @@ export async function createInvoice(tx: Tx, c: Ctx, input: any) {
       if (!original) fail(`الفاتورة الأساسية رقم ${input.original_invoice_number} غير موجودة`);
       if (original.party_id !== party.id) fail('الفاتورة الأساسية تخص طرفاً آخر');
       if (original.branch_id !== branchId) fail('الفاتورة الأساسية تخص فرعاً آخر');
-    } else if (kind === 'sale_return') fail('مرتجع المبيعات يحتاج رقم الفاتورة الأساسية');
+    } else fail(kind === 'sale_return' ? 'مرتجع المبيعات يحتاج رقم الفاتورة الأساسية' : 'مرتجع المشتريات يحتاج رقم الفاتورة الأساسية');
   }
 
   const { rows: whs } = await tx.query('select id from warehouses where branch_id = $1 order by id', [branchId]);
@@ -155,7 +155,7 @@ export async function createInvoice(tx: Tx, c: Ctx, input: any) {
   if (invDiscBp < 0 || invDiscBp > 10000) fail('نسبة الخصم بين 0 و100');
   if (!Array.isArray(input.lines) || !input.lines.length) fail('أدخل صنفاً واحداً على الأقل');
 
-  type L = { item: any; unit: any; whId: number; qtyM: number; freeM: number; baseM: number; price: number; discBp: number; gross: number; discount: number; net: number; vatBp: number; vat: number; cost: number };
+  type L = { item: any; unit: any; whId: number; qtyM: number; freeM: number; baseM: number; price: number; discBp: number; gross: number; discount: number; net: number; vatBp: number; vat: number; cost: number; origLine: any };
   const lines: L[] = [];
   for (const [i, raw] of input.lines.entries()) {
     const { item, unit } = await findItem(tx, c, raw);
@@ -189,7 +189,7 @@ export async function createInvoice(tx: Tx, c: Ctx, input: any) {
     const net = gross - discount;
     numberHalalasToStr(gross, 'إجمالي السطر'); numberHalalasToStr(discount, 'خصم السطر'); numberHalalasToStr(net, 'صافي السطر');
     const vatBp = item.vat_rate_bp;
-    lines.push({ item, unit, whId, qtyM, freeM, baseM, price, discBp, gross, discount, net, vatBp, vat: mulDiv(net, vatBp, 10000), cost: 0 });
+    lines.push({ item, unit, whId, qtyM, freeM, baseM, price, discBp, gross, discount, net, vatBp, vat: mulDiv(net, vatBp, 10000), cost: 0, origLine });
   }
   const subtotal = lines.reduce((s, l) => s + l.gross, 0);
   const discount = lines.reduce((s, l) => s + l.discount, 0);
@@ -202,29 +202,35 @@ export async function createInvoice(tx: Tx, c: Ctx, input: any) {
   if (paid > total) fail(`المدفوع (${sar(paid)}) أكبر من صافي الفاتورة (${sar(total)})`);
   if (input.payment_method === 'cash' && paid !== total) fail('الفاتورة النقدية يجب أن تُدفع بالكامل، أو اختر طريقة الدفع آجل');
 
-  // stock + moving average cost
+  // Stock uses the moving weighted average: quantity and stock_value always move
+  // together, and every value change is in the journal below (never written off).
+  //   purchase         adds its net cost
+  //   sale             issues average cost = stock_value * qty / quantity
+  //   sale_return      puts back the source sale line's cost
+  //   purchase_return  removes the source purchase line's cost
+  // An issue that empties the stock takes all the remaining value, and stock value
+  // never goes below zero while quantity remains.
   for (const l of lines) {
     const s = await lockItem(tx, l.item.id);
     let { total_qty_milli: tq, stock_value: tv } = s;
+    const sourceCost = (ol: any) => mulDiv(ol.cost, l.qtyM + l.freeM, ol.qty_milli + ol.free_qty_milli);
     if (stockOut(kind)) {
       const { rows: [st] } = await tx.query('select qty_milli from item_stock where item_id = $1 and warehouse_id = $2', [l.item.id, l.whId]);
       const avail = st?.qty_milli ?? 0;
       if (!Number.isSafeInteger(avail) || !Number.isSafeInteger(avail - l.baseM)) fail('رصيد كمية المستودع خارج المجال العددي الدقيق');
       if (avail < l.baseM && !company.allow_negative_stock)
         fail(`الكمية غير كافية من ${l.item.name_ar}: المتاح ${qty(avail)} ${l.item.base_unit} والمطلوب ${qty(l.baseM)} ${l.item.base_unit}`);
-      l.cost = kind === 'purchase_return' ? l.net : (tq > 0 ? mulDiv(tv, l.baseM, tq) : 0);
+      const onHand = Math.max(tv, 0);
+      if (tq - l.baseM <= 0) l.cost = onHand;
+      else if (kind === 'purchase_return') l.cost = Math.min(sourceCost(l.origLine), onHand);
+      else l.cost = mulDiv(tv, l.baseM, tq);
       tq -= l.baseM; tv -= l.cost;
     } else {
-      if (kind === 'purchase') l.cost = l.net;
-      else {
-        const ol = original ? (await tx.query('select cost, qty_milli, free_qty_milli from invoice_lines where invoice_id = $1 and item_id = $2 and factor_milli = $3 order by line_no limit 1', [original.id, l.item.id, l.unit.factor_milli])).rows[0] : null;
-        l.cost = ol ? mulDiv(ol.cost, l.qtyM + l.freeM, ol.qty_milli + ol.free_qty_milli) : (tq > 0 ? mulDiv(tv, l.baseM, tq) : 0);
-      }
+      l.cost = kind === 'purchase' ? l.net : sourceCost(l.origLine);
       tq += l.baseM; tv += l.cost;
     }
     if (!Number.isSafeInteger(tq) || !Number.isSafeInteger(tv)) fail('رصيد كمية أو قيمة المخزون خارج المجال العددي الدقيق');
     numberHalalasToStr(l.cost, 'تكلفة السطر');
-    if (tq === 0) tv = 0;
     await tx.query('update items set total_qty_milli = $2, stock_value = $3 where id = $1', [l.item.id, tq, tv]);
     await tx.query(
       `insert into item_stock(company_id, item_id, warehouse_id, branch_id, qty_milli) values ($1,$2,$3,$4,$5)
@@ -275,7 +281,11 @@ export async function createInvoice(tx: Tx, c: Ctx, input: any) {
     J.push(P(pack.inventory, netTotal, 0), P(pack.input_vat, vatTotal, 0), P(ctl, 0, total, pl));
     if (paid) J.push(P(ctl, paid, 0, pl), P(cash, 0, paid));
   } else {
-    J.push(P(ctl, total, 0, pl), P(pack.inventory, 0, netTotal), P(pack.input_vat, 0, vatTotal));
+    // inventory leaves at the cost removed from stock; a difference from the supplier's
+    // credited net (an agreed return price, or less value on hand) goes to cost of sales
+    const variance = netTotal - costTotal;
+    J.push(P(ctl, total, 0, pl), P(pack.inventory, 0, costTotal), P(pack.input_vat, 0, vatTotal));
+    if (variance) J.push(P(pack.cogs, variance < 0 ? -variance : 0, variance > 0 ? variance : 0, { cost_center_id: cc }));
     if (paid) J.push(P(cash, paid, 0), P(ctl, 0, paid, pl));
   }
   const entry = await postOwnedEntry(tx, c, {

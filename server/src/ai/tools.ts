@@ -91,7 +91,7 @@ export const TOOLS: Tool[] = [
   { name: 'report_item_movement', write: false, description: 'حركة صنف.', input: range.extend({ item_id: id }), run: (t, c, i) => TR.itemMovement(t, c, i.item_id, i) },
   // ----- writes (preview first, human confirms) -----
   { name: 'create_invoice', write: true,
-    description: `Create and post an invoice. kind: ${kindDesc}. Posts a journal entry, so the date must be in an open period.`,
+    description: `Create and post an invoice. kind: ${kindDesc}. Posts a journal entry, so the date must be in an open period. sale_return and purchase_return must give original_invoice_number (the source invoice) and cannot exceed its remaining quantity.`,
     input: z.object({ request_id: z.string().min(1).max(200).optional(), kind: invoiceKind, branch_id: id.optional(), date: date.optional(), party_id: id, party_name: z.string().optional(), party_phone: z.string().optional(),
       sales_rep_id: id.optional(), cost_center_id: id.optional(), payment_method: z.enum(['cash', 'credit']), paid: money.optional(), ref: z.string().optional(), notes: z.string().optional(),
       original_invoice_number: z.number().int().optional(), discount_pct: z.number().min(0).max(100).optional(), lines: z.array(invoiceLine).min(1) }),
@@ -116,7 +116,7 @@ export const TOOLS: Tool[] = [
     run: (t, c, i) => J.saveDraft(t, c, i), summarize: (r) => `مسودة قيد رقم ${r.id} — ${r.description ?? ''}` },
   { name: 'post_draft', write: true, description: 'Post an existing draft as a journal entry.', input: z.object({ draft_id: id }),
     run: (t, c, i) => J.postDraft(t, c, i.draft_id), summarize: (r) => `ترحيل المسودة كقيد رقم ${r.number} — ${r.total} ر.س` },
-  { name: 'reverse_entry', write: true, description: 'Create a linked full-reversal DRAFT for a posted entry on a chosen date (the original stays).',
+  { name: 'reverse_entry', write: true, description: 'Create a linked full-reversal DRAFT for a posted manual entry on a chosen date (the original stays). Invoice and voucher entries are refused: correct an invoice with a sale or purchase return naming the source invoice, and void a voucher instead.',
     input: z.object({ number: z.number().int(), date: date.optional() }),
     run: async (t, c, i) => { const e = await J.findEntry(t, c, i.number); return J.reverseEntry(t, c, e.id, i.date); }, summarize: (r) => `مسودة عكس للقيد رقم ${r.reverses_number}` },
   { name: 'create_party', write: true, description: 'Create a customer or supplier. VAT number: 15 digits starting and ending with 3.',
