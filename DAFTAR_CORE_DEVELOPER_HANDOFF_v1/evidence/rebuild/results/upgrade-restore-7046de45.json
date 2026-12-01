@@ -1,0 +1,6223 @@
+{
+  "suite": "E-final-populated-upgrade-restore",
+  "run_id": "7046de45",
+  "baseline_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "cases": [
+    {
+      "id": "R08-SETUP",
+      "status": "ready",
+      "populated_entries": 5,
+      "populated_lines": 10,
+      "two_companies": true,
+      "historical_names_and_definitions": true,
+      "linked_draft_and_reversal": true,
+      "nonfinancial_draft": true,
+      "legacy_unknown_author_preserved": true
+    },
+    {
+      "id": "R08-01",
+      "status": "pass",
+      "findings": [],
+      "unrequested_adoption": {
+        "reason": "existing_unversioned_database_requires_explicit_baseline_adoption"
+      },
+      "legacy_data_unchanged": true
+    },
+    {
+      "id": "R08-02",
+      "status": "pass",
+      "result": {
+        "database": "s3a_r08_7046de45_old",
+        "target_version": 3,
+        "applied": [
+          1,
+          2,
+          3
+        ],
+        "baseline_adopted": true,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "after": {
+        "tables": {
+          "access_log": {
+            "rows": 1,
+            "sha256": "f871aa8427abe37d19327819df45f56a62a0d33dc43b09b0782d1756d13ae5c1"
+          },
+          "account_codes": {
+            "rows": 5,
+            "sha256": "e4562cf961f633634f3ba32256032993429c15649463fa11cccf3ee48627c2b6"
+          },
+          "account_definitions": {
+            "rows": 6,
+            "sha256": "44ff537fbfec8e37eadc0b4511703e3be8039adf1dc7734b6982348d12da94f7"
+          },
+          "accounts": {
+            "rows": 5,
+            "sha256": "4db887bb562b31cf7f3ca1344c350fe3ef3d2a736128805311a0dca692987722"
+          },
+          "adjustment_batches": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_conversations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_credit_ledger": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_pending": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "attachments": {
+            "rows": 1,
+            "sha256": "4c6ebf70d54cb6bbb6bbabab5fc2997c2de779dbe940757a9cf61fc614fe7036"
+          },
+          "audit_log": {
+            "rows": 1,
+            "sha256": "74cad9ad52d00fce7be867d8466658c9d00f8d3d94e02890f56c0262de184b62"
+          },
+          "branches": {
+            "rows": 2,
+            "sha256": "947d0f0ee2ee793638ed9a203697b7fe0199195ce361f33624268196f7f32684"
+          },
+          "chart_templates": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "closing_runs": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "companies": {
+            "rows": 2,
+            "sha256": "c6b3346af6fefa429fe61a79556ef89883a3b4df716b443fd8a919430f900a39"
+          },
+          "cost_centers": {
+            "rows": 2,
+            "sha256": "882da141c9d933a69a00289a14a3e3b48347567e6d79192abfd625c6bd5e6d65"
+          },
+          "doc_sequences": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "drafts": {
+            "rows": 2,
+            "sha256": "2b61ab07d3ca81b398ed42c342919c253c73038dbbd9c2073f87c160370dfe90"
+          },
+          "entry_sequences": {
+            "rows": 2,
+            "sha256": "264cfdc13dc83586ed6e8f2a5facdb757818be21dab7ee2ce0be490249be98c5"
+          },
+          "fiscal_years": {
+            "rows": 2,
+            "sha256": "1532c1e5bd3b5b2b80d4fee59229b13d38fadf122ec868a6537bfc36c7694481"
+          },
+          "invitations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_shares": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoices": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_stock": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_units": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "items": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "journal_entries": {
+            "rows": 5,
+            "sha256": "98f8af66a168aa0a755b879478378d29b54bdccfb43e6e29a9009835d2220767"
+          },
+          "journal_lines": {
+            "rows": 10,
+            "sha256": "b385bca9f8399bfb7e232513694c43aa6da80156eb63b0022fd09d00760309ab"
+          },
+          "memberships": {
+            "rows": 2,
+            "sha256": "dfe2b353b6a72ccc6dec0d84e1b18826f5c15923ef3d191f27c4abea8cd5b943"
+          },
+          "parties": {
+            "rows": 2,
+            "sha256": "8f59fd4849a68f724e004fa65de583b29fd950e89f1ee4137d9fc9db33ccd47c"
+          },
+          "period_events": {
+            "rows": 1,
+            "sha256": "2e00f4aaa5bd9b25127ee227e1aa3464dbcef6d766eddddcc7a9eb0ba66c5942"
+          },
+          "periods": {
+            "rows": 2,
+            "sha256": "50f2ce522d8edd99ffa3dfde1718dd5a9c8478673bd2d7f66e6c729447ecf692"
+          },
+          "platform_audit": {
+            "rows": 1,
+            "sha256": "f5ca61c8ebfe05e579c1b41246ac86b898cacd7bba13ce5cef4b9827c71440be"
+          },
+          "platform_settings": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_failures": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_tokens": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report_snapshots": {
+            "rows": 1,
+            "sha256": "4ca30fcca63aa9f31629661b1a099dc1998219dfb4228b5235ea23ee72aaf6a2"
+          },
+          "review_cycles": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sales_reps": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "send_log": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sessions": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "users": {
+            "rows": 1,
+            "sha256": "5ce69ec3c81ae859d3e0f3ab3d712c891d3f8d177631baa2b2390fd46df3ba12"
+          },
+          "voucher_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "vouchers": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "warehouses": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "zatca_state": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "sequences": {
+          "access_log_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "account_definitions_id_seq": {
+            "last_value": "6",
+            "is_called": true
+          },
+          "accounts_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "adjustment_batches_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "ai_credit_ledger_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "attachments_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "audit_log_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "branches_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "chart_templates_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "closing_runs_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "companies_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "cost_centers_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "drafts_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "fiscal_years_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "invitations_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoice_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoices_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "item_units_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "items_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "journal_entries_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "journal_lines_id_seq": {
+            "last_value": "10",
+            "is_called": true
+          },
+          "memberships_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "parties_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "period_events_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "periods_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "platform_audit_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "reauth_failures_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "report_snapshots_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "review_cycles_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "sales_reps_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "send_log_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "users_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "voucher_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "vouchers_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "warehouses_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          }
+        },
+        "column_projection": {
+          "access_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "role",
+            "via",
+            "action",
+            "ip"
+          ],
+          "account_codes": [
+            "company_id",
+            "code",
+            "account_id"
+          ],
+          "account_definitions": [
+            "id",
+            "company_id",
+            "account_id",
+            "code",
+            "name",
+            "presentation",
+            "valid_from",
+            "valid_to",
+            "created_at",
+            "created_by"
+          ],
+          "accounts": [
+            "id",
+            "company_id",
+            "parent_id",
+            "classification",
+            "is_group",
+            "nature",
+            "closing",
+            "start_date",
+            "stop_date",
+            "ref_function",
+            "template_origin",
+            "branch_id",
+            "deleted_at",
+            "created_at"
+          ],
+          "adjustment_batches": [
+            "id",
+            "company_id",
+            "cycle_id",
+            "name",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "ai_conversations": [
+            "id",
+            "company_id",
+            "user_id",
+            "messages",
+            "updated_at"
+          ],
+          "ai_credit_ledger": [
+            "id",
+            "company_id",
+            "at",
+            "kind",
+            "delta_milli",
+            "balance_after_milli",
+            "note",
+            "user_id",
+            "model",
+            "input_tokens",
+            "output_tokens",
+            "cache_write_tokens",
+            "cache_read_tokens",
+            "cost_usd_micros"
+          ],
+          "ai_pending": [
+            "id",
+            "company_id",
+            "user_id",
+            "tool",
+            "input",
+            "input_hash",
+            "summary",
+            "expires_at"
+          ],
+          "attachments": [
+            "id",
+            "company_id",
+            "draft_id",
+            "entry_id",
+            "filename",
+            "mime",
+            "size",
+            "sha256",
+            "storage_key",
+            "uploaded_by",
+            "uploaded_at",
+            "excluded_at",
+            "excluded_by",
+            "exclusion_reason"
+          ],
+          "audit_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "via",
+            "action",
+            "entity",
+            "entity_id",
+            "reason",
+            "before",
+            "after"
+          ],
+          "branches": [
+            "id",
+            "company_id",
+            "name",
+            "address",
+            "phone",
+            "cash_account_id",
+            "active"
+          ],
+          "chart_templates": [
+            "id",
+            "slug",
+            "version",
+            "name",
+            "activity",
+            "currency",
+            "description",
+            "content",
+            "content_hash",
+            "status",
+            "published_at",
+            "published_by"
+          ],
+          "closing_runs": [
+            "id",
+            "company_id",
+            "year_id",
+            "run_no",
+            "mode",
+            "kind",
+            "book_version",
+            "result_account_id",
+            "entry_id",
+            "amount",
+            "reason",
+            "user_id",
+            "user_name",
+            "request_id",
+            "at"
+          ],
+          "companies": [
+            "id",
+            "code",
+            "name",
+            "name_en",
+            "currency",
+            "activity",
+            "chart_state",
+            "template_choice",
+            "template_id",
+            "template_applied_at",
+            "template_applied_by",
+            "chart_start_date",
+            "seat_limit",
+            "result_account_id",
+            "book_version",
+            "pack_accounts",
+            "status",
+            "is_demo",
+            "expires_at",
+            "vat_number",
+            "cr_number",
+            "address",
+            "phone",
+            "invoice_footer",
+            "paper",
+            "allow_negative_stock",
+            "ai_enabled",
+            "ai_credits_milli",
+            "created_at",
+            "created_by"
+          ],
+          "cost_centers": [
+            "id",
+            "company_id",
+            "name"
+          ],
+          "doc_sequences": [
+            "company_id",
+            "kind",
+            "next"
+          ],
+          "drafts": [
+            "id",
+            "company_id",
+            "purpose",
+            "date",
+            "description",
+            "reference",
+            "batch_id",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "lines",
+            "status",
+            "status_reason",
+            "entry_id",
+            "version",
+            "created_by",
+            "created_at",
+            "updated_by",
+            "updated_at"
+          ],
+          "entry_sequences": [
+            "company_id",
+            "next"
+          ],
+          "fiscal_years": [
+            "id",
+            "company_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "gap_reason",
+            "needs_dependency_review",
+            "last_closing_run_id",
+            "created_at"
+          ],
+          "invitations": [
+            "id",
+            "company_id",
+            "role",
+            "email",
+            "display_name",
+            "branch_id",
+            "token_hash",
+            "created_by",
+            "created_at",
+            "expires_at",
+            "status",
+            "accepted_by",
+            "accepted_at"
+          ],
+          "invoice_lines": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "line_no",
+            "item_id",
+            "item_code",
+            "item_name",
+            "unit_name",
+            "factor_milli",
+            "warehouse_id",
+            "qty_milli",
+            "free_qty_milli",
+            "price",
+            "discount_bp",
+            "discount",
+            "net",
+            "vat_rate_bp",
+            "vat",
+            "total",
+            "cost"
+          ],
+          "invoice_shares": [
+            "token_hash",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "expires_at",
+            "created_at"
+          ],
+          "invoices": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "party_id",
+            "party_name",
+            "party_phone",
+            "party_vat",
+            "party_address",
+            "sales_rep_id",
+            "cost_center_id",
+            "payment_method",
+            "paid",
+            "ref",
+            "notes",
+            "original_invoice_id",
+            "subtotal",
+            "discount",
+            "vat",
+            "total",
+            "cost_total",
+            "entry_id",
+            "zatca_uuid",
+            "zatca_icv",
+            "zatca_pih",
+            "zatca_hash",
+            "zatca_type",
+            "zatca_status",
+            "qr",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at"
+          ],
+          "item_stock": [
+            "company_id",
+            "item_id",
+            "warehouse_id",
+            "branch_id",
+            "qty_milli"
+          ],
+          "item_units": [
+            "id",
+            "company_id",
+            "item_id",
+            "name",
+            "factor_milli",
+            "price",
+            "barcode",
+            "is_default",
+            "show_in_pos"
+          ],
+          "items": [
+            "id",
+            "company_id",
+            "code",
+            "name_ar",
+            "name_en",
+            "category",
+            "base_unit",
+            "vat_rate_bp",
+            "reorder_level_milli",
+            "total_qty_milli",
+            "stock_value",
+            "active",
+            "created_at"
+          ],
+          "journal_entries": [
+            "id",
+            "company_id",
+            "number",
+            "date",
+            "year_id",
+            "description",
+            "purpose",
+            "batch_id",
+            "reference",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "origin",
+            "closing_run_id",
+            "request_id",
+            "request_hash",
+            "draft_id",
+            "created_by",
+            "created_by_name",
+            "posted_by",
+            "posted_by_name",
+            "via",
+            "created_at",
+            "posted_at"
+          ],
+          "journal_lines": [
+            "id",
+            "company_id",
+            "entry_id",
+            "line_no",
+            "account_id",
+            "account_code",
+            "account_name",
+            "description",
+            "debit",
+            "credit",
+            "date",
+            "purpose",
+            "batch_id",
+            "branch_id",
+            "party_id",
+            "cost_center_id"
+          ],
+          "memberships": [
+            "id",
+            "company_id",
+            "user_id",
+            "role",
+            "branch_id",
+            "status",
+            "created_at",
+            "ended_at"
+          ],
+          "parties": [
+            "id",
+            "company_id",
+            "kind",
+            "name",
+            "phone",
+            "email",
+            "vat_number",
+            "address",
+            "branch_id",
+            "active",
+            "created_at"
+          ],
+          "period_events": [
+            "id",
+            "company_id",
+            "year_id",
+            "period_id",
+            "action",
+            "from_status",
+            "to_status",
+            "reason",
+            "user_id",
+            "at"
+          ],
+          "periods": [
+            "id",
+            "company_id",
+            "year_id",
+            "start_date",
+            "end_date",
+            "status"
+          ],
+          "platform_audit": [
+            "id",
+            "at",
+            "user_id",
+            "company_id",
+            "action",
+            "detail"
+          ],
+          "platform_settings": [
+            "key",
+            "value",
+            "is_secret",
+            "updated_at"
+          ],
+          "reauth_failures": [
+            "id",
+            "user_id",
+            "at"
+          ],
+          "reauth_tokens": [
+            "token_hash",
+            "user_id",
+            "company_id",
+            "action",
+            "expires_at",
+            "used_at"
+          ],
+          "report_snapshots": [
+            "id",
+            "company_id",
+            "report_type",
+            "params",
+            "status",
+            "year_id",
+            "closing_run_id",
+            "purpose",
+            "book_version",
+            "last_entry_id",
+            "profile_version",
+            "content",
+            "content_hash",
+            "issued_by",
+            "issued_by_name",
+            "issued_at"
+          ],
+          "review_cycles": [
+            "id",
+            "company_id",
+            "year_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "sales_reps": [
+            "id",
+            "company_id",
+            "name",
+            "branch_id"
+          ],
+          "send_log": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "channel",
+            "recipient",
+            "status",
+            "user_name",
+            "at"
+          ],
+          "sessions": [
+            "token_hash",
+            "user_id",
+            "expires_at",
+            "created_at"
+          ],
+          "users": [
+            "id",
+            "username",
+            "email",
+            "password_hash",
+            "full_name",
+            "is_platform_admin",
+            "active",
+            "ui_mode",
+            "created_at"
+          ],
+          "voucher_lines": [
+            "id",
+            "company_id",
+            "voucher_id",
+            "branch_id",
+            "account_id",
+            "party_id",
+            "description",
+            "amount",
+            "cost_center_id"
+          ],
+          "vouchers": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "ref",
+            "sales_rep_id",
+            "cost_center_id",
+            "counterparty",
+            "method",
+            "cheque_no",
+            "cheque_date",
+            "about",
+            "cash_account_id",
+            "cash_memo",
+            "notes",
+            "total",
+            "status",
+            "entry_id",
+            "void_entry_id",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at"
+          ],
+          "warehouses": [
+            "id",
+            "company_id",
+            "branch_id",
+            "name"
+          ],
+          "zatca_state": [
+            "company_id",
+            "icv",
+            "last_hash"
+          ]
+        },
+        "financial": [
+          {
+            "company_id": 1,
+            "lines": 8,
+            "debit": "1060.81",
+            "credit": "1060.81"
+          },
+          {
+            "company_id": 2,
+            "lines": 2,
+            "debit": "55.55",
+            "credit": "55.55"
+          }
+        ],
+        "hash": "cdfb893835490911d11b75e8bfb2b3ad292be41759c0e6bb8781378582dc30b8"
+      },
+      "metadata": [
+        {
+          "version": 0,
+          "name": "0000-baseline.sql",
+          "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b",
+          "baseline_adopted": true
+        },
+        {
+          "version": 1,
+          "name": "0001-core-foundation.sql",
+          "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1",
+          "baseline_adopted": false
+        },
+        {
+          "version": 2,
+          "name": "0002-channel-contracts.sql",
+          "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab",
+          "baseline_adopted": false
+        },
+        {
+          "version": 3,
+          "name": "0003-cash-flow.sql",
+          "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068",
+          "baseline_adopted": false
+        }
+      ],
+      "legacy_seal": {
+        "total": 5,
+        "historical_xids": 0,
+        "unknown_authors": 1
+      },
+      "privileges": {
+        "sha256": "e7889ccfaf6fbe9564641951a54a38fa64ac83e3b1c1debbf21d4cdbbd5e9b9d",
+        "tables": [
+          {
+            "relname": "access_log",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "account_codes",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "account_definitions",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "accounts",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "adjustment_batches",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "ai_conversations",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "ai_credit_ledger",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "ai_pending",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "attachments",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "audit_log",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "branches",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "cash_flow_account_definitions",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "cash_flow_entry_classifications",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "cash_flow_policies",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "chart_templates",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "closing_runs",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "companies",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "cost_centers",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "doc_sequences",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "drafts",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "entry_sequences",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "fiscal_years",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "invitations",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "invoice_lines",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "invoice_shares",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "invoices",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "item_stock",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "item_units",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "items",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "journal_entries",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "journal_lines",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "memberships",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "parties",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "period_events",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "periods",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "platform_audit",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "platform_settings",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "reauth_failures",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "reauth_tokens",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "report_snapshots",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": false,
+            "d": false,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "review_cycles",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "sales_reps",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "send_log",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "sessions",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "users",
+            "relrowsecurity": false,
+            "relforcerowsecurity": false,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "voucher_lines",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "vouchers",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "warehouses",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          },
+          {
+            "relname": "zatca_state",
+            "relrowsecurity": true,
+            "relforcerowsecurity": true,
+            "s": true,
+            "ins": true,
+            "u": true,
+            "d": true,
+            "tr": false,
+            "tg": false,
+            "owner": "postgres"
+          }
+        ]
+      },
+      "intentional_metadata": [
+        "schema_migrations history",
+        "journal_entries.construction_xid nullable NULL for committed legacy",
+        "drafts.request_id/request_hash nullable NULL; no invented identities",
+        "invoices/vouchers.request_hash NULL for legacy; no guessed content",
+        "cash-flow metadata tables initially empty; no inferred cash meaning or policy"
+      ]
+    },
+    {
+      "id": "R08-03",
+      "status": "pass",
+      "replay": {
+        "database": "s3a_r08_7046de45_old",
+        "target_version": 3,
+        "applied": [],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "checksum_refusal": {
+        "reason": "applied_migration_checksum_mismatch",
+        "version": 1
+      },
+      "metadata_unchanged": true,
+      "financial_hash": "cdfb893835490911d11b75e8bfb2b3ad292be41759c0e6bb8781378582dc30b8"
+    },
+    {
+      "id": "R08-04",
+      "status": "pass",
+      "failure_code": "22012",
+      "schema_unchanged": true,
+      "data_unchanged": true,
+      "privileges_unchanged": true,
+      "no_version_record": true,
+      "no_partial_table": true
+    },
+    {
+      "id": "R08-05",
+      "status": "pass",
+      "attachment_bytes_restored": 128,
+      "attachment_sha256": "f3b1b9724dd8767049afd9a71029aeefa8bdf6beee242a25b1fe320a2bc0bd25",
+      "restored_database": "s3a_r08_7046de45_restored",
+      "restored_data": {
+        "tables": {
+          "access_log": {
+            "rows": 1,
+            "sha256": "f871aa8427abe37d19327819df45f56a62a0d33dc43b09b0782d1756d13ae5c1"
+          },
+          "account_codes": {
+            "rows": 5,
+            "sha256": "e4562cf961f633634f3ba32256032993429c15649463fa11cccf3ee48627c2b6"
+          },
+          "account_definitions": {
+            "rows": 6,
+            "sha256": "44ff537fbfec8e37eadc0b4511703e3be8039adf1dc7734b6982348d12da94f7"
+          },
+          "accounts": {
+            "rows": 5,
+            "sha256": "4db887bb562b31cf7f3ca1344c350fe3ef3d2a736128805311a0dca692987722"
+          },
+          "adjustment_batches": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_conversations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_credit_ledger": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_pending": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "attachments": {
+            "rows": 1,
+            "sha256": "4c6ebf70d54cb6bbb6bbabab5fc2997c2de779dbe940757a9cf61fc614fe7036"
+          },
+          "audit_log": {
+            "rows": 1,
+            "sha256": "74cad9ad52d00fce7be867d8466658c9d00f8d3d94e02890f56c0262de184b62"
+          },
+          "branches": {
+            "rows": 2,
+            "sha256": "947d0f0ee2ee793638ed9a203697b7fe0199195ce361f33624268196f7f32684"
+          },
+          "chart_templates": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "closing_runs": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "companies": {
+            "rows": 2,
+            "sha256": "c6b3346af6fefa429fe61a79556ef89883a3b4df716b443fd8a919430f900a39"
+          },
+          "cost_centers": {
+            "rows": 2,
+            "sha256": "882da141c9d933a69a00289a14a3e3b48347567e6d79192abfd625c6bd5e6d65"
+          },
+          "doc_sequences": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "drafts": {
+            "rows": 2,
+            "sha256": "2b61ab07d3ca81b398ed42c342919c253c73038dbbd9c2073f87c160370dfe90"
+          },
+          "entry_sequences": {
+            "rows": 2,
+            "sha256": "264cfdc13dc83586ed6e8f2a5facdb757818be21dab7ee2ce0be490249be98c5"
+          },
+          "fiscal_years": {
+            "rows": 2,
+            "sha256": "1532c1e5bd3b5b2b80d4fee59229b13d38fadf122ec868a6537bfc36c7694481"
+          },
+          "invitations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_shares": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoices": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_stock": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_units": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "items": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "journal_entries": {
+            "rows": 5,
+            "sha256": "98f8af66a168aa0a755b879478378d29b54bdccfb43e6e29a9009835d2220767"
+          },
+          "journal_lines": {
+            "rows": 10,
+            "sha256": "b385bca9f8399bfb7e232513694c43aa6da80156eb63b0022fd09d00760309ab"
+          },
+          "memberships": {
+            "rows": 2,
+            "sha256": "dfe2b353b6a72ccc6dec0d84e1b18826f5c15923ef3d191f27c4abea8cd5b943"
+          },
+          "parties": {
+            "rows": 2,
+            "sha256": "8f59fd4849a68f724e004fa65de583b29fd950e89f1ee4137d9fc9db33ccd47c"
+          },
+          "period_events": {
+            "rows": 1,
+            "sha256": "2e00f4aaa5bd9b25127ee227e1aa3464dbcef6d766eddddcc7a9eb0ba66c5942"
+          },
+          "periods": {
+            "rows": 2,
+            "sha256": "50f2ce522d8edd99ffa3dfde1718dd5a9c8478673bd2d7f66e6c729447ecf692"
+          },
+          "platform_audit": {
+            "rows": 1,
+            "sha256": "f5ca61c8ebfe05e579c1b41246ac86b898cacd7bba13ce5cef4b9827c71440be"
+          },
+          "platform_settings": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_failures": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_tokens": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report_snapshots": {
+            "rows": 1,
+            "sha256": "4ca30fcca63aa9f31629661b1a099dc1998219dfb4228b5235ea23ee72aaf6a2"
+          },
+          "review_cycles": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sales_reps": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "send_log": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sessions": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "users": {
+            "rows": 1,
+            "sha256": "5ce69ec3c81ae859d3e0f3ab3d712c891d3f8d177631baa2b2390fd46df3ba12"
+          },
+          "voucher_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "vouchers": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "warehouses": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "zatca_state": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "sequences": {
+          "access_log_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "account_definitions_id_seq": {
+            "last_value": "6",
+            "is_called": true
+          },
+          "accounts_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "adjustment_batches_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "ai_credit_ledger_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "attachments_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "audit_log_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "branches_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "chart_templates_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "closing_runs_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "companies_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "cost_centers_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "drafts_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "fiscal_years_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "invitations_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoice_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoices_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "item_units_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "items_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "journal_entries_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "journal_lines_id_seq": {
+            "last_value": "10",
+            "is_called": true
+          },
+          "memberships_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "parties_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "period_events_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "periods_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "platform_audit_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "reauth_failures_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "report_snapshots_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "review_cycles_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "sales_reps_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "send_log_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "users_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "voucher_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "vouchers_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "warehouses_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          }
+        },
+        "column_projection": {
+          "access_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "role",
+            "via",
+            "action",
+            "ip"
+          ],
+          "account_codes": [
+            "company_id",
+            "code",
+            "account_id"
+          ],
+          "account_definitions": [
+            "id",
+            "company_id",
+            "account_id",
+            "code",
+            "name",
+            "presentation",
+            "valid_from",
+            "valid_to",
+            "created_at",
+            "created_by"
+          ],
+          "accounts": [
+            "id",
+            "company_id",
+            "parent_id",
+            "classification",
+            "is_group",
+            "nature",
+            "closing",
+            "start_date",
+            "stop_date",
+            "ref_function",
+            "template_origin",
+            "branch_id",
+            "deleted_at",
+            "created_at"
+          ],
+          "adjustment_batches": [
+            "id",
+            "company_id",
+            "cycle_id",
+            "name",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "ai_conversations": [
+            "id",
+            "company_id",
+            "user_id",
+            "messages",
+            "updated_at"
+          ],
+          "ai_credit_ledger": [
+            "id",
+            "company_id",
+            "at",
+            "kind",
+            "delta_milli",
+            "balance_after_milli",
+            "note",
+            "user_id",
+            "model",
+            "input_tokens",
+            "output_tokens",
+            "cache_write_tokens",
+            "cache_read_tokens",
+            "cost_usd_micros"
+          ],
+          "ai_pending": [
+            "id",
+            "company_id",
+            "user_id",
+            "tool",
+            "input",
+            "input_hash",
+            "summary",
+            "expires_at"
+          ],
+          "attachments": [
+            "id",
+            "company_id",
+            "draft_id",
+            "entry_id",
+            "filename",
+            "mime",
+            "size",
+            "sha256",
+            "storage_key",
+            "uploaded_by",
+            "uploaded_at",
+            "excluded_at",
+            "excluded_by",
+            "exclusion_reason"
+          ],
+          "audit_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "via",
+            "action",
+            "entity",
+            "entity_id",
+            "reason",
+            "before",
+            "after"
+          ],
+          "branches": [
+            "id",
+            "company_id",
+            "name",
+            "address",
+            "phone",
+            "cash_account_id",
+            "active"
+          ],
+          "chart_templates": [
+            "id",
+            "slug",
+            "version",
+            "name",
+            "activity",
+            "currency",
+            "description",
+            "content",
+            "content_hash",
+            "status",
+            "published_at",
+            "published_by"
+          ],
+          "closing_runs": [
+            "id",
+            "company_id",
+            "year_id",
+            "run_no",
+            "mode",
+            "kind",
+            "book_version",
+            "result_account_id",
+            "entry_id",
+            "amount",
+            "reason",
+            "user_id",
+            "user_name",
+            "request_id",
+            "at"
+          ],
+          "companies": [
+            "id",
+            "code",
+            "name",
+            "name_en",
+            "currency",
+            "activity",
+            "chart_state",
+            "template_choice",
+            "template_id",
+            "template_applied_at",
+            "template_applied_by",
+            "chart_start_date",
+            "seat_limit",
+            "result_account_id",
+            "book_version",
+            "pack_accounts",
+            "status",
+            "is_demo",
+            "expires_at",
+            "vat_number",
+            "cr_number",
+            "address",
+            "phone",
+            "invoice_footer",
+            "paper",
+            "allow_negative_stock",
+            "ai_enabled",
+            "ai_credits_milli",
+            "created_at",
+            "created_by"
+          ],
+          "cost_centers": [
+            "id",
+            "company_id",
+            "name"
+          ],
+          "doc_sequences": [
+            "company_id",
+            "kind",
+            "next"
+          ],
+          "drafts": [
+            "id",
+            "company_id",
+            "purpose",
+            "date",
+            "description",
+            "reference",
+            "batch_id",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "lines",
+            "status",
+            "status_reason",
+            "entry_id",
+            "version",
+            "created_by",
+            "created_at",
+            "updated_by",
+            "updated_at"
+          ],
+          "entry_sequences": [
+            "company_id",
+            "next"
+          ],
+          "fiscal_years": [
+            "id",
+            "company_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "gap_reason",
+            "needs_dependency_review",
+            "last_closing_run_id",
+            "created_at"
+          ],
+          "invitations": [
+            "id",
+            "company_id",
+            "role",
+            "email",
+            "display_name",
+            "branch_id",
+            "token_hash",
+            "created_by",
+            "created_at",
+            "expires_at",
+            "status",
+            "accepted_by",
+            "accepted_at"
+          ],
+          "invoice_lines": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "line_no",
+            "item_id",
+            "item_code",
+            "item_name",
+            "unit_name",
+            "factor_milli",
+            "warehouse_id",
+            "qty_milli",
+            "free_qty_milli",
+            "price",
+            "discount_bp",
+            "discount",
+            "net",
+            "vat_rate_bp",
+            "vat",
+            "total",
+            "cost"
+          ],
+          "invoice_shares": [
+            "token_hash",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "expires_at",
+            "created_at"
+          ],
+          "invoices": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "party_id",
+            "party_name",
+            "party_phone",
+            "party_vat",
+            "party_address",
+            "sales_rep_id",
+            "cost_center_id",
+            "payment_method",
+            "paid",
+            "ref",
+            "notes",
+            "original_invoice_id",
+            "subtotal",
+            "discount",
+            "vat",
+            "total",
+            "cost_total",
+            "entry_id",
+            "zatca_uuid",
+            "zatca_icv",
+            "zatca_pih",
+            "zatca_hash",
+            "zatca_type",
+            "zatca_status",
+            "qr",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at"
+          ],
+          "item_stock": [
+            "company_id",
+            "item_id",
+            "warehouse_id",
+            "branch_id",
+            "qty_milli"
+          ],
+          "item_units": [
+            "id",
+            "company_id",
+            "item_id",
+            "name",
+            "factor_milli",
+            "price",
+            "barcode",
+            "is_default",
+            "show_in_pos"
+          ],
+          "items": [
+            "id",
+            "company_id",
+            "code",
+            "name_ar",
+            "name_en",
+            "category",
+            "base_unit",
+            "vat_rate_bp",
+            "reorder_level_milli",
+            "total_qty_milli",
+            "stock_value",
+            "active",
+            "created_at"
+          ],
+          "journal_entries": [
+            "id",
+            "company_id",
+            "number",
+            "date",
+            "year_id",
+            "description",
+            "purpose",
+            "batch_id",
+            "reference",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "origin",
+            "closing_run_id",
+            "request_id",
+            "request_hash",
+            "draft_id",
+            "created_by",
+            "created_by_name",
+            "posted_by",
+            "posted_by_name",
+            "via",
+            "created_at",
+            "posted_at"
+          ],
+          "journal_lines": [
+            "id",
+            "company_id",
+            "entry_id",
+            "line_no",
+            "account_id",
+            "account_code",
+            "account_name",
+            "description",
+            "debit",
+            "credit",
+            "date",
+            "purpose",
+            "batch_id",
+            "branch_id",
+            "party_id",
+            "cost_center_id"
+          ],
+          "memberships": [
+            "id",
+            "company_id",
+            "user_id",
+            "role",
+            "branch_id",
+            "status",
+            "created_at",
+            "ended_at"
+          ],
+          "parties": [
+            "id",
+            "company_id",
+            "kind",
+            "name",
+            "phone",
+            "email",
+            "vat_number",
+            "address",
+            "branch_id",
+            "active",
+            "created_at"
+          ],
+          "period_events": [
+            "id",
+            "company_id",
+            "year_id",
+            "period_id",
+            "action",
+            "from_status",
+            "to_status",
+            "reason",
+            "user_id",
+            "at"
+          ],
+          "periods": [
+            "id",
+            "company_id",
+            "year_id",
+            "start_date",
+            "end_date",
+            "status"
+          ],
+          "platform_audit": [
+            "id",
+            "at",
+            "user_id",
+            "company_id",
+            "action",
+            "detail"
+          ],
+          "platform_settings": [
+            "key",
+            "value",
+            "is_secret",
+            "updated_at"
+          ],
+          "reauth_failures": [
+            "id",
+            "user_id",
+            "at"
+          ],
+          "reauth_tokens": [
+            "token_hash",
+            "user_id",
+            "company_id",
+            "action",
+            "expires_at",
+            "used_at"
+          ],
+          "report_snapshots": [
+            "id",
+            "company_id",
+            "report_type",
+            "params",
+            "status",
+            "year_id",
+            "closing_run_id",
+            "purpose",
+            "book_version",
+            "last_entry_id",
+            "profile_version",
+            "content",
+            "content_hash",
+            "issued_by",
+            "issued_by_name",
+            "issued_at"
+          ],
+          "review_cycles": [
+            "id",
+            "company_id",
+            "year_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "sales_reps": [
+            "id",
+            "company_id",
+            "name",
+            "branch_id"
+          ],
+          "send_log": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "channel",
+            "recipient",
+            "status",
+            "user_name",
+            "at"
+          ],
+          "sessions": [
+            "token_hash",
+            "user_id",
+            "expires_at",
+            "created_at"
+          ],
+          "users": [
+            "id",
+            "username",
+            "email",
+            "password_hash",
+            "full_name",
+            "is_platform_admin",
+            "active",
+            "ui_mode",
+            "created_at"
+          ],
+          "voucher_lines": [
+            "id",
+            "company_id",
+            "voucher_id",
+            "branch_id",
+            "account_id",
+            "party_id",
+            "description",
+            "amount",
+            "cost_center_id"
+          ],
+          "vouchers": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "ref",
+            "sales_rep_id",
+            "cost_center_id",
+            "counterparty",
+            "method",
+            "cheque_no",
+            "cheque_date",
+            "about",
+            "cash_account_id",
+            "cash_memo",
+            "notes",
+            "total",
+            "status",
+            "entry_id",
+            "void_entry_id",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at"
+          ],
+          "warehouses": [
+            "id",
+            "company_id",
+            "branch_id",
+            "name"
+          ],
+          "zatca_state": [
+            "company_id",
+            "icv",
+            "last_hash"
+          ]
+        },
+        "financial": [
+          {
+            "company_id": 1,
+            "lines": 8,
+            "debit": "1060.81",
+            "credit": "1060.81"
+          },
+          {
+            "company_id": 2,
+            "lines": 2,
+            "debit": "55.55",
+            "credit": "55.55"
+          }
+        ],
+        "hash": "cdfb893835490911d11b75e8bfb2b3ad292be41759c0e6bb8781378582dc30b8"
+      },
+      "restored_schema_sha256": "61db53f897f97906edc405df83f7d4733766cd5ba4272edd04be1001038d8594",
+      "restored_acl_sha256": "9384b8bff7f6a35edbabab3a705a191d0394c4b4e8c070fe30ab9fc7c476da45",
+      "reupgrade": {
+        "database": "s3a_r08_7046de45_restored",
+        "target_version": 3,
+        "applied": [
+          1,
+          2,
+          3
+        ],
+        "baseline_adopted": true,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "post_reupgrade_original_data_hash": "cdfb893835490911d11b75e8bfb2b3ad292be41759c0e6bb8781378582dc30b8"
+    },
+    {
+      "id": "R08-06",
+      "status": "pass",
+      "independent_invalid_fixtures": 11,
+      "outcomes": [
+        {
+          "fixture": "cycle",
+          "required_finding": "chart_cycle",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "chart_cycle",
+                "count": 2,
+                "examples": [
+                  {
+                    "origin": 1
+                  },
+                  {
+                    "origin": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "8458ce47fcb4cf3f4d691b46452c9ac497bf2613d90eb6c068828f3b3bcaabf1"
+        },
+        {
+          "fixture": "classification",
+          "required_finding": "chart_parent_classification",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "chart_parent_classification",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 1,
+                    "company_id": 1,
+                    "parent_id": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "f3e5b099ab2f2bf80d20dc1ea23bb9f7fd8042f0bf41da2224672a6679ac1a7a"
+        },
+        {
+          "fixture": "closing",
+          "required_finding": "chart_leaf_closing_or_validity",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "chart_leaf_closing_or_validity",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 3,
+                    "company_id": 1,
+                    "classification": "revenue",
+                    "closing": "permanent",
+                    "start_date": "2026-01-01",
+                    "stop_date": null
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "901755ee2bc8c4f7da3f922ca6997dfca1bb96a1e39689368ead7c2cc233c063"
+        },
+        {
+          "fixture": "foreign",
+          "required_finding": "foreign_company:memberships.branch_id",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "foreign_company:memberships.branch_id",
+                "count": 1,
+                "examples": [
+                  {
+                    "reference_id": 2,
+                    "source_company": 1,
+                    "target_company": 2
+                  }
+                ]
+              },
+              {
+                "code": "foreign_company:memberships.branch_id",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 1,
+                    "company_id": 1,
+                    "branch_id": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "12b447e3c15b5975473c146fcaf8a337b556dbf95e9e06ebd5830f195499212b"
+        },
+        {
+          "fixture": "draft_foreign",
+          "required_finding": "draft_foreign_or_missing_dimensions",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "draft_foreign_or_missing_dimensions",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 2,
+                    "company_id": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "ea32a3767a1f56b800946a39c78af94c56e00e82c8947a52d4d975e77d6ec84b"
+        },
+        {
+          "fixture": "empty_head",
+          "required_finding": "journal_head_missing_or_unbalanced",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "journal_head_missing_or_unbalanced",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 6,
+                    "company_id": 1,
+                    "lines": 0,
+                    "debit": "0",
+                    "credit": "0"
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "5fb0843516a6215dac5f22067af6ba4d163746ba724a7bc92898bf621c88d669"
+        },
+        {
+          "fixture": "reverse_dimensions",
+          "required_finding": "linked_reversal_not_full_mirror",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "linked_reversal_not_full_mirror",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 3,
+                    "reverses_entry_id": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "ba2d6f0f4e83aa0f7ba88be7cf73281b5407f43613f8be88eecc32fadd06ec67"
+        },
+        {
+          "fixture": "line_copy",
+          "required_finding": "journal_head_line_disagreement",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "journal_head_line_disagreement",
+                "count": 2,
+                "examples": [
+                  {
+                    "id": 1,
+                    "entry_id": 1
+                  },
+                  {
+                    "id": 2,
+                    "entry_id": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "58ce36425b40f933653d9f588dcf42493090bdca5d9ca9518b01497f8eb44e9d"
+        },
+        {
+          "fixture": "bad_snapshot",
+          "required_finding": "approved_snapshot_blocking_content",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "approved_snapshot_blocking_content",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 2,
+                    "report_type": "trial_balance",
+                    "company_id": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "ad07f551cccf219291a3cab3ddddee49539584e3911a6836e7804707aa68b509"
+        },
+        {
+          "fixture": "fake_final",
+          "required_finding": "final_year_missing_close_evidence",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "final_year_missing_close_evidence",
+                "count": 1,
+                "examples": [
+                  {
+                    "id": 1,
+                    "company_id": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "2f0693a1a703a84330a245946bdf302862afccbaade0cbabe49f73d27c1f714d"
+        },
+        {
+          "fixture": "double_opening",
+          "required_finding": "opening_more_than_one",
+          "report": {
+            "reason": "legacy_data_requires_explicit_review",
+            "findings": [
+              {
+                "code": "opening_more_than_one",
+                "count": 1,
+                "examples": [
+                  {
+                    "company_id": 1,
+                    "entries": 2
+                  }
+                ]
+              }
+            ]
+          },
+          "unchanged_hash": "344cc40decf042278ad2198c32946fdb28162c1679619e4b86ce483a95665ab3"
+        }
+      ],
+      "no_delete_or_guessed_rewrite": true
+    },
+    {
+      "id": "R08-07",
+      "status": "pass",
+      "refusal": {
+        "reason": "existing_schema_does_not_match_known_baseline",
+        "expected": "61db53f897f97906edc405df83f7d4733766cd5ba4272edd04be1001038d8594",
+        "actual": "a6104bb37cbc7748ab5352bdfcf6b641d84537220dea961dc5804ea3e799fb61"
+      },
+      "data_unchanged": true
+    },
+    {
+      "id": "R08-08",
+      "status": "pass",
+      "application_role": "audit_handoff_app",
+      "refusals": [
+        {
+          "operation": "create table public.app_cannot_ddl(id",
+          "code": "42501"
+        },
+        {
+          "operation": "update public.schema_migrations set",
+          "code": "42501"
+        },
+        {
+          "operation": "alter table journal_lines",
+          "code": "42501"
+        },
+        {
+          "operation": "truncate journal_entries cascade",
+          "code": "42501"
+        }
+      ],
+      "existing_test_role_credentials_and_flags_unchanged": true,
+      "migration_identity": "postgres",
+      "role_credential_material_not_saved": true
+    },
+    {
+      "id": "R08-09",
+      "status": "pass",
+      "outcomes": [
+        {
+          "legacy_grant": "public",
+          "report": {
+            "reason": "effective_application_privileges_are_unsafe",
+            "findings": [
+              {
+                "identity": "audit_handoff_app",
+                "table": "audit_log",
+                "operation": "UPDATE"
+              },
+              {
+                "identity": "audit_handoff_app",
+                "table": "audit_log",
+                "operation": "TRUNCATE"
+              }
+            ]
+          },
+          "data_unchanged": true,
+          "privileges_unchanged": true,
+          "adoption_rolled_back": true,
+          "global_membership_not_rewritten": true
+        },
+        {
+          "legacy_grant": "inherited",
+          "report": {
+            "reason": "effective_application_privileges_are_unsafe",
+            "findings": [
+              {
+                "identity": "audit_handoff_app",
+                "table": "audit_log",
+                "operation": "DELETE"
+              },
+              {
+                "identity": "audit_handoff_app",
+                "table": "audit_log",
+                "operation": "TRUNCATE"
+              },
+              {
+                "identity": "r08_support_7046de45_inherited",
+                "table": "audit_log",
+                "operation": "DELETE"
+              },
+              {
+                "identity": "r08_support_7046de45_inherited",
+                "table": "audit_log",
+                "operation": "TRUNCATE"
+              }
+            ]
+          },
+          "data_unchanged": true,
+          "privileges_unchanged": true,
+          "adoption_rolled_back": true,
+          "global_membership_not_rewritten": true
+        },
+        {
+          "legacy_grant": "set_role_noinherit",
+          "report": {
+            "reason": "effective_application_privileges_are_unsafe",
+            "findings": [
+              {
+                "identity": "r08_support_7046de45_set_role_noinherit",
+                "table": "audit_log",
+                "operation": "DELETE"
+              },
+              {
+                "identity": "r08_support_7046de45_set_role_noinherit",
+                "table": "audit_log",
+                "operation": "TRUNCATE"
+              }
+            ]
+          },
+          "data_unchanged": true,
+          "privileges_unchanged": true,
+          "adoption_rolled_back": true,
+          "global_membership_not_rewritten": true
+        }
+      ]
+    },
+    {
+      "id": "R08-10",
+      "status": "pass",
+      "trigger_drift": {
+        "reason": "versioned_schema_catalogue_drift",
+        "expected": "34c0f3029113ceaaf691eeb45a9f780f939a532efe59de1710525445e7252c35",
+        "actual": "7f5672eb2658dab3f0ccaa764c4242a3af52224f1f20886c1730c074efa38da6"
+      },
+      "effective_permission_drift": {
+        "reason": "effective_application_privileges_are_unsafe",
+        "findings": [
+          {
+            "identity": "audit_handoff_app",
+            "table": "audit_log",
+            "operation": "UPDATE"
+          }
+        ]
+      },
+      "no_mutation_after_rejected_replay": true
+    },
+    {
+      "id": "E-11",
+      "status": "pass",
+      "fresh_migration": {
+        "database": "h1_r08_7046de45_fresh",
+        "target_version": 3,
+        "applied": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "final_catalogue_sha256": "34c0f3029113ceaaf691eeb45a9f780f939a532efe59de1710525445e7252c35",
+      "three_paths_match": [
+        "populated baseline upgrade",
+        "fresh numbered migrations",
+        "fresh generated schema snapshot"
+      ],
+      "metadata_privileges": [
+        {
+          "relname": "cash_flow_account_definitions",
+          "relrowsecurity": true,
+          "relforcerowsecurity": true,
+          "s": true,
+          "ins": true,
+          "u": false,
+          "d": false,
+          "tr": false,
+          "tg": false,
+          "owner": "postgres"
+        },
+        {
+          "relname": "cash_flow_entry_classifications",
+          "relrowsecurity": true,
+          "relforcerowsecurity": true,
+          "s": true,
+          "ins": true,
+          "u": false,
+          "d": false,
+          "tr": false,
+          "tg": false,
+          "owner": "postgres"
+        },
+        {
+          "relname": "cash_flow_policies",
+          "relrowsecurity": true,
+          "relforcerowsecurity": true,
+          "s": true,
+          "ins": true,
+          "u": false,
+          "d": false,
+          "tr": false,
+          "tg": false,
+          "owner": "postgres"
+        }
+      ],
+      "no_guessed_cash_or_policy": true,
+      "snapshot_is_catalogue_equivalence_not_bootstrap_acl_recipe": true
+    },
+    {
+      "id": "E-12",
+      "status": "pass",
+      "initial": {
+        "database": "h1_r08_7046de45_version1",
+        "target_version": 1,
+        "applied": [
+          1
+        ],
+        "baseline_adopted": true,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          }
+        ]
+      },
+      "upgrade": {
+        "database": "h1_r08_7046de45_version1",
+        "target_version": 3,
+        "applied": [
+          2,
+          3
+        ],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "replay": {
+        "database": "h1_r08_7046de45_version1",
+        "target_version": 3,
+        "applied": [],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "original_version_rows_unchanged": true,
+      "prior_data_hash": "992e4f95995f465ff800dd9efd977dc9d2b3df64bcbf032aa705a5e71c077adc",
+      "final_original_projection_hash": "992e4f95995f465ff800dd9efd977dc9d2b3df64bcbf032aa705a5e71c077adc",
+      "new_content_hash_columns": [
+        {
+          "table_name": "invoices",
+          "column_name": "request_hash",
+          "is_nullable": "YES"
+        },
+        {
+          "table_name": "vouchers",
+          "column_name": "request_hash",
+          "is_nullable": "YES"
+        }
+      ],
+      "no_historical_identity_or_allocation_backfill": true,
+      "limit": "This financial migration fixture has no legacy commercial documents; channel-specific legacy identity replay is covered in channel tests."
+    },
+    {
+      "id": "E-13",
+      "status": "pass",
+      "generated_cash_flow": {
+        "policy": {
+          "id": 1,
+          "company_id": 1,
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-12-31",
+          "annual_period_start": "2026-01-01",
+          "regime": "ias7_before_ifrs18",
+          "entity_basis": "general_no_specified_main_activity",
+          "method": "direct",
+          "framework": "ias7_design_basis",
+          "interest_paid": "financing",
+          "interest_received": "investing",
+          "dividends_received": "investing",
+          "dividends_paid": "financing",
+          "income_taxes": "operating",
+          "rationale": "سياسة اختبار مؤرخة وصريحة فقط",
+          "created_by": 1,
+          "created_at": "2026-10-14T17:14:06.033Z"
+        },
+        "definitions": [
+          {
+            "id": 1,
+            "company_id": 1,
+            "account_id": 1,
+            "valid_from": "2026-01-01",
+            "kind": "cash",
+            "activity": null,
+            "semantic": "general",
+            "rationale": "معنى وهمي صريح دون استنتاج من الاسم",
+            "created_by": 1,
+            "created_at": "2026-10-14T17:14:06.037Z"
+          },
+          {
+            "id": 2,
+            "company_id": 1,
+            "account_id": 2,
+            "valid_from": "2026-01-01",
+            "kind": "non_cash",
+            "activity": "financing",
+            "semantic": "general",
+            "rationale": "معنى وهمي صريح دون استنتاج من الاسم",
+            "created_by": 1,
+            "created_at": "2026-10-14T17:14:06.039Z"
+          },
+          {
+            "id": 3,
+            "company_id": 1,
+            "account_id": 3,
+            "valid_from": "2026-01-01",
+            "kind": "non_cash",
+            "activity": "operating",
+            "semantic": "general",
+            "rationale": "معنى وهمي صريح دون استنتاج من الاسم",
+            "created_by": 1,
+            "created_at": "2026-10-14T17:14:06.040Z"
+          }
+        ],
+        "classification": {
+          "id": 1,
+          "company_id": 1,
+          "entry_id": 4,
+          "allocations": [
+            {
+              "amount": "10.10",
+              "activity": "operating",
+              "cash_line_id": 7,
+              "counterpart_line_id": 8
+            }
+          ],
+          "noncash_note": null,
+          "reason": "تخصيص وهمي لأسطر فعلية محفوظة",
+          "created_by": 1,
+          "created_at": "2026-10-14T17:14:06.046Z"
+        },
+        "report": {
+          "type": "cash_flow",
+          "from": "2026-01-01",
+          "to": "2026-12-31",
+          "branch_id": null,
+          "partial_scope": false,
+          "year": {
+            "id": 1,
+            "name": "2026",
+            "status": "open",
+            "start_date": "2026-01-01"
+          },
+          "currency": "SAR",
+          "profile_version": 1,
+          "method": "direct",
+          "framework": "ias7_design_basis",
+          "compliance_claim": false,
+          "policy": {
+            "id": 1,
+            "company_id": 1,
+            "valid_from": "2026-01-01",
+            "valid_to": "2026-12-31",
+            "annual_period_start": "2026-01-01",
+            "regime": "ias7_before_ifrs18",
+            "entity_basis": "general_no_specified_main_activity",
+            "method": "direct",
+            "framework": "ias7_design_basis",
+            "interest_paid": "financing",
+            "interest_received": "investing",
+            "dividends_received": "investing",
+            "dividends_paid": "financing",
+            "income_taxes": "operating",
+            "rationale": "سياسة اختبار مؤرخة وصريحة فقط",
+            "created_by": 1,
+            "created_at": "2026-10-14T17:14:06.033Z"
+          },
+          "cash_accounts": [
+            {
+              "account_id": 1,
+              "code": "101",
+              "name": "نقد باسم لاحق",
+              "kind": "cash",
+              "definition_id": 1,
+              "definition_valid_from": "2026-01-01",
+              "rationale": "معنى وهمي صريح دون استنتاج من الاسم",
+              "opening": "0.00",
+              "closing": "1010.11",
+              "balance_sheet_line_id": 1,
+              "balance_sheet_amount": "1010.11"
+            }
+          ],
+          "sections": [
+            {
+              "id": "operating",
+              "name": "أنشطة التشغيل",
+              "receipts": "35.45",
+              "payments": "25.35",
+              "net": "10.10",
+              "lines": [
+                {
+                  "entry_id": 2,
+                  "number": 2,
+                  "line_id": 3,
+                  "line_no": 1,
+                  "date": "2026-02-02",
+                  "account_id": 1,
+                  "account_code": "101",
+                  "account_name": "نقد تاريخي أصلي",
+                  "amount": "25.35",
+                  "activity": "operating",
+                  "counterpart_line_ids": [
+                    4
+                  ],
+                  "classification_id": null
+                },
+                {
+                  "entry_id": 3,
+                  "number": 3,
+                  "line_id": 5,
+                  "line_no": 1,
+                  "date": "2026-03-03",
+                  "account_id": 1,
+                  "account_code": "101",
+                  "account_name": "نقد تاريخي أصلي",
+                  "amount": "-25.35",
+                  "activity": "operating",
+                  "counterpart_line_ids": [
+                    6
+                  ],
+                  "classification_id": null
+                },
+                {
+                  "entry_id": 4,
+                  "number": 4,
+                  "line_id": 7,
+                  "line_no": 1,
+                  "date": "2026-08-08",
+                  "account_id": 1,
+                  "account_code": "101",
+                  "account_name": "نقد باسم لاحق",
+                  "amount": "10.10",
+                  "activity": "operating",
+                  "counterpart_line_ids": [
+                    8
+                  ],
+                  "classification_id": 1
+                }
+              ]
+            },
+            {
+              "id": "investing",
+              "name": "أنشطة الاستثمار",
+              "receipts": "0.00",
+              "payments": "0.00",
+              "net": "0.00",
+              "lines": []
+            },
+            {
+              "id": "financing",
+              "name": "أنشطة التمويل",
+              "receipts": "0.00",
+              "payments": "0.00",
+              "net": "0.00",
+              "lines": []
+            }
+          ],
+          "totals": {
+            "operating": "10.10",
+            "investing": "0.00",
+            "financing": "0.00",
+            "net_cash_flow": "10.10"
+          },
+          "reconciliation": {
+            "opening_cash": "0.00",
+            "foundational_opening": "1000.01",
+            "cash_closing_entries": "0.00",
+            "net_cash_flow": "10.10",
+            "expected_closing": "1010.11",
+            "closing_cash": "1010.11",
+            "difference": "0.00",
+            "balanced": true
+          },
+          "transfers": [],
+          "non_cash": [],
+          "issues": []
+        },
+        "frozen": {
+          "id": 2,
+          "company_id": 1,
+          "report_type": "cash_flow",
+          "params": {
+            "to": "2026-12-31",
+            "from": "2026-01-01",
+            "branch_id": null
+          },
+          "status": "frozen",
+          "year_id": 1,
+          "closing_run_id": null,
+          "purpose": null,
+          "book_version": 12,
+          "last_entry_id": 4,
+          "profile_version": "1",
+          "content": {
+            "to": "2026-12-31",
+            "from": "2026-01-01",
+            "type": "cash_flow",
+            "year": {
+              "id": 1,
+              "name": "2026",
+              "status": "open",
+              "start_date": "2026-01-01"
+            },
+            "issues": [],
+            "method": "direct",
+            "policy": {
+              "id": 1,
+              "method": "direct",
+              "regime": "ias7_before_ifrs18",
+              "valid_to": "2026-12-31",
+              "framework": "ias7_design_basis",
+              "rationale": "سياسة اختبار مؤرخة وصريحة فقط",
+              "company_id": 1,
+              "created_at": "2026-10-14T17:14:06.033Z",
+              "created_by": 1,
+              "valid_from": "2026-01-01",
+              "entity_basis": "general_no_specified_main_activity",
+              "income_taxes": "operating",
+              "interest_paid": "financing",
+              "dividends_paid": "financing",
+              "interest_received": "investing",
+              "dividends_received": "investing",
+              "annual_period_start": "2026-01-01"
+            },
+            "totals": {
+              "financing": "0.00",
+              "investing": "0.00",
+              "operating": "10.10",
+              "net_cash_flow": "10.10"
+            },
+            "currency": "SAR",
+            "non_cash": [],
+            "sections": [
+              {
+                "id": "operating",
+                "net": "10.10",
+                "name": "أنشطة التشغيل",
+                "lines": [
+                  {
+                    "date": "2026-02-02",
+                    "amount": "25.35",
+                    "number": 2,
+                    "line_id": 3,
+                    "line_no": 1,
+                    "activity": "operating",
+                    "entry_id": 2,
+                    "account_id": 1,
+                    "account_code": "101",
+                    "account_name": "نقد تاريخي أصلي",
+                    "classification_id": null,
+                    "counterpart_line_ids": [
+                      4
+                    ]
+                  },
+                  {
+                    "date": "2026-03-03",
+                    "amount": "-25.35",
+                    "number": 3,
+                    "line_id": 5,
+                    "line_no": 1,
+                    "activity": "operating",
+                    "entry_id": 3,
+                    "account_id": 1,
+                    "account_code": "101",
+                    "account_name": "نقد تاريخي أصلي",
+                    "classification_id": null,
+                    "counterpart_line_ids": [
+                      6
+                    ]
+                  },
+                  {
+                    "date": "2026-08-08",
+                    "amount": "10.10",
+                    "number": 4,
+                    "line_id": 7,
+                    "line_no": 1,
+                    "activity": "operating",
+                    "entry_id": 4,
+                    "account_id": 1,
+                    "account_code": "101",
+                    "account_name": "نقد باسم لاحق",
+                    "classification_id": 1,
+                    "counterpart_line_ids": [
+                      8
+                    ]
+                  }
+                ],
+                "payments": "25.35",
+                "receipts": "35.45"
+              },
+              {
+                "id": "investing",
+                "net": "0.00",
+                "name": "أنشطة الاستثمار",
+                "lines": [],
+                "payments": "0.00",
+                "receipts": "0.00"
+              },
+              {
+                "id": "financing",
+                "net": "0.00",
+                "name": "أنشطة التمويل",
+                "lines": [],
+                "payments": "0.00",
+                "receipts": "0.00"
+              }
+            ],
+            "branch_id": null,
+            "framework": "ias7_design_basis",
+            "transfers": [],
+            "cash_accounts": [
+              {
+                "code": "101",
+                "kind": "cash",
+                "name": "نقد باسم لاحق",
+                "closing": "1010.11",
+                "opening": "0.00",
+                "rationale": "معنى وهمي صريح دون استنتاج من الاسم",
+                "account_id": 1,
+                "definition_id": 1,
+                "balance_sheet_amount": "1010.11",
+                "balance_sheet_line_id": 1,
+                "definition_valid_from": "2026-01-01"
+              }
+            ],
+            "partial_scope": false,
+            "reconciliation": {
+              "balanced": true,
+              "difference": "0.00",
+              "closing_cash": "1010.11",
+              "opening_cash": "0.00",
+              "net_cash_flow": "10.10",
+              "expected_closing": "1010.11",
+              "cash_closing_entries": "0.00",
+              "foundational_opening": "1000.01"
+            },
+            "profile_version": 1,
+            "compliance_claim": false
+          },
+          "content_hash": "46cb5010226c2cd04332268a0331150b2ac9439d0e18f8777013365e73d513a9",
+          "issued_by": 1,
+          "issued_by_name": "مستخدم وهمي تاريخي",
+          "issued_at": "2026-10-14T17:14:06.025Z",
+          "scope": {
+            "company_id": 1,
+            "branch_id": null,
+            "year_id": 1,
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "label": "قائمة التدفقات النقدية",
+          "integrity_ok": true,
+          "stale_reasons": []
+        }
+      },
+      "backup": {
+        "sha256": "a6192f77d81b6fcd8b8268f910fc06398b901df17f0f534b03a5213709d7d255",
+        "bytes": 299132,
+        "format": "PostgreSQL custom archive",
+        "delivery_excluded": true
+      },
+      "restored_data": {
+        "tables": {
+          "access_log": {
+            "rows": 1,
+            "sha256": "f871aa8427abe37d19327819df45f56a62a0d33dc43b09b0782d1756d13ae5c1"
+          },
+          "account_codes": {
+            "rows": 5,
+            "sha256": "e4562cf961f633634f3ba32256032993429c15649463fa11cccf3ee48627c2b6"
+          },
+          "account_definitions": {
+            "rows": 6,
+            "sha256": "44ff537fbfec8e37eadc0b4511703e3be8039adf1dc7734b6982348d12da94f7"
+          },
+          "accounts": {
+            "rows": 5,
+            "sha256": "4db887bb562b31cf7f3ca1344c350fe3ef3d2a736128805311a0dca692987722"
+          },
+          "adjustment_batches": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_conversations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_credit_ledger": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "ai_pending": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "attachments": {
+            "rows": 1,
+            "sha256": "4c6ebf70d54cb6bbb6bbabab5fc2997c2de779dbe940757a9cf61fc614fe7036"
+          },
+          "audit_log": {
+            "rows": 7,
+            "sha256": "fab0574f4c69117cb300d4e8ca541b514bf5da1fd6093185ea07a4373d9473a8"
+          },
+          "branches": {
+            "rows": 2,
+            "sha256": "947d0f0ee2ee793638ed9a203697b7fe0199195ce361f33624268196f7f32684"
+          },
+          "cash_flow_account_definitions": {
+            "rows": 3,
+            "sha256": "e6afaaf17974aa59d1577f1edea24794db056c4a90e6190de3e91cb252df2669"
+          },
+          "cash_flow_entry_classifications": {
+            "rows": 1,
+            "sha256": "397c1a408675d2a5d2d94c3a099bb5b7ad37dc74a3a136c4284c958394e33745"
+          },
+          "cash_flow_policies": {
+            "rows": 1,
+            "sha256": "da38600e313f5b973e0bca0ae978318af6748ffe32cc6450c0dae00d9c627692"
+          },
+          "chart_templates": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "closing_runs": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "companies": {
+            "rows": 2,
+            "sha256": "b1781ff4c4ae40aa5a51b15907b9488c3a735b583ebc971ea265484eb1a147a7"
+          },
+          "cost_centers": {
+            "rows": 2,
+            "sha256": "882da141c9d933a69a00289a14a3e3b48347567e6d79192abfd625c6bd5e6d65"
+          },
+          "doc_sequences": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "drafts": {
+            "rows": 2,
+            "sha256": "87ffc128e711682b7b8334681f5e1d9e695fb517928f4d78f4c47e6eb7dfd48e"
+          },
+          "entry_sequences": {
+            "rows": 2,
+            "sha256": "264cfdc13dc83586ed6e8f2a5facdb757818be21dab7ee2ce0be490249be98c5"
+          },
+          "fiscal_years": {
+            "rows": 2,
+            "sha256": "1532c1e5bd3b5b2b80d4fee59229b13d38fadf122ec868a6537bfc36c7694481"
+          },
+          "invitations": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoice_shares": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "invoices": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_stock": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "item_units": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "items": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "journal_entries": {
+            "rows": 5,
+            "sha256": "f091ab2d90f51c846832b89e752abf79417ed576791b835b6b8b412f6f369bbb"
+          },
+          "journal_lines": {
+            "rows": 10,
+            "sha256": "b385bca9f8399bfb7e232513694c43aa6da80156eb63b0022fd09d00760309ab"
+          },
+          "memberships": {
+            "rows": 2,
+            "sha256": "dfe2b353b6a72ccc6dec0d84e1b18826f5c15923ef3d191f27c4abea8cd5b943"
+          },
+          "parties": {
+            "rows": 2,
+            "sha256": "8f59fd4849a68f724e004fa65de583b29fd950e89f1ee4137d9fc9db33ccd47c"
+          },
+          "period_events": {
+            "rows": 1,
+            "sha256": "2e00f4aaa5bd9b25127ee227e1aa3464dbcef6d766eddddcc7a9eb0ba66c5942"
+          },
+          "periods": {
+            "rows": 2,
+            "sha256": "50f2ce522d8edd99ffa3dfde1718dd5a9c8478673bd2d7f66e6c729447ecf692"
+          },
+          "platform_audit": {
+            "rows": 1,
+            "sha256": "f5ca61c8ebfe05e579c1b41246ac86b898cacd7bba13ce5cef4b9827c71440be"
+          },
+          "platform_settings": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_failures": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "reauth_tokens": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "report_snapshots": {
+            "rows": 2,
+            "sha256": "1dbffcb1c1b5403e71e04b4916174eafac6c062fe0acd37e9ad6dee166c7badd"
+          },
+          "review_cycles": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sales_reps": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "send_log": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "sessions": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "users": {
+            "rows": 1,
+            "sha256": "5ce69ec3c81ae859d3e0f3ab3d712c891d3f8d177631baa2b2390fd46df3ba12"
+          },
+          "voucher_lines": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "vouchers": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "warehouses": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "zatca_state": {
+            "rows": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "sequences": {
+          "access_log_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "account_definitions_id_seq": {
+            "last_value": "6",
+            "is_called": true
+          },
+          "accounts_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "adjustment_batches_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "ai_credit_ledger_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "attachments_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "audit_log_id_seq": {
+            "last_value": "7",
+            "is_called": true
+          },
+          "branches_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "cash_flow_account_definitions_id_seq": {
+            "last_value": "3",
+            "is_called": true
+          },
+          "cash_flow_entry_classifications_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "cash_flow_policies_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "chart_templates_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "closing_runs_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "companies_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "cost_centers_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "drafts_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "fiscal_years_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "invitations_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoice_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "invoices_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "item_units_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "items_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "journal_entries_id_seq": {
+            "last_value": "5",
+            "is_called": true
+          },
+          "journal_lines_id_seq": {
+            "last_value": "10",
+            "is_called": true
+          },
+          "memberships_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "parties_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "period_events_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "periods_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "platform_audit_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "reauth_failures_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "report_snapshots_id_seq": {
+            "last_value": "2",
+            "is_called": true
+          },
+          "review_cycles_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "sales_reps_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "send_log_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "users_id_seq": {
+            "last_value": "1",
+            "is_called": true
+          },
+          "voucher_lines_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "vouchers_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          },
+          "warehouses_id_seq": {
+            "last_value": "1",
+            "is_called": false
+          }
+        },
+        "column_projection": {
+          "access_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "role",
+            "via",
+            "action",
+            "ip"
+          ],
+          "account_codes": [
+            "company_id",
+            "code",
+            "account_id"
+          ],
+          "account_definitions": [
+            "id",
+            "company_id",
+            "account_id",
+            "code",
+            "name",
+            "presentation",
+            "valid_from",
+            "valid_to",
+            "created_at",
+            "created_by"
+          ],
+          "accounts": [
+            "id",
+            "company_id",
+            "parent_id",
+            "classification",
+            "is_group",
+            "nature",
+            "closing",
+            "start_date",
+            "stop_date",
+            "ref_function",
+            "template_origin",
+            "branch_id",
+            "deleted_at",
+            "created_at"
+          ],
+          "adjustment_batches": [
+            "id",
+            "company_id",
+            "cycle_id",
+            "name",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "ai_conversations": [
+            "id",
+            "company_id",
+            "user_id",
+            "messages",
+            "updated_at"
+          ],
+          "ai_credit_ledger": [
+            "id",
+            "company_id",
+            "at",
+            "kind",
+            "delta_milli",
+            "balance_after_milli",
+            "note",
+            "user_id",
+            "model",
+            "input_tokens",
+            "output_tokens",
+            "cache_write_tokens",
+            "cache_read_tokens",
+            "cost_usd_micros"
+          ],
+          "ai_pending": [
+            "id",
+            "company_id",
+            "user_id",
+            "tool",
+            "input",
+            "input_hash",
+            "summary",
+            "expires_at"
+          ],
+          "attachments": [
+            "id",
+            "company_id",
+            "draft_id",
+            "entry_id",
+            "filename",
+            "mime",
+            "size",
+            "sha256",
+            "storage_key",
+            "uploaded_by",
+            "uploaded_at",
+            "excluded_at",
+            "excluded_by",
+            "exclusion_reason"
+          ],
+          "audit_log": [
+            "id",
+            "company_id",
+            "at",
+            "user_id",
+            "user_name",
+            "via",
+            "action",
+            "entity",
+            "entity_id",
+            "reason",
+            "before",
+            "after"
+          ],
+          "branches": [
+            "id",
+            "company_id",
+            "name",
+            "address",
+            "phone",
+            "cash_account_id",
+            "active"
+          ],
+          "cash_flow_account_definitions": [
+            "id",
+            "company_id",
+            "account_id",
+            "valid_from",
+            "kind",
+            "activity",
+            "semantic",
+            "rationale",
+            "created_by",
+            "created_at"
+          ],
+          "cash_flow_entry_classifications": [
+            "id",
+            "company_id",
+            "entry_id",
+            "allocations",
+            "noncash_note",
+            "reason",
+            "created_by",
+            "created_at"
+          ],
+          "cash_flow_policies": [
+            "id",
+            "company_id",
+            "valid_from",
+            "valid_to",
+            "annual_period_start",
+            "regime",
+            "entity_basis",
+            "method",
+            "framework",
+            "interest_paid",
+            "interest_received",
+            "dividends_received",
+            "dividends_paid",
+            "income_taxes",
+            "rationale",
+            "created_by",
+            "created_at"
+          ],
+          "chart_templates": [
+            "id",
+            "slug",
+            "version",
+            "name",
+            "activity",
+            "currency",
+            "description",
+            "content",
+            "content_hash",
+            "status",
+            "published_at",
+            "published_by"
+          ],
+          "closing_runs": [
+            "id",
+            "company_id",
+            "year_id",
+            "run_no",
+            "mode",
+            "kind",
+            "book_version",
+            "result_account_id",
+            "entry_id",
+            "amount",
+            "reason",
+            "user_id",
+            "user_name",
+            "request_id",
+            "at"
+          ],
+          "companies": [
+            "id",
+            "code",
+            "name",
+            "name_en",
+            "currency",
+            "activity",
+            "chart_state",
+            "template_choice",
+            "template_id",
+            "template_applied_at",
+            "template_applied_by",
+            "chart_start_date",
+            "seat_limit",
+            "result_account_id",
+            "book_version",
+            "pack_accounts",
+            "status",
+            "is_demo",
+            "expires_at",
+            "vat_number",
+            "cr_number",
+            "address",
+            "phone",
+            "invoice_footer",
+            "paper",
+            "allow_negative_stock",
+            "ai_enabled",
+            "ai_credits_milli",
+            "created_at",
+            "created_by"
+          ],
+          "cost_centers": [
+            "id",
+            "company_id",
+            "name"
+          ],
+          "doc_sequences": [
+            "company_id",
+            "kind",
+            "next"
+          ],
+          "drafts": [
+            "id",
+            "company_id",
+            "purpose",
+            "date",
+            "description",
+            "reference",
+            "batch_id",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "lines",
+            "status",
+            "status_reason",
+            "entry_id",
+            "version",
+            "created_by",
+            "created_at",
+            "updated_by",
+            "updated_at",
+            "request_id",
+            "request_hash"
+          ],
+          "entry_sequences": [
+            "company_id",
+            "next"
+          ],
+          "fiscal_years": [
+            "id",
+            "company_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "gap_reason",
+            "needs_dependency_review",
+            "last_closing_run_id",
+            "created_at"
+          ],
+          "invitations": [
+            "id",
+            "company_id",
+            "role",
+            "email",
+            "display_name",
+            "branch_id",
+            "token_hash",
+            "created_by",
+            "created_at",
+            "expires_at",
+            "status",
+            "accepted_by",
+            "accepted_at"
+          ],
+          "invoice_lines": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "line_no",
+            "item_id",
+            "item_code",
+            "item_name",
+            "unit_name",
+            "factor_milli",
+            "warehouse_id",
+            "qty_milli",
+            "free_qty_milli",
+            "price",
+            "discount_bp",
+            "discount",
+            "net",
+            "vat_rate_bp",
+            "vat",
+            "total",
+            "cost"
+          ],
+          "invoice_shares": [
+            "token_hash",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "expires_at",
+            "created_at"
+          ],
+          "invoices": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "party_id",
+            "party_name",
+            "party_phone",
+            "party_vat",
+            "party_address",
+            "sales_rep_id",
+            "cost_center_id",
+            "payment_method",
+            "paid",
+            "ref",
+            "notes",
+            "original_invoice_id",
+            "subtotal",
+            "discount",
+            "vat",
+            "total",
+            "cost_total",
+            "entry_id",
+            "zatca_uuid",
+            "zatca_icv",
+            "zatca_pih",
+            "zatca_hash",
+            "zatca_type",
+            "zatca_status",
+            "qr",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at",
+            "request_hash"
+          ],
+          "item_stock": [
+            "company_id",
+            "item_id",
+            "warehouse_id",
+            "branch_id",
+            "qty_milli"
+          ],
+          "item_units": [
+            "id",
+            "company_id",
+            "item_id",
+            "name",
+            "factor_milli",
+            "price",
+            "barcode",
+            "is_default",
+            "show_in_pos"
+          ],
+          "items": [
+            "id",
+            "company_id",
+            "code",
+            "name_ar",
+            "name_en",
+            "category",
+            "base_unit",
+            "vat_rate_bp",
+            "reorder_level_milli",
+            "total_qty_milli",
+            "stock_value",
+            "active",
+            "created_at"
+          ],
+          "journal_entries": [
+            "id",
+            "company_id",
+            "number",
+            "date",
+            "year_id",
+            "description",
+            "purpose",
+            "batch_id",
+            "reference",
+            "equity_class",
+            "source_entry_id",
+            "reverses_entry_id",
+            "branch_id",
+            "origin",
+            "closing_run_id",
+            "request_id",
+            "request_hash",
+            "draft_id",
+            "created_by",
+            "created_by_name",
+            "posted_by",
+            "posted_by_name",
+            "via",
+            "created_at",
+            "posted_at",
+            "construction_xid"
+          ],
+          "journal_lines": [
+            "id",
+            "company_id",
+            "entry_id",
+            "line_no",
+            "account_id",
+            "account_code",
+            "account_name",
+            "description",
+            "debit",
+            "credit",
+            "date",
+            "purpose",
+            "batch_id",
+            "branch_id",
+            "party_id",
+            "cost_center_id"
+          ],
+          "memberships": [
+            "id",
+            "company_id",
+            "user_id",
+            "role",
+            "branch_id",
+            "status",
+            "created_at",
+            "ended_at"
+          ],
+          "parties": [
+            "id",
+            "company_id",
+            "kind",
+            "name",
+            "phone",
+            "email",
+            "vat_number",
+            "address",
+            "branch_id",
+            "active",
+            "created_at"
+          ],
+          "period_events": [
+            "id",
+            "company_id",
+            "year_id",
+            "period_id",
+            "action",
+            "from_status",
+            "to_status",
+            "reason",
+            "user_id",
+            "at"
+          ],
+          "periods": [
+            "id",
+            "company_id",
+            "year_id",
+            "start_date",
+            "end_date",
+            "status"
+          ],
+          "platform_audit": [
+            "id",
+            "at",
+            "user_id",
+            "company_id",
+            "action",
+            "detail"
+          ],
+          "platform_settings": [
+            "key",
+            "value",
+            "is_secret",
+            "updated_at"
+          ],
+          "reauth_failures": [
+            "id",
+            "user_id",
+            "at"
+          ],
+          "reauth_tokens": [
+            "token_hash",
+            "user_id",
+            "company_id",
+            "action",
+            "expires_at",
+            "used_at"
+          ],
+          "report_snapshots": [
+            "id",
+            "company_id",
+            "report_type",
+            "params",
+            "status",
+            "year_id",
+            "closing_run_id",
+            "purpose",
+            "book_version",
+            "last_entry_id",
+            "profile_version",
+            "content",
+            "content_hash",
+            "issued_by",
+            "issued_by_name",
+            "issued_at"
+          ],
+          "review_cycles": [
+            "id",
+            "company_id",
+            "year_id",
+            "name",
+            "start_date",
+            "end_date",
+            "status",
+            "created_by",
+            "created_at"
+          ],
+          "sales_reps": [
+            "id",
+            "company_id",
+            "name",
+            "branch_id"
+          ],
+          "send_log": [
+            "id",
+            "company_id",
+            "invoice_id",
+            "branch_id",
+            "channel",
+            "recipient",
+            "status",
+            "user_name",
+            "at"
+          ],
+          "sessions": [
+            "token_hash",
+            "user_id",
+            "expires_at",
+            "created_at"
+          ],
+          "users": [
+            "id",
+            "username",
+            "email",
+            "password_hash",
+            "full_name",
+            "is_platform_admin",
+            "active",
+            "ui_mode",
+            "created_at"
+          ],
+          "voucher_lines": [
+            "id",
+            "company_id",
+            "voucher_id",
+            "branch_id",
+            "account_id",
+            "party_id",
+            "description",
+            "amount",
+            "cost_center_id"
+          ],
+          "vouchers": [
+            "id",
+            "company_id",
+            "kind",
+            "number",
+            "branch_id",
+            "date",
+            "ref",
+            "sales_rep_id",
+            "cost_center_id",
+            "counterparty",
+            "method",
+            "cheque_no",
+            "cheque_date",
+            "about",
+            "cash_account_id",
+            "cash_memo",
+            "notes",
+            "total",
+            "status",
+            "entry_id",
+            "void_entry_id",
+            "created_by",
+            "created_by_name",
+            "via",
+            "request_id",
+            "created_at",
+            "request_hash"
+          ],
+          "warehouses": [
+            "id",
+            "company_id",
+            "branch_id",
+            "name"
+          ],
+          "zatca_state": [
+            "company_id",
+            "icv",
+            "last_hash"
+          ]
+        },
+        "financial": [
+          {
+            "company_id": 1,
+            "lines": 8,
+            "debit": "1060.81",
+            "credit": "1060.81"
+          },
+          {
+            "company_id": 2,
+            "lines": 2,
+            "debit": "55.55",
+            "credit": "55.55"
+          }
+        ],
+        "hash": "cd800edabbfd1dbcf89d79563d376bf420ba5a96d483ff29ff89d77ffaa8beaf"
+      },
+      "restored_schema_sha256": "34c0f3029113ceaaf691eeb45a9f780f939a532efe59de1710525445e7252c35",
+      "restored_acl_sha256": "e7889ccfaf6fbe9564641951a54a38fa64ac83e3b1c1debbf21d4cdbbd5e9b9d",
+      "attachment": {
+        "restored_bytes": 128,
+        "sha256": "f3b1b9724dd8767049afd9a71029aeefa8bdf6beee242a25b1fe320a2bc0bd25",
+        "metadata_and_actual_bytes_match": true
+      },
+      "immutable_metadata_refusals": [
+        {
+          "table": "cash_flow_policies",
+          "code": "42501"
+        },
+        {
+          "table": "cash_flow_account_definitions",
+          "code": "42501"
+        },
+        {
+          "table": "cash_flow_entry_classifications",
+          "code": "42501"
+        }
+      ],
+      "replay": {
+        "database": "h1_r08_7046de45_final_restore",
+        "target_version": 3,
+        "applied": [],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "limits": [
+        "Database custom archive uses preexisting verified ephemeral roles; no credential-changing role recreation.",
+        "Attachment bytes require a separately paired filesystem backup; pg_dump does not include storage files."
+      ]
+    },
+    {
+      "id": "E-14",
+      "status": "pass",
+      "controlled_failure_code": "22012",
+      "version_one_schema_data_acl_and_metadata_unchanged": true,
+      "real_version_one_backup": {
+        "sha256": "48c702f229efcfd8ba8a65695a5d69cd49963339f5152773b19d9dda8f7cad5c",
+        "bytes": 264915
+      },
+      "restored_original_hash": "992e4f95995f465ff800dd9efd977dc9d2b3df64bcbf032aa705a5e71c077adc",
+      "successful_recovery_upgrade": {
+        "database": "h1_r08_7046de45_v1_recovery",
+        "target_version": 3,
+        "applied": [
+          2,
+          3
+        ],
+        "baseline_adopted": false,
+        "migrations": [
+          {
+            "version": 0,
+            "name": "0000-baseline.sql",
+            "sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b"
+          },
+          {
+            "version": 1,
+            "name": "0001-core-foundation.sql",
+            "sha256": "d6e95293697a0241ce810f86f318312a742c9cd5b2a8625e37f2b821765102d1"
+          },
+          {
+            "version": 2,
+            "name": "0002-channel-contracts.sql",
+            "sha256": "3b44ca28126fec56a177d65138834d75f2550ea4be3414bbde640baa00f43cab"
+          },
+          {
+            "version": 3,
+            "name": "0003-cash-flow.sql",
+            "sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068"
+          }
+        ]
+      },
+      "no_partial_financial_or_schema_effect": true
+    }
+  ],
+  "limits": [
+    "Only generated fixtures in a fresh independent PostgreSQL cluster; no production upgrade.",
+    "Binary backups and byte-level attachment copies remain private runtime files and are excluded from delivery; commands, hashes and assertions are included.",
+    "Restore restores database objects/ACLs using the same separately verified existing test roles, not a whole-cluster role recreation.",
+    "Past unknown authors, account changes or already omitted equity-source issues cannot be invented or inferred from current stored content."
+  ],
+  "baseline_schema": {
+    "baseline_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+    "baseline_sql_sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b",
+    "catalogue_sha256": "61db53f897f97906edc405df83f7d4733766cd5ba4272edd04be1001038d8594",
+    "catalogue_method": "schemaIdentity: definitions/constraints/indexes/triggers/policies/functions/extensions; excludes data/owners/ACLs",
+    "postgres_major": 16
+  },
+  "before": {
+    "tables": {
+      "access_log": {
+        "rows": 1,
+        "sha256": "f871aa8427abe37d19327819df45f56a62a0d33dc43b09b0782d1756d13ae5c1"
+      },
+      "account_codes": {
+        "rows": 5,
+        "sha256": "e4562cf961f633634f3ba32256032993429c15649463fa11cccf3ee48627c2b6"
+      },
+      "account_definitions": {
+        "rows": 6,
+        "sha256": "44ff537fbfec8e37eadc0b4511703e3be8039adf1dc7734b6982348d12da94f7"
+      },
+      "accounts": {
+        "rows": 5,
+        "sha256": "4db887bb562b31cf7f3ca1344c350fe3ef3d2a736128805311a0dca692987722"
+      },
+      "adjustment_batches": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ai_conversations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ai_credit_ledger": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ai_pending": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attachments": {
+        "rows": 1,
+        "sha256": "4c6ebf70d54cb6bbb6bbabab5fc2997c2de779dbe940757a9cf61fc614fe7036"
+      },
+      "audit_log": {
+        "rows": 1,
+        "sha256": "74cad9ad52d00fce7be867d8466658c9d00f8d3d94e02890f56c0262de184b62"
+      },
+      "branches": {
+        "rows": 2,
+        "sha256": "947d0f0ee2ee793638ed9a203697b7fe0199195ce361f33624268196f7f32684"
+      },
+      "chart_templates": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "closing_runs": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "companies": {
+        "rows": 2,
+        "sha256": "c6b3346af6fefa429fe61a79556ef89883a3b4df716b443fd8a919430f900a39"
+      },
+      "cost_centers": {
+        "rows": 2,
+        "sha256": "882da141c9d933a69a00289a14a3e3b48347567e6d79192abfd625c6bd5e6d65"
+      },
+      "doc_sequences": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "drafts": {
+        "rows": 2,
+        "sha256": "2b61ab07d3ca81b398ed42c342919c253c73038dbbd9c2073f87c160370dfe90"
+      },
+      "entry_sequences": {
+        "rows": 2,
+        "sha256": "264cfdc13dc83586ed6e8f2a5facdb757818be21dab7ee2ce0be490249be98c5"
+      },
+      "fiscal_years": {
+        "rows": 2,
+        "sha256": "1532c1e5bd3b5b2b80d4fee59229b13d38fadf122ec868a6537bfc36c7694481"
+      },
+      "invitations": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invoice_lines": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invoice_shares": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "invoices": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "item_stock": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "item_units": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "items": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "journal_entries": {
+        "rows": 5,
+        "sha256": "98f8af66a168aa0a755b879478378d29b54bdccfb43e6e29a9009835d2220767"
+      },
+      "journal_lines": {
+        "rows": 10,
+        "sha256": "b385bca9f8399bfb7e232513694c43aa6da80156eb63b0022fd09d00760309ab"
+      },
+      "memberships": {
+        "rows": 2,
+        "sha256": "dfe2b353b6a72ccc6dec0d84e1b18826f5c15923ef3d191f27c4abea8cd5b943"
+      },
+      "parties": {
+        "rows": 2,
+        "sha256": "8f59fd4849a68f724e004fa65de583b29fd950e89f1ee4137d9fc9db33ccd47c"
+      },
+      "period_events": {
+        "rows": 1,
+        "sha256": "2e00f4aaa5bd9b25127ee227e1aa3464dbcef6d766eddddcc7a9eb0ba66c5942"
+      },
+      "periods": {
+        "rows": 2,
+        "sha256": "50f2ce522d8edd99ffa3dfde1718dd5a9c8478673bd2d7f66e6c729447ecf692"
+      },
+      "platform_audit": {
+        "rows": 1,
+        "sha256": "f5ca61c8ebfe05e579c1b41246ac86b898cacd7bba13ce5cef4b9827c71440be"
+      },
+      "platform_settings": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reauth_failures": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reauth_tokens": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "report_snapshots": {
+        "rows": 1,
+        "sha256": "4ca30fcca63aa9f31629661b1a099dc1998219dfb4228b5235ea23ee72aaf6a2"
+      },
+      "review_cycles": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sales_reps": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "send_log": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sessions": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "users": {
+        "rows": 1,
+        "sha256": "5ce69ec3c81ae859d3e0f3ab3d712c891d3f8d177631baa2b2390fd46df3ba12"
+      },
+      "voucher_lines": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "vouchers": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "warehouses": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "zatca_state": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sequences": {
+      "access_log_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "account_definitions_id_seq": {
+        "last_value": "6",
+        "is_called": true
+      },
+      "accounts_id_seq": {
+        "last_value": "5",
+        "is_called": true
+      },
+      "adjustment_batches_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "ai_credit_ledger_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "attachments_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "audit_log_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "branches_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "chart_templates_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "closing_runs_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "companies_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "cost_centers_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "drafts_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "fiscal_years_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "invitations_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "invoice_lines_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "invoices_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "item_units_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "items_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "journal_entries_id_seq": {
+        "last_value": "5",
+        "is_called": true
+      },
+      "journal_lines_id_seq": {
+        "last_value": "10",
+        "is_called": true
+      },
+      "memberships_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "parties_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "period_events_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "periods_id_seq": {
+        "last_value": "2",
+        "is_called": true
+      },
+      "platform_audit_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "reauth_failures_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "report_snapshots_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "review_cycles_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "sales_reps_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "send_log_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "users_id_seq": {
+        "last_value": "1",
+        "is_called": true
+      },
+      "voucher_lines_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "vouchers_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      },
+      "warehouses_id_seq": {
+        "last_value": "1",
+        "is_called": false
+      }
+    },
+    "column_projection": {
+      "access_log": [
+        "id",
+        "company_id",
+        "at",
+        "user_id",
+        "user_name",
+        "role",
+        "via",
+        "action",
+        "ip"
+      ],
+      "account_codes": [
+        "company_id",
+        "code",
+        "account_id"
+      ],
+      "account_definitions": [
+        "id",
+        "company_id",
+        "account_id",
+        "code",
+        "name",
+        "presentation",
+        "valid_from",
+        "valid_to",
+        "created_at",
+        "created_by"
+      ],
+      "accounts": [
+        "id",
+        "company_id",
+        "parent_id",
+        "classification",
+        "is_group",
+        "nature",
+        "closing",
+        "start_date",
+        "stop_date",
+        "ref_function",
+        "template_origin",
+        "branch_id",
+        "deleted_at",
+        "created_at"
+      ],
+      "adjustment_batches": [
+        "id",
+        "company_id",
+        "cycle_id",
+        "name",
+        "status",
+        "created_by",
+        "created_at"
+      ],
+      "ai_conversations": [
+        "id",
+        "company_id",
+        "user_id",
+        "messages",
+        "updated_at"
+      ],
+      "ai_credit_ledger": [
+        "id",
+        "company_id",
+        "at",
+        "kind",
+        "delta_milli",
+        "balance_after_milli",
+        "note",
+        "user_id",
+        "model",
+        "input_tokens",
+        "output_tokens",
+        "cache_write_tokens",
+        "cache_read_tokens",
+        "cost_usd_micros"
+      ],
+      "ai_pending": [
+        "id",
+        "company_id",
+        "user_id",
+        "tool",
+        "input",
+        "input_hash",
+        "summary",
+        "expires_at"
+      ],
+      "attachments": [
+        "id",
+        "company_id",
+        "draft_id",
+        "entry_id",
+        "filename",
+        "mime",
+        "size",
+        "sha256",
+        "storage_key",
+        "uploaded_by",
+        "uploaded_at",
+        "excluded_at",
+        "excluded_by",
+        "exclusion_reason"
+      ],
+      "audit_log": [
+        "id",
+        "company_id",
+        "at",
+        "user_id",
+        "user_name",
+        "via",
+        "action",
+        "entity",
+        "entity_id",
+        "reason",
+        "before",
+        "after"
+      ],
+      "branches": [
+        "id",
+        "company_id",
+        "name",
+        "address",
+        "phone",
+        "cash_account_id",
+        "active"
+      ],
+      "chart_templates": [
+        "id",
+        "slug",
+        "version",
+        "name",
+        "activity",
+        "currency",
+        "description",
+        "content",
+        "content_hash",
+        "status",
+        "published_at",
+        "published_by"
+      ],
+      "closing_runs": [
+        "id",
+        "company_id",
+        "year_id",
+        "run_no",
+        "mode",
+        "kind",
+        "book_version",
+        "result_account_id",
+        "entry_id",
+        "amount",
+        "reason",
+        "user_id",
+        "user_name",
+        "request_id",
+        "at"
+      ],
+      "companies": [
+        "id",
+        "code",
+        "name",
+        "name_en",
+        "currency",
+        "activity",
+        "chart_state",
+        "template_choice",
+        "template_id",
+        "template_applied_at",
+        "template_applied_by",
+        "chart_start_date",
+        "seat_limit",
+        "result_account_id",
+        "book_version",
+        "pack_accounts",
+        "status",
+        "is_demo",
+        "expires_at",
+        "vat_number",
+        "cr_number",
+        "address",
+        "phone",
+        "invoice_footer",
+        "paper",
+        "allow_negative_stock",
+        "ai_enabled",
+        "ai_credits_milli",
+        "created_at",
+        "created_by"
+      ],
+      "cost_centers": [
+        "id",
+        "company_id",
+        "name"
+      ],
+      "doc_sequences": [
+        "company_id",
+        "kind",
+        "next"
+      ],
+      "drafts": [
+        "id",
+        "company_id",
+        "purpose",
+        "date",
+        "description",
+        "reference",
+        "batch_id",
+        "equity_class",
+        "source_entry_id",
+        "reverses_entry_id",
+        "branch_id",
+        "lines",
+        "status",
+        "status_reason",
+        "entry_id",
+        "version",
+        "created_by",
+        "created_at",
+        "updated_by",
+        "updated_at"
+      ],
+      "entry_sequences": [
+        "company_id",
+        "next"
+      ],
+      "fiscal_years": [
+        "id",
+        "company_id",
+        "name",
+        "start_date",
+        "end_date",
+        "status",
+        "gap_reason",
+        "needs_dependency_review",
+        "last_closing_run_id",
+        "created_at"
+      ],
+      "invitations": [
+        "id",
+        "company_id",
+        "role",
+        "email",
+        "display_name",
+        "branch_id",
+        "token_hash",
+        "created_by",
+        "created_at",
+        "expires_at",
+        "status",
+        "accepted_by",
+        "accepted_at"
+      ],
+      "invoice_lines": [
+        "id",
+        "company_id",
+        "invoice_id",
+        "branch_id",
+        "line_no",
+        "item_id",
+        "item_code",
+        "item_name",
+        "unit_name",
+        "factor_milli",
+        "warehouse_id",
+        "qty_milli",
+        "free_qty_milli",
+        "price",
+        "discount_bp",
+        "discount",
+        "net",
+        "vat_rate_bp",
+        "vat",
+        "total",
+        "cost"
+      ],
+      "invoice_shares": [
+        "token_hash",
+        "company_id",
+        "invoice_id",
+        "branch_id",
+        "expires_at",
+        "created_at"
+      ],
+      "invoices": [
+        "id",
+        "company_id",
+        "kind",
+        "number",
+        "branch_id",
+        "date",
+        "party_id",
+        "party_name",
+        "party_phone",
+        "party_vat",
+        "party_address",
+        "sales_rep_id",
+        "cost_center_id",
+        "payment_method",
+        "paid",
+        "ref",
+        "notes",
+        "original_invoice_id",
+        "subtotal",
+        "discount",
+        "vat",
+        "total",
+        "cost_total",
+        "entry_id",
+        "zatca_uuid",
+        "zatca_icv",
+        "zatca_pih",
+        "zatca_hash",
+        "zatca_type",
+        "zatca_status",
+        "qr",
+        "created_by",
+        "created_by_name",
+        "via",
+        "request_id",
+        "created_at"
+      ],
+      "item_stock": [
+        "company_id",
+        "item_id",
+        "warehouse_id",
+        "branch_id",
+        "qty_milli"
+      ],
+      "item_units": [
+        "id",
+        "company_id",
+        "item_id",
+        "name",
+        "factor_milli",
+        "price",
+        "barcode",
+        "is_default",
+        "show_in_pos"
+      ],
+      "items": [
+        "id",
+        "company_id",
+        "code",
+        "name_ar",
+        "name_en",
+        "category",
+        "base_unit",
+        "vat_rate_bp",
+        "reorder_level_milli",
+        "total_qty_milli",
+        "stock_value",
+        "active",
+        "created_at"
+      ],
+      "journal_entries": [
+        "id",
+        "company_id",
+        "number",
+        "date",
+        "year_id",
+        "description",
+        "purpose",
+        "batch_id",
+        "reference",
+        "equity_class",
+        "source_entry_id",
+        "reverses_entry_id",
+        "branch_id",
+        "origin",
+        "closing_run_id",
+        "request_id",
+        "request_hash",
+        "draft_id",
+        "created_by",
+        "created_by_name",
+        "posted_by",
+        "posted_by_name",
+        "via",
+        "created_at",
+        "posted_at"
+      ],
+      "journal_lines": [
+        "id",
+        "company_id",
+        "entry_id",
+        "line_no",
+        "account_id",
+        "account_code",
+        "account_name",
+        "description",
+        "debit",
+        "credit",
+        "date",
+        "purpose",
+        "batch_id",
+        "branch_id",
+        "party_id",
+        "cost_center_id"
+      ],
+      "memberships": [
+        "id",
+        "company_id",
+        "user_id",
+        "role",
+        "branch_id",
+        "status",
+        "created_at",
+        "ended_at"
+      ],
+      "parties": [
+        "id",
+        "company_id",
+        "kind",
+        "name",
+        "phone",
+        "email",
+        "vat_number",
+        "address",
+        "branch_id",
+        "active",
+        "created_at"
+      ],
+      "period_events": [
+        "id",
+        "company_id",
+        "year_id",
+        "period_id",
+        "action",
+        "from_status",
+        "to_status",
+        "reason",
+        "user_id",
+        "at"
+      ],
+      "periods": [
+        "id",
+        "company_id",
+        "year_id",
+        "start_date",
+        "end_date",
+        "status"
+      ],
+      "platform_audit": [
+        "id",
+        "at",
+        "user_id",
+        "company_id",
+        "action",
+        "detail"
+      ],
+      "platform_settings": [
+        "key",
+        "value",
+        "is_secret",
+        "updated_at"
+      ],
+      "reauth_failures": [
+        "id",
+        "user_id",
+        "at"
+      ],
+      "reauth_tokens": [
+        "token_hash",
+        "user_id",
+        "company_id",
+        "action",
+        "expires_at",
+        "used_at"
+      ],
+      "report_snapshots": [
+        "id",
+        "company_id",
+        "report_type",
+        "params",
+        "status",
+        "year_id",
+        "closing_run_id",
+        "purpose",
+        "book_version",
+        "last_entry_id",
+        "profile_version",
+        "content",
+        "content_hash",
+        "issued_by",
+        "issued_by_name",
+        "issued_at"
+      ],
+      "review_cycles": [
+        "id",
+        "company_id",
+        "year_id",
+        "name",
+        "start_date",
+        "end_date",
+        "status",
+        "created_by",
+        "created_at"
+      ],
+      "sales_reps": [
+        "id",
+        "company_id",
+        "name",
+        "branch_id"
+      ],
+      "send_log": [
+        "id",
+        "company_id",
+        "invoice_id",
+        "branch_id",
+        "channel",
+        "recipient",
+        "status",
+        "user_name",
+        "at"
+      ],
+      "sessions": [
+        "token_hash",
+        "user_id",
+        "expires_at",
+        "created_at"
+      ],
+      "users": [
+        "id",
+        "username",
+        "email",
+        "password_hash",
+        "full_name",
+        "is_platform_admin",
+        "active",
+        "ui_mode",
+        "created_at"
+      ],
+      "voucher_lines": [
+        "id",
+        "company_id",
+        "voucher_id",
+        "branch_id",
+        "account_id",
+        "party_id",
+        "description",
+        "amount",
+        "cost_center_id"
+      ],
+      "vouchers": [
+        "id",
+        "company_id",
+        "kind",
+        "number",
+        "branch_id",
+        "date",
+        "ref",
+        "sales_rep_id",
+        "cost_center_id",
+        "counterparty",
+        "method",
+        "cheque_no",
+        "cheque_date",
+        "about",
+        "cash_account_id",
+        "cash_memo",
+        "notes",
+        "total",
+        "status",
+        "entry_id",
+        "void_entry_id",
+        "created_by",
+        "created_by_name",
+        "via",
+        "request_id",
+        "created_at"
+      ],
+      "warehouses": [
+        "id",
+        "company_id",
+        "branch_id",
+        "name"
+      ],
+      "zatca_state": [
+        "company_id",
+        "icv",
+        "last_hash"
+      ]
+    },
+    "financial": [
+      {
+        "company_id": 1,
+        "lines": 8,
+        "debit": "1060.81",
+        "credit": "1060.81"
+      },
+      {
+        "company_id": 2,
+        "lines": 2,
+        "debit": "55.55",
+        "credit": "55.55"
+      }
+    ],
+    "hash": "cdfb893835490911d11b75e8bfb2b3ad292be41759c0e6bb8781378582dc30b8"
+  },
+  "before_privileges": {
+    "sha256": "9384b8bff7f6a35edbabab3a705a191d0394c4b4e8c070fe30ab9fc7c476da45",
+    "tables": [
+      {
+        "relname": "access_log",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "account_codes",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "account_definitions",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "accounts",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "adjustment_batches",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "ai_conversations",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "ai_credit_ledger",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "ai_pending",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "attachments",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "audit_log",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "branches",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "chart_templates",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "closing_runs",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "companies",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "cost_centers",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "doc_sequences",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "drafts",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "entry_sequences",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "fiscal_years",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "invitations",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "invoice_lines",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "invoice_shares",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "invoices",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "item_stock",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "item_units",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "items",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "journal_entries",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "journal_lines",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "memberships",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "parties",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "period_events",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "periods",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "platform_audit",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "platform_settings",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "reauth_failures",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "reauth_tokens",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "report_snapshots",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "review_cycles",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "sales_reps",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "send_log",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "sessions",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "users",
+        "relrowsecurity": false,
+        "relforcerowsecurity": false,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "voucher_lines",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "vouchers",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "warehouses",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      },
+      {
+        "relname": "zatca_state",
+        "relrowsecurity": true,
+        "relforcerowsecurity": true,
+        "s": true,
+        "ins": true,
+        "u": true,
+        "d": true,
+        "tr": false,
+        "tg": false,
+        "owner": "postgres"
+      }
+    ]
+  },
+  "backup": {
+    "format": "PostgreSQL custom archive",
+    "sha256": "5f1f62e311965f392babfe9ac32a000ff9f1232d1cd1d274edeff9acd0acb2e3",
+    "bytes": 210318,
+    "delivery_excluded": true
+  }
+}

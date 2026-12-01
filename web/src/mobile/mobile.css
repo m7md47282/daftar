@@ -1,0 +1,14 @@
+/* The phone app's page: full height, no page scroll or rubber-band (the chat scrolls inside), no tap flash,
+   text not selectable except in messages and fields. Colors and fonts come from the shared styles.css. */
+html, body { height: 100%; width: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: var(--surface); }
+body { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+/* The page is drawn under the system bars; each screen paints its own top and bottom edge (the login's black hero,
+   the chat's white header and composer) by the safe area: --sat / --sab. iPhone gives env(); Android's Capacitor
+   gives --safe-area-inset-*; an older Android WebView pads the window itself (styles.xml: brand black) and gives 0. */
+:root { --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
+/* m-root's own height (lifted above the iPhone keyboard by --kb) is set in app.ts :host, which wins over this sheet */
+m-root { display: block; width: 100%; overflow: hidden; background: var(--surface); }
+/* the keyboard covers the home-indicator area: no bottom safe-area padding while it is up */
+html.kb { --sab: 0px; }
+.md, .bubble, input, textarea { -webkit-user-select: text; user-select: text; }
+button { cursor: pointer; font-family: inherit; touch-action: manipulation; }

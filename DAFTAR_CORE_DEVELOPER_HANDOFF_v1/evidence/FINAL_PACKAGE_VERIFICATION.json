@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "source_commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+  "code_files": 155,
+  "code_hashes_match_tested_patch_reconstruction": true,
+  "test_and_helper_and_runner_hashes_match_executed_components": true,
+  "browser_script_hash_matches_final_extracted_execution": true,
+  "forbidden_members": [],
+  "credential_pattern_findings": [],
+  "scope_of_secret_check": "Forbidden paths plus private-key/provider-key/credential-URI/session patterns; manual review of empty env template, synthetic test inputs, and digest-only restoration evidence. No existing credentials read/copied. Static placeholder and removed historical throwaway test strings in patch are not working credentials.",
+  "broken_relative_markdown_links": [],
+  "private_reference_distribution": "excluded; existing Daftar built-in template-fabric.ts is byte-identical to base and not copied from the private reference",
+  "full_command_exit1_due_to_owner_deferred_commercial_IT06_retained": true,
+  "checked_utc": "2026-10-14T17:25:38.586247+00:00"
+}

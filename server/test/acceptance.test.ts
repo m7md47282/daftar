@@ -127,10 +127,16 @@ describe('الأساس والمستخدمون', () => {
     assert.ok(ctxA);
   });
 
-  test('TEN-10/09 the seat limit cannot drop below seats in use', async () => {
+  test('TEN-10/09 lowering the seat limit keeps current people and blocks a new seat', async () => {
     const c = await company('LIM', { template: false });
     await T(c, (t) => CO.inviteMember(t, c, { role: 'employee', email: 'l1@x.test', display_name: 'ل1' }));
-    await assert.rejects(platformTx((t) => CO.setSeatLimit(t, adminId, c.companyId, 0)), /لا يقل الحد/);
+    await platformTx((t) => CO.setSeatLimit(t, adminId, c.companyId, 0));
+    const seats = await T(c, (t) => CO.seatUsage(t, c.companyId));
+    assert.equal(seats.limit, 0);
+    assert.equal(seats.used, 1);
+    await assert.rejects(T(c, (t) => CO.inviteMember(t, c, { role: 'employee', email: 'l2@x.test', display_name: 'ل2' })), /لا يوجد مقعد/);
+    await platformTx((t) => CO.setSeatLimit(t, adminId, c.companyId, 2));
+    await assert.rejects(T(c, (t) => CO.inviteMember(t, c, { role: 'employee', email: 'L1@x.test', display_name: 'ل1 مرة ثانية' })), /دعوة معلقة/);
   });
 });
 
@@ -347,11 +353,13 @@ describe('اليومية', () => {
   test('JRN-10 one linked reversal; history before and after the reversal date', async () => {
     const c = await company('JRN4');
     const e = await post(c, '2026-02-05', [['530106', '100', null], ['110101', null, '100']], { description: 'صيانة' });
-    const d = await T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06'));
-    const d2 = await T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06'));
+    await assert.rejects(T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06', '   ')), /سبب العكس/);
+    const d = await T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06', 'تصحيح'));
+    const d2 = await T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06', 'تصحيح'));
     assert.equal(d.id, d2.id, 'no duplicate reversal draft');
+    assert.equal(d.reverse_reason, 'تصحيح');
     await T(c, (t) => J.postDraft(t, c, d.id));
-    await assert.rejects(T(c, (t) => J.reverseEntry(t, c, e.id)), /معكوس مسبقًا/);
+    await assert.rejects(T(c, (t) => J.reverseEntry(t, c, e.id, '2026-02-06', 'مرة ثانية')), /معكوس مسبقًا/);
     await post(c, '2026-02-06', [['530106', '10', null], ['110101', null, '10']], { description: 'الصحيح' });
     const led = async (to: string) => (await T(c, async (t) => B.ledger(t, c, await acc(c, '530106'), { from: '2026-01-01', to }))).closing;
     assert.equal(await led('2026-02-05'), '100.00');
@@ -443,7 +451,7 @@ describe('النسخ والإقفال', () => {
     await assert.rejects(T(c, async (t) => CL.closeYear(t, c, { year_id: await yearId(c), mode: 'final', reason: 'x', reauth: await reauthIn(t, c, 'year.close') })), /مسودة غير محسومة/);
     await T(c, (t) => J.setDraftStatus(t, c, d.id, 'deferred', 'تخص السنة القادمة'));
     const r: any = await T(c, async (t) => CL.closeYear(t, c, { year_id: await yearId(c), mode: 'final', reason: 'اعتماد', reauth: await reauthIn(t, c, 'year.close') }));
-    await assert.rejects(T(c, (t) => J.reverseEntry(t, c, r.entry.id)), /الإقفال النظامي/);
+    await assert.rejects(T(c, (t) => J.reverseEntry(t, c, r.entry.id, undefined, 'عكس')), /الإقفال النظامي/);
     await assert.rejects(T(c, (t) => J.copyEntry(t, c, r.entry.id)), /لا يُنسخ/);
   });
   test('FIN-05 an unclassified direct equity movement blocks the final close', async () => {

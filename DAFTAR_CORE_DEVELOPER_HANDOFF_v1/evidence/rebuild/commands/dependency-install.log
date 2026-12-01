@@ -1,0 +1,37 @@
+Scope: all 4 workspace projects
+? Verifying lockfile against supply-chain policies (529 entries)...
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +406
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 11.25.0 → 12.11.2.   │
+   │   Changelog: https://pnpm.io/v/12.11.2   │
+   │     To update, run: pnpm self-update     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 406, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 406, reused 0, downloaded 20, added 15
+Progress: resolved 406, reused 0, downloaded 84, added 83
+Progress: resolved 406, reused 0, downloaded 145, added 145
+Progress: resolved 406, reused 0, downloaded 224, added 221
+Progress: resolved 406, reused 0, downloaded 299, added 299
+Progress: resolved 406, reused 0, downloaded 377, added 374
+Progress: resolved 406, reused 0, downloaded 406, added 406, done
+✓ Lockfile passes supply-chain policies (529 entries in 11.5s)
+.../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+.../esbuild@0.28.2/node_modules/esbuild postinstall$ node install.js
+.../node_modules/msgpackr-extract install$ node-gyp-build-optional-packages
+.../node_modules/@parcel/watcher install: Done
+.../esbuild@0.28.2/node_modules/esbuild postinstall: Done
+.../node_modules/msgpackr-extract install: Done
+.../.pnpm/lmdb@3.5.6/node_modules/lmdb install$ node-gyp-build-optional-packages
+.../.pnpm/lmdb@3.5.6/node_modules/lmdb install: Done
+
+Done in 12.3s using pnpm v11.25.0

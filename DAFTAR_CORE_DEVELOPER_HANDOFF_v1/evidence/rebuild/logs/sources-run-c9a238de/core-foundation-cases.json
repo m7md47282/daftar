@@ -1,0 +1,758 @@
+{
+  "schema_version": "1.0",
+  "suite": "core-foundation.test.ts",
+  "case_count": 31,
+  "written_before_execution": true,
+  "product_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "reference_commit": "53bfc01c4fc66f9f4ff006481857e1797baeef55",
+  "scope": "Independent current Daftar journal/account/money/RLS foundation tests; fabric bundle is read-only semantic reference and is never imported or executed.",
+  "expected_origin": "Accounting contracts and exact constant integer/decimal arithmetic fixed independently before running; never product output.",
+  "environment": "New isolated PostgreSQL cluster, actual non-superuser application role for every attempted operation, read-only administrator connection only for committed-state observation.",
+  "common_preconditions": [
+    "Synthetic company and manager; product-built template start 2026-01-01 and open 2026 year unless overridden.",
+    "Every case owns separate companies. No real company, existing PostgreSQL cluster, original tests, code, schema or credentials are changed.",
+    "Core cases use real modules and transaction wrapper; HTTP attribution exposure is separately demonstrated by access suite. SQL probes describe application-database-role defenses, not a claim of unauthenticated SQL access."
+  ],
+  "sources": {
+    "phase1": "/workspace/audit-output/daftar-phase1/DAFTAR_CORE_INITIAL_AUDIT.md; notes-journal-schema.md; notes-tests.md",
+    "fabric": "/workspace/audit-input/fabric-reference/ACCOUNTING_CORE_REFERENCE/CORE_COMPARISON_CHECKLIST.md",
+    "daftar": "server/src/core/accounts.ts; journal.ts; money.ts; books.ts; fiscal.ts; server/src/db/pools.ts; db/schema.sql"
+  },
+  "cases": [
+    {
+      "id": "NF-01",
+      "area": "company creation",
+      "reference": [
+        "A01",
+        "P02"
+      ],
+      "steps": [
+        "Post in company A.",
+        "Create B without template/year.",
+        "Read B accounting domain using real application role."
+      ],
+      "expected": {
+        "accounts": 0,
+        "definitions": 0,
+        "entries": 0,
+        "lines": 0,
+        "drafts": 0,
+        "years": 0
+      },
+      "financial_effect": "B remains empty; infrastructure rows are not treated as injected accounting activity."
+    },
+    {
+      "id": "NF-02",
+      "area": "RLS read isolation",
+      "reference": [
+        "A01"
+      ],
+      "steps": [
+        "Create accounting entry and draft in B.",
+        "Within A context query known B company ID across 9 accounting tables."
+      ],
+      "expected": {
+        "accounts": 0,
+        "account_definitions": 0,
+        "account_codes": 0,
+        "fiscal_years": 0,
+        "periods": 0,
+        "journal_entries": 0,
+        "journal_lines": 0,
+        "drafts": 0,
+        "audit_log": 0
+      },
+      "financial_effect": "Read only."
+    },
+    {
+      "id": "NF-03",
+      "area": "foreign account and atomic posting",
+      "reference": [
+        "A01",
+        "A03",
+        "A04"
+      ],
+      "steps": [
+        "Replace A debit account with an actual known B account ID.",
+        "Attempt posting.",
+        "Inspect committed entries/lines/sums/sequence."
+      ],
+      "expected": {
+        "rejected": true,
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        }
+      },
+      "financial_effect": "None after refusal."
+    },
+    {
+      "id": "NF-04",
+      "area": "RLS write isolation",
+      "reference": [
+        "A01"
+      ],
+      "steps": [
+        "From A transaction attempt SQL insertion with company_id B.",
+        "Read B account count using read-only observer."
+      ],
+      "expected": {
+        "rejected": true,
+        "target_unchanged": true
+      },
+      "financial_effect": "Foreign target unchanged."
+    },
+    {
+      "id": "NF-05",
+      "area": "empty context isolation",
+      "reference": [
+        "A01"
+      ],
+      "steps": [
+        "Use actual application role with no company and platform false.",
+        "Read companies/accounts/journal/audit.",
+        "Attempt account insert into known company."
+      ],
+      "expected": {
+        "counts": {
+          "companies": 0,
+          "accounts": 0,
+          "entries": 0,
+          "audit": 0
+        },
+        "rejected": true
+      },
+      "financial_effect": "None."
+    },
+    {
+      "id": "NF-06",
+      "area": "account parent ownership and leaf restriction",
+      "reference": [
+        "A01",
+        "A09",
+        "P05"
+      ],
+      "steps": [
+        "Create child under a foreign-company group.",
+        "Create child under own posting account."
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "financial_effect": "Both new accounts refused."
+    },
+    {
+      "id": "NF-07",
+      "area": "account cycles",
+      "reference": [
+        "A09"
+      ],
+      "steps": [
+        "Create root group and child group.",
+        "Attempt root under itself, then root under its descendant."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true
+        ],
+        "parent_id": null
+      },
+      "financial_effect": "Root identity/structure unchanged."
+    },
+    {
+      "id": "NF-08",
+      "area": "group/posting integrity",
+      "reference": [
+        "A09",
+        "P05"
+      ],
+      "steps": [
+        "Create group with leaf child.",
+        "Attempt group-to-posting conversion including valid nature/closing."
+      ],
+      "expected": {
+        "rejected": true,
+        "is_group": true
+      },
+      "financial_effect": "No structural mutation."
+    },
+    {
+      "id": "NF-09",
+      "area": "dated identity and historical labels",
+      "reference": [
+        "A07",
+        "A08",
+        "P06"
+      ],
+      "steps": [
+        "Post 10.10 before a new definition.",
+        "Add dated code/name definition effective 2026-06-01.",
+        "Post 10.20 after the definition.",
+        "Re-read original entry and historical/current definitions and ledger."
+      ],
+      "expected": {
+        "identity": true,
+        "old": [
+          "DEFINITION-OLD",
+          "اسم أصلي"
+        ],
+        "new": [
+          "DEFINITION-NEW",
+          "اسم جديد"
+        ],
+        "old_label": "DEFINITION-OLD",
+        "new_label": "DEFINITION-NEW",
+        "closing": "20.30"
+      },
+      "financial_effect": "Same account identity, 10.10 + 10.20 = 20.30, original label preserved."
+    },
+    {
+      "id": "NF-10",
+      "area": "reserved historical codes",
+      "reference": [
+        "P02",
+        "P06",
+        "P12"
+      ],
+      "steps": [
+        "Rename unused account via dated definition.",
+        "Soft-delete it.",
+        "Attempt recreating accounts with each historical code."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true
+        ],
+        "deleted": true,
+        "reservations": 2
+      },
+      "financial_effect": "No new account reuses an old identity code."
+    },
+    {
+      "id": "NF-11",
+      "area": "used-account protection",
+      "reference": [
+        "A07",
+        "P06",
+        "P12"
+      ],
+      "steps": [
+        "Post 12.34 to a leaf under a group.",
+        "Attempt deletion and classification change on leaf and ancestor."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "finance": {
+          "entries": 1,
+          "lines": 2,
+          "debit": "12.34",
+          "credit": "12.34",
+          "next": 2
+        }
+      },
+      "financial_effect": "Original posting remains unchanged."
+    },
+    {
+      "id": "NF-12",
+      "area": "classification-only leaf patch",
+      "phase1": "F14",
+      "reference": [
+        "A09",
+        "P05"
+      ],
+      "steps": [
+        "Create asset group and asset child.",
+        "Patch child classification only to liability without changing its parent."
+      ],
+      "expected": {
+        "rejected": true,
+        "child": "asset",
+        "parent": "asset"
+      },
+      "financial_effect": "Expected no contradictory tree. A defect if mutation succeeds under Daftar's own same-class-parent contract."
+    },
+    {
+      "id": "NF-13",
+      "area": "classification-only group patch",
+      "phase1": "F14",
+      "reference": [
+        "A09",
+        "P05"
+      ],
+      "steps": [
+        "Create asset group with asset child.",
+        "Patch group classification only to liability."
+      ],
+      "expected": {
+        "rejected": true,
+        "child": "asset",
+        "parent": "asset"
+      },
+      "financial_effect": "Expected descendant consistency under Daftar's own tree contract."
+    },
+    {
+      "id": "NF-14",
+      "area": "draft separation",
+      "reference": [
+        "A06"
+      ],
+      "steps": [
+        "Save an incomplete draft without date.",
+        "Save a one-sided 12.34 draft with valid expense account.",
+        "Inspect ledger, trial balance and book version."
+      ],
+      "expected": {
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        },
+        "book_unchanged": true,
+        "report_rows": 0
+      },
+      "financial_effect": "Draft persistence and draft audit events have no financial effect."
+    },
+    {
+      "id": "NF-15",
+      "area": "atomic negative validation controls",
+      "reference": [
+        "A02",
+        "A03",
+        "A04",
+        "A08",
+        "A09"
+      ],
+      "steps": [
+        "Attempt amount 10.001, negative text, invalid calendar date, double-sided row, imbalance and group account.",
+        "Inspect financial counts/sums/sequence."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        }
+      },
+      "financial_effect": "No partial header, line or sequence increment. Existing-spec negative cases are retained only as critical controls for new probes."
+    },
+    {
+      "id": "NF-16",
+      "area": "account activity dates",
+      "reference": [
+        "A08"
+      ],
+      "steps": [
+        "Create account active 2026-04-01 to 2026-06-30.",
+        "Attempt prior/following day.",
+        "Post 1.01 at each inclusive boundary."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true
+        ],
+        "finance": {
+          "entries": 2,
+          "lines": 4,
+          "debit": "2.02",
+          "credit": "2.02",
+          "next": 3
+        }
+      },
+      "financial_effect": "Exactly 1.01 + 1.01 = 2.02."
+    },
+    {
+      "id": "NF-17",
+      "area": "exact text/BigInt boundary",
+      "reference": [
+        "A02",
+        "A03"
+      ],
+      "steps": [
+        "Parse Arabic ١٬٢٣٤٫٥٦ and exact large decimal strings.",
+        "Post line-limit 9999999999999999.99 twice.",
+        "Read aggregate money as text."
+      ],
+      "expected": {
+        "parsed": [
+          "123456",
+          "9007199254740991",
+          "999999999999999999"
+        ],
+        "entry_totals": [
+          "9999999999999999.99",
+          "9999999999999999.99"
+        ],
+        "finance": {
+          "entries": 2,
+          "lines": 4,
+          "debit": "19999999999999999.98",
+          "credit": "19999999999999999.98",
+          "next": 3
+        }
+      },
+      "financial_effect": "Two exact maxima total 19999999999999999.98; no floating point oracle."
+    },
+    {
+      "id": "NF-18",
+      "area": "BigInt parser validation",
+      "phase1": "F13",
+      "reference": [
+        "A02"
+      ],
+      "steps": [
+        "Call parseAmount with -1n and 1000000000000000000n."
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "financial_effect": "Pure parser test. Acceptance here does not itself prove a successful DB bypass; SQL line checks remain separate."
+    },
+    {
+      "id": "NF-19",
+      "area": "unsafe JSON numeric transport",
+      "phase1": "F13",
+      "reference": [
+        "A02"
+      ],
+      "steps": [
+        "Retain expected decimal lexeme 90071992547409.91 independently.",
+        "JSON.parse numeric payload.",
+        "Use numeric amount on both debit and credit so balancing cannot reveal a transport loss.",
+        "Inspect committed amount."
+      ],
+      "expected": {
+        "rejected": true,
+        "expected_lexeme": "90071992547409.91",
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        }
+      },
+      "financial_effect": "Unsafe numeric transport must refuse silent money loss. The same value as a text string is within the accepted core limit."
+    },
+    {
+      "id": "NF-20",
+      "area": "trader integer precision boundary",
+      "phase1": "F13",
+      "reference": [
+        "A02"
+      ],
+      "steps": [
+        "Call strictHalala with exact text 90071992547409.93.",
+        "Compare with literal integer oracle 9007199254740993."
+      ],
+      "expected": {
+        "rejected": true,
+        "returned_halalas": null
+      },
+      "financial_effect": "Pure real helper test; no complete invoice/sales scenario and no claimed live loss in trader documents.",
+      "independent_integer_oracle": "9007199254740993"
+    },
+    {
+      "id": "NF-21",
+      "area": "idempotency keyed contract",
+      "reference": [
+        "A05"
+      ],
+      "steps": [
+        "Post exact payload with a request key twice sequentially.",
+        "Retry same key with altered description.",
+        "Use same key in another company."
+      ],
+      "expected": {
+        "same_entry": true,
+        "conflict_rejected": true,
+        "company_scoped": true,
+        "finance": {
+          "entries": 1,
+          "lines": 2,
+          "debit": "10.01",
+          "credit": "10.01",
+          "next": 2
+        }
+      },
+      "financial_effect": "Exactly one posting for same company/key/payload; conflicting content refused."
+    },
+    {
+      "id": "NF-22",
+      "area": "no-key API semantics",
+      "reference": [
+        "A05"
+      ],
+      "steps": [
+        "Post the same direct journal input twice without request key."
+      ],
+      "expected": {
+        "distinct": true,
+        "finance": {
+          "entries": 2,
+          "lines": 4,
+          "debit": "20.02",
+          "credit": "20.02",
+          "next": 3
+        }
+      },
+      "financial_effect": "Current contract treats both calls as postings. Passing documents absence of automatic replay protection; not automatically an accounting defect."
+    },
+    {
+      "id": "NF-23",
+      "area": "SQL immutability existing controls",
+      "reference": [
+        "A07",
+        "L01"
+      ],
+      "steps": [
+        "Commit a 5.00 journal.",
+        "Attempt header UPDATE/DELETE and line UPDATE/DELETE using application role."
+      ],
+      "expected": {
+        "rejected": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "finance": {
+          "entries": 1,
+          "lines": 2,
+          "debit": "5.00",
+          "credit": "5.00",
+          "next": 2
+        }
+      },
+      "financial_effect": "Existing triggers protect the original rows."
+    },
+    {
+      "id": "NF-24",
+      "area": "SQL append immutability",
+      "phase1": "F10",
+      "reference": [
+        "A07",
+        "L01"
+      ],
+      "steps": [
+        "Commit a 5.00 journal through actual core.",
+        "In a later application transaction INSERT two additional balanced lines of 2.00 under the same existing entry ID.",
+        "Commit and observe."
+      ],
+      "expected": {
+        "rejected": true,
+        "finance": {
+          "entries": 1,
+          "lines": 2,
+          "debit": "5.00",
+          "credit": "5.00",
+          "next": 2
+        }
+      },
+      "financial_effect": "Expected original full financial event unchanged. A successful commit demonstrates a DB-role defensive gap, not an unauthenticated SQL path."
+    },
+    {
+      "id": "NF-25",
+      "area": "SQL header completeness",
+      "phase1": "F10",
+      "reference": [
+        "A03",
+        "A04",
+        "L01"
+      ],
+      "steps": [
+        "INSERT a valid-own-company journal header without journal lines using app role.",
+        "Commit and observe."
+      ],
+      "expected": {
+        "rejected": true,
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        }
+      },
+      "financial_effect": "Expected no incomplete posted financial event."
+    },
+    {
+      "id": "NF-26",
+      "area": "SQL header-line coherence",
+      "phase1": "F10",
+      "reference": [
+        "A03",
+        "A08",
+        "A11",
+        "L01"
+      ],
+      "steps": [
+        "INSERT one normal header dated 2026-02-01.",
+        "INSERT balanced 3.00 lines for same header dated 2026-06-01 with purpose opening.",
+        "Commit using application role and observe."
+      ],
+      "expected": {
+        "rejected": true,
+        "finance": {
+          "entries": 0,
+          "lines": 0,
+          "debit": "0",
+          "credit": "0",
+          "next": 1
+        }
+      },
+      "financial_effect": "Expected agreement of header and denormalized report date/purpose."
+    },
+    {
+      "id": "NF-27",
+      "area": "full reversal positive dimensional control",
+      "reference": [
+        "A07",
+        "A11"
+      ],
+      "steps": [
+        "Post 25.35 debit to party customer/control account and credit revenue with own cost center.",
+        "Call real reverseAndPost.",
+        "Compare dimensions and subsidiary/cost balances."
+      ],
+      "expected": {
+        "linked": true,
+        "same_dimensions": true,
+        "party_closing": "0.00",
+        "cost_net": "0.00",
+        "total": "25.35"
+      },
+      "financial_effect": "Original and reversal cancel on the same dimensions."
+    },
+    {
+      "id": "NF-28",
+      "area": "full reversal negative dimensional contract",
+      "phase1": "F15",
+      "reference": [
+        "A07",
+        "A11"
+      ],
+      "steps": [
+        "Post 25.35 with original party/cost center.",
+        "Submit a linked reversal that mirrors account/amount but switches to other valid own-company party/cost center."
+      ],
+      "expected": {
+        "rejected": true,
+        "original_party": "25.35",
+        "other_party": "0.00",
+        "finance": {
+          "entries": 1,
+          "lines": 2,
+          "debit": "25.35",
+          "credit": "25.35",
+          "next": 2
+        }
+      },
+      "financial_effect": "Expected refusal without clearing GL while shifting the original party obligation to another party."
+    },
+    {
+      "id": "NF-29",
+      "area": "creator provenance",
+      "phase1": "F17",
+      "reference": [
+        "A17"
+      ],
+      "steps": [
+        "Ordinary direct journal post supplies invented created_by ID/name.",
+        "Observe persisted creator and authenticated poster."
+      ],
+      "expected": "For an ordinary direct journal without draft/legacy provenance, created_by/name and posted_by/name must match authenticated context, or spoofed metadata must be refused.",
+      "asserted_variant": "The direct journal should normalize to authenticated creator, while genuine draft creator preservation remains a separate trusted internal operation.",
+      "financial_effect": "Amounts remain balanced; failure concerns identity/provenance. Core caller trust boundary is distinguished from HTTP body exposure."
+    },
+    {
+      "id": "NF-30",
+      "area": "audit evidence mutation",
+      "phase1": "F11",
+      "reference": [
+        "A07",
+        "A17",
+        "L01"
+      ],
+      "steps": [
+        "Find entry.post audit event after committed posting.",
+        "Try UPDATE event action/author, then DELETE with actual application role.",
+        "Observe original event after commit."
+      ],
+      "expected": "Both operations rejected; entry.post action and real actor name remain present.",
+      "financial_effect": "Journal rows stay unchanged. Failure proves evidence can be rewritten/erased by DB application role."
+    },
+    {
+      "id": "NF-31",
+      "area": "opening and continuous ledger carry",
+      "reference": [
+        "A08",
+        "A11",
+        "P07"
+      ],
+      "steps": [
+        "Create adjacent 2027 year.",
+        "Post founding opening 1000.00 in 2026.",
+        "Post 10.25 prior-year expense against cash.",
+        "Post 5.50 additional equity/cash in 2027.",
+        "Refuse a second founding opening in 2027.",
+        "Read 2027 cash ledger and raw trial balance."
+      ],
+      "expected": {
+        "second_opening_rejected": true,
+        "ledger": {
+          "opening": "989.75",
+          "debit": "5.50",
+          "credit": "0.00",
+          "closing": "995.25"
+        },
+        "trial": {
+          "opening_debit": "1000.00",
+          "opening_credit": "1000.00",
+          "debit": "5.50",
+          "credit": "5.50",
+          "closing_debit": "1005.50",
+          "closing_credit": "1005.50"
+        }
+      },
+      "financial_effect": "Independent arithmetic: 1000.00 - 10.25 = 989.75; +5.50 = 995.25. Expense's 10.25 contributes to debit trial opening; no annual duplicate opening."
+    }
+  ],
+  "interpretation_limits": [
+    "A failed normative probe is retained as a defect when implementation still violates it; expected values are not changed to manufacture passing tests.",
+    "NF-23 through NF-26 and NF-30 test application DB-role defense. They do not establish an SQL injection, external user access to DB credentials, or administrative SQL immunity.",
+    "NF-18 and NF-20 are actual pure helper boundary tests. They are not a full trader transaction or proof of a committed negative/out-of-limit journal line.",
+    "NF-22 is an observed current API contract limit. Idempotency requirements differ for internal direct journals and user retransmission of a specific document.",
+    "NF-29 intentionally distinguishes ordinary direct posting from trusted preservation of a real draft creator. HTTP field injection is reviewed separately.",
+    "Original 39 tests are not counted as independent cases. Validation and immutability controls reused here only establish necessary starting guarantees for new failure probes.",
+    "The fabric reference is neither a certificate nor a required language, database design, chart of accounts or state-machine template. L01 explicitly records its own SQL-defense limits."
+  ],
+  "stage3a_adaptation": {
+    "original_expected_values_preserved": true,
+    "NF-29": "Strict public command rejects creator metadata atomically; then ordinary positive posting proves correct authenticated creator/poster. Original spoof-safety expectation remains; invalid-input success is no longer required."
+  }
+}

@@ -183,7 +183,7 @@ describe('دورة تجارية مستقلة', () => {
       const login = await app.inject({ method: 'POST', url: '/api/auth/login', payload: { username: c.username, password: pw } });
       assert.equal(login.statusCode, 200);
       const headers = { cookie: String(login.headers['set-cookie']).split(';')[0], 'x-company-id': String(c.companyId) };
-      const rev = (id: number) => app.inject({ method: 'POST', url: `/api/entries/${id}/reverse`, payload: { date: '2026-05-05' }, headers });
+      const rev = (id: number) => app.inject({ method: 'POST', url: `/api/entries/${id}/reverse`, payload: { date: '2026-05-05', reason: 'تصحيح' }, headers });
       const invRes = await rev(sale.entry_id), vchRes = await rev(voucher.entry_id);
       assert.equal(invRes.statusCode, 409); assert.match(invRes.body, /مرتجع/);
       assert.equal(vchRes.statusCode, 409); assert.match(vchRes.body, /ألغِ السند/);

@@ -1,0 +1,14 @@
+{
+  "id": "IR-10",
+  "oracle": "Independent literal decimal arithmetic fixed before execution. No product parser or calculator computes expected amount.",
+  "large": {"quantity": "9007199254740.989", "quantity_milli": "9007199254740989", "price_sar": "10.00", "amount_sar": "90071992547409.89", "amount_halala": "9007199254740989"},
+  "acceptable": "Exact quantity, stock, document and GL amounts if accepted; otherwise explicit rejection with zero committed effects.",
+  "positive": {"quantity": "0.151", "quantity_milli": "151", "amount_sar": "1.51"},
+  "additional_case": {
+    "id": "IR-11",
+    "supplied_text": "0.1000000009",
+    "supplied_json_numeric_lexeme": "0.10000000000000001",
+    "expected": "Both explicitly reject before epsilon rounding or Number collapse, with zero committed effects; true three-decimal quantity0.151 still accepted as both text and JSON Number, each exactly1.51SAR.",
+    "price_sar": "10.00"
+  }
+}

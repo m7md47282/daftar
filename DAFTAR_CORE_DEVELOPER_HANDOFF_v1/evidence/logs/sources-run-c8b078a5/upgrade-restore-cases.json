@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0",
+  "suite": "upgrade-restore.test.ts",
+  "case_count": 14,
+  "case_ids": [
+    "R08-01",
+    "R08-02",
+    "R08-03",
+    "R08-04",
+    "R08-05",
+    "R08-06",
+    "R08-07",
+    "R08-08",
+    "R08-09",
+    "R08-10",
+    "E-11",
+    "E-12",
+    "E-13",
+    "E-14"
+  ],
+  "written_before_execution": true,
+  "acceptance_target_schema_version": 3,
+  "expected_origin": "R08 existing independent row/sequence/ACL/catalogue preservation criteria retained, with explicit final-schema extensions before execution. Financial fixture totals are 1000.01+25.35+25.35+10.10=1060.81 per debit/credit in companyA and55.55 in companyB. No money oracle comes from Daftar report functions.",
+  "cases": [
+    {
+      "id": "R08-01",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Explicit old-schema adoption, matched catalogue and clean data preflight; unrequested adoption rejects without mutation."
+    },
+    {
+      "id": "R08-02",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Populated bac baseline upgrades transactionally to3; legacy row projections, amounts, names, links and sequence positions exactly match before."
+    },
+    {
+      "id": "R08-03",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Replay applies nothing and preserves version rows; applied SQL checksum mutation rejects."
+    },
+    {
+      "id": "R08-04",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Intentional division-by-zero after final DDL fully rolls back all versions, data, ACLs and partial objects."
+    },
+    {
+      "id": "R08-05",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Actual PostgreSQL archive restore reproduces old data/catalogue/ACLs, paired attachment128bytes, then reupgrade3 succeeds."
+    },
+    {
+      "id": "R08-06",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Eleven intentionally unsafe old fixtures report known conflicts and preserve their data; no deletion or invented correction."
+    },
+    {
+      "id": "R08-07",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Unknown schema cannot be adopted; no existing data rewrite."
+    },
+    {
+      "id": "R08-08",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Usual app role rejects DDL/migration writes/trigger disabling/TRUNCATE; ensureDatabase does not change existing role credentials or flags."
+    },
+    {
+      "id": "R08-09",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Unsafe PUBLIC/inherited/SET ROLE grants reject upgrade and restore preupgrade permissions and global role membership."
+    },
+    {
+      "id": "R08-10",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Versioned catalogue trigger drift and effective privilege drift block replay without mutation."
+    },
+    {
+      "id": "E-11",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Fresh numbered migrations and direct generated schema snapshot equal populated-upgrade semantic catalogue; fresh role has immutable CF metadata grants and company RLS."
+    },
+    {
+      "id": "E-12",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Populated schema1 forward-upgrades2,3 without modifying earlier version records, old rows or sequences; legacy new request_hash remains nullable and replay empty."
+    },
+    {
+      "id": "E-13",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Real CF policy/dated meanings/allocation/frozen CF report survive actual final-schema dump/restore alongside every row, sequence, ACL, trigger and paired attachment bytes; ordinary role still rejects metadata updates."
+    },
+    {
+      "id": "E-14",
+      "requirement": [
+        "R08",
+        "StageE"
+      ],
+      "expected": "Controlled final DDL failure from schema1 preserves schema1/data/ACL/version rows; actual schema1 backup restore then upgrades2,3 cleanly."
+    }
+  ],
+  "limits": [
+    "Private binary database archives and attachment byte backups remain in new runtime and are excluded from delivery.",
+    "Roles preexist and are verified on the isolated cluster; this is database object/ACL restore, not credential-changing cluster role recreation.",
+    "This financial fixture has no old commercial-document rows; channel legacy request conflict tests cover those channel contracts separately.",
+    "Generated schema snapshot proves catalogue equivalence; supported app-role grants come from the numbered migrator."
+  ]
+}

@@ -26,9 +26,22 @@ export function decrypt(blob: string) {
 }
 
 export const SETTINGS: { key: string; label: string; group: string; secret: boolean; hint?: string }[] = [
-  { key: 'anthropic_api_key', label: 'مفتاح Anthropic API', group: 'الذكاء الاصطناعي', secret: true },
+  { key: 'ai_provider', label: 'مزود الذكاء الاصطناعي', group: 'الذكاء الاصطناعي', secret: false, hint: 'anthropic | openai | gemini' },
+  { key: 'anthropic_api_key', label: 'مفتاح Anthropic (Claude)', group: 'الذكاء الاصطناعي', secret: true },
+  { key: 'openai_api_key', label: 'مفتاح OpenAI (GPT)', group: 'الذكاء الاصطناعي', secret: true },
+  { key: 'openai_base_url', label: 'عنوان OpenAI البديل (اختياري)', group: 'الذكاء الاصطناعي', secret: false, hint: 'https://api.openai.com/v1' },
+  { key: 'gemini_api_key', label: 'مفتاح Google (Gemini)', group: 'الذكاء الاصطناعي', secret: true },
   { key: 'ai_model', label: 'النموذج', group: 'الذكاء الاصطناعي', secret: false, hint: 'claude-opus-5-5' },
-  { key: 'ai_credit_usd', label: 'قيمة الرصيد الواحد بالدولار من تكلفة Claude', group: 'الذكاء الاصطناعي', secret: false, hint: '0.01' },
+  { key: 'ai_effort', label: 'مستوى التفكير', group: 'الذكاء الاصطناعي', secret: false, hint: 'low | medium | high — الافتراضي لكل مستخدم لم يختر بنفسه (فارغ = high)' },
+  { key: 'ai_agent_name', label: 'اسم المساعد', group: 'الذكاء الاصطناعي', secret: false, hint: 'أحمد' },
+  { key: 'ai_credit_usd', label: 'قيمة الرصيد الواحد بالدولار من تكلفة المزود', group: 'الذكاء الاصطناعي', secret: false, hint: '0.01' },
+  { key: 'ai_price_input', label: 'سعر المدخلات $ لكل مليون رمز (لغير Claude)', group: 'الذكاء الاصطناعي', secret: false },
+  { key: 'ai_price_output', label: 'سعر المخرجات $ لكل مليون رمز (لغير Claude)', group: 'الذكاء الاصطناعي', secret: false },
+  { key: 'ai_price_cache_read', label: 'سعر المدخلات المخزنة $ لكل مليون رمز', group: 'الذكاء الاصطناعي', secret: false },
+  { key: 'ai_max_steps', label: 'أقصى عدد خطوات للطلب الواحد', group: 'الذكاء الاصطناعي', secret: false, hint: '20' },
+  { key: 'ai_max_run_credits', label: 'أقصى رصيد للطلب الواحد', group: 'الذكاء الاصطناعي', secret: false, hint: '50' },
+  { key: 'ai_user_daily_credits', label: 'حد الاستخدام اليومي لكل مستخدم (0 = بلا حد)', group: 'الذكاء الاصطناعي', secret: false, hint: '0' },
+  { key: 'ai_max_file_mb', label: 'أقصى حجم للملف المرفوع (ميجابايت)', group: 'الذكاء الاصطناعي', secret: false, hint: '10' },
   { key: 'ai_daily_limit_demo', label: 'حد الرسائل اليومي للنسخة التجريبية', group: 'الذكاء الاصطناعي', secret: false, hint: '20' },
   { key: 'email_provider', label: 'مزود البريد', group: 'البريد الإلكتروني', secret: false, hint: 'resend' },
   { key: 'email_api_key', label: 'مفتاح البريد', group: 'البريد الإلكتروني', secret: true },
@@ -38,9 +51,8 @@ export const SETTINGS: { key: string; label: string; group: string; secret: bool
   { key: 'sms_provider', label: 'مزود الرسائل', group: 'الرسائل النصية', secret: false, hint: 'unifonic' },
   { key: 'sms_app_sid', label: 'App SID', group: 'الرسائل النصية', secret: true },
   { key: 'sms_sender', label: 'اسم المرسل', group: 'الرسائل النصية', secret: false },
-  { key: 'zatca_environment', label: 'بيئة زاتكا', group: 'زاتكا (غير مفعّل بعد)', secret: false, hint: 'sandbox | simulation | production' },
-  { key: 'zatca_client_id', label: 'Client ID', group: 'زاتكا (غير مفعّل بعد)', secret: false },
-  { key: 'zatca_client_secret', label: 'Client Secret', group: 'زاتكا (غير مفعّل بعد)', secret: true },
+  { key: 'zatca_environment', label: 'بيئة الربط مع الهيئة (للربط الجديد)', group: 'الفوترة الإلكترونية (زاتكا — ربط مباشر)', secret: false,
+    hint: 'sandbox (بوابة المطورين، OTP 123345) | simulation (بيئة المحاكاة) | production (الإنتاج الفعلي). كل منشأة تربط جهازها بنفسها برمز OTP من بوابة فاتورة' },
 ];
 
 export async function getSetting(k: string): Promise<string | null> {
@@ -72,12 +84,24 @@ export async function putSetting(userId: number, k: string, value: string | null
 // ---------------------------------------------------------------- sessions
 export type SessionUser = { id: number; username: string; full_name: string; email: string | null; is_platform_admin: boolean; ui_mode: 'system' | 'ai' };
 
-export async function login(username: string, password: string) {
-  const { rows: [u] } = await pool.query('select * from users where lower(username) = lower($1)', [String(username ?? '').trim()]);
+// Failed sign-ins are kept in the platform log (visible to the platform admin) and slow down guessing:
+// 5 failures for one username, or 20 from one address, within 15 minutes block that sign-in for a while.
+const LOGIN_WINDOW = "interval '15 minutes'", LOGIN_MAX_PER_USER = 5, LOGIN_MAX_PER_IP = 20;
+
+export async function login(username: string, password: string, ip?: string, hours = 12) {
+  const name = String(username ?? '').trim().toLowerCase();
+  const { rows: [recent] } = await pool.query(
+    `select count(*) filter (where detail->>'username' = $1)::int as by_user, count(*) filter (where $2::text is not null and detail->>'ip' = $2)::int as by_ip
+     from platform_audit where action = 'login.failed' and at > now() - ${LOGIN_WINDOW}`, [name, ip ?? null]);
+  if (recent.by_user >= LOGIN_MAX_PER_USER || recent.by_ip >= LOGIN_MAX_PER_IP) fail('محاولات دخول فاشلة كثيرة — حاول بعد ربع ساعة', 429);
+  const { rows: [u] } = await pool.query('select * from users where lower(username) = lower($1)', [name]);
   // Demo users share a known password, so they can only enter through the demo session link, never this form.
-  if (!u || !u.active || /^demo-(mgr|emp)-/.test(u.username) || !verifyPassword(String(password ?? ''), u.password_hash)) fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401);
+  if (!u || !u.active || /^demo-(mgr|emp)-/.test(u.username) || !verifyPassword(String(password ?? ''), u.password_hash)) {
+    await pool.query(`insert into platform_audit(user_id, action, detail) values ($1, 'login.failed', $2)`, [u?.id ?? null, JSON.stringify({ username: name, ip: ip ?? null })]);
+    fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401);
+  }
   const token = newToken();
-  await pool.query(`insert into sessions(token_hash, user_id, expires_at) values ($1, $2, now() + interval '12 hours')`, [sha256(token), u.id]);
+  await pool.query(`insert into sessions(token_hash, user_id, expires_at) values ($1, $2, now() + make_interval(hours => $3))`, [sha256(token), u.id, Math.min(Math.max(Math.trunc(hours), 1), 30 * 24)]);
   return { token, userId: u.id as number };
 }
 
@@ -114,8 +138,8 @@ export async function resolveCtx(u: SessionUser, companyId: number, via: Via = '
   return platformTx(async (t) => {
     const { rows: [co] } = await t.query('select id, status, expires_at from companies where id = $1', [companyId]);
     const live = co && co.status === 'active' && (!co.expires_at || new Date(co.expires_at) > new Date());
-    const { rows: [m] } = await t.query(`select role, branch_id from memberships where company_id = $1 and user_id = $2 and status = 'active'`, [companyId, u.id]);
-    if (m && live) return { userId: u.id, userName: u.full_name, companyId, role: m.role, branchId: m.role === 'employee' ? m.branch_id : null, via };
+    const { rows: [m] } = await t.query(`select role, branch_id, operation_grants from memberships where company_id = $1 and user_id = $2 and status = 'active'`, [companyId, u.id]);
+    if (m && live) return { userId: u.id, userName: u.full_name, companyId, role: m.role, branchId: m.role === 'employee' ? m.branch_id : null, via, grants: m.operation_grants };
     // the platform admin may open a company explicitly for support; every action is attributed to them
     if (u.is_platform_admin && co) return { userId: u.id, userName: u.full_name, companyId, role: 'platform', branchId: null, via };
     return fail('لا تملك صلاحية على هذه الشركة', 403);
@@ -129,44 +153,70 @@ export async function logAccess(c: Ctx, action: string, ip: string) {
 }
 
 // ---------------------------------------------------------------- demo companies
-// A demo is a private, fictional company per visitor, deleted after 24 hours. Nothing is created at start-up;
-// after the first visitor, one pre-built demo waits (expires_at null) so the next visitor doesn't wait.
-let refilling = false;
-async function refillPool(seed: (managerCtx: Ctx) => Promise<void>) {
-  if (refilling) return;
-  refilling = true;
-  try {
-    const { rows: [r] } = await platformTx((t) => t.query('select count(*)::int as n from companies where is_demo and expires_at is null'));
-    if (r.n === 0) await buildDemo(seed);
-  } catch (e) { console.error('demo pool refill failed', e); } finally { refilling = false; }
+// A demo is a private, fictional company per visitor, deleted after 24 hours. Nothing is created at start-up; after
+// the first visitor, DEMO_POOL built demos wait (expires_at null) so the next visitors don't wait.
+// Building one is heavy, so demos are built one at a time: a visitor who arrives when none is ready waits for the
+// build already running instead of starting another (ten impatient clicks used to start ten builds that starved
+// each other). A demo is marked ready only once it is fully built, so nobody is handed a half-seeded company.
+const POOL_SIZE = Math.max(1, Number(process.env.DEMO_POOL ?? 2));
+let building: Promise<void> | null = null;
+function buildOne(seed: (managerCtx: Ctx) => Promise<void>) {
+  // a failure reaches whoever waits on this build (the refill logs it; a visitor sees it)
+  building ??= buildDemo(seed).then(() => undefined).finally(() => { building = null; });
+  return building;
 }
+async function refillPool(seed: (managerCtx: Ctx) => Promise<void>) {
+  try {
+    for (;;) {
+      const { rows: [r] } = await platformTx((t) => t.query('select count(*)::int as n from companies where is_demo and expires_at is null'));
+      if (r.n >= POOL_SIZE) return;
+      await buildOne(seed);
+    }
+  } catch (e) { console.error('demo pool refill failed', e); }
+}
+const claimReady = async () => (await platformTx((t) => t.query(
+  `update companies set expires_at = now() + interval '24 hours'
+   where id = (select id from companies where is_demo and expires_at is null order by id limit 1 for update skip locked) returning id`))).rows[0]?.id as number | undefined;
 
 export async function createDemoSession(as: 'manager' | 'employee', seed: (managerCtx: Ctx) => Promise<void>) {
-  const { rows: [claimed] } = await platformTx((t) => t.query(
-    `update companies set expires_at = now() + interval '24 hours'
-     where id = (select id from companies where is_demo and expires_at is null order by id limit 1 for update skip locked) returning id`));
-  const companyId: number = claimed?.id ?? (await buildDemo(seed, true));
+  let companyId = await claimReady();
+  // none ready: wait for the build in progress (or start one), then take a ready demo; another visitor may win it
+  for (let tries = 0; !companyId && tries < 5; tries++) { await buildOne(seed); companyId = await claimReady(); }
+  if (!companyId) fail('النسخة التجريبية قيد التجهيز — حاول بعد دقيقة', 503);
   const { rows: [u] } = await platformTx((t) => t.query(`select user_id from memberships where company_id = $1 and role = $2 order by id limit 1`, [companyId, as]));
   const token = newToken();
   await pool.query(`insert into sessions(token_hash, user_id, expires_at) values ($1, $2, now() + interval '24 hours')`, [sha256(token), u.user_id]);
-  setTimeout(() => refillPool(seed), 50);
-  return { token, companyId };
+  setTimeout(() => void refillPool(seed), 50);
+  return { token, companyId: companyId! };
 }
 
-async function buildDemo(seed: (managerCtx: Ctx) => Promise<void>, claim = false): Promise<number> {
+async function buildDemo(seed: (managerCtx: Ctx) => Promise<void>): Promise<number> {
   const suffix = randomBytes(5).toString('hex');
   const { company } = await platformTx((t) => createCompany(t, null as any, { code: `DEMO-${suffix}`, name: 'مؤسسة النسيج الذهبي للأقمشة (تجريبي)', manager_email: '', manager_name: '', seat_limit: 2 }, { isDemo: true }));
-  if (!claim) await platformTx((t) => t.query('update companies set expires_at = null where id = $1', [company.id]));
   // Demo usernames are random and never shown, so this password only serves §13.3 re-confirmation inside the demo.
   const pw = hashPassword('demo1234');
   const { rows: [mgr] } = await pool.query(`insert into users(username, password_hash, full_name) values ($1,$2,'المالك (تجريبي)') returning id`, [`demo-mgr-${suffix}`, pw]);
   const { rows: [emp] } = await pool.query(`insert into users(username, password_hash, full_name) values ($1,$2,'محاسب فرع جدة (تجريبي)') returning id`, [`demo-emp-${suffix}`, pw]);
   const managerCtx: Ctx = { userId: mgr.id, userName: 'المالك (تجريبي)', companyId: company.id, role: 'manager', branchId: null, via: 'seed' };
-  await platformTx((t) => t.query(`insert into memberships(company_id, user_id, role) values ($1,$2,'manager')`, [company.id, mgr.id]));
-  await tx({ companyId: company.id }, (t) => t.query(`update companies set ai_enabled = true where id = $1`, [company.id]));
-  await seed(managerCtx);
-  const { rows: [jeddah] } = await tx({ companyId: company.id }, (t) => t.query(`select id from branches where company_id = $1 order by id offset 1 limit 1`, [company.id]));
-  await platformTx((t) => t.query(`insert into memberships(company_id, user_id, role, branch_id) values ($1,$2,'employee',$3)`, [company.id, emp.id, jeddah?.id ?? null]));
+  try {
+    await platformTx((t) => t.query(`insert into memberships(company_id, user_id, role) values ($1,$2,'manager')`, [company.id, mgr.id]));
+    await tx({ companyId: company.id }, async (t) => {
+      await t.query(`update companies set ai_enabled = true where id = $1`, [company.id]);
+    });
+    await seed(managerCtx);
+    const { rows: [jeddah] } = await tx({ companyId: company.id }, (t) => t.query(`select id from branches where company_id = $1 order by id offset 1 limit 1`, [company.id]));
+    await platformTx((t) => t.query(`insert into memberships(company_id, user_id, role, branch_id, ai_access) values ($1,$2,'employee',$3,true)`, [company.id, emp.id, jeddah?.id ?? null]));
+    // ready for a visitor only now that it is complete
+    await platformTx((t) => t.query('update companies set expires_at = null where id = $1', [company.id]));
+  } catch (e) {
+    // a half-built demo is removed now instead of waiting a day for the hourly purge
+    try {
+      await platformTx((t) => t.query(`update companies set expires_at = now() - interval '1 second' where id = $1 and is_demo`, [company.id]));
+      await purgeExpiredDemos();
+      await pool.query(`delete from users where id = any($1) and username like 'demo-%' and not exists (select 1 from memberships m where m.user_id = users.id)`, [[mgr.id, emp.id]]);
+    } catch (cleanup) { console.error('demo cleanup failed', cleanup); }
+    throw e;
+  }
   return company.id as number;
 }
 
@@ -189,6 +239,11 @@ export async function purgeExpiredDemos() {
         if (!ok?.is_demo) { await c.query('rollback'); continue; }
         const { rows: users } = await c.query(`select user_id from memberships where company_id = $1`, [id]);
         for (const t of tables) await c.query(`delete from ${t} where company_id = $1`, [id]);
+        // every other company-owned table (purchasing, sales, units, VAT, suppliers…) goes too, so no demo row is orphaned
+        const { rows: owned } = await c.query(
+          `select table_name from information_schema.columns where table_schema = 'public' and column_name = 'company_id'
+             and table_name not in ('companies', 'accounts', 'branches') and table_name <> all($1::text[])`, [tables]);
+        for (const { table_name } of owned) await c.query(`delete from public.${c.escapeIdentifier(table_name)} where company_id = $1`, [id]);
         await c.query('update companies set result_account_id = null where id = $1', [id]);
         await c.query('update branches set cash_account_id = null where company_id = $1', [id]);
         await c.query('delete from accounts where company_id = $1', [id]);

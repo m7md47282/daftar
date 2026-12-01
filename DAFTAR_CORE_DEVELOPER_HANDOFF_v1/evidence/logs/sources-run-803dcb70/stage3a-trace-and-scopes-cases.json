@@ -1,0 +1,12 @@
+{
+  "suite": "stage3a-trace-and-scopes.test.ts",
+  "stage": "3A",
+  "written_before_execution": true,
+  "unique_cases": 3,
+  "acceptance_origin": "Independent constant signed-decimal arithmetic; real IDs bind source events but do not define expected balances.",
+  "cases": [
+    {"id":"S3A-TR01","refs":["R02","R03","user methodology 8"],"expected":{"date":"2026-02-01","line_numbers":[1,2,3],"debits":["6.40","3.60","0.00"],"credits":["0.00","0.00","10.00"],"cash_running_balances":["6.40","10.00"],"cash_TB":"10.00","capital_TB_credit":"10.00","assets":"10.00","equity":"10.00","income":"0.00","equity_changes":"10.00"},"identity_criterion":"Each journal line has its own actual stored line ID and number; both repeated-account ledger lines match it exactly once."},
+    {"id":"S3A-TR02","refs":["R01","R02","R06","user methodology 9"],"fixtures":{"A":{"opening":"100.00","branch1_revenue":"17.11","branch2_revenue":"33.25"},"B":{"opening":"200.00","branch1_expense":"7.03"}},"expected":{"A_manager":{"cash":"150.36","profit":"50.36"},"A_employee_branch1":{"cash":"117.11","profit":"17.11"},"B_manager_and_employee":{"cash":"192.97","profit":"-7.03"},"same_request_id_across_companies":"Two distinct entries, one per company; retries same own reference.","cross_company_and_unauthorized_branch":"Rejected without financial or sequence residue in either company."},"policy_limit":"Uses only current authorized single-branch employee and whole-company manager behavior; does not decide multi-branch entry, shared artifacts or branch approval meaning."},
+    {"id":"S3A-TR03","refs":["R03","F17"],"expected":{"draft_creator":"Stored legitimate employee author, unchanged.","poster":"Authenticated manager.","entries":1,"lines":2,"debit":"12.10","credit":"12.10","next":2},"financial_oracle":"12.10 cash debit and capital credit; no synthetic source creator supplied by external input."}
+  ]
+}

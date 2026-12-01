@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-10-14T16:16:07.636481+00:00",
+  "accounting_basis": "IAS 7 as design basis with declared policies/periods; no full IFRS compliance claim",
+  "company_resource_sharing": "Keep drafts and attachments available to all authorized members inside samecompany currently; branch rights arrangement future",
+  "formal_statement_approval": "company consolidated only; branch reports partial analytics",
+  "invoice_generic_full_reverse": "Owner explicitly retains general reversal now and defers document/VAT/stock reconciliation policy; no F02 repair authorized in current manual-journal scope",
+  "scope_clarification": {
+    "resources": "authorized members inside the same company; no cross-company sharing or extension of branch-line rights",
+    "statements": "company approval only; branches are explicitly partial analytics"
+  },
+  "last_status_recorded_utc": "2026-10-14T17:15:34.594863+00:00",
+  "owner_current_scope_responses_ar": [
+    "نحنا حاليا نسوي قيود محاسبيه لا تدخل في هذي النقطه حاليا",
+    "إبقاء العكس العام؛ سأحدد سياسة تسوية الوثيقة والضريبة والمخزون"
+  ],
+  "acceptance_scope": "manual accounting journal core through four implemented statements; commercial invoice/returns/inventory approval excluded; F02 remains a proven open commercial blocker"
+}

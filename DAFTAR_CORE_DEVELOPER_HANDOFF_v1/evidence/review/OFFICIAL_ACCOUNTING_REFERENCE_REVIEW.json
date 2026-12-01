@@ -1,0 +1,128 @@
+{
+  "reviewed_utc": "2026-10-14T16:43:42.162895+00:00",
+  "user_facing_timezone": "Asia/Riyadh",
+  "owner_basis": "IAS 7 design basis, declared periods and policies, no full IFRS compliance claim",
+  "retrieval_tool": "public search_service web_run tool; URLs only, no project content sent",
+  "shell_network_policy": {
+    "mode": "restricted",
+    "ifrs_org_allowed": false,
+    "shell_access_attempted": false,
+    "proxy_bypass_attempted": false
+  },
+  "sources": [
+    {
+      "id": "IAS7_PUBLIC_OVERVIEW",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "status": "public_page_read",
+      "locator": "About, extracted lines 82–90; history 96–99",
+      "type": "official_standard_overview",
+      "short_quote": "Cash comprises cash on hand and demand deposits.",
+      "facts": [
+        "Cash equivalents require liquidity, known cash amount and insignificant value risk.",
+        "Operating/investing/financing; direct and indirect methods.",
+        "Noncash investment/financing separately disclosed; cash composition and balance-sheet reconciliation."
+      ],
+      "design_effect": "Direct method uses actual cash journal lines; manager-defined dated meanings; missing meanings/allocation prevent approval.",
+      "limits": "Overview is not the complete current IAS 7 standard."
+    },
+    {
+      "id": "IFRS18_PUBLIC_OVERVIEW",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+      "status": "public_page_read",
+      "locator": "About, extracted lines 82–84",
+      "type": "official_standard_overview",
+      "short_quote": "effective for annual reporting periods beginning on or after 1 January 2027",
+      "facts": [
+        "Early application permitted.",
+        "Annual period start matters; calendar date alone does not establish adoption."
+      ],
+      "design_effect": "Declare finite policy intervals and general-entity design profile. Do not claim full IFRS 18 adoption or full IFRS compliance.",
+      "limits": "Project owner chose IAS 7 design basis, not a new entity-wide reporting framework."
+    },
+    {
+      "id": "IFRS18_EFFECTS_TABLE4",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/amendments/english/2024/effect-analysis-ifrs18-april2024.pdf",
+      "status": "public_pdf_text_read_and_table_screenshot_inspected",
+      "locator": "Printed page 27, Table 4; PDF zero-based page 26; disclaimer printed page 2",
+      "type": "official_effects_analysis_not_part_of_standard",
+      "short_quote": "This Effects Analysis accompanies, but is not part of, IFRS 18",
+      "facts": [
+        "Before amendment: received interest/dividends operating or investing; paid operating or financing.",
+        "After amendment: general entities without specified main business activities use investing for received and financing for paid.",
+        "Profit/loss category meanings differ from cash-flow categories."
+      ],
+      "design_effect": "Dated policy can select received=investing, paid=financing consistently, with the general-entity scope declared; no artificial prohibition of all 2027 reports.",
+      "limits": "Special main-business-activity entities require separate analysis. Effects analysis is explanatory, not the standard itself."
+    },
+    {
+      "id": "IAS7_OVERDRAFT_AGENDA_DECISION",
+      "url": "https://www.ifrs.org/content/dam/ifrs/supporting-implementation/agenda-decisions/2018/ias-7-agenda-decision-classification-of-short-term-loans-and-credit-facilities-june-18.pdf",
+      "status": "public_pdf_read",
+      "locator": "June 2018; single page, extracted lines 8–27",
+      "type": "final_interpretations_committee_agenda_decision",
+      "facts": [
+        "Ordinary borrowings are financing.",
+        "Overdraft cash inclusion needs repayability on demand and integration into cash management; facts/circumstances matter.",
+        "Policy and reconciliation disclosed."
+      ],
+      "design_effect": "Do not infer loan=equivalent; current negative-cash/overdraft cases are explicit scope blockers unless separately supported.",
+      "limits": "Specific fact pattern, not universal automatic cash classification."
+    },
+    {
+      "id": "IAS7_CASH_EQUIVALENTS_2026_STAFF",
+      "url": "https://www.ifrs.org/content/dam/ifrs/meetings/2026/april/iasb/ap20a-improving-consistent-application-definition-cash-equivalents.pdf",
+      "status": "public_pdf_read",
+      "locator": "Staff paper April 2026, pages 1 and 4, paragraphs 9–10",
+      "type": "staff_research_proposals_not_issued_standard",
+      "facts": [
+        "Quotes existing definition and short-term commitment purpose.",
+        "Three-month maturity guidance is from acquisition; maturity alone is insufficient.",
+        "Staff proposals do not represent issued standards."
+      ],
+      "design_effect": "Dated explicit cash-equivalent rationale does not replace professional assessment; avoid implementing staff proposal as mandatory law.",
+      "limits": "No claim latest proposal became effective; rely on current public overview and clearly declare design basis."
+    },
+    {
+      "id": "IAS7_2012_GROSS_AND_TAX_STAFF",
+      "url": "https://www.ifrs.org/content/dam/ifrs/meetings/2012/march/interpretations-committee/071203ap07ias7reviewofrequestsinrelationtoias7.pdf",
+      "status": "public_pdf_read",
+      "locator": "March 2012 staff paper, pages 3–4",
+      "type": "historical_staff_summary_not_current_full_standard",
+      "facts": [
+        "Gross receipts/payments is general context; net presentation has specified exceptions.",
+        "Income taxes and VAT are distinct issues; VAT practice discussed historically."
+      ],
+      "design_effect": "Current scope shows gross cash lines and explicit allocation, not automatic netting. Do not treat VAT as income-tax policy.",
+      "limits": "Historical discussion cannot authorize a new tax/commercial policy or establish current comprehensive compliance."
+    },
+    {
+      "id": "IAS7_FULL_2021_ATTEMPT",
+      "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ias-7-statement-of-cash-flows.pdf",
+      "status": "subscription_redirect_no_standard_text_read",
+      "redirect": "https://www.ifrs.org/premium/",
+      "type": "full_standard_access_attempt",
+      "facts": [
+        "Public clean URL redirected to IFRS Digital subscription page."
+      ],
+      "design_effect": "No subscription bypass or authentication; do not claim reading full issued standard.",
+      "limits": "An alternate pdf-issued path returned a tool Internal Error; no content obtained. Search snippets with bypass parameters were not opened or used for design."
+    },
+    {
+      "id": "IAS7_ANNUAL_IMPROVEMENTS_2026",
+      "url": "https://www.ifrs.org/news-and-events/news/2024/07/iasb-issues-annual-improvements-ifrs-accounting-standards/",
+      "status": "public_news_page_read",
+      "locator": "Extracted lines 79–88",
+      "type": "official_issued_amendment_announcement",
+      "facts": [
+        "Volume 11 includes IAS 7; effective annual periods beginning 2026-01-01, early application allowed."
+      ],
+      "design_effect": "A 2021 PDF would not prove review of all 2026 changes; declare overview-based design and complete-standard access limit.",
+      "limits": "Full amendment volume not read. No blanket IFRS-compliance claim."
+    }
+  ],
+  "acceptance_limits": [
+    "This review is not professional certification.",
+    "Implementation and final extracted-package tests must separately establish computational and protection correctness.",
+    "No complete copyrighted standard/PDF copied into code or package."
+  ]
+}

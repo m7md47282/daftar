@@ -1,0 +1,8 @@
+{
+  "suite":"stage3a-opening-branches.test.ts","stage":"3A","written_before_execution":true,"unique_cases":1,
+  "cases":[{"id":"S3A-R01-07","refs":["R01","F09","R02"],
+    "fixture":{"company_count":1,"employee_A_authorized_branch":"A","employee_B_authorized_branch":"B","first_opening":"100.00","second_opening_attempt":"200.00","branch_B_positive_normal":"17.00"},
+    "expected":{"first_opening":"Accepted100.00; one physical opening.","B_visible_old_openings":0,"B_service_opening_lookup_rows":0,"second_opening":"Rejected23505 by company-wide uniqueness despite RLS filtering; full after-commit entries/lines/amounts/company number/book revision/audit unchanged.","B_positive_normal":{"entries":2,"openings":1,"lines":4,"debit":"117.00","credit":"117.00","next":3,"B_cash":"17.00"}},
+    "independent_oracle":"100+17=117SAR; company opening count1 irrespective of branch-visible rows.",
+    "limits":"Sequential cross-branch RLS proof complements CC-03 genuine concurrent opening proof. No privilege escalation, custom manager scope, or new employee permission is introduced."}]
+}

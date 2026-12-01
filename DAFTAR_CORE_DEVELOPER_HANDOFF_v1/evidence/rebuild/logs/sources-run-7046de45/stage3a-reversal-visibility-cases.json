@@ -1,0 +1,8 @@
+{
+  "suite":"stage3a-reversal-visibility.test.ts","stage":"3A","written_before_execution":true,"unique_cases":1,
+  "cases":[{"id":"S3A-R02-01","refs":["R02","R03","F15"],
+    "fixture":{"branchA":{"cash_debit":"6.00","capital_credit":"6.00"},"branchB":{"cash_debit":"4.00","capital_credit":"4.00"},"company_total":"10.00"},
+    "expected":{"employee_visible_lines":2,"employee_visible_subset":"Balanced6.00/6.00; a balance check alone cannot detect incompleteness.","employee_partial_linked_post":"Rejected with full financial/sequence/book/audit rollback; draft stays unposted.","manager_full_reverse":"Four-line dimensional mirror10.00; whole-company and branchA cash net0.00."},
+    "oracle":"Independent constants6+4=10; every linked reverse must include all original line dimensions, including lines not visible to the restricted user.",
+    "policy_limit":"Exercises current manager multi-branch behavior. Does not decide whether multi-branch entries or shared drafts should be allowed."}]
+}

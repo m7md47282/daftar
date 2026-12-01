@@ -1,0 +1,16 @@
+{
+  "run_id": "3ee36b0a",
+  "category": "implementation_migration_syntax_failure",
+  "code": "42601",
+  "postgres_character_position": 6099,
+  "migration": "db/migrations/0003-cash-flow.sql",
+  "diagnosis": "The unparenthesized SQL CASE in a PL/pgSQL IF expression was parsed at the CASE/IF keyword boundary and failed function compilation.",
+  "correction": "new.regime IS DISTINCT FROM (CASE ... END), preserving the regime comparison and acceptance criteria.",
+  "before_sql_sha256": "20a92003028bcd7b54003f348507855201f0329a62d10649c8ed41c5e8a1f21b",
+  "after_sql_sha256": "cdc58fb427ce067cea6a148d6993fed50a140ed3a2e04143ea12f0df1b923068",
+  "applied_0000_0001_catalog_unchanged": true,
+  "generated_schema_updated": true,
+  "tests_or_expectations_changed": false,
+  "rerun_required": "R08 final upgrade/restore suite first, then affected CF/channel suites after actual schema creation succeeds.",
+  "prior_run_preserved": "logs/postgres-3ee36b0a.log and runner metadata/source snapshots"
+}

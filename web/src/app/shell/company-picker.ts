@@ -1,8 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Auth } from '../core/auth';
+import { Icon } from '../core/icon';
 
 // A person with access to several companies chooses one per window (§5.4).
 @Component({
+  imports: [Icon],
   selector: 'company-picker',
   styles: [`:host { min-height: 100vh; display: grid; place-items: center; background: var(--bg); padding: 20px; }
     .card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; width: min(520px, 100%); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
@@ -16,7 +18,7 @@ import { Auth } from '../core/auth';
       <div class="co" (click)="auth.enter(c.id)"><div><b>{{ c.name }}</b><br /><small>{{ c.code }}</small></div>
         <span class="chip">{{ c.role === 'manager' ? 'مدير الشركة' : 'موظف' + (c.branch_name ? ' — ' + c.branch_name : '') }}</span></div>
     } @empty { <div class="banner warn">لا توجد شركة مفعّلة لحسابك. اطلب دعوة من مدير الشركة.</div> }
-    <button class="btn" (click)="auth.logout()">خروج</button>
+    <button class="btn" (click)="auth.logout()"><icon name="x" />خروج</button>
   </div>`,
 })
 export class CompanyPicker { auth = inject(Auth); }

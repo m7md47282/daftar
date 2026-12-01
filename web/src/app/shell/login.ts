@@ -5,16 +5,19 @@ import { Auth } from '../core/auth';
   selector: 'app-login',
   styles: [`
     :host { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; background: var(--bg); }
-    .side { background: #1c2733; color: #e8edf3; padding: 56px 56px 40px; display: flex; flex-direction: column; gap: 28px; }
-    .brand { font-size: 34px; font-weight: 700; color: var(--brand); }
-    .tag { font-size: 20px; line-height: 1.6; max-width: 460px; }
+    .side { background: #0c0c0c; color: #f2f2f2; padding: 56px 56px 40px; display: flex; flex-direction: column; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand .mark { width: 44px; height: 44px; }
+    .brand .wm { height: 28px; width: auto; }
+    .tag { font: 700 30px/1.35 var(--display); max-width: 460px; letter-spacing: -.3px; }
+    .tag span { color: #8a8a8a; display: block; }
     .privacy { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
     .privacy h2 { margin: 0; font-size: 18px; color: #fff; display: flex; gap: 10px; align-items: center; }
-    .privacy p { margin: 0; line-height: 1.8; color: #c9d3de; display: flex; gap: 10px; }
+    .privacy p { margin: 0; line-height: 1.8; color: #b5b5b5; display: flex; gap: 10px; }
     .privacy p b { color: #fff; }
     .lock { width: 22px; height: 22px; flex: none; }
-    .tick { color: #7fd1a4; flex: none; }
-    .foot { margin-top: auto; color: #7d8a99; font-size: 12px; }
+    .tick { color: var(--brand); flex: none; }
+    .foot { margin-top: auto; color: #7a7a7a; font-size: 12px; }
     .main { display: grid; place-items: center; padding: 32px 20px; }
     form { width: min(380px, 100%); display: flex; flex-direction: column; gap: 14px; }
     h1 { margin: 0 0 4px; font-size: 22px; }
@@ -23,15 +26,15 @@ import { Auth } from '../core/auth';
     .btn.primary { height: 44px; font-size: 16px; }
     .or { display: flex; align-items: center; gap: 10px; color: var(--ink-3); font-size: 13px; margin-top: 8px; }
     .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-    .demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .demo .btn { height: 52px; flex-direction: column; gap: 0; }
-    .demo small { color: var(--ink-3); font-size: 12px; }
+    .accounts { display: flex; flex-direction: column; gap: 8px; }
+    .accounts .btn { height: auto; min-height: 52px; width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 14px; white-space: normal; }
+    .accounts small { color: var(--ink-3); font-size: 12px; font-weight: 400; }
     @media (max-width: 900px) { :host { grid-template-columns: 1fr; } .side { padding: 32px 20px; } }
   `],
   template: `
   <section class="side">
-    <div class="brand">دفتر</div>
-    <div class="tag">نظامك المحاسبي بنفس الشاشات التي تعرفها — فواتير، سندات، مخزون، وتقارير — ومعه محاسب ذكي يعمل بأمرك.</div>
+    <div class="brand"><img class="mark" src="brand/icon_green.svg" alt="" /><img class="wm" src="brand/wordmark-green.svg" alt="ترينازا" /></div>
+    <div class="tag">قل له ما حدث.<span>وهو يتولّى المحاسبة.</span></div>
     <div class="privacy">
       <h2>
         <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -50,12 +53,12 @@ import { Auth } from '../core/auth';
       <div class="f"><label>كلمة المرور</label><input class="inp" type="password" autocomplete="current-password" [value]="p()" (input)="p.set($any($event.target).value)" /></div>
       @if (err()) { <div class="banner bad">{{ err() }}</div> }
       <button class="btn primary" type="submit" [disabled]="busy()">{{ busy() ? 'جارٍ الدخول…' : 'دخول' }}</button>
-      <div class="or">أو جرّب النظام ببيانات تجريبية</div>
-      <div class="demo">
-        <button class="btn" type="button" (click)="demo('owner')" [disabled]="busy()">دخول كمالك<small>كل الفروع والتقارير</small></button>
-        <button class="btn" type="button" (click)="demo('accountant')" [disabled]="busy()">دخول كمحاسب فرع<small>فرع جدة فقط</small></button>
+      <div class="or">أو ادخل بأحد الحسابات</div>
+      <div class="accounts">
+        <button class="btn" type="button" (click)="demo('owner')" [disabled]="busy()"><span>المالك</span><small>كل الفروع والتقارير · تجريبي</small></button>
+        <button class="btn" type="button" (click)="demo('accountant')" [disabled]="busy()"><span>محاسب فرع جدة</span><small>فرع جدة فقط · تجريبي</small></button>
       </div>
-      <div class="muted" style="font-size:12px;text-align:center">النسخة التجريبية خاصة بك ببيانات وهمية، وتُحذف تلقائياً بعد 24 ساعة.</div>
+      <div class="muted" style="font-size:12px;text-align:center">الحسابان التجريبيان ببيانات وهمية ويُحذفان بعد 24 ساعة.</div>
     </form>
   </section>`,
 })

@@ -1,18 +1,21 @@
-import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Api } from '../core/api';
 import { Auth } from '../core/auth';
 import { Lookups } from '../core/lookups';
 import { Ui } from '../core/ui';
-import { money, qty as fq, today, hijri, halala, viaLabel } from '../core/fmt';
+import { money, qty as fq, today, hijri, halala, viaLabel, parseNum } from '../core/fmt';
 import { Tabs } from '../shell/tabs';
+import { docUrl, shipmentsUrl } from '../core/urls';
 import { PartyPicker, ItemPicker } from './pickers';
 import { DocSearch } from './doc-search';
 import { ShareDialog } from './share-dialog';
+import { Icon } from '../core/icon';
 
 type Kind = 'sale' | 'sale_return' | 'purchase' | 'purchase_return';
 type Line = {
   item_id: number | null; code: string; name: string; units: any[]; unit_id: number | null; unit_name: string; factor: number;
   warehouse_id: number | null; qty: number | null; free_qty: number | null; price: number | null; discount_pct: number | null; vat_rate: number;
+  orig?: { qm: number; gross: number; net: number; vat: number }; // a return line: what the original line charged (halalas)
   // view-mode values from the server
   v?: any;
 };
@@ -22,7 +25,7 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
 
 @Component({
   selector: 'invoice-form',
-  imports: [PartyPicker, ItemPicker, DocSearch, ShareDialog],
+  imports: [Icon, PartyPicker, ItemPicker, DocSearch, ShareDialog],
   styles: [`
     .head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 28px; }
     .col { display: flex; flex-direction: column; gap: 8px; }
@@ -32,8 +35,9 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
     .lines td.code { width: 96px; } .lines td.name { min-width: 220px; } .lines td.unit { width: 96px; } .lines td.wh { width: 130px; }
     .lines td.q { width: 84px; } .lines td.money { width: 96px; }
     .lines td.del { width: 34px; text-align: center; padding: 0; }
-    .lines td.del button { border: 0; background: transparent; color: var(--danger); cursor: pointer; width: 30px; height: 30px; border-radius: 3px; font-size: 16px; }
-    .lines td.del button:hover { background: var(--danger-soft); }
+    .lines td.del button { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; width: 30px; height: 30px; border-radius: 6px; font-size: 15px; display: inline-grid; place-items: center; opacity: .55; }
+    .lines tr:hover td.del button, .lines tr:focus-within td.del button { opacity: 1; }
+    .lines td.del button:hover { background: var(--danger-soft); color: var(--danger); }
     .bottom { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; }
     .tools { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
     .mid { display: flex; flex-direction: column; gap: 10px; align-items: center; }
@@ -42,6 +46,13 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
     .totals-wrap { justify-self: end; }
     .barcode { width: 190px; }
     .stamp { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cargo { margin-top: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .cargo h3 { margin: 0; font-size: 15px; }
+    .cargo .sub { color: var(--ink-2); font-size: 12px; }
+    .cargo-head, .cargo-row, .cargo-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+    .cargo-row { justify-content: flex-start; padding: 6px 0; border-top: 1px solid var(--line-soft); }
+    .cargo-form { justify-content: flex-start; }
+    .cargo-form .inp { width: 140px; }
     @media (max-width: 1100px) { .head, .bottom { grid-template-columns: 1fr; } .totals-wrap { justify-self: start; } }
   `],
   template: `
@@ -150,7 +161,7 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
                 <td class="n">{{ m(calc()[r]?.discount) }}</td>
                 <td class="n">{{ m(calc()[r]?.vat) }}</td>
                 <td class="n"><b>{{ m(calc()[r]?.total) }}</b></td>
-                <td class="del">@if (!ro()) { <button title="حذف السطر" (click)="removeRow(r)">✕</button> }</td>
+                <td class="del">@if (!ro()) { <button title="حذف السطر" (click)="removeRow(r)" aria-label="حذف السطر"><icon name="trash" /></button> }</td>
               </tr>
             }
           </tbody>
@@ -179,11 +190,11 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
             <label>المتبقي</label><input class="inp req num" readonly [value]="m(totals().total - (method() === 'cash' ? totals().total : (paid() ?? 0)))" />
           </div>
           <div class="nav">
-            <button title="الأولى" (click)="go('first')" [disabled]="!nav().length">⏮</button>
-            <button title="السابقة" (click)="go('prev')" [disabled]="!nav().length">◀</button>
+            <button title="الأولى" (click)="go('first')" [disabled]="!nav().length"><icon name="chevron-last" /></button>
+            <button title="السابقة" (click)="go('prev')" [disabled]="!nav().length"><icon name="chevron-right" /></button>
             <div class="pos">{{ navText() }}</div>
-            <button title="التالية" (click)="go('next')" [disabled]="!nav().length">▶</button>
-            <button title="الأخيرة" (click)="go('last')" [disabled]="!nav().length">⏭</button>
+            <button title="التالية" (click)="go('next')" [disabled]="!nav().length"><icon name="chevron-left" /></button>
+            <button title="الأخيرة" (click)="go('last')" [disabled]="!nav().length"><icon name="chevron-first" /></button>
           </div>
         </div>
         <div class="totals-wrap">
@@ -196,18 +207,45 @@ const TITLES: Record<Kind, string> = { sale: 'فاتورة مبيعات', sale_r
           </div>
         </div>
       </div>
+
+      <section class="cargo" aria-label="الشحنة">
+        <div class="cargo-head">
+          <div>
+            <h3>الشحنة</h3>
+            <div class="sub">اختر شحنة موجودة. فواتير الشحنة الواحدة تُجمع لعرض تكاليفها، دون قيد ودون تغيير المخزون.</div>
+          </div>
+          <button class="btn sm" type="button" (click)="openShipments()"><icon name="truck" />شاشة الشحنات</button>
+        </div>
+        @if (!cargoOptions().length) {
+          <div class="sub">لا توجد شحنات {{ isSale() ? 'مبيعات' : 'مشتريات' }} مفتوحة. أنشئ الشحنة من شاشة الشحنات ثم اخترها هنا.</div>
+        } @else {
+          <div class="cargo-form">
+            <select class="inp" style="width:320px" [disabled]="cargoBusy() || linked()?.status === 'closed'" (change)="pickShipment(+$any($event.target).value || null)">
+              <option value="" [selected]="!cargoPick()">— بدون شحنة —</option>
+              @for (s of cargoOptions(); track s.id) {
+                <option [value]="s.id" [selected]="s.id === cargoPick()">شحنة {{ s.number }}{{ s.carrier ? ' · ' + s.carrier : '' }} · {{ s.invoice_count }} فاتورة</option>
+              }
+            </select>
+            @if (mode() === 'view' && linked(); as s) {
+              @if (s.status === 'closed') { <span class="chip ok">مغلقة</span> }
+              <span class="sub">تكاليف الشحنة: <b class="num">{{ m(s.costs_net) }}</b> قبل الضريبة · {{ s.invoice_count }} فاتورة</span>
+              <button class="btn sm" type="button" (click)="openShipment(s)"><icon name="truck" />فتح الشحنة</button>
+            }
+          </div>
+        }
+      </section>
     </div>
 
     <div class="actions">
-      <button class="btn" (click)="add()">إضافة <span class="k">F2</span></button>
-      <button class="btn primary" (click)="save()" [disabled]="ro() || saving()">حفظ <span class="k">F3</span></button>
-      <button class="btn" (click)="edit()">تعديل <span class="k">F4</span></button>
-      <button class="btn" (click)="searchOpen.set(true)">بحث <span class="k">F5</span></button>
-      <button class="btn" (click)="remove()">حذف <span class="k">F6</span></button>
-      <button class="btn" (click)="print()" [disabled]="mode() !== 'view'">طباعة <span class="k">F7</span></button>
-      @if (mode() === 'view') { <button class="btn" (click)="shareOpen.set(true)">إرسال للعميل</button> }
+      <button class="btn" (click)="add()"><icon name="plus" />إضافة <span class="k">F2</span></button>
+      <button class="btn primary" (click)="save()" [disabled]="ro() || saving()"><icon name="save" />حفظ <span class="k">F3</span></button>
+      <button class="btn" (click)="edit()"><icon name="pencil" />تعديل <span class="k">F4</span></button>
+      <button class="btn" (click)="searchOpen.set(true)"><icon name="search" />بحث <span class="k">F5</span></button>
+      <button class="btn" (click)="remove()"><icon name="trash" />حذف <span class="k">F6</span></button>
+      <button class="btn" (click)="print()" [disabled]="mode() !== 'view'"><icon name="printer" />طباعة <span class="k">F7</span></button>
+      @if (mode() === 'view') { <button class="btn" (click)="shareOpen.set(true)"><icon name="send" />إرسال للعميل</button> }
       <span class="spacer"></span>
-      <button class="btn" (click)="tabs.close(tabId())">خروج <span class="k">Esc</span></button>
+      <button class="btn" (click)="tabs.close(tabId())"><icon name="x" />خروج <span class="k">Esc</span></button>
     </div>
   </div>
   @if (searchOpen()) { <doc-search type="invoices" [kind]="kind()" (picked)="openNumber($event)" (closed)="searchOpen.set(false)" /> }
@@ -241,7 +279,20 @@ export class InvoiceForm implements OnInit {
   version = signal(0);
   cur = signal(0);
   info = signal<any>(null);
+  // the shipments of this direction to pick from, and the one picked (on a saved invoice: the one it sits in)
+  shipments = signal<any[]>([]);
+  cargoPick = signal<number | null>(null);
+  cargoBusy = signal(false);
   private itemCache = new Map<number, any>();
+
+  constructor() {
+    effect(() => {
+      const active = this.tabs.activeId();
+      const id = this.doc()?.id as number | undefined;
+      if (active !== this.tabId()) return;
+      void this.loadCargo(id);
+    });
+  }
 
   ro = computed(() => this.mode() === 'view');
   isSale = computed(() => this.kind() === 'sale' || this.kind() === 'sale_return');
@@ -262,6 +313,12 @@ export class InvoiceForm implements OnInit {
       if (!l.item_id || !l.qty || l.price == null) return null;
       const qm = Math.round(l.qty * 1000), ph = halala(l.price);
       const rnd = (a: number, b: number, d: number) => Math.round((a * b) / d);
+      if (l.orig) {
+        // a return gives back the original line's share, including its invoice-level discount (the server allocates the same way)
+        const o = l.orig, part = (w: number) => rnd(w, qm, o.qm);
+        const g = part(o.gross), n = part(o.net), v = part(o.vat);
+        return { gross: g / 100, discount: (g - n) / 100, net: n / 100, vat: v / 100, total: (n + v) / 100 };
+      }
       const gross = rnd(qm, ph, 1000);
       const ld = rnd(gross, Math.round((l.discount_pct ?? 0) * 100), 10000);
       const id = rnd(gross - ld, invBp, 10000);
@@ -276,6 +333,8 @@ export class InvoiceForm implements OnInit {
     const s = (k: string) => Math.round(c.reduce((a, x) => a + x[k] * 100, 0)) / 100;
     return { subtotal: s('gross'), discount: s('discount'), vat: s('vat'), total: s('total') };
   });
+  cargoOptions = computed(() => this.shipments().filter((s) => s.status === 'open' || s.id === this.cargoPick()));
+  linked = computed(() => this.shipments().find((s) => s.id === this.cargoPick()) ?? null);
   invoiceCost = computed(() => (this.mode() === 'view' && this.doc() ? money(this.doc().cost_total) : '—'));
 
   async ngOnInit() {
@@ -284,15 +343,16 @@ export class InvoiceForm implements OnInit {
       F6: () => this.remove(), F7: () => this.print(), F9: () => this.barcode()?.nativeElement.focus(), F11: () => this.addRow(true),
       beforeClose: async () => this.mode() === 'view' || !this.dirty() || this.ui.confirm('إغلاق الفاتورة', 'لم يتم حفظ الفاتورة. هل تريد الإغلاق دون حفظ؟', 'إغلاق دون حفظ', true),
     });
-    if (!this.lk.branches().length) await this.lk.load();
+    await this.lk.ensure();
     await this.refreshNav();
     if (this.number()) await this.openNumber(this.number()!);
     else this.reset();
   }
 
-  dirty() { return this.lines().some((l) => l.item_id) || !!this.party(); }
+  // The walk-in customer is filled in automatically on a new sale, so it alone is not an unsaved change.
+  dirty() { return this.lines().some((l) => l.item_id) || (!!this.party() && this.party().name !== 'عميل عام'); }
   touch() { this.version.update((v) => v + 1); }
-  num(e: Event) { const v = ($(e.target as HTMLInputElement)).value.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(',', '.'); return v === '' ? null : Number(v); }
+  num(e: Event) { const v = parseNum(($(e.target as HTMLInputElement)).value); return v === null || isNaN(v) ? null : v; }
 
   async refreshNav() { this.nav.set(await this.api.get(`/invoices/${this.kind()}/nav`)); }
 
@@ -308,7 +368,8 @@ export class InvoiceForm implements OnInit {
     if (this.isSale() && this.kind() === 'sale') this.api.get('/parties', { kind: 'customer', q: 'عميل عام' }).then((r) => { if (r[0] && !this.party()) this.onParty(r[0]); });
     this.lines.set(Array.from({ length: 6 }, blank));
     this.info.set(null);
-    this.tabs.setTitle(this.tabId(), TITLES[this.kind()]);
+    this.cargoPick.set(null);
+    this.tabs.retarget(this.tabId(), docUrl(this.kind()), TITLES[this.kind()]);
   }
 
   setBranch(id: number) { this.branchId.set(id); for (const l of this.lines()) l.warehouse_id = this.whs()[0]?.id ?? null; this.repId.set(this.reps()[0]?.id ?? null); this.touch(); }
@@ -419,7 +480,8 @@ export class InvoiceForm implements OnInit {
     this.onParty({ id: orig.party_id, name: orig.party_name, phone: orig.party_phone, vat_number: orig.party_vat, address: orig.party_address });
     this.method.set(orig.payment_method); this.branchId.set(orig.branch_id);
     this.lines.set(orig.lines.map((x: any) => ({ ...blank(), item_id: x.item_id, code: x.item_code, name: x.item_name, units: [], unit_id: null, unit_name: x.unit_name,
-      warehouse_id: x.warehouse_id, qty: x.qty, price: x.price, discount_pct: x.discount_pct, vat_rate: x.vat_rate_pct })));
+      warehouse_id: x.warehouse_id, qty: x.qty, price: x.price, discount_pct: x.discount_pct, vat_rate: x.vat_rate_pct,
+      orig: { qm: Math.round(x.qty * 1000), gross: halala(x.net) + halala(x.discount), net: halala(x.net), vat: halala(x.vat) } })));
     this.ui.toast('عدّل الكميات المرتجعة واحذف الأصناف غير المرتجعة');
     this.touch();
   }
@@ -443,12 +505,17 @@ export class InvoiceForm implements OnInit {
       party_address: this.address() || undefined, sales_rep_id: this.isSale() ? this.repId() ?? undefined : undefined, cost_center_id: this.costCenterId() ?? undefined,
       payment_method: this.method(), paid: this.method() === 'credit' ? this.paid() ?? 0 : undefined, ref: this.ref() || undefined, notes: this.notes() || undefined,
       discount_pct: this.invDisc() || undefined, original_invoice_number: this.origDoc()?.number,
-      lines: lines.map((l) => ({ item_id: l.item_id, unit_id: l.unit_id ?? undefined, unit_name: l.unit_id ? undefined : l.unit_name, warehouse_id: l.warehouse_id ?? undefined,
+      // a card unit (the yard, negative id in the list) is sent by name; the server applies its exact factor
+      lines: lines.map((l) => ({ item_id: l.item_id, unit_id: l.unit_id && l.unit_id > 0 ? l.unit_id : undefined, unit_name: l.unit_id && l.unit_id > 0 ? undefined : l.unit_name, warehouse_id: l.warehouse_id ?? undefined,
         qty: l.qty, free_qty: l.free_qty || undefined, price: this.origDoc() ? undefined : l.price ?? undefined, discount_pct: this.origDoc() ? undefined : l.discount_pct || undefined })),
     };
     this.saving.set(true);
     try {
       const d = await this.api.post('/invoices', body);
+      if (this.cargoPick()) {
+        try { await this.api.post(`/cargo/${this.cargoPick()}/link`, { invoice_id: d.id }); }
+        catch { /* invoice is already saved; the shipment can be picked again from the invoice */ }
+      }
       this.ui.toast(`تم حفظ ${TITLES[this.kind()]} رقم ${d.number}`, 'ok');
       this.itemCache.clear();
       await this.refreshNav();
@@ -480,7 +547,7 @@ export class InvoiceForm implements OnInit {
       warehouse_id: x.warehouse_id, qty: x.qty, free_qty: x.free_qty || null, price: x.price, discount_pct: x.discount_pct || null, vat_rate: x.vat_rate_pct,
       v: { discount: x.discount, vat: x.vat, total: x.total } })));
     this.info.set(null);
-    this.tabs.setTitle(this.tabId(), `${TITLES[this.kind()]} ${d.number}`);
+    this.tabs.retarget(this.tabId(), docUrl(this.kind(), d.number), `${TITLES[this.kind()]} ${d.number}`);
   }
   async go(where: 'first' | 'prev' | 'next' | 'last') {
     const n = this.nav(); if (!n.length) return;
@@ -489,6 +556,40 @@ export class InvoiceForm implements OnInit {
     i = where === 'first' ? 0 : where === 'last' ? n.length - 1 : where === 'prev' ? Math.max(i - 1, 0) : Math.min(i + 1, n.length - 1);
     await this.openNumber(n[i]);
   }
+
+  async loadCargo(invoiceId?: number) {
+    try {
+      const direction = this.isSale() ? 'sale' : 'purchase';
+      const [all, mine] = await Promise.all([
+        this.api.get('/cargo', { direction }),
+        invoiceId ? this.api.get('/cargo', { invoice_id: invoiceId }) : Promise.resolve(null),
+      ]);
+      if ((this.doc()?.id as number | undefined) !== invoiceId) return;
+      this.shipments.set(all);
+      if (mine) this.cargoPick.set(mine[0]?.id ?? null);
+    } catch { /* the invoice stays open; the toast already explains the failure */ }
+  }
+  // On a new invoice the pick is linked when it is saved; on a saved one it is linked (or moved, or removed) now.
+  async pickShipment(id: number | null) {
+    const d = this.doc();
+    const was = this.cargoPick();
+    this.cargoPick.set(id);
+    if (this.mode() !== 'view' || !d || id === was) return;
+    if (!id && !(await this.ui.confirm('إخراج من الشحنة', 'تبقى الفاتورة والشحنة. تُخرج الفاتورة من تكاليف الشحنة فقط.', 'إخراج'))) {
+      this.cargoPick.set(was); return;
+    }
+    this.cargoBusy.set(true);
+    try {
+      if (id) await this.api.post(`/cargo/${id}/link`, { invoice_id: d.id });
+      else await this.api.post(`/cargo/${was}/unlink`, { invoice_id: d.id });
+      this.ui.toast(id ? 'أُضيفت الفاتورة إلى الشحنة دون قيد' : 'أُخرجت الفاتورة من الشحنة', 'ok');
+    } catch { /* toast already shown */ } finally {
+      this.cargoBusy.set(false);
+      await this.loadCargo(d.id);
+    }
+  }
+  openShipments() { this.tabs.go(shipmentsUrl(this.isSale() ? 'sale' : 'purchase')); }
+  openShipment(row: any) { this.tabs.go(shipmentsUrl(row.direction, row.id, row.number)); }
 }
 
 function $(el: HTMLInputElement) { return el; }

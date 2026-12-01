@@ -1,0 +1,323 @@
+{
+  "package": "Daftar purchasing and shipments developer handoff",
+  "date": "2026-10-20",
+  "language": "Arabic",
+  "main_documents": [
+    "00_README_Implementation_Order_AR.md",
+    "01_Daftar_Core_Accounting_Integration_AR.md",
+    "02_Daftar_Suppliers_Update_AR.md",
+    "03_Daftar_Purchase_Orders_Designer_Developer_AR.md",
+    "04_Daftar_Shipments_Documents_AR.md",
+    "05_Daftar_Purchase_Invoices_Designer_Developer_AR.md",
+    "06_Daftar_Shipment_Costs_Settlements_AR.md",
+    "07_Daftar_Allocation_Comparison_Approval_AR.md",
+    "08_Daftar_Receipts_Inventory_AR.md",
+    "09_Daftar_Supplier_Financial_Transactions_AR.md",
+    "10_Daftar_Daily_Journals_AR.md"
+  ],
+  "source_version": 48,
+  "scope": "Reviewed specifications and local evidence; implementation gaps remain open. No new site deployment.",
+  "file_hash_algorithm": "SHA256",
+  "files": [
+    {
+      "path": "00_README_Implementation_Order_AR.md",
+      "bytes": 24187,
+      "sha256": "35ae576d9efbc9942588cc0a844447cf011b82ee3cb3527a68fc6fc0920af7c0"
+    },
+    {
+      "path": "01_Daftar_Core_Accounting_Integration_AR.md",
+      "bytes": 31135,
+      "sha256": "fec2ad7c0a2f0c8945c425fb13fa590849ffff10302905ce2899c537374bc288"
+    },
+    {
+      "path": "02_Daftar_Suppliers_Update_AR.md",
+      "bytes": 21079,
+      "sha256": "029fc053022ceb887401c1fd1ff3d79715eaeae4f22255942d1e103033ce2524"
+    },
+    {
+      "path": "03_Daftar_Purchase_Orders_Designer_Developer_AR.md",
+      "bytes": 24085,
+      "sha256": "8818e2dabd6893d93ec70a1d45356e4ecd14e76ff0fb7296e39cc54e92469040"
+    },
+    {
+      "path": "04_Daftar_Shipments_Documents_AR.md",
+      "bytes": 20056,
+      "sha256": "eb5522832b266070f1564972652622713e39850499223966e85c8bbd97240224"
+    },
+    {
+      "path": "05_Daftar_Purchase_Invoices_Designer_Developer_AR.md",
+      "bytes": 31394,
+      "sha256": "19b2a3c89757ee3d4c1f6e9c511a0ea62c5075b8d9b8841b99e17a1e8ba3be3a"
+    },
+    {
+      "path": "06_Daftar_Shipment_Costs_Settlements_AR.md",
+      "bytes": 22109,
+      "sha256": "c527ef68ad757bdab38d2b547add7cabd10b85987d9f9706d920c2abc295c302"
+    },
+    {
+      "path": "07_Daftar_Allocation_Comparison_Approval_AR.md",
+      "bytes": 25074,
+      "sha256": "4d3ce7a1a98b44d74c8231a7f33d57f777698852012a7742263e0e7764368142"
+    },
+    {
+      "path": "08_Daftar_Receipts_Inventory_AR.md",
+      "bytes": 30540,
+      "sha256": "f57cd0ba225e61b140a30dfbebbc561805172283c04329fe546d0c7f737dfd3e"
+    },
+    {
+      "path": "09_Daftar_Supplier_Financial_Transactions_AR.md",
+      "bytes": 32587,
+      "sha256": "76b20b6d705df19b75fdc26202460ea996f099344e447fe8e20430dc87f5f6fa"
+    },
+    {
+      "path": "10_Daftar_Daily_Journals_AR.md",
+      "bytes": 24449,
+      "sha256": "1426d751feb408b01fe6deecbc668b0fb64e5c7fc0231a9b26a789c7b90f6041"
+    },
+    {
+      "path": "review-evidence/agent-receipt-supplier-findings.json",
+      "bytes": 6907,
+      "sha256": "92155739ab98648331de6bbe330519d023b8a4ac1a2359db22a24cd48a4c454c"
+    },
+    {
+      "path": "review-evidence/agent-receipt-supplier-tests.txt",
+      "bytes": 23212,
+      "sha256": "15835aef6f4aeac11ba2214f6b7036e1716fa757c82da8e08d22c7594bd6f50a"
+    },
+    {
+      "path": "review-evidence/agent-shipment-allocation-tests.txt",
+      "bytes": 58084,
+      "sha256": "2941504059f0c8c40dfa9166bf687a857bb08b16f29eef2408120b6232ae997b"
+    },
+    {
+      "path": "review-evidence/agent-supplier-order-invoice-findings.json",
+      "bytes": 5728,
+      "sha256": "98e9ff2c6bac0e9b1bed442435065e277f5999fc06e573ee09443ece70498f27"
+    },
+    {
+      "path": "review-evidence/agent-supplier-order-invoice-tests.txt",
+      "bytes": 36941,
+      "sha256": "7d84ec195afc69680fa1cde08bc9694e3be7b3d67e7222b1c39ab3383e65fdf1"
+    },
+    {
+      "path": "review-evidence/cross-review-source-guards.json",
+      "bytes": 4632,
+      "sha256": "1824b86faff770720d04baebb8359d5b2e7cfc76de1144bf66b4aa305dd2844f"
+    },
+    {
+      "path": "review-evidence/findings.json",
+      "bytes": 10874,
+      "sha256": "c04c89cf7896e9ff98a4f0c50403eeb36d4cf20e1f38503bec90c5d0208674a7"
+    },
+    {
+      "path": "review-evidence/journal-customerReceipt-live.ax.txt",
+      "bytes": 33894,
+      "sha256": "26a215e584c2d0321e6e880d01da4e2ac4cda6ab7957af9d35519c653150dd6a"
+    },
+    {
+      "path": "review-evidence/journal-ordinary-live.ax.txt",
+      "bytes": 60905,
+      "sha256": "c16f2744969be5b65471c0c9839fea4bab7758e321b44fd0e3b4f72d7a241c2e"
+    },
+    {
+      "path": "review-evidence/journal-ordinary-live.png",
+      "bytes": 62132,
+      "sha256": "b1abbfb5d48a34e980a711d42053836812fbabfc890cb88192c83fe796882010"
+    },
+    {
+      "path": "review-evidence/journal-shipment-cost-live.ax.txt",
+      "bytes": 30815,
+      "sha256": "ffdd3b1fbf81df0f5ce7762bbc69d03ae957e44e3cdf6868af365c60186f4e82"
+    },
+    {
+      "path": "review-evidence/journal-supplierPayment-live.ax.txt",
+      "bytes": 34392,
+      "sha256": "792ea5802e0807b16cfe7ed773295a1382e893a6e052e8e69880af07d91add7a"
+    },
+    {
+      "path": "review-evidence/late-allocation-effects.json",
+      "bytes": 6313,
+      "sha256": "3705dd211d2a58a58982b94f5657c1a3175832b8efd13d09dcc2242187b461b9"
+    },
+    {
+      "path": "review-evidence/live-route-audit.json",
+      "bytes": 9137,
+      "sha256": "e8e2787ab03b32f8c88386659b7061c8e8ee8da2d9edd0ebf5db0e015a7da0e2"
+    },
+    {
+      "path": "review-evidence/package-qa.json",
+      "bytes": 1159,
+      "sha256": "b54c5be1589bb326f28ad19c1dea5b35efdb04d53b2b3d206cacf58402a91d7b"
+    },
+    {
+      "path": "review-evidence/purchases-invoices.live.ax.txt",
+      "bytes": 31349,
+      "sha256": "e037c54d33eb53f3121bad237b03a22cc23ecb470336719aa3df9bd55ebd4784"
+    },
+    {
+      "path": "review-evidence/purchases-notes.live.ax.txt",
+      "bytes": 22483,
+      "sha256": "809ea12f8b653b3a94bdadf585e8cb3a4d1afe58f59a31b0c4f1d2a71fcee198"
+    },
+    {
+      "path": "review-evidence/purchases-orders.live.ax.txt",
+      "bytes": 29790,
+      "sha256": "802816608fcb3d07ec10fb27da7dc661c5f6c07748e1dcea0fb13a9145352243"
+    },
+    {
+      "path": "review-evidence/purchases-payment-allocation.live.ax.txt",
+      "bytes": 23312,
+      "sha256": "febb98115d264f50dcb1652eaee6addf6df3efef706e30f761b2e45bd549aa36"
+    },
+    {
+      "path": "review-evidence/purchases-returns.live.ax.txt",
+      "bytes": 21826,
+      "sha256": "dbffe9ad8166f85407ce5af457cc8e1c529800ca572c3762d4b21890421b66a5"
+    },
+    {
+      "path": "review-evidence/purchases-supplier-settlements.live.ax.txt",
+      "bytes": 37490,
+      "sha256": "233a8e5d3579ca622cd4af14210e410b0b6be2676e2621b3e6d79b2bb256fb03"
+    },
+    {
+      "path": "review-evidence/purchases-suppliers.live.ax.txt",
+      "bytes": 23939,
+      "sha256": "c5a5ec80e804b40ad86e83827743bd111b0c1ecb8400875afb61ac7587feb829"
+    },
+    {
+      "path": "review-evidence/purchases-vouchers.live.ax.txt",
+      "bytes": 24970,
+      "sha256": "fb9e46b8d161477a51c2515c9ce16c2bc61e3fd479d709c69546960d8b17475e"
+    },
+    {
+      "path": "review-evidence/receipt-average-reproduction.json",
+      "bytes": 3042,
+      "sha256": "e584153ae9d1ff8befb85d79d3c1455d85d26b528205aaf72586a8abb5381026"
+    },
+    {
+      "path": "review-evidence/receipt-shared-example-arithmetic.json",
+      "bytes": 463,
+      "sha256": "1c0d6b3766c57789404028aa1fc2b01a9e5b3560637504891f5cf5231526e9c3"
+    },
+    {
+      "path": "review-evidence/reports-stock-valuation.live.ax.txt",
+      "bytes": 47978,
+      "sha256": "271d519a57f5fc7b015e9a8166c9a65162a29ed4135f96a13fad0e1cb98333da"
+    },
+    {
+      "path": "review-evidence/reports-supplier-payments.live.ax.txt",
+      "bytes": 47382,
+      "sha256": "b0d50f6f2970100588a5dcdf7e2e6b960fb09b194724a40b89b337210d01c3a2"
+    },
+    {
+      "path": "review-evidence/reports-supplier-statements.live.ax.txt",
+      "bytes": 62032,
+      "sha256": "2d2721741b77bc9dff5f6d4d6312e5fce026a0f19663fa3f5ec7c806d9a136ad"
+    },
+    {
+      "path": "review-evidence/reproduce-receipt-average.cjs",
+      "bytes": 3137,
+      "sha256": "1350c0eaab8203f400a7896012eca85271c31e57620e0e4087f410e1307c5b31"
+    },
+    {
+      "path": "review-evidence/root-journal-context-tests.txt",
+      "bytes": 3755,
+      "sha256": "9a6ef844a26d5043df43672e428f7dc6db284705bd420ded038c614fcf53f2aa"
+    },
+    {
+      "path": "review-evidence/root-journal-shipment-ui-tests.txt",
+      "bytes": 708,
+      "sha256": "66ae82ded987d25a6151eedafca21d99a9d4b3927c0aee010c8e48ec6c101649"
+    },
+    {
+      "path": "review-evidence/root-workflow-routing-tests.txt",
+      "bytes": 1475,
+      "sha256": "f3e8041e71447ce91b8d78142ac0ccffe05b17155da06d3ac04fca7e7486ec75"
+    },
+    {
+      "path": "review-evidence/shared-example.json",
+      "bytes": 4721,
+      "sha256": "5b3d6e3a1c66b85ce267048dee1a365b2698d4183bea5049ad6493944fec3bb4"
+    },
+    {
+      "path": "review-evidence/shipment-allocation-numeric-check.json",
+      "bytes": 11050,
+      "sha256": "b5ab7f17fdccb59c6e28285e15ac441d484dcd4b1ec303aa40a19c08afbf8c1c"
+    },
+    {
+      "path": "review-evidence/shipment-allocation-suite-results.json",
+      "bytes": 2127,
+      "sha256": "08ee958b52a2031fe71f516e9c8aca7a86cf141b389df0fce5499d4bbb02e690"
+    },
+    {
+      "path": "review-evidence/shipment-cost-guard-check.json",
+      "bytes": 818,
+      "sha256": "d37002da28db5e649b777d3a85fc892be1ad968593ff50d76cd90e2f904821c2"
+    },
+    {
+      "path": "review-evidence/shipments-allocation-comparison.live.ax.txt",
+      "bytes": 32254,
+      "sha256": "7667484076318bcd00df4a151d208f59c6a698c534cce5d445e5a95f458feab3"
+    },
+    {
+      "path": "review-evidence/shipments-allocation-plans.live.ax.txt",
+      "bytes": 34154,
+      "sha256": "4766d56f923be7aee87ae490b41651feb96323e70b05025119ccdacb81330d17"
+    },
+    {
+      "path": "review-evidence/shipments-claims.live.ax.txt",
+      "bytes": 23834,
+      "sha256": "f2e3d33524885fb1dde598c037d2e97d5e7ab9e6fd38ee3b76231f0971a9145f"
+    },
+    {
+      "path": "review-evidence/shipments-cost-center.live.ax.txt",
+      "bytes": 44425,
+      "sha256": "b316d43d6d4356c1a94bb41fa7e547c05dbd20f102192b303af9a0208ff04c11"
+    },
+    {
+      "path": "review-evidence/shipments-customs.live.ax.txt",
+      "bytes": 23382,
+      "sha256": "c155019932832fd0caeaca999b123535bc970145fcc55ee3ec20a61ae8e5b280"
+    },
+    {
+      "path": "review-evidence/shipments-difference-settlements.live.ax.txt",
+      "bytes": 23842,
+      "sha256": "91f25a0b0ab0e3427cacf3ac7ed82a8b6ca07b297067cea6aecb1c2f8342b4e6"
+    },
+    {
+      "path": "review-evidence/shipments-documents.live.ax.txt",
+      "bytes": 34535,
+      "sha256": "7aeda722d9ec21ae0ab384629f56dbb112cd88e249e016e1c15fc9c22bb86262"
+    },
+    {
+      "path": "review-evidence/shipments-inspection.live.ax.txt",
+      "bytes": 27544,
+      "sha256": "3da316c9060d2da60df231c5d85ac0aad0f634368310b45ac112dd59f3e0b845"
+    },
+    {
+      "path": "review-evidence/shipments-late-costs.live.ax.txt",
+      "bytes": 44912,
+      "sha256": "a633be3a40361369a39d66a2f4050b8c97e61d76f7cd1ebc2839e0a7e42a86ff"
+    },
+    {
+      "path": "review-evidence/shipments-list.live.ax.txt",
+      "bytes": 29546,
+      "sha256": "c690dac94959414b366ebaa7e182a06d7b2f41ac87c28ca95cd889fa8e584e00"
+    },
+    {
+      "path": "review-evidence/shipments-matching.live.ax.txt",
+      "bytes": 26052,
+      "sha256": "35f975280ec549316896a03ac8e90ee0aefaa10f7b15e69eb889f61944208ee9"
+    },
+    {
+      "path": "review-evidence/shipments-receipts.live.ax.txt",
+      "bytes": 26590,
+      "sha256": "61cc306daf53aeb78dc48667e1b067f78f5dd44bccd51635d08b5c828b44e281"
+    },
+    {
+      "path": "review-evidence/verify-late-allocation-effects.cjs",
+      "bytes": 3454,
+      "sha256": "ad77035051cb4ebd882eb9c55eaeee02dfc92fcb65b24b538c3f3056972dc71b"
+    }
+  ]
+}

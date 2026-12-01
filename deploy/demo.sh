@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Publish the tester demo: one e2-medium in me-central1 running docker-compose.prod.yml.
+# Publish the tester demo. Images are built on this machine for linux/amd64 and loaded
+# on the VM. The VM does not build them.
 # Dammam (me-central2) is not enabled on this billing account, so the VM lives in Qatar.
 #   pnpm deploy:demo
-# Overrides: GCP_PROJECT, GCP_ACCOUNT, GCP_ZONE, GCP_INSTANCE, GCP_MACHINE, PUBLIC_ORIGIN
+# Overrides: GCP_PROJECT, GCP_ACCOUNT, GCP_ZONE, GCP_INSTANCE, GCP_MACHINE, PUBLIC_ORIGIN, PUBLIC_DOMAIN (https via Caddy)
+#   PUBLIC_DOMAIN=acc.trenaza.com pnpm deploy:demo
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -50,33 +52,44 @@ EOF
   done
 fi
 
+# PUBLIC_DOMAIN (e.g. acc.trenaza.com, an A record to this VM): Caddy serves https and needs port 443 open
+DOMAIN="${PUBLIC_DOMAIN:-}"
+if [[ -n "$DOMAIN" ]] && ! g compute firewall-rules describe daftar-demo-https >/dev/null 2>&1; then
+  g compute firewall-rules create daftar-demo-https --network=default --direction=INGRESS --action=ALLOW \
+    --rules=tcp:443 --source-ranges=0.0.0.0/0 --target-tags=daftar-web --description="Public HTTPS for the daftar demo"
+fi
+
 IP=$(g compute instances describe "$INSTANCE" --zone="$ZONE" --format='value(networkInterfaces[0].accessConfigs[0].natIP)')
-ORIGIN="${PUBLIC_ORIGIN:-http://$IP}"
+ORIGIN="${PUBLIC_ORIGIN:-${DOMAIN:+https://$DOMAIN}}"
+ORIGIN="${ORIGIN:-http://$IP}"
 
-bundle=$(mktemp -d)
-COPYFILE_DISABLE=1 tar \
-  --exclude node_modules --exclude dist --exclude .git --exclude storage --exclude coverage \
-  -czf "$bundle/src.tgz" .
-g compute scp "$bundle/src.tgz" "$INSTANCE:/tmp/daftar-src.tgz" --zone="$ZONE"
-rm -rf "$bundle"
+echo "building linux/amd64 images locally"
+docker build --platform linux/amd64 -f server/Dockerfile -t daftar-demo-api:latest .
+docker build --platform linux/amd64 -f web/Dockerfile -t daftar-demo-web:latest .
+images=$(mktemp -d)
+docker save daftar-demo-api:latest daftar-demo-web:latest | gzip -1 > "$images/images.tar.gz"
+cp docker-compose.prod.yml "$images/docker-compose.prod.yml"
+g compute scp "$images/images.tar.gz" "$images/docker-compose.prod.yml" "$INSTANCE:/tmp/" --zone="$ZONE"
+rm -rf "$images"
 
-g compute ssh "$INSTANCE" --zone="$ZONE" --command="bash -s $(printf '%q' "$ORIGIN")" << 'REMOTE'
+g compute ssh "$INSTANCE" --zone="$ZONE" --command="bash -s $(printf '%q' "$ORIGIN") $(printf '%q' "${DOMAIN:-}")" << 'REMOTE'
 set -euo pipefail
 ORIGIN=$1
+DOMAIN=${2:-}
 sudo mkdir -p /opt/daftar
-if [[ -f /opt/daftar/.env ]]; then
-  sudo cp /opt/daftar/.env /tmp/daftar-keep.env
+if [[ ! -f /opt/daftar/.env ]]; then
+  echo "server /opt/daftar/.env is missing" >&2
+  exit 1
 fi
-sudo find /opt/daftar -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-sudo tar -xzf /tmp/daftar-src.tgz -C /opt/daftar
-if [[ -f /tmp/daftar-keep.env ]]; then
-  sudo cp /tmp/daftar-keep.env /opt/daftar/.env
-  sudo rm -f /tmp/daftar-keep.env
-fi
-sudo python3 - "$ORIGIN" << 'PY'
+echo "loading images built on the workstation"
+sudo docker image prune -af >/dev/null
+gunzip -c /tmp/images.tar.gz | sudo docker load
+sudo cp /tmp/docker-compose.prod.yml /opt/daftar/docker-compose.prod.yml
+sudo python3 - "$ORIGIN" "$DOMAIN" << 'PY'
 import secrets, string, sys
 from pathlib import Path
 origin = sys.argv[1]
+domain = sys.argv[2] if len(sys.argv) > 2 else ""
 env_path = Path("/opt/daftar/.env")
 lines = env_path.read_text().splitlines()
 weak = {"password123", "change-me-now", ""}
@@ -102,9 +115,15 @@ end = compose.find('"', start + len('WEB_ORIGIN: "'))
 if start < 0 or end < 0:
     raise SystemExit("WEB_ORIGIN missing from docker-compose.prod.yml")
 compose = compose[: start + len('WEB_ORIGIN: "')] + origin + compose[end:]
-compose = compose.replace('["8086:8080"]', '["80:8080"]')
-if '["80:8080"]' not in compose:
-    raise SystemExit("web port override missing")
+if domain:
+    # Caddy owns 80/443; the web container stays on the host's loopback only
+    compose = compose.replace('["8086:8080"]', '["127.0.0.1:8086:8080"]')
+    if '["127.0.0.1:8086:8080"]' not in compose:
+        raise SystemExit("web port override missing")
+else:
+    compose = compose.replace('["8086:8080"]', '["80:8080"]')
+    if '["80:8080"]' not in compose:
+        raise SystemExit("web port override missing")
 compose_path.write_text(compose)
 if generated:
     print("SUPERADMIN_PASSWORD=" + generated)
@@ -112,11 +131,16 @@ else:
     print("admin password already set on the server")
 PY
 cd /opt/daftar
-sudo docker compose -p daftar-demo -f docker-compose.prod.yml build api
-sudo docker compose -p daftar-demo -f docker-compose.prod.yml build web
-sudo docker compose -p daftar-demo -f docker-compose.prod.yml up -d
-sudo docker compose -p daftar-demo -f docker-compose.prod.yml run --rm setup
-sudo rm -f /tmp/daftar-src.tgz
+if [[ -n "$DOMAIN" ]]; then
+  sudo PUBLIC_DOMAIN="$DOMAIN" docker compose -p daftar-demo -f docker-compose.prod.yml --profile https up -d --no-build --remove-orphans
+else
+  sudo docker compose -p daftar-demo -f docker-compose.prod.yml up -d --no-build --remove-orphans
+fi
+# setup uses the image already loaded. compose run --no-build is not available on this VM.
+sudo docker run --rm --network daftar-demo_default --env-file /opt/daftar/.env \
+  -e PG_HOST=db -e PG_PORT=5432 daftar-demo-api:latest node server/scripts/setup.ts
+sudo docker image prune -af >/dev/null
+sudo rm -f /tmp/images.tar.gz /tmp/docker-compose.prod.yml
 REMOTE
 
 echo "demo live at $ORIGIN"

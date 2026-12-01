@@ -1,0 +1,16 @@
+{
+  "status": "Strict quantity import revision; syntax and strict server typecheck passed; coordinator runtime revalidation pending",
+  "recorded_utc": "2026-10-14T17:05:23.829656+00:00",
+  "owned_source_sha256": {
+    "server/src/core/journal.ts": "3262ba3d4fb39d5eeeff45262af3ab12167ca1c44eaef52d4054b5bfcdb7f79e",
+    "server/src/trader/invoices.ts": "bced55edccf83eeef56667b8d9d8aa33db0995b50fb1a43bf51db8ed85df146c",
+    "server/src/trader/vouchers.ts": "fd6486db6dfc95fb1c27fb5c8a39efc41277ecc74b051b576087b506ef3abfb9",
+    "server/src/ai/layer.ts": "1f7a1aaba157f8fa95cbb1b8ca2fd5c975d6b2c5d72e8c06a733ae02ac37ae34",
+    "server/src/ai/tools.ts": "0383ada4f8df9f9abfc64b9185dbcf08d8379572e79cd02d651bf2db9726fa5b"
+  },
+  "tests_sha256": "0e47d987d2e14ff2d7b52767fef3d27fc1015dba69d1934461b4ada167d4c08f",
+  "f02_generic_source_guard": "not implemented while product decision pending",
+  "previous_runtime_run": "a860f73c:19/19 before read-alias/QR change; not acceptance of revised source",
+  "shared_money_dependency_sha256": "734498da24371a3700ecd2dfd22ea22b82724c882cc599324b2b8aa1e9959ecf",
+  "quantity_contract": "strictMilli imported from shared exact money; no epsilon; <=3 decimal places; original <2^42 unit bound preserved"
+}

@@ -1,0 +1,7 @@
+{
+  "base_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "final_commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+  "final_git_tree": "5939b83910e0c9e3d3b3772be653424631f6f753",
+  "patch_sha256": "577fc85958f73e20fa0c1e1de33f1acf00010f72f3141806bfc14dd9fdd9c687",
+  "application": "git apply --check patches/DAFTAR_CORE.patch, then git apply, inside a clean copy of the exact base; changed programmer base requires reviewed merge"
+}

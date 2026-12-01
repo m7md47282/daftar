@@ -1,0 +1,176 @@
+TAP version 13
+# (node:32848) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: CH-01 invoice intent replay, normalized money and conflicting contents after commit
+ok 1 - CH-01 invoice intent replay, normalized money and conflicting contents after commit
+  ---
+  duration_ms: 937.039937
+  type: 'test'
+  ...
+# Subtest: CH-02 voucher intent replay, different content and distinct legitimate request
+ok 2 - CH-02 voucher intent replay, different content and distinct legitimate request
+  ---
+  duration_ms: 365.456443
+  type: 'test'
+  ...
+# Subtest: CH-03 same invoice request on two real connections under proved company lock
+ok 3 - CH-03 same invoice request on two real connections under proved company lock
+  ---
+  duration_ms: 375.678755
+  type: 'test'
+  ...
+# Subtest: CH-04 same voucher request on two real connections under proved company lock
+ok 4 - CH-04 same voucher request on two real connections under proved company lock
+  ---
+  duration_ms: 380.497777
+  type: 'test'
+  ...
+# Subtest: CH-05 invoice controlled failure after real SQL stock
+ok 5 - CH-05 invoice controlled failure after real SQL stock
+  ---
+  duration_ms: 407.645143
+  type: 'test'
+  ...
+# Subtest: CH-06 invoice controlled failure after real SQL first_line
+ok 6 - CH-06 invoice controlled failure after real SQL first_line
+  ---
+  duration_ms: 324.977787
+  type: 'test'
+  ...
+# Subtest: CH-07 invoice controlled failure after real SQL tax_state
+ok 7 - CH-07 invoice controlled failure after real SQL tax_state
+  ---
+  duration_ms: 382.428893
+  type: 'test'
+  ...
+# Subtest: CH-08 voucher controlled failure after real SQL first_line
+ok 8 - CH-08 voucher controlled failure after real SQL first_line
+  ---
+  duration_ms: 304.101406
+  type: 'test'
+  ...
+# Subtest: CH-09 voucher controlled failure after real SQL document_link
+ok 9 - CH-09 voucher controlled failure after real SQL document_link
+  ---
+  duration_ms: 293.374465
+  type: 'test'
+  ...
+# Subtest: CH-10 AI changed valuation with identical sale total requires a fresh preview
+ok 10 - CH-10 AI changed valuation with identical sale total requires a fresh preview
+  ---
+  duration_ms: 376.482644
+  type: 'test'
+  ...
+# Subtest: CH-11 AI post-draft changed same total accounts requires new preview
+ok 11 - CH-11 AI post-draft changed same total accounts requires new preview
+  ---
+  duration_ms: 301.824548
+  type: 'test'
+  ...
+# Subtest: CH-12 AI callback failure restores pending and exact retry writes once
+ok 12 - CH-12 AI callback failure restores pending and exact retry writes once
+  ---
+  duration_ms: 370.190372
+  type: 'test'
+  ...
+# Subtest: CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+ok 13 - CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+  ---
+  duration_ms: 453.250071
+  type: 'test'
+  ...
+# Subtest: CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+ok 14 - CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+  ---
+  duration_ms: 546.773504
+  type: 'test'
+  ...
+# Subtest: CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+ok 15 - CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+  ---
+  duration_ms: 348.994142
+  type: 'test'
+  ...
+# Subtest: CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+ok 16 - CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+  ---
+  duration_ms: 560.0174
+  type: 'test'
+  ...
+# Subtest: CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+ok 17 - CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+  ---
+  duration_ms: 406.146663
+  type: 'test'
+  ...
+# Subtest: CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+ok 18 - CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+  ---
+  duration_ms: 390.565111
+  type: 'test'
+  ...
+# Subtest: CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+ok 19 - CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+  ---
+  duration_ms: 418.269873
+  type: 'test'
+  ...
+# Subtest: CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+ok 20 - CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+  ---
+  duration_ms: 320.848624
+  type: 'test'
+  ...
+# (node:32873) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+ok 21 - IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+  ---
+  duration_ms: 808.02426
+  type: 'test'
+  ...
+# Subtest: IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+ok 22 - IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+  ---
+  duration_ms: 439.3418
+  type: 'test'
+  ...
+# Subtest: IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+ok 23 - IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+  ---
+  duration_ms: 527.617846
+  type: 'test'
+  ...
+# Subtest: IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+ok 24 - IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+  ---
+  duration_ms: 236.848346
+  type: 'test'
+  ...
+# Subtest: IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+ok 25 - IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+  ---
+  duration_ms: 121.921251
+  type: 'test'
+  ...
+# Subtest: IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+ok 26 - IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+  ---
+  duration_ms: 174.741015
+  type: 'test'
+  ...
+# Subtest: IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+ok 27 - IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+  ---
+  duration_ms: 301.960232
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12109.98514

@@ -1,0 +1,13 @@
+{
+  "scope": "R01 complete next-state guards; prior cases remain independently rerun",
+  "expected_fixed_before_execution": true,
+  "cases": [
+    { "id": "R01-01", "expected": { "rejected": [true,true,true,true,true], "invalidUnchanged": true, "validAccountDelta": 2, "validDefinitionDelta": 2, "validCodeDelta": 2, "validBookDelta": 2, "entries": 0, "lines": 0 }, "links": ["R01", "F14"] },
+    { "id": "R01-02", "expected": { "rejected": [true,true,true,true], "invalidUnchanged": true, "after": { "parent_id": null, "classification": "revenue", "is_group": false, "nature": "credit", "closing": "temporary", "start_date": "2026-01-01", "stop_date": null } }, "links": ["R01", "F14"] },
+    { "id": "R01-03", "expected": { "rejected": [true,true,true,true], "invalidUnchanged": true, "start": "2026-02-01", "stop": null, "definitions": [{ "code": "VALIDITY", "name": "حساب وهمي VALIDITY", "valid_from": "2026-01-01", "valid_to": null }] }, "links": ["R01"] },
+    { "id": "R01-04", "expected": { "rejected": [true,true], "unchanged": true, "classification": "equity", "closing": "permanent", "is_group": false }, "links": ["R01"] },
+    { "id": "R01-05", "expected": { "rejected": true, "unchanged": true, "validBranch": "fixture-own-branch-id" }, "links": ["R01", "R02", "F07"] },
+    { "id": "R01-06", "expected": { "rejected": true, "parentPreserved": true, "nature": "variable", "financialPreserved": true, "entries": 1, "lines": 2, "debit": "12.34", "credit": "12.34" }, "links": ["R01", "NC01"] }
+  ],
+  "limits": ["No production, no UI, no capacity measurement", "Nature is descriptive in the old schema and not newly frozen", "Concurrency and company-wide one-opening are proved by adapted CC-03/04/05, not these six tests"]
+}

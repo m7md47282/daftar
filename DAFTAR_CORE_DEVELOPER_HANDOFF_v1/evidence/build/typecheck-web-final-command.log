@@ -1,0 +1,4 @@
+
+> typecheck:web
+> node web/node_modules/typescript/bin/tsc --noEmit -p web/tsconfig.app.json
+

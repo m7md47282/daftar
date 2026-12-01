@@ -5,6 +5,7 @@ import { isDate, addDays } from './audit.ts';
 import { fromDb, toStr } from './money.ts';
 import { definitionsAsOf, type Presentation } from './accounts.ts';
 import { yearForDate } from './fiscal.ts';
+import { annualOpening } from './books.ts';
 import { PROFILE, PROFILE_VERSION, DERIVED } from './template-fabric.ts';
 import { EQUITY_CLASS_LABEL } from './journal.ts';
 import { resolveBranch } from './command-validation.ts';
@@ -89,16 +90,18 @@ export async function balanceSheet(tx: Tx, c: Ctx, r: { to: string; definitions_
   const meta = await accountsMeta(tx, c, r.definitions_date ?? r.to);
   const bal = await signedSums(tx, c, `jl.date <= $2 and ($3::int is null or jl.branch_id = $3)`, [r.to, r.branch_id ?? null]);
   const prior = await signedSums(tx, c, `jl.date < $2 and ($3::int is null or jl.branch_id = $3)`, [year.start_date, r.branch_id ?? null]);
+  const carry = await annualOpening(tx, c, { from: year.start_date, to: year.start_date, mode: 'after_close', branch_id: r.branch_id });
   const lines = new Map<number, { amount: bigint; accounts: AccAmt[] }>();
   const unmapped: AccAmt[] = [], wrong: AccAmt[] = [];
-  let priorUnclosed = 0n, currentUnclosed = 0n;
+  // Prior unclosed result comes from the shared annual opening (debit-positive). Shown here as a separate equity line, not added again onto retained earnings.
+  const priorUnclosed = carry.basis ? -fromDb(carry.basis.provisional_signed) : 0n;
+  let currentUnclosed = 0n;
   for (const [id, v] of bal) {
     const a = meta.get(id);
     if (!a || v === 0n && !(a.closing === 'temporary')) continue;
     if (a.closing === 'temporary') {
-      // remaining in result accounts after the closings already posted (§23.3)
       const p = prior.get(id) ?? 0n;
-      priorUnclosed -= p; currentUnclosed -= v - p;
+      currentUnclosed -= v - p;
       continue;
     }
     if (v === 0n) continue;
@@ -129,6 +132,7 @@ export async function balanceSheet(tx: Tx, c: Ctx, r: { to: string; definitions_
     totals: { assets: toStr(assets), liabilities: toStr(liabilities), equity: toStr(equity), liabilities_and_equity: toStr(liabilities + equity),
       permanent_equity: toStr(sumL(22, 26)), unclosed_result: toStr(priorUnclosed + currentUnclosed) },
     balanced: assets === liabilities + equity,
+    opening_basis: carry.basis,
     issues,
   };
 }
@@ -141,6 +145,7 @@ export async function equityChanges(tx: Tx, c: Ctx, r: { from: string; to: strin
   const meta = await accountsMeta(tx, c, r.definitions_date ?? r.to);
   const dayBefore = addDays(r.from, -1);
   const open = await signedSums(tx, c, `jl.date <= $2 and ($3::int is null or jl.branch_id = $3)`, [dayBefore, r.branch_id ?? null]);
+  const carry = await annualOpening(tx, c, { from: year.start_date, to: year.start_date, mode: 'after_close', branch_id: r.branch_id });
   const { rows: moves } = await tx.query(
     `select jl.account_id, jl.purpose, e.equity_class, (e.id is null) as metadata_unavailable, coalesce(sum(jl.debit - jl.credit),0)::text as v
      from journal_lines jl left join journal_entries e on e.id = jl.entry_id and e.company_id = jl.company_id
@@ -158,11 +163,17 @@ export async function equityChanges(tx: Tx, c: Ctx, r: { from: string; to: strin
   // opening
   for (const [id, v] of open) {
     const a = meta.get(id); if (!a) continue;
-    if (a.closing === 'temporary') { unclosed.opening -= v; continue; }
+    if (a.closing === 'temporary') continue;
     if (a.classification !== 'equity') continue;
     const ln = lineFor(a.def.presentation, v) ?? 26;
     comp(ln, lineById.get(ln)?.name ?? '').opening -= v;
   }
+  let intra = 0n;
+  if (r.from > year.start_date) {
+    const mid = await signedSums(tx, c, `jl.date >= $2 and jl.date < $3 and ($4::int is null or jl.branch_id = $4)`, [year.start_date, r.from, r.branch_id ?? null]);
+    for (const [id, v] of mid) if (meta.get(id)?.closing === 'temporary') intra -= v;
+  }
+  unclosed.opening = (carry.basis ? -fromDb(carry.basis.provisional_signed) : 0n) + intra;
   const unclassifiedAccounts: AccAmt[] = [];
   const unavailableMetadata: AccAmt[] = [];
   for (const m of moves) {
@@ -197,6 +208,7 @@ export async function equityChanges(tx: Tx, c: Ctx, r: { from: string; to: strin
     totals: { closing: s(total), closing_transfer: s([...comps.values()].reduce((x, k) => x + k.closing_transfer, 0n)) },
     // A derivative statement must retain all blockers of its source. Equality
     // of equity totals alone cannot make an unbalanced balance sheet approvable.
+    opening_basis: carry.basis,
     issues: [...issues, ...bs.issues],
   };
 }

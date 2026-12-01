@@ -1,0 +1,10 @@
+{
+  "utc": "2026-10-14T16:46:35.140145+00:00",
+  "repo": "/workspace/daftar-accounting-audit",
+  "head_at_freeze": "4ea8d67e09f98dd1015d51b920f2437210f93583",
+  "files": {
+    "server/src/core/cashflow.ts": "3d10c02b4c8c586779c1ccec82ba5d848a06fbee47766ebf601349f7fb312b95",
+    "server/src/core/snapshots.ts": "863595b863c7fb107fc75069ac2b01322ef89fd2e09f9968ac498f80afe57f82"
+  },
+  "note": "Owned cash-flow service and snapshots integration frozen before first PostgreSQL run; no acceptance claim. Any later relevant edit invalidates affected result until retested."
+}

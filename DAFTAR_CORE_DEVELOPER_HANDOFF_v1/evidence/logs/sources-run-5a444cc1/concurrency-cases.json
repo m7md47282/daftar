@@ -1,0 +1,187 @@
+{
+  "suite": "bounded independent PostgreSQL connection schedules",
+  "status": "expectations fixed before execution; execution pending environment readiness",
+  "timeout_ms": 20000,
+  "schedule_method": "Per-connection query interception delays only a genuine query boundary. Every production function and accounting SQL query still execute unchanged against isolated PostgreSQL. No sleep, randomized pressure, database trigger replacement, or accounting mocks.",
+  "acceptance_source": "User's v2 task, accounting invariants, and Daftar's own stated one-opening and request-id contracts; Fabric is static reference only.",
+  "cases": [
+    {
+      "id": "CC-01",
+      "label": "Two concurrent posts of the same draft",
+      "references": [
+        "CORE-016",
+        "CORE-018",
+        "CORE-019"
+      ],
+      "prior_findings": [
+        "F12"
+      ],
+      "schedule": "A holds company row guard before draft lock; B demonstrably waits for A before draft check; A commits and B re-reads posted state.",
+      "expected": {
+        "successfulResponses": 2,
+        "sameEntryId": true,
+        "entries": 1,
+        "lines": 2,
+        "debit": "100.00",
+        "credit": "100.00",
+        "postAuditEvents": 1,
+        "draftStatus": "posted"
+      },
+      "original_v2_schedule": "A acquires the draft FOR UPDATE; B demonstrably waits for A's row lock; A commits; B re-reads posted state."
+    },
+    {
+      "id": "CC-02",
+      "label": "Two concurrent direct posts with the same request identity",
+      "references": [
+        "CORE-018",
+        "CORE-019"
+      ],
+      "prior_findings": [
+        "F12"
+      ],
+      "schedule": "A holds company row guard before request lookup; B demonstrably waits; A commits and B then finds the same request and returns the same reference.",
+      "expected": {
+        "entries": 1,
+        "lines": 2,
+        "debit": "100.00",
+        "credit": "100.00",
+        "postAuditEvents": 1,
+        "successfulResponses": 2,
+        "sameEntryId": true
+      },
+      "scope_note": "Single financial effect and response semantics are recorded separately. Unhandled SQL uniqueness errors do not imply a duplicate financial entry.",
+      "original_v2_schedule": "Both transactions complete the initial request-id lookup and observe no entry. A commits before B resumes."
+    },
+    {
+      "id": "CC-03",
+      "label": "Concurrent initial openings with different legitimate request IDs",
+      "references": [
+        "CORE-022",
+        "CORE-019"
+      ],
+      "prior_findings": [
+        "F09"
+      ],
+      "schedule": "A holds company guard before opening check; B with distinct legitimate identity waits; A posts the one opening, then B rejects second opening.",
+      "expected": {
+        "entries": 1,
+        "openingEntries": 1,
+        "debit": "100.00",
+        "credit": "100.00"
+      },
+      "scope_note": "One opening per company is Daftar's existing declared product policy, not a universal requirement imported from Fabric. Different request IDs are not deduplicated as identical requests.",
+      "original_v2_schedule": "Both transactions pass the one-opening lookup before either commits; release A to commit then B."
+    },
+    {
+      "id": "CC-04",
+      "label": "Structural account change after stale unused check races first posting",
+      "references": [
+        "CORE-007",
+        "CORE-019"
+      ],
+      "prior_findings": [],
+      "schedule": "Valid start_date patch is first proven successful on unused account; first posting A holds company guard; structure B waits before usage check; A posts and commits; B rejects usage without changing start_date. Date patch replaces now-invalid expense closing permanent patch, preserving the usage/race guarantee.",
+      "expected": {
+        "postingSucceeded": true,
+        "structureUpdateRejected": true,
+        "accountClosing": "temporary",
+        "journalDebit": "100.00"
+      },
+      "scope_note": "Sequential used-account protection is exercised as a correct control. Classification and closing affect existing reports, so the used-account rule must hold after concurrent posting.",
+      "original_v2_schedule": "The structure update passes its unused check and pauses just before UPDATE accounts. A genuine first posting commits. Resume the structure update.",
+      "stage3a_additional_expected": {
+        "valid_unused_positive_control": true,
+        "start_date_unchanged": "2026-01-01",
+        "usage_guard_rejection": true,
+        "attempted_patch": {
+          "start_date": "2025-12-31"
+        }
+      }
+    },
+    {
+      "id": "CC-05",
+      "label": "Concurrent parent changes must not form a two-account cycle",
+      "references": [
+        "CORE-006",
+        "CORE-019"
+      ],
+      "prior_findings": [],
+      "schedule": "A holds shared company guard before parent-cycle validation; B waits before validation; A moves under B and commits, then B rejects the opposite move.",
+      "expected": {
+        "mutualCycle": false,
+        "committedUpdates": 1
+      },
+      "scope_note": "Separate sequential A-under-B then B-under-A control must reject the second update. No recursive report is run over a proven cycle.",
+      "original_v2_schedule": "Two independent group accounts pass opposite parent-cycle checks. Both pause before UPDATE accounts; commit A then commit B."
+    },
+    {
+      "id": "CC-06",
+      "label": "A posting already holding period SHARE precedes period lock",
+      "references": [
+        "CORE-024",
+        "CORE-019"
+      ],
+      "prior_findings": [],
+      "schedule": "Posting A holds shared company guard before period check; tightening B demonstrably waits before guard; A commits, then B locks period; later posting rejects.",
+      "expected": {
+        "postSucceeded": true,
+        "periodStatus": "locked",
+        "entries": 1,
+        "debit": "100.00",
+        "newPostAfterLockRejected": true
+      },
+      "original_v2_schedule": "Posting A holds period FOR SHARE. Lock B reaches FOR UPDATE and is verified blocked by A. Release A then lock B."
+    },
+    {
+      "id": "CC-07",
+      "label": "A period lock already holding UPDATE precedes posting",
+      "references": [
+        "CORE-024",
+        "CORE-019"
+      ],
+      "prior_findings": [],
+      "schedule": "Period tightening A holds shared company guard before period update; posting B waits before guard; A commits locked status, then B rejects with no finance.",
+      "expected": {
+        "postRejected": true,
+        "periodStatus": "locked",
+        "entries": 0,
+        "debit": "0.00"
+      },
+      "original_v2_schedule": "Lock A holds period FOR UPDATE; posting B reaches FOR SHARE and is verified blocked by A. Commit the lock; posting must reject."
+    },
+    {
+      "id": "CC-08",
+      "label": "Closing stale transaction aborts atomically; explicit fresh retry includes committed posting",
+      "references": [
+        "CORE-017",
+        "CORE-019",
+        "CORE-022"
+      ],
+      "prior_findings": [],
+      "schedule": "Repeatable-read close starts genuine old MVCC snapshot and pauses before company guard; posting B commits; resumed close fails40001 atomically; one explicit fresh caller retry includes posting once.",
+      "expected": {
+        "actualIsolation": "repeatable read",
+        "firstCloseSqlstate": "40001",
+        "firstAttemptClosingRuns": 0,
+        "firstAttemptYearStatus": "open",
+        "firstAttemptExpenseRemainder": "100.00",
+        "retryClosingRuns": 1,
+        "retryNetResult": "-100.00",
+        "retryExpenseRemainder": "0.00",
+        "retryYearStatus": "under_review"
+      },
+      "scope_note": "The actual isolation level and absence of automatic retry are observations. Repeatable Read itself is not declared a failure if the tested financial contract holds; explicit retry is test orchestration, not a product retry implementation.",
+      "original_v2_schedule": "Close A starts with opts.serializable, establishes a real MVCC snapshot by reading the company, and pauses before year FOR UPDATE. Expense posting B commits in year still open. Resume A; independently inspect rollback; manually retry close in a fresh transaction. Pausing before the year lock avoids blocking the posting's foreign-key check."
+    }
+  ],
+  "limits": [
+    "One bounded schedule per case; no production capacity claim.",
+    "This does not prove every possible race ordering.",
+    "Daftar executes against real PostgreSQL; Fabric is not executed."
+  ],
+  "stage3a_adaptation": {
+    "changes_expected_values": false,
+    "reason": "New shared company guard must be entered before stale checks. Waiting for both transactions to pass a protected check is now an impossible schedule. Real connections, genuine queries and pg_blocking_pids proof are retained.",
+    "schedule_version": "Stage3A early company row-lock gates, replacing only synchronization boundary; old schedules retained per case."
+  }
+}

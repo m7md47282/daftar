@@ -1,0 +1,28 @@
+{
+  "source": "v48 c7b27f0 dist/erp/cycle-engine.js:57",
+  "isolated_vm": true,
+  "customer_browser_accessed": false,
+  "checkout_changed": false,
+  "cases": [
+    {
+      "name": "legacy importTax accepts a closed and unowned shipment",
+      "accepted": true,
+      "shipmentClosed": true,
+      "shipmentOwned": false,
+      "vatPosting": 50
+    },
+    {
+      "name": "legacy importTax accepts the same external reference under two different action IDs",
+      "accepted": true,
+      "externalReference": "AUDIT-CUSTOMS-SAME",
+      "actionIds": [
+        "AUDIT-CUSTOMS-1",
+        "AUDIT-CUSTOMS-2"
+      ],
+      "journalCount": 2,
+      "vatPosting": 100
+    }
+  ],
+  "meaning": "Evidence of missing legacy handler guards; successful execution is not a production acceptance pass.",
+  "assertionsPassed": 4
+}

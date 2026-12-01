@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Tx } from '../db/pools.ts';
 import type { Ctx } from './types.ts';
-import { isManager, PURPOSE_LABEL } from './types.ts';
+import { isManager, PURPOSE_LABEL, requireOp } from './types.ts';
 import { fail, DomainError } from './errors.ts';
 import { audit, isDate, today } from './audit.ts';
 import { parseAmount, toStr, fromDb } from './money.ts';
@@ -9,6 +9,7 @@ import { assertCanPost, yearForDate } from './fiscal.ts';
 import { definitionsAsOf } from './accounts.ts';
 import { lockCompanyWrite } from './write-lock.ts';
 import { commandObject, optionalId, optionalText, assertOwnedDimension, resolveBranch } from './command-validation.ts';
+import { cap, pageOf, pageQuery, type PageQuery } from './paging.ts';
 
 export type Purpose = 'normal' | 'adjustment' | 'opening' | 'closing';
 export type EquityClass = 'contribution' | 'distribution' | 'reserve_transfer' | 'prior_adjustment' | 'other';
@@ -27,7 +28,7 @@ const hashOf = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).di
 const ENTRY_FIELDS = ['date', 'description', 'purpose', 'batch_id', 'reference', 'equity_class', 'source_entry_id', 'reverses_entry_id', 'branch_id', 'request_id', 'lines'];
 const LINE_FIELDS = ['account_id', 'debit', 'credit', 'description', 'party_id', 'cost_center_id', 'branch_id'];
 const DRAFT_FIELDS = ['date', 'description', 'purpose', 'batch_id', 'reference', 'equity_class', 'branch_id', 'lines', 'version', 'request_id'];
-type PostingContext = { origin: 'journal' | 'invoice' | 'voucher' | 'closing'; system?: boolean; closing_run_id?: number | null;
+type PostingContext = { origin: 'journal' | 'invoice' | 'voucher' | 'closing' | 'item'; system?: boolean; closing_run_id?: number | null;
   draft_id?: number; author?: { id: number | null; name: string | null } };
 
 function validateCommand(e: EntryIn | DraftIn, draft = false) {
@@ -120,14 +121,15 @@ async function checkBatch(tx: Tx, c: Ctx, batchId: number | null | undefined, da
 // The public command accepts financial fields only. Ownership metadata is never
 // copied from a request. All callers still use the same private posting path.
 export async function postEntry(tx: Tx, c: Ctx, e: EntryIn) {
+  requireOp(c, 'post');
   return post(tx, c, e, { origin: 'journal' });
 }
 
 // Internal document/closing services supply this context explicitly. HTTP and AI
 // journal commands call postEntry, not this function and never spread a body here.
 export async function postOwnedEntry(tx: Tx, c: Ctx, e: EntryIn,
-  trusted: { origin: 'invoice' | 'voucher' | 'closing'; system?: boolean; closing_run_id?: number | null }) {
-  if (!trusted || !['invoice', 'voucher', 'closing'].includes(trusted.origin)) fail('مصدر نظامي غير صالح');
+  trusted: { origin: 'invoice' | 'voucher' | 'closing' | 'item'; system?: boolean; closing_run_id?: number | null }) {
+  if (!trusted || !['invoice', 'voucher', 'closing', 'item'].includes(trusted.origin)) fail('مصدر نظامي غير صالح');
   if (trusted.origin === 'closing') {
     if (!trusted.system || e.purpose !== 'closing' || !trusted.closing_run_id) fail('مصدر الإقفال يحتاج إجراء إقفال نظاميًا مثبتًا');
   } else if (trusted.system || trusted.closing_run_id) fail('امتياز الإقفال خاص بإجراء الإقفال');
@@ -136,6 +138,30 @@ export async function postOwnedEntry(tx: Tx, c: Ctx, e: EntryIn,
 
 // The single financial path. The company lock precedes reads/row locks, protects
 // chart usage and opening policy, and makes same-request replay deterministic.
+// K03: a free journal line on an account whose balance a sub-ledger owns (customers, suppliers, inventory, the
+// shipment clearing account, supplier advances, goods received not invoiced, transit, claims) would drift the ledger
+// from its source. Those move only through their documents. Opening and closing entries, companies without the
+// trading pack, and books not yet using the purchasing or sales sub-ledgers are not affected.
+const SUBLEDGER_CODES = ['11201', '21101', '2110101', '2110102', '11301', '11303', '11701', '11401', '21701', '11605'];
+const SUBLEDGER_ROLES = ['inventory', 'transit', 'clearing', 'advances', 'grni', 'claims', 'payables', 'payables_foreign'];
+const SUBLEDGER_PACK = ['customers', 'customers_foreign', 'suppliers', 'suppliers_foreign', 'inventory'];
+async function guardSubledgers(tx: Tx, c: Ctx, lines: { account_id: number }[]) {
+  const { rows: [co] } = await tx.query('select pack_accounts from companies where id = $1', [c.companyId]);
+  if (!co?.pack_accounts) return;
+  // the sub-ledgers own these balances once they hold documents; a company setting up its books before its first
+  // purchasing or sales document may still state them by entry
+  const { rows: [live] } = await tx.query(
+    `select exists (select 1 from pur_documents where company_id = $1) or exists (select 1 from sal_documents where company_id = $1) as on`, [c.companyId]);
+  if (!live.on) return;
+  const ids = lines.map((l) => l.account_id);
+  const { rows } = await tx.query(
+    `select a.id, d.code, d.name from accounts a join account_definitions d on d.account_id = a.id and d.valid_to is null
+     where a.company_id = $1 and a.id = any($2::int[]) and (d.code = any($3::text[]) or a.id = any($4::int[])
+       or a.id in (select account_id from account_role_bindings where company_id = $1 and role_key = any($5::text[])))`,
+    [c.companyId, ids, SUBLEDGER_CODES, SUBLEDGER_PACK.map((k) => co.pack_accounts[k]).filter((x: unknown) => typeof x === 'number'), SUBLEDGER_ROLES]);
+  if (rows.length) fail(`الحساب ${rows[0].code} ${rows[0].name} يتبع دفترًا مساعدًا ولا يُرحّل عليه بقيد حر؛ استخدم مستنده (فاتورة، سند، استلام، تسوية) أو قيد الافتتاح`, 400, { code: 'ineligible_account', account_id: rows[0].id });
+}
+
 async function post(tx: Tx, c: Ctx, e: EntryIn, opts: PostingContext) {
   await lockCompanyWrite(tx, c.companyId);
   validateCommand(e);
@@ -181,15 +207,18 @@ async function post(tx: Tx, c: Ctx, e: EntryIn, opts: PostingContext) {
   }
 
   const lines = await normalizeLines(tx, c, e.date, e.lines, { allowInactive: purpose === 'closing', branchId });
+  if (opts.origin === 'journal' && (purpose === 'normal' || purpose === 'adjustment') && !e.reverses_entry_id) await guardSubledgers(tx, c, lines);
 
   if (e.reverses_entry_id) {
     const { rows: [orig] } = await tx.query('select * from journal_entries where id = $1 and company_id = $2', [e.reverses_entry_id, c.companyId]);
     if (!orig) fail('القيد المراد عكسه غير موجود');
-    if (orig.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
+    if (orig.purpose === 'closing' && !(opts.system && opts.origin === 'closing' && purpose === 'closing'))
+      fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم عكس الإقفال المخول');
     // settlement rule: a document-owned entry is corrected only by its own document
     if (isDocumentOwned(orig.origin) && opts.origin !== orig.origin) documentOwned(orig.origin);
     const { rows: ol } = await tx.query('select account_id, debit, credit, party_id, cost_center_id, branch_id from journal_lines where entry_id = $1 order by line_no', [orig.id]);
-    const mirror = purpose === (orig.purpose === 'adjustment' ? 'adjustment' : 'normal')
+    const expectedPurpose = orig.purpose === 'adjustment' ? 'adjustment' : orig.purpose === 'closing' ? 'closing' : 'normal';
+    const mirror = purpose === expectedPurpose
       && orig.branch_id === branchId && (orig.equity_class ?? null) === (e.equity_class ?? null)
       && ol.length === lines.length && ol.every((o, i) => o.account_id === lines[i].account_id && fromDb(o.debit) === lines[i].credit && fromDb(o.credit) === lines[i].debit
         && o.party_id === lines[i].party_id && o.cost_center_id === lines[i].cost_center_id && o.branch_id === lines[i].branch_id);
@@ -235,12 +264,14 @@ export async function getEntry(tx: Tx, c: Ctx, id: number) {
     `select l.*, p.name as party_name from journal_lines l left join parties p on p.id = l.party_id where l.entry_id = $1 order by l.line_no`, [id]);
   const { rows: atts } = await tx.query('select id, filename, mime, size, uploaded_at, excluded_at, exclusion_reason from attachments where entry_id = $1 order by id', [id]);
   const td = lines.reduce((s, l) => s + fromDb(l.debit), 0n);
+  const { rows: [rev] } = await tx.query('select reverse_reason from drafts where company_id = $1 and entry_id = $2 and reverse_reason is not null order by id desc limit 1', [c.companyId, id]);
   return {
     id: e.id, number: e.number, date: e.date, year_id: e.year_id, year_name: e.year_name, description: e.description, purpose: e.purpose,
     purpose_label: PURPOSE_LABEL[e.purpose], batch_id: e.batch_id, batch_name: e.batch_name, reference: e.reference, equity_class: e.equity_class,
     equity_class_label: e.equity_class ? EQUITY_CLASS_LABEL[e.equity_class] : null,
     source_entry_id: e.source_entry_id, source_number: e.source_number, reverses_entry_id: e.reverses_entry_id, reverses_number: e.reverses_number,
     reversed_by_number: e.reversed_by_number, branch_id: e.branch_id, origin: e.origin, closing_run_id: e.closing_run_id,
+    reverse_reason: rev?.reverse_reason ?? null,
     created_by_name: e.created_by_name ?? 'غير معلوم في السجل السابق', posted_by_name: e.posted_by_name, via: e.via,
     created_at: e.created_at, posted_at: e.posted_at, total: toStr(td),
     lines: lines.map((l) => ({ id: l.id, line_no: l.line_no, account_id: l.account_id, account_code: l.account_code, account_name: l.account_name,
@@ -249,24 +280,97 @@ export async function getEntry(tx: Tx, c: Ctx, id: number) {
   };
 }
 
+// The operation an entry belongs to (review 2026-10-22 R06), from the document that owns it, not from the generic
+// origin: a purchasing document (its own entry, or one posted beside it under «late:», «note:», «reallocation:»,
+// «reversal:»), a sales document, an older invoice or voucher. The screen names it, links it and says how it is
+// corrected; the entry itself never changes. Null for a manual entry or a closing.
+export type EntrySource = { family: 'purchasing' | 'sales' | 'invoice' | 'voucher'; kind: string; id: number; number: number;
+  party_id: number | null; party_name: string | null; shipment_id: number | null; shipment_number: number | null; external_ref: string | null;
+  reversed: boolean; role: 'own' | 'late' | 'note' | 'reallocation' | 'reversal' };
+async function entrySource(tx: Tx, c: Ctx, e: { id: number; origin: string; reference: string | null }): Promise<EntrySource | null> {
+  if (e.origin === 'journal' || e.origin === 'closing') return null;
+  const pur = async (where: string, args: unknown[], role: EntrySource['role']) => {
+    const { rows: [d] } = await tx.query(
+      `select d.id, d.kind, d.number, d.party_id, p.name as party_name, d.shipment_id, s.number as shipment_number, d.external_ref, d.reversed_by
+       from pur_documents d left join parties p on p.id = d.party_id left join shipments s on s.id = d.shipment_id
+       where d.company_id = $1 and ${where} order by d.id limit 1`, [c.companyId, ...args]);
+    return d ? { family: 'purchasing' as const, kind: d.kind, id: d.id, number: d.number, party_id: d.party_id, party_name: d.party_name,
+      shipment_id: d.shipment_id, shipment_number: d.shipment_number, external_ref: d.external_ref, reversed: d.reversed_by != null, role } : null;
+  };
+  const own = await pur('d.entry_id = $2', [e.id], 'own');
+  if (own) return own;
+  const ref = e.reference ?? '';
+  let m: RegExpMatchArray | null;
+  if ((m = ref.match(/^late:(\d+)$/))) return pur(`d.kind = 'invoice' and d.number = $2`, [+m[1]], 'late');
+  if ((m = ref.match(/^late:([a-z_]+):(\d+)$/))) return pur('d.kind = $2 and d.number = $3', [m[1], +m[2]], 'late');
+  if ((m = ref.match(/^note:(\d+)$/))) return pur(`d.kind in ('supplier_credit_note','supplier_debit_note') and d.number = $2 and d.entry_id is null`, [+m[1]], 'note');
+  if ((m = ref.match(/^reallocation:(\d+)$/))) return pur(`d.kind = 'reallocation' and d.number = $2`, [+m[1]], 'reallocation');
+  if ((m = ref.match(/^reversal:(\d+)$/))) return pur(`d.kind = 'reversal' and d.number = $2`, [+m[1]], 'reversal');
+  const { rows: [sd] } = await tx.query(
+    `select d.id, d.kind, d.number, d.party_id, p.name as party_name from sal_documents d left join parties p on p.id = d.party_id
+     where d.company_id = $1 and d.entry_id = $2 limit 1`, [c.companyId, e.id]);
+  if (sd) return { family: 'sales', kind: sd.kind, id: sd.id, number: sd.number, party_id: sd.party_id, party_name: sd.party_name,
+    shipment_id: null, shipment_number: null, external_ref: null, reversed: false, role: 'own' };
+  const { rows: [inv] } = await tx.query(
+    `select i.id, i.kind, i.number, i.party_id, i.party_name from invoices i where i.company_id = $1 and i.entry_id = $2 limit 1`, [c.companyId, e.id]);
+  if (inv) return { family: 'invoice', kind: inv.kind, id: inv.id, number: inv.number, party_id: inv.party_id, party_name: inv.party_name,
+    shipment_id: null, shipment_number: null, external_ref: null, reversed: false, role: 'own' };
+  const { rows: [v] } = await tx.query(
+    `select v.id, v.kind, v.number, v.status from vouchers v where v.company_id = $1 and (v.entry_id = $2 or v.void_entry_id = $2) limit 1`, [c.companyId, e.id]);
+  if (v) return { family: 'voucher', kind: v.kind, id: v.id, number: v.number, party_id: null, party_name: null,
+    shipment_id: null, shipment_number: null, external_ref: null, reversed: v.status === 'voided', role: 'own' };
+  return null;
+}
+
 export async function findEntry(tx: Tx, c: Ctx, number: number) {
   const { rows: [e] } = await tx.query('select id from journal_entries where company_id = $1 and number = $2', [c.companyId, number]);
   if (!e) fail(`القيد رقم ${number} غير موجود`, 404);
-  return getEntry(tx, c, e.id);
+  return readEntry(tx, c, e.id);
+}
+// An entry as a reading screen shows it: with the operation it belongs to (a posting only needs getEntry).
+export async function readEntry(tx: Tx, c: Ctx, id: number) {
+  const e = await getEntry(tx, c, id);
+  return { ...e, source: await entrySource(tx, c, e) };
 }
 
 // §19 journal list with search
-export async function listEntries(tx: Tx, c: Ctx, f: { from?: string; to?: string; purpose?: string; q?: string; limit?: number }) {
+// Journal report options (Qoyod «دفتر القيود» parity, 2026-11-22), all optional and off by default:
+// origin filters by the entry's source; sort 'number' orders by entry number (newest first) instead of date;
+// lines attaches each entry's lines (account, party, debit, credit, line description) for the detailed report.
+const ORIGINS = ['journal', 'invoice', 'voucher', 'closing', 'import', 'item'];
+export async function listEntries(tx: Tx, c: Ctx, f: { from?: string; to?: string; purpose?: string; q?: string; limit?: number;
+  origin?: string; sort?: string; lines?: boolean | string } & PageQuery) {
   const q = (f.q ?? '').trim();
-  const { rows } = await tx.query(
+  const origin = f.origin && ORIGINS.includes(f.origin) ? f.origin : null;
+  const order = f.sort === 'number' ? 'e.number desc, e.id desc' : 'e.date desc, e.id desc';
+  const sql =
     `select e.id, e.number, e.date, e.description, e.reference, e.purpose, e.origin, e.created_at, e.posted_by_name, e.via, e.reverses_entry_id,
        (select coalesce(sum(debit),0) from journal_lines l where l.entry_id = e.id) as total
      from journal_entries e where e.company_id = $1
        and ($2::date is null or e.date >= $2) and ($3::date is null or e.date <= $3) and ($4::text is null or e.purpose = $4)
        and ($5 = '' or e.number::text = $5 or e.description ilike '%' || $5 || '%' or coalesce(e.reference,'') ilike '%' || $5 || '%')
-     order by e.date desc, e.id desc limit $6`,
-    [c.companyId, f.from ?? null, f.to ?? null, f.purpose || null, q, Math.min(f.limit ?? 300, 1000)]);
-  return rows.map((r) => ({ ...r, purpose_label: PURPOSE_LABEL[r.purpose] }));
+       and ($6::text is null or e.origin = $6)
+     order by ${order}`;
+  const args = [c.companyId, f.from ?? null, f.to ?? null, f.purpose || null, q, origin];
+  const label = (r: any) => ({ ...r, purpose_label: PURPOSE_LABEL[r.purpose] });
+  const withLines = f.lines === true || f.lines === '1' || f.lines === 'true';
+  const attach = async (rows: any[]) => {
+    if (!withLines || !rows.length) return rows;
+    const { rows: ls } = await tx.query(
+      `select l.entry_id, l.line_no, l.account_code, l.account_name, l.description, l.debit, l.credit, p.name as party_name
+       from journal_lines l left join parties p on p.id = l.party_id
+       where l.company_id = $1 and l.entry_id = any($2::int[]) order by l.entry_id, l.line_no`, [c.companyId, rows.map((r) => r.id)]);
+    const by = new Map<number, any[]>();
+    for (const l of ls) { if (!by.has(l.entry_id)) by.set(l.entry_id, []); by.get(l.entry_id)!.push(l); }
+    return rows.map((r) => {
+      const lines = by.get(r.id) ?? [];
+      return { ...r, lines, total_credit: toStr(lines.reduce((s, l) => s + fromDb(l.credit), 0n)) };
+    });
+  };
+  // a page is read in the database (each row sums its lines); the whole list keeps its cap
+  if (pageOf(f)) { const pg = await pageQuery(tx, sql, args, f); return { ...pg, rows: await attach(pg.rows.map(label)) }; }
+  const { rows } = await tx.query(`${sql} limit $7`, [...args, Math.min(f.limit ?? 300, 1000)]);
+  return attach(rows.map(label));
 }
 
 // ================================================================ drafts (§16)
@@ -304,6 +408,7 @@ async function cleanDraft(tx: Tx, c: Ctx, d: DraftIn) {
 }
 
 export async function saveDraft(tx: Tx, c: Ctx, d: DraftIn, id?: number, expectedVersion?: number) {
+  requireOp(c, 'draft');
   await lockCompanyWrite(tx, c.companyId);
   const lines = await cleanDraft(tx, c, d);
   const branchId = await resolveBranch(tx, c, d.branch_id);
@@ -353,7 +458,7 @@ export async function listDrafts(tx: Tx, c: Ctx, status = 'draft') {
   const { rows } = await tx.query(
     `select d.id, d.purpose, d.date, d.description, d.status, d.status_reason, d.version, d.updated_at, u.full_name as updated_by_name, e.number as entry_number
      from drafts d left join users u on u.id = d.updated_by left join journal_entries e on e.id = d.entry_id
-     where d.company_id = $1 and ($2 = 'all' or d.status = $2) order by d.updated_at desc limit 300`, [c.companyId, status]);
+     where d.company_id = $1 and ($2 = 'all' or d.status = $2) order by d.updated_at desc limit ${cap(300)}`, [c.companyId, status]);
   return rows;
 }
 
@@ -363,6 +468,7 @@ export async function postDraft(tx: Tx, c: Ctx, id: number, expectedVersion?: nu
   const { rows: [d] } = await tx.query('select * from drafts where id = $1 and company_id = $2 for update', [id, c.companyId]);
   if (!d) fail('المسودة غير موجودة', 404);
   if (d.status === 'posted') return getEntry(tx, c, d.entry_id);
+  requireOp(c, 'post');
   if (d.status !== 'draft') fail('المسودة ملغاة أو مؤجلة ولا تُرحّل');
   if (expectedVersion !== undefined && d.version !== expectedVersion) throw new DomainError('تغيرت المسودة بعد فتحك لها — أعد تحميلها وراجعها قبل الترحيل', 409);
   if (!d.date) fail('حدد التاريخ المحاسبي');
@@ -378,6 +484,7 @@ export async function postDraft(tx: Tx, c: Ctx, id: number, expectedVersion?: nu
 }
 
 export async function setDraftStatus(tx: Tx, c: Ctx, id: number, status: 'cancelled' | 'deferred', reason: string) {
+  requireOp(c, 'draft');
   await lockCompanyWrite(tx, c.companyId);
   if (!reason?.trim()) fail('اذكر السبب');
   const { rows: [d] } = await tx.query('select status from drafts where id = $1 and company_id = $2 for update', [id, c.companyId]);
@@ -389,6 +496,7 @@ export async function setDraftStatus(tx: Tx, c: Ctx, id: number, status: 'cancel
 
 // §17.1 copy → independent draft (opening becomes normal; closing can't be copied; batch is re-chosen)
 export async function copyEntry(tx: Tx, c: Ctx, entryId: number) {
+  requireOp(c, 'draft');
   await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
   if (e.purpose === 'closing') fail('لا يُنسخ قيد إقفال نظامي إلى اليومية');
@@ -405,20 +513,27 @@ export async function copyEntry(tx: Tx, c: Ctx, entryId: number) {
 // undo would leave the document's VAT, stock and party balance behind, so the
 // correction goes through the document (a return invoice, or voiding the voucher),
 // which moves the document, stock, VAT and a new journal in one transaction.
-const isDocumentOwned = (origin: string) => origin === 'invoice' || origin === 'voucher';
+const isDocumentOwned = (origin: string) => origin === 'invoice' || origin === 'voucher' || origin === 'item';
 function documentOwned(origin: string): never {
   return fail(origin === 'invoice'
     ? 'قيد الفاتورة مملوك للفاتورة ولا يُعكس من اليومية — صحّح بمرتجع مبيعات أو مرتجع مشتريات يذكر الفاتورة الأساسية'
-    : 'قيد السند مملوك للسند ولا يُعكس من اليومية — ألغِ السند نفسه', 409);
+    : origin === 'item'
+      ? 'قيد كمية الصنف مملوك لبطاقة الصنف ولا يُعكس من اليومية'
+      : 'قيد السند مملوك للسند ولا يُعكس من اليومية — ألغِ السند نفسه', 409);
 }
 
 // §17.2 linked full reversal as a draft; one open reversal draft per entry
-export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: string) {
+// A reason is required wherever a person asks (screens, assistant: opts.requireReason); the core contract keeps it optional.
+export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: string, reason?: string, opts: { requireReason?: boolean } = {}) {
+  requireOp(c, 'reverse');
   await lockCompanyWrite(tx, c.companyId);
   const e = await getEntry(tx, c, entryId);
   if (e.purpose === 'closing') fail('قيد الإقفال النظامي لا يُعكس من اليومية — استخدم الإقفال التكميلي');
   if (isDocumentOwned(e.origin)) documentOwned(e.origin);
   if (e.reversed_by_number) fail(`القيد معكوس مسبقًا بالقيد رقم ${e.reversed_by_number}`);
+  // asked only once the entry can be reversed at all, so the person is told the real way to correct it first
+  if (reason !== undefined && reason !== null && typeof reason !== 'string') fail('سبب العكس غير صالح');
+  if ((opts.requireReason || typeof reason === 'string') && !reason?.trim()) fail('سبب العكس مطلوب');
   const { rows: [open] } = await tx.query(`select id from drafts where company_id = $1 and reverses_entry_id = $2 and status = 'draft'`, [c.companyId, entryId]);
   if (open) return getDraft(tx, c, open.id);
   const d = date ?? today();
@@ -429,11 +544,11 @@ export async function reverseEntry(tx: Tx, c: Ctx, entryId: number, date?: strin
     batchId = y && y.id === e.year_id ? e.batch_id : null;
   }
   const { rows: [r] } = await tx.query(
-    `insert into drafts(company_id, purpose, date, description, reference, batch_id, branch_id, reverses_entry_id, lines, created_by, updated_by, equity_class)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$10,$11) returning id`,
+    `insert into drafts(company_id, purpose, date, description, reference, batch_id, branch_id, reverses_entry_id, reverse_reason, lines, created_by, updated_by, equity_class)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$11,$12) returning id`,
     [c.companyId, e.purpose === 'adjustment' ? 'adjustment' : 'normal', d, `عكس القيد رقم ${e.number}: ${e.description}`.slice(0, 500), e.reference,
-      batchId, e.branch_id, e.id, JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.credit === '0.00' ? '' : l.credit, credit: l.debit === '0.00' ? '' : l.debit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id }))), c.userId, e.equity_class]);
-  await audit(tx, c, 'entry.reverse_draft', 'journal_entry', entryId, { after: { draft_id: r.id } });
+      batchId, e.branch_id, e.id, reason?.trim() || null, JSON.stringify(e.lines.map((l) => ({ account_id: l.account_id, debit: l.credit === '0.00' ? '' : l.credit, credit: l.debit === '0.00' ? '' : l.debit, description: l.description, party_id: l.party_id, cost_center_id: l.cost_center_id, branch_id: l.branch_id }))), c.userId, e.equity_class]);
+  await audit(tx, c, 'entry.reverse_draft', 'journal_entry', entryId, { reason: reason?.trim() || null, after: { draft_id: r.id, date: d } });
   return getDraft(tx, c, r.id);
 }
 

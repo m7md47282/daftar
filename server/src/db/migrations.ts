@@ -7,6 +7,10 @@ import { adminPool } from './pools.ts';
 import { env } from '../env.ts';
 
 export const migrationsDirectory = fileURLToPath(new URL('../../../db/migrations/', import.meta.url));
+// The trader product pack (fabric, purchasing, sales, cargo, operation matrix) continues the numbering after the
+// audited core, in its own directory and its own history (daftar_meta.product_migrations), so the core's versioned
+// contract — its files, its schema_migrations rows and its result fields — is unchanged as the product grows.
+export const productMigrationsDirectory = fileURLToPath(new URL('../../../db/migrations-product/', import.meta.url));
 export const digest = (s: string | Buffer) => createHash('sha256').update(s).digest('hex');
 const ident = (s: string) => '"' + s.replaceAll('"', '""') + '"';
 
@@ -204,7 +208,7 @@ export async function assertApplicationPrivileges(db: Pick<PoolClient, 'query'>,
   // New immutable metadata obeys the same effective-privilege boundary. Earlier
   // target versions do not contain these relations and remain supported.
   const { rows: metadata } = await db.query(`select tablename from pg_tables where schemaname='public'
-    and tablename in ('cash_flow_policies','cash_flow_account_definitions','cash_flow_entry_classifications') order by tablename`);
+    and tablename in ('cash_flow_policies','cash_flow_account_definitions','cash_flow_entry_classifications','fabric_documents','pur_documents','stock_events','stock_cost_adjustments') order by tablename`);
   fixed.push(...metadata.map(r => r.tablename));
   for (const { rolname: identity } of identities) {
     // A NOINHERIT membership can still permit SET ROLE. Every identity the login
@@ -223,17 +227,24 @@ export async function assertApplicationPrivileges(db: Pick<PoolClient, 'query'>,
   if (findings.length) throw new MigrationBlocked({ reason: 'effective_application_privileges_are_unsafe', findings });
 }
 
-type Options = { adoptBaseline?: boolean; targetVersion?: number; directory?: string; lockTimeoutMs?: number };
-export async function migrateDatabase(database = env.dbName, options: Options = {}) {
-  if (env.pgAppUser === env.pgAdminUser) throw new MigrationBlocked({ reason: 'migrator_and_application_identity_must_differ' });
-  const directory = options.directory ?? migrationsDirectory;
-  const files = readdirSync(directory).filter(f => /^\d{4}-[a-z0-9-]+\.sql$/.test(f)).sort();
-  const migrations = files.map(file => {
+type Options = { adoptBaseline?: boolean; targetVersion?: number; directory?: string; productDirectory?: string; lockTimeoutMs?: number };
+
+function readMigrations(directory: string) {
+  return readdirSync(directory).filter(f => /^\d{4}-[a-z0-9-]+\.sql$/.test(f)).sort().map(file => {
     const sql = readFileSync(join(directory,file),'utf8');
     return { version: Number(file.slice(0,4)), name: file, sha256: digest(sql), sql };
   });
+}
+export async function migrateDatabase(database = env.dbName, options: Options = {}) {
+  if (env.pgAppUser === env.pgAdminUser) throw new MigrationBlocked({ reason: 'migrator_and_application_identity_must_differ' });
+  const directory = options.directory ?? migrationsDirectory;
+  const migrations = readMigrations(directory);
+  const product = readMigrations(options.productDirectory ?? productMigrationsDirectory);
   if (!migrations.length || migrations[0].version !== 0 || migrations.some((m,i) => m.version!==i))
     throw new MigrationBlocked({ reason: 'migration_versions_must_start_at_zero_and_be_contiguous' });
+  const coreLast = migrations.at(-1)!.version;
+  if (product.some((m,i) => m.version!==coreLast+1+i))
+    throw new MigrationBlocked({ reason: 'product_migration_versions_must_follow_the_core_and_be_contiguous' });
   const target = options.targetVersion ?? migrations.at(-1)!.version;
   if (!Number.isInteger(target) || target<0 || target>migrations.at(-1)!.version)
     throw new MigrationBlocked({ reason: 'unknown_target_version' });
@@ -272,6 +283,31 @@ export async function migrateDatabase(database = env.dbName, options: Options = 
       catalogue_sha256 text not null check(length(catalogue_sha256)=64),
       baseline_adopted boolean not null default false,applied_at timestamptz not null default clock_timestamp(),
       applied_by text not null default current_user)`);
+    await db.query(`create schema if not exists daftar_meta;
+      create table if not exists daftar_meta.product_migrations(
+        version int primary key,name text not null,sha256 text not null check(length(sha256)=64),
+        catalogue_sha256 text not null check(length(catalogue_sha256)=64),
+        applied_at timestamptz not null default clock_timestamp(),applied_by text not null default current_user);
+      revoke all on schema daftar_meta from public,${ident(env.pgAppUser)};
+      revoke all on all tables in schema daftar_meta from public,${ident(env.pgAppUser)}`);
+    // Databases migrated before the split recorded product versions in schema_migrations. Move each row,
+    // unchanged, to the product history once its name and checksum match the product file.
+    const { rows: moved } = await db.query('select version,name,sha256,catalogue_sha256,applied_at,applied_by from schema_migrations where version>$1 order by version', [coreLast]);
+    for (const r of moved) {
+      const expected = product.find(m => m.version===r.version);
+      if (!expected || expected.name!==r.name || expected.sha256!==r.sha256)
+        throw new MigrationBlocked({ reason: 'applied_migration_checksum_mismatch', version: r.version });
+      await db.query(`insert into daftar_meta.product_migrations(version,name,sha256,catalogue_sha256,applied_at,applied_by)
+        values($1,$2,$3,$4,$5,$6) on conflict (version) do nothing`, [r.version,r.name,r.sha256,r.catalogue_sha256,r.applied_at,r.applied_by]);
+    }
+    if (moved.length) await db.query('delete from schema_migrations where version>$1', [coreLast]);
+    const { rows: productRecorded } = await db.query('select version,name,sha256,catalogue_sha256 from daftar_meta.product_migrations order by version');
+    for (const [i,r] of productRecorded.entries()) {
+      const expected = product[i];
+      if (r.version!==coreLast+1+i) throw new MigrationBlocked({ reason: 'recorded_product_version_gap' });
+      if (!expected || r.name!==expected.name || r.sha256!==expected.sha256)
+        throw new MigrationBlocked({ reason: 'applied_migration_checksum_mismatch', version: r.version });
+    }
     const { rows: recorded } = await db.query('select version,name,sha256,catalogue_sha256 from schema_migrations order by version');
     if (recorded.some((r,i) => r.version!==i)) throw new MigrationBlocked({ reason: 'recorded_version_gap' });
     for (const r of recorded) {
@@ -280,10 +316,14 @@ export async function migrateDatabase(database = env.dbName, options: Options = 
         throw new MigrationBlocked({ reason: 'applied_migration_checksum_mismatch', version: r.version });
       if (r.version>target) throw new MigrationBlocked({ reason: 'down_migration_is_not_supported_restore_verified_backup' });
     }
+    if (productRecorded.length && (recorded.at(-1)?.version ?? -1)!==coreLast)
+      throw new MigrationBlocked({ reason: 'product_migrations_recorded_without_the_final_core' });
     if (recorded.length) {
+      // the last recorded step, core or product, describes the catalogue the database must still have
+      const expectedCatalogue = (productRecorded.at(-1) ?? recorded.at(-1)).catalogue_sha256;
       const actual = await schemaIdentity(db);
-      if (actual.sha256!==recorded.at(-1).catalogue_sha256)
-        throw new MigrationBlocked({ reason: 'versioned_schema_catalogue_drift', expected: recorded.at(-1).catalogue_sha256, actual: actual.sha256 });
+      if (actual.sha256!==expectedCatalogue)
+        throw new MigrationBlocked({ reason: 'versioned_schema_catalogue_drift', expected: expectedCatalogue, actual: actual.sha256 });
     }
     if (adopted) await db.query('insert into schema_migrations(version,name,sha256,catalogue_sha256,baseline_adopted) values(0,$1,$2,$3,true)',
       [migrations[0].name,migrations[0].sha256,(await schemaIdentity(db)).sha256]);
@@ -303,13 +343,25 @@ export async function migrateDatabase(database = env.dbName, options: Options = 
         [m.version,m.name,m.sha256,(await schemaIdentity(db)).sha256]);
       applied.push(m.version);
     }
+    // The product pack follows only a fully migrated core; a partial core target never runs it.
+    const productApplied: number[] = [];
+    if (target===coreLast) {
+      for (const m of product.slice(productRecorded.length)) {
+        await db.query(m.sql);
+        await db.query('insert into daftar_meta.product_migrations(version,name,sha256,catalogue_sha256) values($1,$2,$3,$4)',
+          [m.version,m.name,m.sha256,(await schemaIdentity(db)).sha256]);
+        productApplied.push(m.version);
+      }
+    }
     await db.query(`revoke all on public.schema_migrations from public,${ident(env.pgAppUser)};
       grant select on public.schema_migrations to ${ident(env.pgAppUser)};
       revoke create on schema public from public,${ident(env.pgAppUser)};
       revoke create on database ${ident(database)} from public,${ident(env.pgAppUser)}`);
     await assertApplicationPrivileges(db,database,target>=1);
     await db.query('commit');
-    return { database, target_version: target, applied, baseline_adopted: adopted, migrations: migrations.filter(m=>m.version<=target).map(({sql,...m})=>m) };
+    const productVersion = target===coreLast ? (product.at(-1)?.version ?? null) : (productRecorded.at(-1)?.version ?? null);
+    return { database, target_version: target, applied, product_version: productVersion, product_applied: productApplied,
+      baseline_adopted: adopted, migrations: migrations.filter(m=>m.version<=target).map(({sql,...m})=>m) };
   } catch (e) {
     await db.query('rollback').catch(()=>{});
     throw e;

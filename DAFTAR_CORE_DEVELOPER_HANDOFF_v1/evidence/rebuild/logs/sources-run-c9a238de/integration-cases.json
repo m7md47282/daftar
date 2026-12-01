@@ -1,0 +1,18 @@
+{
+  "suite":"integration-contracts.test.ts",
+  "expectations_defined_before_execution":true,
+  "cases":[
+    {"id":"IT-01","expected":"Actual transaction failure after journal head rolls back every financial effect; positive control commits 12.34 once","reference_cases":["V1-JE-09","CORE-04"],"category":"core"},
+    {"id":"IT-02","expected":"Actual transaction failure after first journal line rolls back all rows and balances","reference_cases":["V1-JE-09"],"category":"core"},
+    {"id":"IT-03","expected":"Failure after posted draft link rolls back links, audit, sequence, rows, and draft status","reference_cases":["V1-JE-09","CORE-08"],"category":"core"},
+    {"id":"IT-04","expected":"Revoked membership denies an existing authenticated HTTP session and preserves identity","reference_cases":["SEC-03"],"category":"core_protection"},
+    {"id":"IT-05","expected":"Company header cannot grant membership","reference_cases":["SEC-01","V1-RP-03"],"category":"core_protection"},
+    {"id":"IT-06","expected":"Generic full reversal of source-owned journal needs explicit policy/ownership and may not silently make ledger tax disagree with active document","findings":["F02"],"category":"integration_contract","scope_limit":"One invoice example only; no complete sales/returns/stock audit and no universal physical goods-return requirement"},
+    {"id":"IT-07","expected":"AI preview has no committed financial effects; stable confirmation115 is single-use","findings":["F19"],"category":"integration_contract"},
+    {"id":"IT-08","expected":"Resolved default100 to120 change must not save138 after confirming115 without new preview","findings":["F19"],"category":"integration_contract"},
+    {"id":"IT-09","expected":"AI confirmation rechecks closed period and saves no extra financial effect","reference_cases":["CORE-12"],"category":"core_protection"},
+    {"id":"IT-10","expected":"Receipt cash account is eligible cash/bank; valid cash passes and expense as cash fails","findings":["F18"],"category":"integration_contract"},
+    {"id":"IT-11","expected":"Member branch is in its company; valid own branch passes and foreign one fails","findings":["F18"],"category":"core_protection"},
+    {"id":"IT-12","expected":"CSV has exact9999999999999999.99/-0.10 and neutralizes dangerous descriptive text","reference_cases":["SEC-06"],"category":"export_contract"}
+  ]
+}

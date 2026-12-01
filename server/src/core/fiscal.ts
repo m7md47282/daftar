@@ -1,10 +1,11 @@
 import type { Tx } from '../db/pools.ts';
 import type { Ctx } from './types.ts';
-import { requireManager } from './types.ts';
+import { requireOp } from './types.ts';
 import { fail } from './errors.ts';
 import { audit, bumpBook, isDate, addDays } from './audit.ts';
 import { consumeReauth } from './reauth.ts';
 import { lockCompanyWrite } from './write-lock.ts';
+import { cap } from './paging.ts';
 
 export const YEAR_LABEL: Record<string, string> = { open: 'مفتوحة', under_review: 'تحت المراجعة', needs_supplementary: 'تحتاج إقفالًا تكميليًا', final: 'معتمدة نهائيًا' };
 export const PERIOD_LABEL: Record<string, string> = { open: 'مفتوحة', adjustments_only: 'تسويات المدير فقط', locked: 'مقفلة' };
@@ -14,7 +15,7 @@ export async function listEvents(tx: Tx, c: Ctx) {
   const { rows } = await tx.query(
     `select e.*, u.full_name as user_name, p.start_date as period_start, y.name as year_name from period_events e
      left join users u on u.id = e.user_id left join periods p on p.id = e.period_id left join fiscal_years y on y.id = e.year_id
-     where e.company_id = $1 order by e.id desc limit 200`, [c.companyId]);
+     where e.company_id = $1 order by e.id desc limit ${cap(200)}`, [c.companyId]);
   const st = (r: any, v: string | null) => (v == null ? '' : (r.period_id ? PERIOD_LABEL : YEAR_LABEL)[v] ?? v);
   return rows.map((r) => ({ ...r, action_label: EVENT_LABEL[r.action] ?? r.action, from_label: st(r, r.from_status), to_label: st(r, r.to_status),
     target: r.period_id ? `فترة ${String(r.period_start).slice(0, 7)}` : r.year_name ?? '' }));
@@ -41,7 +42,7 @@ export async function listYears(tx: Tx, c: Ctx) {
 }
 
 export async function createYear(tx: Tx, c: Ctx, input: { name?: string; start_date: string; end_date: string; gap_reason?: string }) {
-  requireManager(c);
+  requireOp(c, 'periods');
   await lockCompanyWrite(tx, c.companyId);
   const { start_date: s, end_date: e } = input;
   if (!isDate(s) || !isDate(e)) fail('تواريخ السنة غير صالحة');
@@ -78,7 +79,7 @@ async function event(tx: Tx, c: Ctx, e: { year_id?: number; period_id?: number; 
 
 // Tightening a period (open → adjustments_only → locked). Needs personal re-confirmation.
 export async function lockPeriod(tx: Tx, c: Ctx, periodId: number, to: 'adjustments_only' | 'locked', reauth?: string) {
-  requireManager(c);
+  requireOp(c, 'periods');
   if (to !== 'adjustments_only' && to !== 'locked') fail('حالة قفل الفترة غير صالحة');
   await lockCompanyWrite(tx, c.companyId);
   await consumeReauth(tx, reauth, c.userId, c.companyId, 'period.lock');
@@ -94,7 +95,7 @@ export async function lockPeriod(tx: Tx, c: Ctx, periodId: number, to: 'adjustme
 
 // Loosening needs a reason + re-confirmation (§13.2). Never edits entries.
 export async function reopenPeriod(tx: Tx, c: Ctx, periodId: number, to: 'open' | 'adjustments_only', reason: string, reauth?: string) {
-  requireManager(c);
+  requireOp(c, 'periods');
   if (to !== 'open' && to !== 'adjustments_only') fail('حالة إعادة فتح الفترة غير صالحة');
   await lockCompanyWrite(tx, c.companyId);
   if (!reason?.trim()) fail('سبب إعادة الفتح مطلوب');
@@ -113,7 +114,7 @@ export async function reopenPeriod(tx: Tx, c: Ctx, periodId: number, to: 'open' 
 
 // open → under_review (no posting of normal entries; adjustments only).
 export async function startReview(tx: Tx, c: Ctx, yearId: number) {
-  requireManager(c);
+  requireOp(c, 'periods');
   await lockCompanyWrite(tx, c.companyId);
   const { rows: [y] } = await tx.query('select * from fiscal_years where id = $1 and company_id = $2 for update', [yearId, c.companyId]);
   if (!y) fail('السنة غير موجودة', 404);
@@ -124,9 +125,10 @@ export async function startReview(tx: Tx, c: Ctx, yearId: number) {
   await audit(tx, c, 'year.review', 'fiscal_year', yearId, { before: y.status, after: 'under_review' });
 }
 
-// Reopening a closed/final year (§13.2, §26.3): later final years get a dependency flag; nothing is rewritten.
+// Reopening a closed year (§13.2, §26.3). Later final years lose that approval, in date order,
+// and must be re-approved after this one. Their closing entries and locked periods stay.
 export async function reopenYear(tx: Tx, c: Ctx, yearId: number, to: 'open' | 'under_review', periodsTo: 'open' | 'adjustments_only', reason: string, reauth?: string) {
-  requireManager(c);
+  requireOp(c, 'periods');
   // HTTP callers are untyped at runtime. Reopening can never manufacture a final year.
   if (to !== 'open' && to !== 'under_review') fail('إعادة فتح السنة تقبل مفتوحة أو تحت المراجعة فقط');
   if (periodsTo !== 'open' && periodsTo !== 'adjustments_only') fail('حالة فترات إعادة فتح السنة غير صالحة');
@@ -138,11 +140,19 @@ export async function reopenYear(tx: Tx, c: Ctx, yearId: number, to: 'open' | 'u
   if (y.status === 'open') fail('السنة مفتوحة أصلًا');
   await tx.query('update fiscal_years set status = $2 where id = $1', [yearId, to]);
   await tx.query(`update periods set status = $2 where year_id = $1 and status <> $2`, [yearId, periodsTo]);
-  const { rows: later } = await tx.query(`update fiscal_years set needs_dependency_review = true where company_id = $1 and start_date > $2 and status = 'final' returning id, name`, [c.companyId, y.end_date]);
+  const { rows: later } = await tx.query(
+    `select id, name, status from fiscal_years where company_id = $1 and start_date > $2 and status = 'final' order by start_date for update`,
+    [c.companyId, y.end_date]);
+  const suspended: { id: number; name: string; from: string; to: string }[] = [];
+  for (const ly of later) {
+    await tx.query(`update fiscal_years set status = 'under_review', needs_dependency_review = true where id = $1`, [ly.id]);
+    await event(tx, c, { year_id: ly.id, action: 'reopen', from: ly.status, to: 'under_review', reason: `تبعًا لإعادة فتح ${y.name}: ${reason.trim()}` });
+    suspended.push({ id: ly.id, name: ly.name, from: ly.status, to: 'under_review' });
+  }
   await bumpBook(tx, c.companyId);
   await event(tx, c, { year_id: yearId, action: 'reopen', from: y.status, to, reason });
-  await audit(tx, c, 'year.reopen', 'fiscal_year', yearId, { reason, before: y.status, after: { status: to, periods: periodsTo, flagged_later_years: later.map((l) => l.name) } });
-  return { flagged_later_years: later };
+  await audit(tx, c, 'year.reopen', 'fiscal_year', yearId, { reason, before: y.status, after: { status: to, periods: periodsTo, suspended_later_years: suspended } });
+  return { flagged_later_years: suspended };
 }
 
 // Posting gate shared by every write path (§12.3–12.4, §15.2). Closing runs bypass it (special procedure).

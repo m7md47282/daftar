@@ -1,0 +1,682 @@
+TAP version 13
+# Subtest: CH-01 invoice intent replay, normalized money and conflicting contents after commit
+not ok 1 - CH-01 invoice intent replay, normalized money and conflicting contents after commit
+  ---
+  duration_ms: 414.748761
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:33:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-02 voucher intent replay, different content and distinct legitimate request
+not ok 2 - CH-02 voucher intent replay, different content and distinct legitimate request
+  ---
+  duration_ms: 1.117628
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:49:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-03 same invoice request on two real connections under proved company lock
+not ok 3 - CH-03 same invoice request on two real connections under proved company lock
+  ---
+  duration_ms: 0.138105
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:66:51'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-04 same voucher request on two real connections under proved company lock
+not ok 4 - CH-04 same voucher request on two real connections under proved company lock
+  ---
+  duration_ms: 0.06051
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:66:51'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-05 invoice controlled failure after real SQL stock
+not ok 5 - CH-05 invoice controlled failure after real SQL stock
+  ---
+  duration_ms: 0.111155
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:86:3'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-06 invoice controlled failure after real SQL first_line
+not ok 6 - CH-06 invoice controlled failure after real SQL first_line
+  ---
+  duration_ms: 0.052087
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:86:3'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-07 invoice controlled failure after real SQL tax_state
+not ok 7 - CH-07 invoice controlled failure after real SQL tax_state
+  ---
+  duration_ms: 0.252755
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:86:3'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-08 voucher controlled failure after real SQL first_line
+not ok 8 - CH-08 voucher controlled failure after real SQL first_line
+  ---
+  duration_ms: 0.085276
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:86:3'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-09 voucher controlled failure after real SQL document_link
+not ok 9 - CH-09 voucher controlled failure after real SQL document_link
+  ---
+  duration_ms: 0.074871
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:86:3'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-10 AI changed valuation with identical sale total requires a fresh preview
+not ok 10 - CH-10 AI changed valuation with identical sale total requires a fresh preview
+  ---
+  duration_ms: 0.068422
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:97:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-11 AI post-draft changed same total accounts requires new preview
+not ok 11 - CH-11 AI post-draft changed same total accounts requires new preview
+  ---
+  duration_ms: 0.044576
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:112:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-12 AI callback failure restores pending and exact retry writes once
+not ok 12 - CH-12 AI callback failure restores pending and exact retry writes once
+  ---
+  duration_ms: 0.078937
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:124:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+not ok 13 - CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+  ---
+  duration_ms: 0.035372
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:133:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+not ok 14 - CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+  ---
+  duration_ms: 0.027891
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:142:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+not ok 15 - CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+  ---
+  duration_ms: 0.051056
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:152:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+not ok 16 - CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+  ---
+  duration_ms: 0.086629
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:164:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+not ok 17 - CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+  ---
+  duration_ms: 0.034441
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:181:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+not ok 18 - CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+  ---
+  duration_ms: 0.026389
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:197:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+not ok 19 - CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+  ---
+  duration_ms: 0.074391
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/channel-contracts.test.ts:211:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+not ok 20 - IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+  ---
+  duration_ms: 414.130048
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-independent-boundaries.test.ts:47:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+not ok 21 - IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+  ---
+  duration_ms: 1.260601
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-independent-boundaries.test.ts:61:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+not ok 22 - IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+  ---
+  duration_ms: 0.245935
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-independent-boundaries.test.ts:85:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+not ok 23 - IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+  ---
+  duration_ms: 0.097084
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-independent-boundaries.test.ts:104:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+not ok 24 - IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+  ---
+  duration_ms: 0.069823
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-independent-boundaries.test.ts:115:1'
+  failureType: 'hookFailed'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async setup (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:74:3)
+    async TestHook.run (node:internal/test_runner/test:1389:7)
+  ...
+# Subtest: R08-01 exact baseline identity and populated legacy preflight
+ok 25 - R08-01 exact baseline identity and populated legacy preflight
+  ---
+  duration_ms: 1226.330217
+  type: 'test'
+  ...
+# Subtest: R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+not ok 26 - R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+  ---
+  duration_ms: 579.975958
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:171:1'
+  failureType: 'testCodeFailure'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:172:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-03 migration replay is idempotent and applied checksum changes are blocked
+not ok 27 - R08-03 migration replay is idempotent and applied checksum changes are blocked
+  ---
+  duration_ms: 96.380822
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:180:1'
+  failureType: 'testCodeFailure'
+  error: 'relation "schema_migrations" does not exist'
+  code: '42P01'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.1/node_modules/pg-pool/index.js:45:11
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async withDb (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:37:108)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:182:23)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+not ok 28 - R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+  ---
+  duration_ms: 619.908937
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:192:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '42601' !== '22012'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '22012'
+  actual: '42601'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:198:113)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+not ok 29 - R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+  ---
+  duration_ms: 772.310418
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:204:1'
+  failureType: 'testCodeFailure'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:209:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-06 unsafe legacy fixtures are blocked and not rewritten
+ok 30 - R08-06 unsafe legacy fixtures are blocked and not rewritten
+  ---
+  duration_ms: 7317.90667
+  type: 'test'
+  ...
+# Subtest: R08-07 an unknown existing schema cannot be adopted
+ok 31 - R08-07 an unknown existing schema cannot be adopted
+  ---
+  duration_ms: 641.081998
+  type: 'test'
+  ...
+# Subtest: R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+not ok 32 - R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+  ---
+  duration_ms: 9.940209
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '42P01' !== '42501'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '42501'
+  actual: '42P01'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:248:70)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+not ok 33 - R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+  ---
+  duration_ms: 741.1562
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:255:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '42601'
+    - 'MIGRATION_BLOCKED'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'MIGRATION_BLOCKED'
+  actual: '42601'
+  operator: 'strictEqual'
+  stack: |-
+    expectBlocked (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:76:144)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:268:21)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+not ok 34 - R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+  ---
+  duration_ms: 578.182033
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:285:1'
+  failureType: 'testCodeFailure'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:286:57)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: E-11 new database and generated schema snapshot have the same final semantic catalogue
+not ok 35 - E-11 new database and generated schema snapshot have the same final semantic catalogue
+  ---
+  duration_ms: 385.735521
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:298:1'
+  failureType: 'testCodeFailure'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async ensureDatabase (file:///workspace/daftar-accounting-audit/server/src/db/bootstrap.ts:20:21)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:300:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+not ok 36 - E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+  ---
+  duration_ms: 796.376106
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:315:1'
+  failureType: 'testCodeFailure'
+  error: 'syntax error at end of input'
+  code: '42601'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async migrateDatabase (file:///workspace/daftar-accounting-audit/server/src/db/migrations.ts:298:7)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:319:16)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+not ok 37 - E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+  ---
+  duration_ms: 33.055795
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:328:1'
+  failureType: 'testCodeFailure'
+  error: 'relation "cash_flow_policies" does not exist'
+  code: '42P01'
+  name: 'error'
+  stack: |-
+    /workspace/daftar-accounting-audit/node_modules/.pnpm/pg@8.23.1/node_modules/pg/lib/client.js:694:17
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Module.configureCashFlowPolicy (file:///workspace/daftar-accounting-audit/server/src/core/cashflow.ts:85:29)
+    async TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:334:18)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+not ok 38 - E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+  ---
+  duration_ms: 1004.405612
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:361:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '42601' !== '22012'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '22012'
+  actual: '42601'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/upgrade-restore.test.ts:366:94)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 3
+# fail 35
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16595.644775

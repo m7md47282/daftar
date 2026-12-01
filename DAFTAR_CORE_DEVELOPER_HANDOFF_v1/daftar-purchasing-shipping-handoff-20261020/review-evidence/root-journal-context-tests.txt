@@ -1,0 +1,119 @@
+{
+  "suite": "journal context review",
+  "passed": 28,
+  "total": 28,
+  "results": [
+    {
+      "name": "catalog exposes canonical open invoices, historical control accounts, real shipment items and cash accounts",
+      "pass": true
+    },
+    {
+      "name": "shared paid shipment cost previews purely and atomically posts CLEAR/BANK without invoice or stock",
+      "pass": true
+    },
+    {
+      "name": "shared cost participates once in normal financial allocation",
+      "pass": true
+    },
+    {
+      "name": "shipment catalog and cash posting preserve historical CLEAR after the current mapping changes",
+      "pass": true
+    },
+    {
+      "name": "direct paid cost affects only the selected shipment item",
+      "pass": true
+    },
+    {
+      "name": "late cash cost preserves allocated and stock until redistribution settles inventory and sold shares",
+      "pass": true
+    },
+    {
+      "name": "new paid cost makes previously saved allocation draft stale",
+      "pass": true
+    },
+    {
+      "name": "duplicate normalized external references are rejected across shipments",
+      "pass": true
+    },
+    {
+      "name": "known operational or review invoice cannot be re-recorded as cash cost",
+      "pass": true
+    },
+    {
+      "name": "shipment cost requires open owned same-branch shipment and an existing direct item",
+      "pass": true
+    },
+    {
+      "name": "source type, eligibility and external evidence cannot be omitted",
+      "pass": true
+    },
+    {
+      "name": "shipment cash cost needs explicit confirmation that the source contains no recoverable VAT",
+      "pass": true
+    },
+    {
+      "name": "handler itself rejects unsafe bank, foreign currency and direct-item injection atomically",
+      "pass": true
+    },
+    {
+      "name": "inactive banks or parents and future account dates do not reach posting",
+      "pass": true
+    },
+    {
+      "name": "stale canonical revision rejects execution without another journal",
+      "pass": true
+    },
+    {
+      "name": "external account or invoice catalog changes invalidate a preview without revision change",
+      "pass": true
+    },
+    {
+      "name": "tampered preview and repeated execution do not add postings",
+      "pass": true
+    },
+    {
+      "name": "closed periods, permissions, branch scope and stock chronology are enforced by canonical guard",
+      "pass": true
+    },
+    {
+      "name": "local storage failure preserves both ledger and cost source atomically",
+      "pass": true
+    },
+    {
+      "name": "last-action canonical reversal restores cost sources and allocation alongside the ledger",
+      "pass": true
+    },
+    {
+      "name": "cash cost with a later redistribution cannot be reversed independently from its dependents",
+      "pass": true
+    },
+    {
+      "name": "future closed periods and an inactive source branch are rejected without writes",
+      "pass": true
+    },
+    {
+      "name": "supplier context settles its actual invoice and historical AP without inventory or another invoice",
+      "pass": true
+    },
+    {
+      "name": "supplier context refuses another party, source branch, overpayment or absent invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context uses exact invoice allocation, with no customer advance or new invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context refuses mismatched party, branch, amount and foreign cash account",
+      "pass": true
+    },
+    {
+      "name": "foreign invoice settlement preserves original currency and recognizes canonical FX only",
+      "pass": true
+    },
+    {
+      "name": "ordinary context preserves manualJournal validation and never opens a control account",
+      "pass": true
+    }
+  ]
+}

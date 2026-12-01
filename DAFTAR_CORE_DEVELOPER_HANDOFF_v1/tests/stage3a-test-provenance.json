@@ -1,0 +1,152 @@
+{
+  "stage": "3A",
+  "original_native_test_cases": 72,
+  "original_criterion_ids": 73,
+  "note": "FR-03/04 one native case has two criterion IDs. Additional source cases are not counted among the original72. File hash records tool adaptation, not financial correctness. Final execution metadata must freeze executed source again.",
+  "original_files": [
+    {
+      "file": "audit-helpers.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/audit-helpers.ts",
+      "v2_sha256": "579ddfd5806afa7d6b5c7fcddd3c408bb0460040cbb43960cc4410abb8ff328b",
+      "stage3a_sha256_pre_execution": "9a93da8265518e6f6b17fc7233bad072bff115eff78f21f2e5b83469de46518f",
+      "byte_identical": false
+    },
+    {
+      "file": "boundary-protection-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/boundary-protection-cases.json",
+      "v2_sha256": "33462fb8dc00624e115e3a0d977f095adc20492cf0696ae73af7c643c641f044",
+      "stage3a_sha256_pre_execution": "33462fb8dc00624e115e3a0d977f095adc20492cf0696ae73af7c643c641f044",
+      "byte_identical": true
+    },
+    {
+      "file": "boundary-protection.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/boundary-protection.test.ts",
+      "v2_sha256": "b70e57b5a1c09b2cdb187209460214643bcb8466bec6ae157de3ee6f4e7aa1c3",
+      "stage3a_sha256_pre_execution": "a9ae59e765a50e6e88e989d2f39cbe7367cc982bddfe8b2de35abd7ec403a2cf",
+      "byte_identical": false
+    },
+    {
+      "file": "concurrency-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/concurrency-cases.json",
+      "v2_sha256": "42be644214e4817ce86921a53037768634be2487fd6008a72fe1e5f86937f801",
+      "stage3a_sha256_pre_execution": "fa801723f8fc80009c3caedfbab553d83f3ffc00cc39b4ef6a46bcb1444b0032",
+      "byte_identical": false
+    },
+    {
+      "file": "concurrency.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/concurrency.test.ts",
+      "v2_sha256": "fbad647c5b0571d3903787ae250dd4e2384f62b6ab8f03beb5d7def79a324de2",
+      "stage3a_sha256_pre_execution": "5c265708b93dc38482e3ca897857519afa3169e7985a9446b6a803d3c0566b5f",
+      "byte_identical": false
+    },
+    {
+      "file": "connected-cycle-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/connected-cycle-cases.json",
+      "v2_sha256": "fa0f7fc5b9d8752506b60797f330f9a3a8a1adfe6ac6e5c159ab6c970af63b2e",
+      "stage3a_sha256_pre_execution": "6cdca7e8267aafb15e6a3e602b0a81a3d2aed7ba64fa485ce844c730e26d1234",
+      "byte_identical": false,
+      "previous_stage3a_pre_execution_sha256": "fa0f7fc5b9d8752506b60797f330f9a3a8a1adfe6ac6e5c159ab6c970af63b2e"
+    },
+    {
+      "file": "connected-cycle.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/connected-cycle.test.ts",
+      "v2_sha256": "10d4c19cbc629ebc0bf1c94fb2e0391006430e90b4d31f41cd7c820c5ffdc47b",
+      "stage3a_sha256_pre_execution": "f1bce1b20acf58debb591743a2d111813db276a9221361fc37c5786c6e04a01d",
+      "byte_identical": false,
+      "previous_stage3a_pre_execution_sha256": "07cb52b99ade6840dd3e093190de16c9d48981fcab0941b9f4806ad8f02b6d6b"
+    },
+    {
+      "file": "core-foundation-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/core-foundation-cases.json",
+      "v2_sha256": "e9e6ec6edc541bf56ce97ab97b7e5c7b363968fa05fc9b6dade03f2583c6dc6a",
+      "stage3a_sha256_pre_execution": "958293569a1574aae0fd124de6fd105fbb8479255e8600d51783fb4a6406ffcd",
+      "byte_identical": false
+    },
+    {
+      "file": "core-foundation-notes.md",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/core-foundation-notes.md",
+      "v2_sha256": "c73a0c17f17422e88397da3ee908ec837af5d05af3fed6d4a162939aee3cdac6",
+      "stage3a_sha256_pre_execution": "c73a0c17f17422e88397da3ee908ec837af5d05af3fed6d4a162939aee3cdac6",
+      "byte_identical": true
+    },
+    {
+      "file": "core-foundation.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/core-foundation.test.ts",
+      "v2_sha256": "e87fb948a09e22c723d3e2ac7c45f6479f992ff6de2c405062b8600bbcf205e2",
+      "stage3a_sha256_pre_execution": "ddc9a480ca5e0e6c97efb3bcf7826850adebe77d623f8ee3801a17e4927b5f8a",
+      "byte_identical": false
+    },
+    {
+      "file": "fiscal-reports-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/fiscal-reports-cases.json",
+      "v2_sha256": "41b762f8d13b29f31c81ae2f6c1d7a985717c7a8e510f315927a9159ce38af3f",
+      "stage3a_sha256_pre_execution": "41b762f8d13b29f31c81ae2f6c1d7a985717c7a8e510f315927a9159ce38af3f",
+      "byte_identical": true
+    },
+    {
+      "file": "fiscal-reports.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/fiscal-reports.test.ts",
+      "v2_sha256": "05480a9e07309b372b83fd93188263b7be121bb267f5533c2d54d54c1012b75d",
+      "stage3a_sha256_pre_execution": "05480a9e07309b372b83fd93188263b7be121bb267f5533c2d54d54c1012b75d",
+      "byte_identical": true
+    },
+    {
+      "file": "integration-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/integration-cases.json",
+      "v2_sha256": "3e3762c623a4dfb750310278443ab4d646a0ff56b9268af4bf28304ef2351ccf",
+      "stage3a_sha256_pre_execution": "3e3762c623a4dfb750310278443ab4d646a0ff56b9268af4bf28304ef2351ccf",
+      "byte_identical": true
+    },
+    {
+      "file": "integration-contracts.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/integration-contracts.test.ts",
+      "v2_sha256": "8f670da94efafae3cdce8909024a721bd859eb36f3d6cf2328c49c48c4fbb82f",
+      "stage3a_sha256_pre_execution": "8f670da94efafae3cdce8909024a721bd859eb36f3d6cf2328c49c48c4fbb82f",
+      "byte_identical": true
+    },
+    {
+      "file": "package.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/package.json",
+      "v2_sha256": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "stage3a_sha256_pre_execution": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+      "byte_identical": true
+    },
+    {
+      "file": "reference-obligations-cases.json",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/reference-obligations-cases.json",
+      "v2_sha256": "f46b46ffd85b700c2bb2d2d48c3d31c81df631ebef4124fc88087c4c1e665130",
+      "stage3a_sha256_pre_execution": "f46b46ffd85b700c2bb2d2d48c3d31c81df631ebef4124fc88087c4c1e665130",
+      "byte_identical": true
+    },
+    {
+      "file": "reference-obligations.test.ts",
+      "immutable_v2_source": "/workspace/audit-output/daftar-core-first-v2/tests/reference-obligations.test.ts",
+      "v2_sha256": "99eac6005f4d5031a9af2c01658176a90f839456662d89d2b89e161b586c355a",
+      "stage3a_sha256_pre_execution": "99eac6005f4d5031a9af2c01658176a90f839456662d89d2b89e161b586c355a",
+      "byte_identical": true
+    }
+  ],
+  "additional_reviewed_sources": [
+    "accounts-r01.test.ts",
+    "r05-protection.test.ts",
+    "stage3a-trace-and-scopes.test.ts",
+    "stage3a-draft-request.test.ts",
+    "stage3a-reversal-visibility.test.ts",
+    "stage3a-opening-branches.test.ts"
+  ],
+  "retained_channel_gates": [
+    "IT-06",
+    "IT-08",
+    "IT-10"
+  ],
+  "retained_policy_observations": [
+    "BP03",
+    "FR-06"
+  ],
+  "expectation_policy": "Original independent amounts and rejection guarantees retained. CC schedule boundaries adapted to shared guard, CC04 valid state-date patch preserves usage invariant, NF29 rejects forbidden creator input then proves authenticated control.",
+  "CY-01_final_adaptation": {
+    "financial_oracle_changed": false,
+    "source_identity_guarantee_added_in_Stage3A": true,
+    "note": "Actual movement field presence is measured; explicit line_id/line_no equal the committed source, with original unique composite join retained. Before-final-run adaptation; original v2 lacks this added claim."
+  }
+}

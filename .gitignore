@@ -1,3 +1,11 @@
 node_modules
 .env
 dist
+
+# the Android app build output (published by web/scripts/release-android.sh) and local SDK path
+web/public/download/*.apk
+web/android/local.properties
+
+# macOS folder metadata and generated code-graph output (rebuilt by the graph tool, not source)
+.DS_Store
+graphify-out/

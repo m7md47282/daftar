@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-10-14T16:27:24.331576+00:00",
+  "authorization_file": "/workspace/attachments/5ee5549d-be2d-4a7f-82ef-7398e355d141/DAFTAR_CONTINUE_TO_DEVELOPER_HANDOFF_v1.txt",
+  "authorization_sha256": "93e7473125137a886caca6223f94fdcd27798702df0ff6a083f07143fc881e59",
+  "stageA_commit": "4ea8d67e09f98dd1015d51b920f2437210f93583",
+  "current_branch": "core-remediation-stage3a",
+  "current_head": "4ea8d67e09f98dd1015d51b920f2437210f93583",
+  "new_uncommitted_changes_expected_owned_by_coordinated_agents": true,
+  "owner_decisions": "OWNER_POLICY_DECISIONS.json",
+  "pending_policy": "invoice generic full reversal restriction; asynchronous owner question pending",
+  "next": "Finish B/C/schema integration and portable acceptance runner, run bounded suites then independently review and final D/E."
+}

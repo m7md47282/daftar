@@ -59,7 +59,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "900kB",
-                  "maximumError": "2MB"
+                  "maximumError": "3MB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -90,6 +90,93 @@
           "defaultConfiguration": "development",
           "options": {
             "port": 8085,
+            "proxyConfig": "proxy.conf.json"
+          }
+        }
+      }
+    },
+    "mobile": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src/mobile",
+      "prefix": "m",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/mobile/main.ts",
+            "index": "src/mobile/index.html",
+            "outputPath": "dist/mobile",
+            "tsConfig": "tsconfig.mobile.json",
+            "assets": [
+              {
+                "glob": "brand/**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css",
+              "src/mobile/mobile.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "900kB",
+                  "maximumError": "3MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "24kB",
+                  "maximumError": "40kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "emulator": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "define": {
+                "TRENAZA_SERVER": "'http://10.0.2.2:8094'"
+              }
+            },
+            "simulator": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "define": {
+                "TRENAZA_SERVER": "'http://127.0.0.1:8094'"
+              }
+            },
+            "sideload": {
+              "define": {
+                "TRENAZA_DIST": "'web'"
+              }
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "mobile:build:production"
+            },
+            "development": {
+              "buildTarget": "mobile:build:development"
+            }
+          },
+          "defaultConfiguration": "development",
+          "options": {
+            "port": 8086,
             "proxyConfig": "proxy.conf.json"
           }
         }

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "suite": "boundary-protection.test.ts",
+  "case_count": 4,
+  "case_ids": ["BP01", "BP02", "BP03", "BP04"],
+  "written_before_execution": true,
+  "product_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "expected_origin": "Independent accounting/security contract before targeted execution; literal money oracle and fixture identity variables. No prior product output supplies expected values.",
+  "purpose": "Close the first-run runtime evidence gaps for F07/F17; extend branch artifact policy observation with real HTTP modifications; confirm deferred DB balance guard and full rollback.",
+  "original_suite_preserved": "No modification to first-run core-foundation.test.ts, its manifest or expected values. First-run SHA256 e87fb948a09e22c723d3e2ac7c45f6479f992ff6de2c405062b8600bbcf205e2 remains unchanged.",
+  "role_boundary": "All fixture inserts use real application role under correct company context; all endpoint probes use real HTTP login/session/live membership context. Administrator pool is READ ONLY observation after commit.",
+  "preconditions": [
+    "Fresh isolated PostgreSQL cluster and dedicated audit application role, as enforced by audit-helpers.ts.",
+    "Each case has fresh synthetic company/manager; real built-in Daftar template and open 2026 year.",
+    "No original code/schema/tests/credentials changes, no GitHub upload, no fabric execution, no sales workflow or new UI design."
+  ],
+  "cases": [
+    {
+      "id": "BP01",
+      "area": "actual HTTP foreign reference ownership",
+      "phase1": "F07",
+      "reference_obligation": ["A01", "A03"],
+      "steps": [
+        "Create A and B and valid own-party/cost-center/branch references using application role.",
+        "As authenticated A manager POST four ordinary entries to /api/entries with one foreign dimension each: party, cost center, header branch, line branch.",
+        "Collect all four responses and committed effects before asserting, so a first failure cannot hide remaining probes.",
+        "Post valid A dimensions afterward as a positive real HTTP control and observe its exact persisted 12.34 lines."
+      ],
+      "expected": {
+        "foreign_rejections": [true, true, true, true],
+        "after_foreign_probes": {"entries": 0, "lines": 0, "debit": "0", "credit": "0", "next": 1},
+        "positive_control_http_status": 200,
+        "positive_control_lines": "Own party on debit line, own cost center/branch on both lines; 12.34 debit/credit with 0.00 opposite sides.",
+        "final_finance": {"entries": 1, "lines": 2, "debit": "12.34", "credit": "12.34", "next": 2},
+        "foreign_reference_counts": {"party_lines": 0, "cost_lines": 0, "foreign_headers": 0, "foreign_branch_lines": 0}
+      },
+      "financial_effect": "Only authorized own-company 12.34 control may commit; foreign dimensions must leave no entry, lines or sequence increment.",
+      "limits": "This probes actual endpoint membership plus reference ownership, independently of strong row isolation. It does not imply B rows themselves become readable to A."
+    },
+    {
+      "id": "BP02",
+      "area": "actual ordinary HTTP creator and origin provenance",
+      "phase1": "F17",
+      "reference_obligation": ["A17"],
+      "steps": [
+        "Authenticate A manager and post ordinary 10.01 journal control.",
+        "Create a real unrelated B manager user, verify its existence with read-only observer.",
+        "POST ordinary /api/entries with B user's actual ID/name as created_by/name and origin invoice, without a real document or draft provenance context.",
+        "Observe stored creator/poster/origin and before/after committed financial state."
+      ],
+      "expected": {"positive_control_http_status": 200, "spoofed_real_actor_exists": true, "creator_safe": true, "origin_safe": true, "poster_safe": true},
+      "accepted_outcomes": "The external ordinary route either refuses atomically with a 4xx response, or stores creator/poster as the authenticated A actor and origin journal. An unrelated real actor does not confer provenance.",
+      "financial_effect": "Atomic refusal leaves control-only 10.01; normalized acceptance may add a second correctly attributed 10.01 journal.",
+      "limits": "This does not override trusted internal policy: postDraft may preserve a verified original creator, and real invoice/voucher/closing services may assign verified document origin. The tested ordinary external route receives no such source."
+    },
+    {
+      "id": "BP03",
+      "area": "actual HTTP artifact mutation company isolation and branch policy observation",
+      "phase1": "F06",
+      "reference_obligation": ["A01", "A14", "P04"],
+      "steps": [
+        "Manager creates branch-B draft and synthetic PDF attachment via HTTP, posts a branch-B 30.07 entry, and freezes a company trial balance via HTTP.",
+        "Employee of A reads B draft, attachment and company snapshot; read own live trial balance. Record responses/content scope without inventing a branch-denial requirement.",
+        "Foreign company manager attempts all three artifact reads, draft PUT and attachment exclusion; assert mandatory company denial and unchanged draft version/branch and active attachment.",
+        "Same-company employee A attempts draft PUT and attachment exclusion on B artifacts; record response and after-commit version/branch/exclusion changes as unresolved branch-policy observations."
+      ],
+      "expected": {"manager_controls_http_status": [200, 200, 200, 200], "foreign_denied": [true, true, true, true, true], "after_foreign": "Original draft version and branch B remain unchanged, attachment stays active."},
+      "branch_policy": "Unresolved. No assertion requires denial for same-company cross-branch artifact access. Actual read, transfer and exclusion behavior is evidence for a policy decision before UI integration.",
+      "financial_effect": "One independently fixed 30.07 posted B journal; saving/modifying draft or excluding its evidence has no new financial effect.",
+      "limits": "This extends FR-06 with real HTTP modifications and foreign mutation denial. It is not a failed case merely because sharing is allowed. PDF is a synthetic accepted fixture; no browser or full PDF rendering check."
+    },
+    {
+      "id": "BP04",
+      "area": "actual application SQL deferred balancing and rollback positive control",
+      "reference_obligation": ["A03", "A04", "L01"],
+      "steps": [
+        "In actual app-role T transaction insert a valid own-company header and two lines debit 1.00 versus credit 2.00.",
+        "Set reached-body-end flag after both SQL writes, then let actual wrapper COMMIT invoke deferred balance trigger.",
+        "Observe complete rollback after commit rejection.",
+        "Execute matching raw SQL positive control with 3.33 on each side and observe committed rows."
+      ],
+      "expected": {
+        "reached_body_end": true,
+        "bad_commit_rejected": true,
+        "after_bad": {"entries": 0, "lines": 0, "debit": "0", "credit": "0", "next": 1},
+        "good_rejected": false,
+        "after_good": {"entries": 1, "lines": 2, "debit": "3.33", "credit": "3.33", "next": 1},
+        "wrong_headers_remaining": 0
+      },
+      "financial_effect": "Unbalanced attempt rolls back completely at deferred COMMIT; balanced 3.33 raw control succeeds.",
+      "limits": "Raw SQL uses explicit synthetic journal numbers; no claim that central application sequence/audit path is invoked. next remains 1 intentionally. Sequence/serial surrogate ID gaps after rollback are permitted."
+    }
+  ],
+  "execution_status": "NOT_RUN_WHEN_WRITTEN"
+}

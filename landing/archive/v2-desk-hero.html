@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f2f2">
+<title>ترينازا — المحاسب الذكي</title>
+<meta name="description" content="ترينازا محاسب ذكي يتولّى محاسبة منشأتك: تخبره بما حدث فيُصدر الفواتير ويسجّل القيود ويُرسل الفوترة الإلكترونية لهيئة الزكاة والضريبة والجمارك، ولا يحفظ شيئًا دون موافقتك.">
+<meta property="og:title" content="ترينازا — المحاسب الذكي">
+<meta property="og:description" content="قل له ما حدث، وهو يتولّى المحاسبة. فواتير، قيود، فوترة إلكترونية متوافقة مع منصة «فاتورة»، وتقارير.">
+<link rel="icon" href="brand/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Trenaza — see DESIGN_DECISIONS.md. Green is a signal, not a paint: caret, done ticks, live dot. */
+:root {
+  --bg: #f2f2f2; --paper: #ffffff; --ink: #0c0c0c; --ink-2: #555555; --ink-3: #8a8a8a;
+  --rule: #e3e3e3; --rule-2: #ececec; --green: #07e05f; --green-ink: #057a37;
+  --display: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+  --body: 'IBM Plex Sans Arabic', 'Geeza Pro', Tahoma, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+/* header — quiet */
+header { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .mark { width: 30px; height: 30px; }
+.brand .wm { height: 19px; width: auto; color: var(--ink); }
+.links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; }
+.links a.plain { color: var(--ink-2); }
+.links a.plain:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 20px; border-radius: 999px; font: 500 15px/1 var(--body); background: var(--ink); color: #fff; transition: transform .2s var(--ease), background .2s; }
+.btn:hover { background: #262626; }
+.btn:active { transform: scale(.98); }
+.btn .arrow { width: 16px; height: 16px; }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px #cfcfcf; }
+.btn.line:hover { box-shadow: inset 0 0 0 1px var(--ink); background: transparent; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 64px; align-items: center; padding: 56px 0 96px; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+.live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(7,224,95,.16); }
+h1 { font: 700 clamp(32px, 3.4vw, 49px)/1.18 var(--display); letter-spacing: -1px; margin: 22px 0 22px; }
+h1 span, h2 span { white-space: nowrap; }
+h1 span { color: var(--ink-3); }
+.lede { font-size: 18px; color: var(--ink-2); max-width: 28em; margin: 0 0 34px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* the agent at work — the signature */
+.desk { background: var(--paper); border-radius: 20px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.18); overflow: hidden; }
+.say { display: flex; align-items: center; gap: 14px; padding: 22px 24px; border-bottom: 1px solid var(--rule); min-height: 74px; }
+.say .who { width: 30px; height: 30px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; flex: none; font: 600 12px var(--display); color: var(--ink-2); }
+.say .text { font: 500 17px/1.6 var(--body); flex: 1; }
+.caret { display: inline-block; width: 2px; height: 1.15em; background: var(--green); vertical-align: -3px; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.work { padding: 18px 24px 8px; display: grid; gap: 2px; min-height: 152px; align-content: start; }
+.step { display: flex; align-items: center; gap: 12px; font-size: 14.5px; color: var(--ink-2); opacity: 0; transform: translateY(4px); transition: opacity .35s var(--ease), transform .35s var(--ease); padding: 5px 0; }
+.step.on { opacity: 1; transform: none; }
+.step .st { width: 18px; height: 18px; flex: none; position: relative; }
+.step .st::before { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 1.5px solid #cfcfcf; border-top-color: var(--ink); animation: spin .7s linear infinite; }
+.step.done .st::before { animation: none; border: 0; background: var(--green); inset: 1px; }
+.step.done .st::after { content: ''; position: absolute; left: 5px; top: 5px; width: 7px; height: 4px; border-left: 1.6px solid var(--ink); border-bottom: 1.6px solid var(--ink); transform: rotate(-45deg); }
+.step.done { color: var(--ink); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.out { margin: 6px 24px 24px; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; opacity: 0; transform: translateY(6px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.out.on { opacity: 1; transform: none; }
+.out .head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 13px; color: var(--ink-3); background: #fafafa; border-bottom: 1px solid var(--rule); }
+.out table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.out td { padding: 10px 16px; border-bottom: 1px solid var(--rule-2); }
+.out tr:last-child td { border-bottom: 0; }
+.out td.amt { width: 104px; text-align: left; }
+.out td.amt.z { color: #c4c4c4; }
+.out thead td { font-size: 12px; color: var(--ink-3); padding-top: 8px; padding-bottom: 8px; }
+.out tfoot td { font-weight: 600; border-top: 1px solid var(--rule); }
+.out .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 13.5px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; }
+.pill .live { box-shadow: none; width: 6px; height: 6px; }
+.pill.wait { background: var(--bg); color: var(--ink); }
+.pill.wait .live { background: #f0a43a; }
+.confirm { height: 30px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: 500 13px var(--body); }
+.tabs { display: flex; gap: 6px; padding: 0 24px 22px; }
+.tabs button { font: 500 13px var(--body); color: var(--ink-3); background: none; border: 1px solid transparent; border-radius: 999px; height: 30px; padding: 0 12px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--rule); background: var(--bg); }
+
+/* sections */
+section { padding: 112px 0; border-top: 1px solid var(--rule); }
+.label { font: 500 13.5px var(--body); color: var(--ink-3); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.label::before { content: ''; width: 14px; height: 1.5px; background: var(--ink); }
+h2 { font: 700 clamp(30px, 3.6vw, 46px)/1.2 var(--display); letter-spacing: -.6px; margin: 0; max-width: 16em; }
+h2 span { color: var(--ink-3); }
+
+/* trust: say / do / approve */
+.loop { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 64px; border-top: 1px solid var(--ink); }
+.loop div { padding: 26px 0 0; padding-inline-end: 40px; }
+.loop b { display: block; font: 600 22px/1.3 var(--display); margin-bottom: 10px; }
+.loop b i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--ink-3); font-weight: 400; margin-inline-end: 10px; }
+.loop p { margin: 0; color: var(--ink-2); max-width: 22em; }
+
+/* what it handles — a ledger, not cards */
+.handles { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.ledger li { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+.ledger b { font: 600 18px var(--display); }
+.ledger span { color: var(--ink-2); font-size: 15px; }
+
+/* e-invoicing */
+.einv { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.einv p.body { color: var(--ink-2); font-size: 17px; max-width: 32em; margin: 22px 0 28px; }
+.facts { display: flex; gap: 40px; flex-wrap: wrap; }
+.facts div { font-size: 14px; color: var(--ink-2); }
+.facts b { display: block; font: 600 26px/1.2 var(--display); color: var(--ink); margin-bottom: 4px; }
+.receipt { background: var(--paper); border-radius: 16px; padding: 26px 26px 22px; box-shadow: 0 30px 60px -34px rgba(0,0,0,.22); font-size: 13.5px; }
+.receipt .r-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+.receipt .r-top b { font: 600 16px var(--display); display: block; }
+.receipt .r-top small { color: var(--ink-3); }
+.receipt .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--rule); color: var(--ink-2); }
+.receipt .row.total { color: var(--ink); font-weight: 600; border-bottom: 0; padding-top: 12px; }
+.receipt .r-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; }
+.qr { width: 76px; height: 76px; }
+
+/* close */
+.close { padding: 140px 0 120px; text-align: center; }
+.close h2 { margin: 0 auto 18px; font-size: clamp(36px, 5vw, 64px); }
+.close p { color: var(--ink-2); margin: 0 0 34px; }
+.close .actions { justify-content: center; }
+footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 13.5px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+footer .brand .wm { height: 15px; }
+footer .brand .mark { width: 24px; height: 24px; }
+
+/* reveal on scroll — once, quiet */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+@media (max-width: 980px) {
+  .hero, .handles, .einv { grid-template-columns: 1fr; gap: 44px; }
+  .hero { padding-top: 28px; }
+  .loop { grid-template-columns: 1fr; }
+  .loop div { padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 600px) {
+  .wrap { padding: 0 16px; }
+  .links a.plain { display: none; }
+  section { padding: 80px 0; }
+  .say, .work, .tabs { padding-inline: 16px; }
+  .out { margin-inline: 16px; }
+  .out td { padding-inline: 12px; }
+  .out td.amt { width: 96px; }
+  .ledger li { grid-template-columns: 1fr; gap: 4px; }
+  .close { padding: 96px 0 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv, .step, .out { transition: none; opacity: 1; transform: none; }
+  .caret, .step .st::before { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="ترينازا">
+      <img class="mark" src="brand/icon.svg" alt="">
+      <svg class="wm" viewBox="398.93 217.61 275.64 53.96" role="img" aria-label="trenaza"><use href="#wordmark"/></svg>
+    </a>
+    <nav class="links">
+      <a class="plain" href="#einvoice">الفوترة الإلكترونية</a>
+      <a class="plain" href="/login">تسجيل الدخول</a>
+      <a class="btn" href="#start">ابدأ الآن</a>
+    </nav>
+  </header>
+
+  <!-- ===== hero: the product doing its job ===== -->
+  <div class="hero">
+    <div>
+      <span class="kicker"><span class="live"></span>ترينازا — المحاسب الذكي</span>
+      <h1>قل له ما حدث.<br><span>وهو يتولّى المحاسبة.</span></h1>
+      <p class="lede">محاسب يعمل داخل نظامك: يفهم ما تقوله، فيُصدر الفاتورة، ويسجّل القيد، ويُرسلها لهيئة الزكاة والضريبة والجمارك. وأنت تراجع وتعتمد.</p>
+      <div class="actions">
+        <a class="btn" href="#start">جرّبه مع منشأتك
+          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg></a>
+        <a class="btn line" href="/login">تسجيل الدخول</a>
+      </div>
+    </div>
+
+    <div class="desk" aria-label="مثال على عمل المحاسب الذكي">
+      <div class="say"><span class="who">أنت</span><div class="text"><span id="said"></span><span class="caret"></span></div></div>
+      <div class="work" id="work"></div>
+      <div class="out" id="out"></div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== trust ===== -->
+<section>
+  <div class="wrap rv">
+    <div class="label">كيف تثق به</div>
+    <h2>يعمل كمحاسبك تمامًا.<br><span>والكلمة الأخيرة لك.</span></h2>
+    <div class="loop">
+      <div><b><i>01</i>تقول</b><p>بالعربية، كتابةً أو بالصوت: بيعة، مصروف، دفعة، أو سؤال عن أرقامك.</p></div>
+      <div><b><i>02</i>يُنجز</b><p>يختار الحسابات، يحسب الضريبة، ويُجهّز الفاتورة والقيد بصلاحياتك أنت فقط.</p></div>
+      <div><b><i>03</i>تعتمد</b><p>لا يُحفظ شيء دون موافقتك، وكل ما فعله مسجّل في سجل لا يُمحى.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== what it handles ===== -->
+<section>
+  <div class="wrap handles rv">
+    <div>
+      <div class="label">ما يتولّاه عنك</div>
+      <h2>كل دفاتر منشأتك،<br><span>في مكان واحد.</span></h2>
+    </div>
+    <ul class="ledger">
+      <li><b>المبيعات والتحصيل</b><span>عروض أسعار، فواتير، مرتجعات، ومتابعة من تأخر في السداد.</span></li>
+      <li><b>المشتريات والموردون</b><span>فواتير الموردين، الشحنات والاستيراد، وجدولة السداد.</span></li>
+      <li><b>المخزون</b><span>مستودعات، تحويلات، جرد، وتكلفة دقيقة لكل صنف.</span></li>
+      <li><b>القيود والإقفال</b><span>دليل حسابات جاهز، قيود تلقائية، وفترات مالية تُقفل بأمان.</span></li>
+      <li><b>التقارير</b><span>قائمة الدخل، المركز المالي، وإقرار ضريبة القيمة المضافة.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== e-invoicing (ZATCA) ===== -->
+<section id="einvoice">
+  <div class="wrap einv rv">
+    <div>
+      <div class="label">خدمات الفوترة الإلكترونية</div>
+      <h2>كل فاتورة تصل للهيئة،<br><span>دون أن تفكر فيها.</span></h2>
+      <p class="body">ترينازا مزوّد لخدمات الفوترة الإلكترونية، مربوط مباشرة بمنصة «فاتورة» التابعة لهيئة الزكاة والضريبة والجمارك. تُصدر الفواتير الضريبية والمبسطة والإشعارات الدائنة والمدينة بجميع الحقول الإلزامية ورمز QR، وتُوقَّع بختم منشأتك وتُرسل تلقائيًا، دون أجهزة إضافية.</p>
+      <div class="facts">
+        <div><b>المرحلتان</b>الإصدار والحفظ، والربط والتكامل</div>
+        <div><b>فوري</b>اعتماد الفواتير الضريبية B2B</div>
+        <div><b class="num">&lt; 24h</b>إبلاغ الفواتير المبسطة B2C</div>
+      </div>
+    </div>
+    <div class="receipt" aria-hidden="true">
+      <div class="r-top"><div><b>فاتورة ضريبية مبسطة</b><small>Simplified Tax Invoice</small></div><span class="num">INV-1042</span></div>
+      <div class="row"><span>الرقم الضريبي للبائع</span><span class="num">310••••••••0003</span></div>
+      <div class="row"><span>تاريخ ووقت الإصدار</span><span class="num">2026-11-24 10:15</span></div>
+      <div class="row"><span>قماش قطن · 20 متر</span><span class="num">1,000.00</span></div>
+      <div class="row"><span>ضريبة القيمة المضافة 15%</span><span class="num">150.00</span></div>
+      <div class="row total"><span>الإجمالي شامل الضريبة</span><span class="num">1,150.00</span></div>
+      <div class="r-foot">
+        <span class="pill"><span class="live"></span>تم الإبلاغ للهيئة</span>
+        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#0c0c0c" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h2v2H8zM11 6h2v1h-2zM8 8h2v1H8zM11 8h3v2h-3zM0 8h2v1H0zM3 9h3v1H3zM15 8h2v2h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM13 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM15 14h2v2h-2zM18 15h1v3h-1zM8 17h2v2H8zM11 18h3v1h-3zM15 18h2v3h-2zM19 19h2v2h-2zM9 20h2v1H9zM0 11h1v2H0zM2 12h2v1H2zM5 11h2v2H5z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== close ===== -->
+<section class="close" id="start">
+  <div class="wrap rv">
+    <h2>محاسبك جاهز.<br><span>متى تبدأ؟</span></h2>
+    <p>نجهّز منشأتك، ونستورد أرصدتك، ونربطها بمنصة «فاتورة» معك.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:info@trenaza.com">info@trenaza.com</a>
+      <a class="btn line" href="/login">تسجيل الدخول</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ترينازا">
+      <img class="mark" src="brand/icon.svg" alt="">
+      <svg class="wm" viewBox="398.93 217.61 275.64 53.96" aria-hidden="true"><use href="#wordmark"/></svg>
+    </a>
+    <span>ترينازا — المحاسب الذكي · مزوّد خدمات الفوترة الإلكترونية</span>
+    <span>© <span id="y">2026</span> Trenaza</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="wordmark" fill="currentColor"><path d="M 430.710938 237.203125 L 419.425781 237.203125 L 419.425781 229.984375 L 430.710938 229.984375 Z M 430.710938 237.203125 "/><path d="M 411.203125 217.613281 L 411.203125 229.890625 L 398.933594 229.890625 L 398.933594 229.882812 Z M 411.203125 217.613281 "/><path d="M 429.578125 262.957031 L 430.710938 262.957031 L 430.710938 269.644531 L 430.398438 269.808594 C 428.148438 270.984375 425.699219 271.574219 423.136719 271.574219 C 415.210938 271.574219 411.203125 267.9375 411.203125 260.742188 L 411.203125 237.214844 L 419.425781 237.214844 L 419.425781 260.117188 C 419.425781 262.035156 419.910156 263.210938 420.871094 263.628906 C 421.773438 264.007812 422.984375 264.207031 424.449219 264.207031 C 425.917969 264.207031 427.570312 263.800781 429.347656 263.003906 Z M 429.578125 262.957031 "/><path d="M 446.703125 235.359375 L 445.78125 229.988281 L 438.496094 229.988281 L 438.496094 270.800781 L 446.726562 270.800781 L 446.726562 243.503906 C 448.15625 241.542969 450.132812 239.984375 452.605469 238.867188 C 455.164062 237.714844 457.960938 237.128906 460.921875 237.128906 L 462.121094 237.128906 L 462.121094 229.210938 L 460.921875 229.210938 C 455.199219 229.210938 450.421875 231.277344 446.703125 235.359375 "/><path d="M 474.609375 246.546875 C 474.898438 243.300781 476.074219 240.796875 478.085938 239.097656 C 480.257812 237.273438 482.714844 236.347656 485.417969 236.347656 C 488.121094 236.347656 490.59375 237.273438 492.789062 239.097656 C 494.832031 240.796875 496.007812 243.300781 496.308594 246.546875 Z M 504.578125 250.390625 C 504.578125 244.539062 502.9375 239.503906 499.714844 235.414062 C 496.449219 231.300781 491.644531 229.210938 485.417969 229.210938 C 479.195312 229.210938 474.390625 231.300781 471.121094 235.414062 C 467.886719 239.492188 466.257812 244.734375 466.257812 250.984375 C 466.257812 257.253906 468.105469 262.300781 471.746094 266.007812 C 475.394531 269.703125 480.292969 271.574219 486.308594 271.574219 C 492.269531 271.574219 497.535156 270.328125 501.957031 267.855469 L 502.246094 267.683594 L 502.246094 259.921875 L 501.113281 259.921875 L 500.964844 260.027344 C 497.140625 262.542969 492.914062 263.8125 488.410156 263.8125 C 483.941406 263.8125 480.578125 262.84375 478.421875 260.925781 C 476.386719 259.136719 475.117188 256.617188 474.644531 253.464844 L 504.578125 253.464844 Z M 504.578125 250.390625 "/><path d="M 535.03125 229.210938 C 529.898438 229.210938 525.230469 231.304688 521.132812 235.4375 L 520.199219 229.988281 L 512.914062 229.988281 L 512.914062 270.800781 L 521.144531 270.800781 L 521.144531 243.988281 C 524.964844 239.285156 529.0625 236.898438 533.320312 236.898438 C 538.6875 236.898438 541.296875 239.8125 541.296875 245.804688 L 541.296875 270.800781 L 549.527344 270.800781 L 549.527344 245.03125 C 549.527344 240.554688 548.222656 236.765625 545.65625 233.765625 C 543.0625 230.742188 539.488281 229.210938 535.03125 229.210938 "/><path d="M 584.382812 258.730469 C 583.007812 260.253906 581.300781 261.5625 579.324219 262.601562 C 577.292969 263.664062 575.15625 264.207031 572.984375 264.207031 C 567.820312 264.207031 565.316406 262.371094 565.316406 258.59375 C 565.316406 254.886719 569.070312 252.992188 576.484375 252.992188 L 584.382812 252.992188 Z M 588.332031 233.914062 C 585.480469 230.792969 581.355469 229.210938 576.054688 229.210938 C 570.835938 229.210938 565.882812 230.214844 561.320312 232.214844 L 560.972656 232.363281 L 560.972656 239.699219 L 562.011719 239.699219 L 562.265625 239.640625 C 565.800781 237.917969 569.644531 237.054688 573.675781 237.054688 C 577.660156 237.054688 580.480469 237.757812 582.039062 239.15625 C 583.597656 240.542969 584.382812 242.886719 584.382812 246.121094 L 575.546875 246.167969 C 569.589844 246.167969 564.980469 247.355469 561.863281 249.699219 C 558.6875 252.089844 557.082031 255.253906 557.082031 259.101562 C 557.082031 262.945312 558.398438 266.019531 560.972656 268.25 C 563.539062 270.453125 566.679688 271.574219 570.339844 271.574219 C 576.019531 271.574219 580.792969 269.785156 584.53125 266.238281 L 585.316406 270.800781 L 592.605469 270.800781 L 592.605469 245.105469 C 592.605469 240.785156 591.175781 237.007812 588.332031 233.914062 "/><path d="M 601.5625 237.753906 L 623.226562 237.753906 L 600.863281 263.476562 L 600.863281 270.800781 L 633.277344 270.800781 L 633.277344 263.035156 L 611.285156 263.035156 L 633.140625 237.550781 L 633.277344 237.386719 L 633.277344 229.988281 L 601.5625 229.988281 Z M 601.5625 237.753906 "/><path d="M 666.335938 258.730469 C 664.960938 260.253906 663.265625 261.5625 661.277344 262.601562 C 659.257812 263.664062 657.121094 264.207031 654.9375 264.207031 C 649.785156 264.207031 647.28125 262.371094 647.28125 258.59375 C 647.28125 254.886719 651.03125 252.992188 658.4375 252.992188 L 666.335938 252.992188 Z M 670.296875 233.914062 C 667.445312 230.792969 663.308594 229.210938 658.007812 229.210938 C 652.800781 229.210938 647.847656 230.214844 643.285156 232.214844 L 642.9375 232.363281 L 642.9375 239.699219 L 643.976562 239.699219 L 644.230469 239.640625 C 647.765625 237.917969 651.597656 237.054688 655.640625 237.054688 C 659.625 237.054688 662.433594 237.757812 664.003906 239.15625 C 665.550781 240.542969 666.335938 242.886719 666.335938 246.121094 L 657.511719 246.167969 C 651.554688 246.167969 646.945312 247.355469 643.824219 249.699219 C 640.652344 252.089844 639.046875 255.253906 639.046875 259.101562 C 639.046875 262.945312 640.351562 266.019531 642.9375 268.25 C 645.5 270.453125 648.640625 271.574219 652.292969 271.574219 C 657.984375 271.574219 662.753906 269.785156 666.496094 266.238281 L 667.28125 270.800781 L 674.570312 270.800781 L 674.570312 245.105469 C 674.570312 240.785156 673.136719 237.007812 670.296875 233.914062 "/></g></defs></svg>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // what the person says, what the agent does, what it produces — real entries, not filler
+  var S = [
+    { tab: 'بيع', say: 'بعت لمؤسسة النور ٢٠ متر قطن بألف ريال، الدفع آجل',
+      steps: ['فهمت: بيع آجل لعميل مسجّل ضريبيًا', 'أصدرت فاتورة ضريبية INV-1042', 'سجّلت القيد في دفتر اليومية', 'أرسلتها لمنصة «فاتورة» — معتمدة'],
+      head: ['قيد يومية رقم 3187', 'اليوم'], cols: ['الحساب', 'مدين', 'دائن'],
+      rows: [['ذمم العملاء — مؤسسة النور', '1,150.00', ''], ['المبيعات — أقمشة', '', '1,000.00'], ['ضريبة القيمة المضافة المستحقة', '', '150.00']],
+      foot: ['<span class="pill"><span class="live"></span>INV-1042 · معتمدة من الهيئة</span>', 'تمت'] },
+    { tab: 'مصروف', say: 'دفعنا إيجار المستودع لشهر نوفمبر، ٨ آلاف من حساب البنك',
+      steps: ['فهمت: مصروف إيجار مدفوع من البنك', 'اخترت الحساب: إيجارات مصروفة', 'جهّزت القيد — بانتظار اعتمادك'],
+      head: ['مسودة قيد', 'نوفمبر 2026'], cols: ['الحساب', 'مدين', 'دائن'],
+      rows: [['إيجارات مصروفة — المستودع', '8,000.00', ''], ['البنك الأهلي', '', '8,000.00']],
+      foot: ['<span class="pill wait"><span class="live"></span>لن يُحفظ دون موافقتك</span>', '<button class="confirm" type="button" tabindex="-1">اعتماد</button>'] },
+    { tab: 'سؤال', say: 'مين من العملاء متأخر أكثر من ٦٠ يوم؟',
+      steps: ['راجعت أعمار الديون حتى اليوم', 'وجدت ثلاثة عملاء متأخرين'],
+      head: ['أعمار الديون · أكثر من 60 يومًا', 'اليوم'], cols: ['العميل', 'المستحق', 'الأيام'],
+      rows: [['مؤسسة النور', '9,200.00', '74'], ['شركة الريان للتجارة', '7,450.00', '68'], ['محلات السيف', '4,700.00', '61']],
+      total: ['الإجمالي', '21,350.00', ''],
+      foot: ['جهّزت كشوف حساباتهم للإرسال', '<button class="confirm" type="button" tabindex="-1">أرسلها</button>'] }
+  ];
+  var said = document.getElementById('said'), work = document.getElementById('work'), out = document.getElementById('out'), tabs = document.getElementById('tabs');
+  var timers = [], cur = 0, auto = !reduce;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  S.forEach(function (s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = s.tab;
+    b.onclick = function () { auto = false; play(i); }; tabs.appendChild(b);
+  });
+  function table(s) {
+    var amt = function (v) { return '<td class="amt num' + (v ? '' : ' z') + '">' + (v || '—') + '</td>'; };
+    var h = '<div class="head"><span>' + s.head[0] + '</span><span>' + s.head[1] + '</span></div><table><thead><tr><td>' + s.cols[0] + '</td><td class="amt">' + s.cols[1] + '</td><td class="amt">' + s.cols[2] + '</td></tr></thead><tbody>';
+    s.rows.forEach(function (r) { h += '<tr><td>' + r[0] + '</td>' + amt(r[1]) + amt(r[2]) + '</tr>'; });
+    h += '</tbody>' + (s.total ? '<tfoot><tr><td>' + s.total[0] + '</td>' + amt(s.total[1]) + '<td class="amt"></td></tr></tfoot>' : '') + '</table>';
+    return h + '<div class="foot"><span>' + s.foot[0] + '</span><span>' + s.foot[1] + '</span></div>';
+  }
+  function play(i) {
+    clear(); cur = i;
+    [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i); });
+    var s = S[i]; work.innerHTML = ''; out.className = 'out'; out.innerHTML = table(s);
+    var steps = s.steps.map(function (t) { var d = document.createElement('div'); d.className = 'step'; d.innerHTML = '<span class="st"></span><span>' + t + '</span>'; work.appendChild(d); return d; });
+    if (reduce) { said.textContent = s.say; steps.forEach(function (d) { d.className = 'step on done'; }); out.className = 'out on'; return; }
+    said.textContent = '';
+    var t = 0;
+    Array.from(s.say).forEach(function (c) { later(function () { said.textContent += c; }, t += 38); });
+    t += 450;
+    steps.forEach(function (d) {
+      later(function () { d.classList.add('on'); }, t);
+      later(function () { d.classList.add('done'); }, t += 620);
+      t += 120;
+    });
+    later(function () { out.classList.add('on'); }, t += 200);
+    later(function () { if (auto) play((cur + 1) % S.length); }, t + 4200);
+  }
+  play(0);
+  // quiet reveal for the sections below
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 }) : null;
+  document.querySelectorAll('.rv').forEach(function (el) { if (io && !reduce) io.observe(el); else el.classList.add('in'); });
+  document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

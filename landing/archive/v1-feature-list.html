@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0c0c">
+<title>ترينازا — المحاسب الذكي | Trenaza</title>
+<meta name="description" content="ترينازا: نظام محاسبي سحابي بمحاسب ذكي يعمل معك، وخدمات فوترة إلكترونية متوافقة مع متطلبات هيئة الزكاة والضريبة والجمارك (منصة فاتورة) للمرحلتين الأولى والثانية.">
+<meta property="og:title" content="ترينازا — المحاسب الذكي">
+<meta property="og:description" content="نظام محاسبي سحابي، محاسب ذكي يعمل معك، وفوترة إلكترونية متوافقة مع منصة فاتورة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22768.56%20568.08%2085.34%2085.35%22%3E%3Cpath%20fill%3D%22%230c0c0c%22%20d%3D%22M%20773.742188%20653.425781%20L%20848.730469%20653.425781%20C%20851.589844%20653.425781%20853.90625%20651.105469%20853.90625%20648.242188%20L%20853.90625%20573.257812%20C%20853.90625%20570.398438%20851.589844%20568.078125%20848.730469%20568.078125%20L%20773.742188%20568.078125%20C%20770.882812%20568.078125%20768.5625%20570.398438%20768.5625%20573.257812%20L%20768.5625%20648.242188%20C%20768.5625%20651.105469%20770.882812%20653.425781%20773.742188%20653.425781%20%22/%3E%3Cpath%20fill%3D%22%2307e05f%22%20d%3D%22M%20825.972656%20603.898438%20L%20815.507812%20603.898438%20L%20815.507812%20597.203125%20L%20825.972656%20597.203125%20Z%20M%20825.972656%20603.898438%20%22/%3E%3Cpath%20fill%3D%22%2307e05f%22%20d%3D%22M%20824.921875%20627.785156%20L%20825.972656%20627.785156%20L%20825.972656%20633.988281%20L%20825.683594%20634.136719%20C%20823.59375%20635.226562%20821.324219%20635.777344%20818.945312%20635.777344%20C%20811.597656%20635.777344%20807.878906%20632.402344%20807.878906%20625.726562%20L%20807.878906%20603.90625%20L%20815.507812%20603.90625%20L%20815.507812%20625.148438%20C%20815.507812%20626.925781%20815.957031%20628.019531%20816.84375%20628.40625%20C%20817.679688%20628.757812%20818.804688%20628.941406%20820.167969%20628.941406%20C%20821.527344%20628.941406%20823.058594%20628.566406%20824.707031%20627.828125%20Z%20M%20824.921875%20627.785156%20%22/%3E%3Cpath%20fill%3D%22%2307e05f%22%20d%3D%22M%20807.878906%20585.726562%20L%20807.878906%20597.117188%20L%20796.5%20597.117188%20L%20796.5%20597.105469%20Z%20M%20807.878906%20585.726562%20%22/%3E%3C/svg%3E">
+<style>
+:root {
+  /* Trenaza brand: green #07E05F, black #0C0C0C, light gray #F2F2F2 */
+  --green: #07e05f; --green-hover: #05c652; --green-text: #057a37; --green-soft: #e3fbec;
+  --black: #0c0c0c; --black-2: #161616; --black-line: #2a2a2a;
+  --bg: #f2f2f2; --paper: #ffffff; --surface: #ffffff; --line: #e0e0e0; --line-soft: #ececec;
+  --ink: #0c0c0c; --ink-2: #4a4a4a; --ink-3: #767676;
+  --ok: #057a37; --ok-soft: #e3fbec;
+  --radius: 10px; --shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 28px rgba(0,0,0,.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Readex Pro', 'Geeza Pro', 'Noto Kufi Arabic', Tahoma, sans-serif; line-height: 1.75; font-size: 16px; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+
+/* ---------- header ---------- */
+header.top { position: sticky; top: 0; z-index: 20; background: rgba(12,12,12,.92); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--black-line); color: #fff; }
+.nav { display: flex; align-items: center; gap: 28px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo .mark { width: 36px; height: 36px; flex: none; }
+.logo .words { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.logo .wm { height: 21px; width: auto; color: var(--green); }
+.logo small { font-size: 11.5px; color: #a9a9a9; line-height: 1; white-space: nowrap; }
+footer .logo .wm { color: var(--ink); } footer .logo small { color: var(--ink-3); }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14.5px; color: #c9c9c9; }
+.nav ul a:hover { color: var(--green); }
+.nav .spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 8px; font: inherit; font-weight: 500; font-size: 15px; border: 1px solid transparent; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--green); color: var(--black); font-weight: 600; }
+.btn.primary:hover { background: var(--green-hover); }
+.btn.ghost { border-color: var(--line); background: var(--surface); }
+.btn.ghost:hover { border-color: var(--ink); }
+.on-dark .btn.ghost { background: transparent; border-color: #3a3a3a; color: #fff; }
+.on-dark .btn.ghost:hover { border-color: var(--green); color: var(--green); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; }
+.menu-toggle { display: none; }
+
+/* ---------- hero ---------- */
+.hero { padding: 72px 0 64px; position: relative; overflow: hidden; background: var(--black); color: #fff; }
+.hero::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 100% 34px; mask-image: linear-gradient(to bottom, #000 0%, transparent 85%); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 14px; border-radius: 99px; background: var(--black-2); border: 1px solid var(--black-line); font-size: 13px; color: #d0d0d0; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(7,224,95,.18); }
+h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.25; margin: 18px 0 16px; font-weight: 700; letter-spacing: -.5px; }
+h1 em { font-style: normal; color: var(--green); white-space: nowrap; }
+.lead { font-size: 18px; color: #b9b9b9; max-width: 34em; margin: 0 0 28px; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-notes { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; font-size: 13.5px; color: #9a9a9a; }
+.hero-notes span { display: inline-flex; align-items: center; gap: 6px; }
+.tick { width: 16px; height: 16px; flex: none; }
+
+/* hero visual: the agent chat over an invoice */
+.stage { position: relative; min-height: 620px; }
+.card { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.invoice { position: absolute; inset-inline-start: 0; top: 0; width: 78%; padding: 18px 20px; transform: rotate(-1.5deg); }
+.inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.inv-head b { font-size: 15px; } .inv-head small { display: block; color: var(--ink-3); font-size: 11px; }
+.inv-no { text-align: left; font-size: 12px; color: var(--ink-3); } .inv-no b { display: block; color: var(--ink); font-size: 14px; }
+.inv-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed var(--line-soft); color: var(--ink-2); }
+.inv-foot { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 12px; gap: 12px; }
+.inv-total { background: var(--black); color: #fff; border-radius: 6px; padding: 7px 12px; font-size: 13px; display: flex; gap: 18px; }
+.qr { width: 66px; height: 66px; flex: none; }
+.stamp { position: absolute; top: -12px; inset-inline-end: -14px; transform: rotate(4deg); background: var(--ok-soft); color: var(--ok); border: 1.5px solid var(--ok); border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+.chat { position: absolute; inset-inline-end: 0; bottom: 0; width: 72%; padding: 14px; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); margin-bottom: 10px; font-size: 13.5px; }
+.avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--black); display: grid; place-items: center; flex: none; }
+.chat-head small { display: block; color: var(--ok); font-size: 11px; line-height: 1.2; }
+.msg { max-width: 88%; padding: 8px 12px; border-radius: 10px; font-size: 13px; line-height: 1.65; margin-bottom: 8px; }
+.msg.me { background: var(--green-soft); margin-inline-start: auto; border-end-end-radius: 3px; }
+.msg.ai { background: var(--paper); border: 1px solid var(--line-soft); border-end-start-radius: 3px; }
+.draft { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--bg); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; margin-top: 6px; }
+.draft .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+
+/* ---------- strip ---------- */
+.strip { background: var(--green); color: var(--black); }
+.strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px 36px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 18px; font-size: 14.5px; }
+.strip b { font-weight: 700; }
+.strip .items { display: flex; gap: 10px 28px; flex-wrap: wrap; }
+.strip .items span { display: inline-flex; align-items: center; gap: 8px; }
+.strip .items span::before { content: ''; width: 6px; height: 6px; border-radius: 1px; background: var(--black); transform: rotate(45deg); }
+
+/* ---------- sections ---------- */
+section { padding: 88px 0; }
+.sec-head { max-width: 680px; margin-bottom: 44px; }
+.kicker { color: var(--green-text); font-weight: 600; font-size: 14px; letter-spacing: .2px; }
+h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.35; margin: 8px 0 12px; letter-spacing: -.3px; }
+.sec-head p { color: var(--ink-2); font-size: 17px; margin: 0; }
+
+/* e-invoicing */
+#einvoice { background: var(--paper); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.einv { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.phases { display: grid; gap: 14px; }
+.phase { padding: 22px 24px; }
+.phase .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: var(--green-soft); color: var(--green-text); }
+.phase h3 { margin: 10px 0 6px; font-size: 19px; }
+.phase p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.checks li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-soft); font-size: 15.5px; }
+.checks li:last-child { border-bottom: 0; }
+.checks li b { display: block; font-weight: 600; }
+.checks li span { color: var(--ink-2); font-size: 14.5px; }
+.checks .tick { margin-top: 5px; }
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; counter-reset: s; }
+.flow div { position: relative; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14.5px; color: var(--ink-2); }
+.flow div::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--black); color: var(--green); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+.flow b { display: block; color: var(--ink); margin-bottom: 2px; }
+
+/* agent */
+.agent { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.agent-list { display: grid; gap: 14px; }
+.agent-item { display: flex; gap: 16px; padding: 18px 20px; }
+.ico { width: 42px; height: 42px; border-radius: 10px; background: var(--black); display: grid; place-items: center; flex: none; }
+.ico svg { width: 22px; height: 22px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.agent-item h3 { margin: 0 0 2px; font-size: 17px; }
+.agent-item p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.quote { padding: 30px; background: var(--black); color: #e6e6e6; border-radius: 14px; position: relative; overflow: hidden; }
+.quote::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 100% 30px; pointer-events: none; }
+.quote .lines { display: grid; gap: 12px; position: relative; z-index: 1; }
+.quote .q { background: rgba(255,255,255,.08); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+.quote .q.ans { background: #fff; color: var(--ink); }
+.quote .q small { display: block; color: var(--green-text); font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.quote .note { position: relative; z-index: 1; margin-top: 16px; font-size: 13px; color: #8a8a8a; }
+.quote .q:not(.ans) small { color: var(--green); }
+
+/* modules */
+#modules { background: var(--paper); border-top: 1px solid var(--line-soft); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.mod { padding: 24px; transition: border-color .15s, transform .15s; }
+.mod:hover { border-color: var(--green); transform: translateY(-2px); }
+.mod h3 { margin: 14px 0 6px; font-size: 18px; }
+.mod p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { padding: 26px; }
+.step .n { font-size: 40px; font-weight: 700; color: var(--green-text); line-height: 1; }
+.step h3 { margin: 12px 0 6px; font-size: 18px; }
+.step p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+/* faq */
+#faq { background: var(--paper); border-top: 1px solid var(--line-soft); }
+.faq { max-width: 820px; display: grid; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px; }
+details[open] { border-color: var(--ink); }
+summary { cursor: pointer; list-style: none; padding: 18px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; color: var(--green-text); font-size: 22px; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 18px; color: var(--ink-2); }
+
+/* cta + footer */
+.final { padding: 80px 0; }
+.final .box { background: var(--green); color: var(--black); border-radius: 18px; padding: 54px 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.final .box::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,.05) 1px, transparent 1px); background-size: 100% 32px; pointer-events: none; }
+.final h2 { margin: 0 0 6px; color: var(--black); }
+.final p { margin: 0; color: #1d3a28; }
+.final .btn { position: relative; z-index: 1; }
+.final .btn.light { background: var(--black); color: #fff; }
+.final .btn.light:hover { background: #262626; }
+.final .btn.outline { border-color: rgba(0,0,0,.45); color: var(--black); }
+.final .btn.outline:hover { border-color: var(--black); }
+footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; align-items: center; }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a:hover { color: var(--green-text); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px) {
+  .hero .wrap, .einv, .agent { grid-template-columns: 1fr; }
+  .stage { min-height: 620px; max-width: 560px; }
+  .grid3, .steps { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .nav ul { display: none; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 44px 0 36px; }
+  section { padding: 60px 0; }
+  .grid3, .steps, .flow { grid-template-columns: 1fr; }
+  .nav .login { display: none; }
+  .stage { min-height: 0; display: grid; gap: 18px; }
+  .invoice, .chat { position: relative; inset: auto; width: 100%; transform: none; }
+  .final .box { padding: 36px 24px; }
+  .cta-row .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="top on-dark">
+  <div class="wrap nav">
+    <a class="logo" href="#" aria-label="ترينازا — المحاسب الذكي">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mark" aria-hidden="true" viewBox="830.82 884.06 85.06 85.06"><path fill="#07e05f" d="M 838.476562 969.121094 L 908.210938 969.121094 C 912.441406 969.121094 915.875 965.691406 915.875 961.457031 L 915.875 891.722656 C 915.875 887.492188 912.441406 884.0625 908.210938 884.0625 L 838.476562 884.0625 C 834.246094 884.0625 830.816406 887.492188 830.816406 891.722656 L 830.816406 961.457031 C 830.816406 965.691406 834.246094 969.121094 838.476562 969.121094 "/><path fill="#0a102b" d="M 888.03125 919.761719 L 877.601562 919.761719 L 877.601562 913.089844 L 888.03125 913.089844 Z M 888.03125 919.761719 "/><path fill="#0a102b" d="M 886.984375 943.566406 L 888.03125 943.566406 L 888.03125 949.746094 L 887.742188 949.898438 C 885.660156 950.984375 883.398438 951.53125 881.027344 951.53125 C 873.703125 951.53125 870 948.167969 870 941.515625 L 870 919.769531 L 877.601562 919.769531 L 877.601562 940.941406 C 877.601562 942.710938 878.046875 943.800781 878.933594 944.1875 C 879.765625 944.539062 880.886719 944.71875 882.246094 944.71875 C 883.601562 944.71875 885.125 944.34375 886.769531 943.609375 Z M 886.984375 943.566406 "/><path fill="#0a102b" d="M 870 901.652344 L 870 913 L 858.660156 913 L 858.660156 912.992188 Z M 870 901.652344 "/></svg>
+      <span class="words"><svg xmlns="http://www.w3.org/2000/svg" class="wm" role="img" aria-label="Trenaza" viewBox="398.93 217.61 275.64 53.96"><path fill="currentColor" d="M 430.710938 237.203125 L 419.425781 237.203125 L 419.425781 229.984375 L 430.710938 229.984375 Z M 430.710938 237.203125 "/><path fill="currentColor" d="M 411.203125 217.613281 L 411.203125 229.890625 L 398.933594 229.890625 L 398.933594 229.882812 Z M 411.203125 217.613281 "/><path fill="currentColor" d="M 429.578125 262.957031 L 430.710938 262.957031 L 430.710938 269.644531 L 430.398438 269.808594 C 428.148438 270.984375 425.699219 271.574219 423.136719 271.574219 C 415.210938 271.574219 411.203125 267.9375 411.203125 260.742188 L 411.203125 237.214844 L 419.425781 237.214844 L 419.425781 260.117188 C 419.425781 262.035156 419.910156 263.210938 420.871094 263.628906 C 421.773438 264.007812 422.984375 264.207031 424.449219 264.207031 C 425.917969 264.207031 427.570312 263.800781 429.347656 263.003906 Z M 429.578125 262.957031 "/><path fill="currentColor" d="M 446.703125 235.359375 L 445.78125 229.988281 L 438.496094 229.988281 L 438.496094 270.800781 L 446.726562 270.800781 L 446.726562 243.503906 C 448.15625 241.542969 450.132812 239.984375 452.605469 238.867188 C 455.164062 237.714844 457.960938 237.128906 460.921875 237.128906 L 462.121094 237.128906 L 462.121094 229.210938 L 460.921875 229.210938 C 455.199219 229.210938 450.421875 231.277344 446.703125 235.359375 "/><path fill="currentColor" d="M 474.609375 246.546875 C 474.898438 243.300781 476.074219 240.796875 478.085938 239.097656 C 480.257812 237.273438 482.714844 236.347656 485.417969 236.347656 C 488.121094 236.347656 490.59375 237.273438 492.789062 239.097656 C 494.832031 240.796875 496.007812 243.300781 496.308594 246.546875 Z M 504.578125 250.390625 C 504.578125 244.539062 502.9375 239.503906 499.714844 235.414062 C 496.449219 231.300781 491.644531 229.210938 485.417969 229.210938 C 479.195312 229.210938 474.390625 231.300781 471.121094 235.414062 C 467.886719 239.492188 466.257812 244.734375 466.257812 250.984375 C 466.257812 257.253906 468.105469 262.300781 471.746094 266.007812 C 475.394531 269.703125 480.292969 271.574219 486.308594 271.574219 C 492.269531 271.574219 497.535156 270.328125 501.957031 267.855469 L 502.246094 267.683594 L 502.246094 259.921875 L 501.113281 259.921875 L 500.964844 260.027344 C 497.140625 262.542969 492.914062 263.8125 488.410156 263.8125 C 483.941406 263.8125 480.578125 262.84375 478.421875 260.925781 C 476.386719 259.136719 475.117188 256.617188 474.644531 253.464844 L 504.578125 253.464844 Z M 504.578125 250.390625 "/><path fill="currentColor" d="M 535.03125 229.210938 C 529.898438 229.210938 525.230469 231.304688 521.132812 235.4375 L 520.199219 229.988281 L 512.914062 229.988281 L 512.914062 270.800781 L 521.144531 270.800781 L 521.144531 243.988281 C 524.964844 239.285156 529.0625 236.898438 533.320312 236.898438 C 538.6875 236.898438 541.296875 239.8125 541.296875 245.804688 L 541.296875 270.800781 L 549.527344 270.800781 L 549.527344 245.03125 C 549.527344 240.554688 548.222656 236.765625 545.65625 233.765625 C 543.0625 230.742188 539.488281 229.210938 535.03125 229.210938 "/><path fill="currentColor" d="M 584.382812 258.730469 C 583.007812 260.253906 581.300781 261.5625 579.324219 262.601562 C 577.292969 263.664062 575.15625 264.207031 572.984375 264.207031 C 567.820312 264.207031 565.316406 262.371094 565.316406 258.59375 C 565.316406 254.886719 569.070312 252.992188 576.484375 252.992188 L 584.382812 252.992188 Z M 588.332031 233.914062 C 585.480469 230.792969 581.355469 229.210938 576.054688 229.210938 C 570.835938 229.210938 565.882812 230.214844 561.320312 232.214844 L 560.972656 232.363281 L 560.972656 239.699219 L 562.011719 239.699219 L 562.265625 239.640625 C 565.800781 237.917969 569.644531 237.054688 573.675781 237.054688 C 577.660156 237.054688 580.480469 237.757812 582.039062 239.15625 C 583.597656 240.542969 584.382812 242.886719 584.382812 246.121094 L 575.546875 246.167969 C 569.589844 246.167969 564.980469 247.355469 561.863281 249.699219 C 558.6875 252.089844 557.082031 255.253906 557.082031 259.101562 C 557.082031 262.945312 558.398438 266.019531 560.972656 268.25 C 563.539062 270.453125 566.679688 271.574219 570.339844 271.574219 C 576.019531 271.574219 580.792969 269.785156 584.53125 266.238281 L 585.316406 270.800781 L 592.605469 270.800781 L 592.605469 245.105469 C 592.605469 240.785156 591.175781 237.007812 588.332031 233.914062 "/><path fill="currentColor" d="M 601.5625 237.753906 L 623.226562 237.753906 L 600.863281 263.476562 L 600.863281 270.800781 L 633.277344 270.800781 L 633.277344 263.035156 L 611.285156 263.035156 L 633.140625 237.550781 L 633.277344 237.386719 L 633.277344 229.988281 L 601.5625 229.988281 Z M 601.5625 237.753906 "/><path fill="currentColor" d="M 666.335938 258.730469 C 664.960938 260.253906 663.265625 261.5625 661.277344 262.601562 C 659.257812 263.664062 657.121094 264.207031 654.9375 264.207031 C 649.785156 264.207031 647.28125 262.371094 647.28125 258.59375 C 647.28125 254.886719 651.03125 252.992188 658.4375 252.992188 L 666.335938 252.992188 Z M 670.296875 233.914062 C 667.445312 230.792969 663.308594 229.210938 658.007812 229.210938 C 652.800781 229.210938 647.847656 230.214844 643.285156 232.214844 L 642.9375 232.363281 L 642.9375 239.699219 L 643.976562 239.699219 L 644.230469 239.640625 C 647.765625 237.917969 651.597656 237.054688 655.640625 237.054688 C 659.625 237.054688 662.433594 237.757812 664.003906 239.15625 C 665.550781 240.542969 666.335938 242.886719 666.335938 246.121094 L 657.511719 246.167969 C 651.554688 246.167969 646.945312 247.355469 643.824219 249.699219 C 640.652344 252.089844 639.046875 255.253906 639.046875 259.101562 C 639.046875 262.945312 640.351562 266.019531 642.9375 268.25 C 645.5 270.453125 648.640625 271.574219 652.292969 271.574219 C 657.984375 271.574219 662.753906 269.785156 666.496094 266.238281 L 667.28125 270.800781 L 674.570312 270.800781 L 674.570312 245.105469 C 674.570312 240.785156 673.136719 237.007812 670.296875 233.914062 "/></svg><small>ترينازا · المحاسب الذكي</small></span>
+    </a>
+    <ul>
+      <li><a href="#einvoice">الفوترة الإلكترونية</a></li>
+      <li><a href="#agent">المحاسب الذكي</a></li>
+      <li><a href="#modules">المزايا</a></li>
+      <li><a href="#faq">الأسئلة الشائعة</a></li>
+    </ul>
+    <span class="spacer"></span>
+    <a class="btn ghost sm login" data-app="/login" href="#">تسجيل الدخول</a>
+    <a class="btn primary sm" href="#contact">اطلب عرضًا تجريبيًا</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= hero ================= -->
+<section class="hero on-dark">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>متوافق مع متطلبات الفوترة الإلكترونية — منصة «فاتورة»</span>
+      <h1>محاسبك <em>الذكي</em><br>يعمل معك كل يوم</h1>
+      <p class="lead">ترينازا نظام محاسبي سحابي متكامل، فيه محاسب ذكي تتحدث معه بالعربية فيُجهّز لك الفواتير والقيود والتقارير، مع فوترة إلكترونية مربوطة مباشرة بهيئة الزكاة والضريبة والجمارك.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#contact">ابدأ مع ترينازا</a>
+        <a class="btn ghost" href="#einvoice">خدمات الفوترة الإلكترونية</a>
+      </div>
+      <div class="hero-notes">
+        <span><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#07e05f"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>المرحلتان الأولى والثانية</span>
+        <span><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#07e05f"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>حل سحابي بلا أجهزة</span>
+        <span><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#07e05f"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#0c0c0c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>عربي بالكامل</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="card invoice">
+        <span class="stamp">تم الإبلاغ للهيئة ✓</span>
+        <div class="inv-head">
+          <div><b>فاتورة ضريبية مبسطة</b><small>Simplified Tax Invoice</small></div>
+          <div class="inv-no">رقم الفاتورة<b class="ltr">INV-1042</b></div>
+        </div>
+        <div class="inv-row"><span>الرقم الضريبي للبائع</span><span class="ltr">310••••••••0003</span></div>
+        <div class="inv-row"><span>تاريخ ووقت الإصدار</span><span class="ltr">2026-11-24 10:15</span></div>
+        <div class="inv-row"><span>قماش قطن — 20 متر</span><span>1,000.00</span></div>
+        <div class="inv-row"><span>ضريبة القيمة المضافة 15%</span><span>150.00</span></div>
+        <div class="inv-foot">
+          <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect width="21" height="21" fill="#fff"/><path fill="#1d2320" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h3v1H9zM8 5h2v2H8zM11 6h2v1h-2zM8 8h2v1H8zM11 8h3v2h-3zM0 8h2v1H0zM3 9h3v1H3zM15 8h2v2h-2zM18 9h3v1h-3zM8 10h1v3H8zM10 11h2v2h-2zM13 11h1v3h-1zM16 11h2v1h-2zM19 12h2v2h-2zM8 14h3v1H8zM12 15h2v2h-2zM15 14h2v2h-2zM18 15h1v3h-1zM8 17h2v2H8zM11 18h3v1h-3zM15 18h2v3h-2zM19 19h2v2h-2zM9 20h2v1H9zM0 11h1v2H0zM2 12h2v1H2zM5 11h2v2H5z"/></svg>
+          <div class="inv-total"><span>الإجمالي شامل الضريبة</span><b>1,150.00</b></div>
+        </div>
+      </div>
+
+      <div class="card chat">
+        <div class="chat-head">
+          <span class="avatar"><svg xmlns="http://www.w3.org/2000/svg" class="avatar-mark" width="30" height="30" aria-hidden="true" viewBox="768.56 568.08 85.34 85.35"><path fill="#0c0c0c" d="M 773.742188 653.425781 L 848.730469 653.425781 C 851.589844 653.425781 853.90625 651.105469 853.90625 648.242188 L 853.90625 573.257812 C 853.90625 570.398438 851.589844 568.078125 848.730469 568.078125 L 773.742188 568.078125 C 770.882812 568.078125 768.5625 570.398438 768.5625 573.257812 L 768.5625 648.242188 C 768.5625 651.105469 770.882812 653.425781 773.742188 653.425781 "/><path fill="#07e05f" d="M 825.972656 603.898438 L 815.507812 603.898438 L 815.507812 597.203125 L 825.972656 597.203125 Z M 825.972656 603.898438 "/><path fill="#07e05f" d="M 824.921875 627.785156 L 825.972656 627.785156 L 825.972656 633.988281 L 825.683594 634.136719 C 823.59375 635.226562 821.324219 635.777344 818.945312 635.777344 C 811.597656 635.777344 807.878906 632.402344 807.878906 625.726562 L 807.878906 603.90625 L 815.507812 603.90625 L 815.507812 625.148438 C 815.507812 626.925781 815.957031 628.019531 816.84375 628.40625 C 817.679688 628.757812 818.804688 628.941406 820.167969 628.941406 C 821.527344 628.941406 823.058594 628.566406 824.707031 627.828125 Z M 824.921875 627.785156 "/><path fill="#07e05f" d="M 807.878906 585.726562 L 807.878906 597.117188 L 796.5 597.117188 L 796.5 597.105469 Z M 807.878906 585.726562 "/></svg></span>
+          <div><b>المحاسب الذكي</b><small>متصل الآن</small></div>
+        </div>
+        <div class="msg me">بعت لمؤسسة النور ٢٠ متر قطن نقدًا، سجّل الفاتورة</div>
+        <div class="msg ai">جهّزت فاتورة ضريبية بـ ١٬١٥٠ ر.س شاملة الضريبة، وستُرسل للهيئة فور تأكيدك.
+          <div class="draft"><span>فاتورة INV-1042 — مسودة</span><span class="btn primary">تأكيد</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>خدمات فوترة إلكترونية</b> متوافقة مع لائحة الفوترة الإلكترونية الصادرة عن هيئة الزكاة والضريبة والجمارك</span>
+    <div class="items"><span>الإصدار والحفظ</span><span>الربط والتكامل</span><span>رمز QR</span><span>ختم التشفير</span></div>
+  </div>
+</div>
+
+<!-- ================= e-invoicing ================= -->
+<section id="einvoice">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">خدمات الفوترة الإلكترونية</div>
+      <h2>فوترة إلكترونية متكاملة مع منصة «فاتورة»</h2>
+      <p>تقدّم ترينازا خدمات الفوترة الإلكترونية للمنشآت في المملكة العربية السعودية: إصدار الفواتير والإشعارات إلكترونيًا وحفظها، وربطها مباشرة مع منصة «فاتورة» التابعة لهيئة الزكاة والضريبة والجمارك، دون وسيط ودون أجهزة إضافية.</p>
+    </div>
+
+    <div class="einv">
+      <div class="phases">
+        <div class="card phase">
+          <span class="tag">المرحلة الأولى</span>
+          <h3>الإصدار والحفظ</h3>
+          <p>فواتير ضريبية وفواتير ضريبية مبسطة وإشعارات دائنة ومدينة، تتضمن جميع الحقول الإلزامية الواردة في المادة (53) من اللائحة التنفيذية لنظام ضريبة القيمة المضافة، مع رمز الاستجابة السريعة (QR).</p>
+        </div>
+        <div class="card phase">
+          <span class="tag">المرحلة الثانية</span>
+          <h3>الربط والتكامل</h3>
+          <p>توقيع كل فاتورة بختم تشفير خاص بمنشأتك، واعتماد الفواتير الضريبية (B2B) من الهيئة فورًا قبل تسليمها للمشتري، والإبلاغ عن الفواتير المبسطة (B2C) تلقائيًا خلال أقل من 24 ساعة.</p>
+        </div>
+        <div class="card phase">
+          <span class="tag">بلا أجهزة</span>
+          <h3>حل سحابي بالكامل</h3>
+          <p>كل منشأة تمثل وحدة فوترة إلكترونية (EGS) برمجية مستقلة، لها شهادتها وتسلسل فواتيرها الخاص. تتم التهيئة برمز التحقق (OTP) من بوابة «فاتورة» في دقائق.</p>
+        </div>
+      </div>
+
+      <ul class="checks">
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>صيغة XML المعتمدة (UBL 2.1)</b><span>وفق المواصفات الفنية لهيئة الزكاة والضريبة والجمارك، مع نسخة PDF مقروءة للمشتري.</span></div></li>
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>تسلسل وتجزئة غير قابلين للتلاعب</b><span>عدّاد فواتير وتجزئة للفاتورة السابقة (ICV / PIH) لكل وحدة، فلا تُحذف فاتورة ولا تُدرج دون أثر.</span></div></li>
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>التصحيح بالإشعارات لا بالحذف</b><span>الفاتورة المُرسلة للهيئة تُصحَّح بإشعار دائن أو مدين يذكر الفاتورة الأصلية وسبب التعديل.</span></div></li>
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>الفواتير بالعملات الأجنبية</b><span>تظهر ضريبة القيمة المضافة بالريال السعودي إلى جانب عملة الفاتورة وسعر الصرف.</span></div></li>
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>متابعة حالة كل مستند</b><span>معتمد، مُبلَّغ، أو مرفوض مع السبب، وإعادة إرسال تلقائية لما لم يصل للهيئة.</span></div></li>
+        <li><svg class="tick" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#e3fbec"/><path d="M4.5 8.2l2.3 2.3 4.7-4.8" stroke="#057a37" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>صلاحيات ودخول آمن</b><span>لكل مستخدم حسابه وصلاحياته، ومفتاح ختم التشفير محفوظ على الخادم ولا يُستخرج.</span></div></li>
+      </ul>
+    </div>
+
+    <div class="flow">
+      <div><b>تُصدر الفاتورة</b>من النظام أو بطلب من المحاسب الذكي</div>
+      <div><b>تُوقَّع وتُختم</b>بختم التشفير ورمز QR الخاص بمنشأتك</div>
+      <div><b>تُرسل للهيئة</b>اعتماد فوري أو إبلاغ خلال 24 ساعة</div>
+      <div><b>تُسلَّم وتُحفظ</b>نسخة للمشتري وأرشيف إلكتروني دائم</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= agent ================= -->
+<section id="agent">
+  <div class="wrap agent">
+    <div>
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="kicker">المحاسب الذكي</div>
+        <h2>اسأله، اطلب منه، وهو يُنجز</h2>
+        <p>محاسب ذكي داخل النظام يعرف حسابات منشأتك ويعمل بصلاحياتك أنت، فلا يرى ولا يفعل إلا ما تملكه.</p>
+      </div>
+      <div class="agent-list">
+        <div class="card agent-item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><h3>بالعربية، كتابةً أو صوتًا</h3><p>تحدّث معه كما تتحدث مع محاسبك: «كم رصيد العميل؟»، «سجّل فاتورة شراء».</p></div></div>
+        <div class="card agent-item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><div><h3>لا يحفظ شيئًا دون موافقتك</h3><p>يُجهّز الفاتورة أو القيد كمسودة واضحة، وأنت من يؤكدها.</p></div></div>
+        <div class="card agent-item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>تقارير وتحليل في ثوانٍ</h3><p>الأرباح، المبيعات، أعمار الديون، والإقرار الضريبي، مع شرح مبسّط للأرقام.</p></div></div>
+        <div class="card agent-item"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg></span><div><h3>يتعلّم طريقة عملك</h3><p>يتذكر تفضيلات منشأتك وإجراءاتها، فتتحسن إجاباته مع الوقت.</p></div></div>
+      </div>
+    </div>
+    <div class="quote" aria-hidden="true">
+      <div class="lines">
+        <div class="q"><small>أنت</small>كم صافي ربحنا الشهر الماضي مقارنة بالذي قبله؟</div>
+        <div class="q ans"><small>المحاسب الذكي</small>صافي الربح لشهر أكتوبر ٤٨٬٢٠٠ ر.س، بزيادة ١٢٪ عن سبتمبر. السبب الرئيسي ارتفاع مبيعات الأقمشة القطنية وانخفاض مصاريف الشحن.</div>
+        <div class="q"><small>أنت</small>والعملاء المتأخرين في السداد؟</div>
+        <div class="q ans"><small>المحاسب الذكي</small>ثلاثة عملاء تجاوزوا ٦٠ يومًا بإجمالي ٢١٬٣٥٠ ر.س. هل أجهّز لك كشوف حساباتهم؟</div>
+      </div>
+      <div class="note">مثال توضيحي لمحادثة مع المحاسب الذكي.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= modules ================= -->
+<section id="modules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">كل ما تحتاجه منشأتك</div>
+      <h2>نظام محاسبي متكامل من الفاتورة إلى القوائم المالية</h2>
+      <p>دورة تجارية كاملة بقيود محاسبية تلقائية، مصممة للمنشآت التجارية في السعودية.</p>
+    </div>
+    <div class="grid3">
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><h3>المبيعات</h3><p>عروض أسعار، أوامر بيع، تسليم، فواتير، مرتجعات، سندات قبض، ومتابعة المندوبين والعمولات.</p></div>
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h3>المشتريات والشحنات</h3><p>أوامر شراء، فواتير موردين، شحنات واستيراد مع توزيع التكاليف، وسداد الموردين.</p></div>
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></svg></span><h3>المخزون</h3><p>مستودعات متعددة، تحويلات، جرد، تكلفة دقيقة، ووحدات قياس مرنة بما فيها الأمتار والأثواب.</p></div>
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><h3>المحاسبة العامة</h3><p>دليل حسابات جاهز، قيود يومية، فترات مالية وإقفال، مراكز تكلفة، وعملات متعددة.</p></div>
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><h3>التقارير المالية والضريبية</h3><p>قائمة الدخل، المركز المالي، ميزان المراجعة، إقرار ضريبة القيمة المضافة، وتصدير Excel.</p></div>
+      <div class="card mod"><span class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><h3>الفروع والصلاحيات</h3><p>عدة شركات وفروع، أدوار وصلاحيات لكل مستخدم، وسجل تدقيق لكل عملية.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= steps ================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">البداية سهلة</div>
+      <h2>جاهز للعمل في ثلاث خطوات</h2>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="n">١</div><h3>سجّل منشأتك</h3><p>نجهّز لك الحساب ودليل الحسابات، ونستورد أرصدتك الافتتاحية وأصنافك وعملاءك من Excel.</p></div>
+      <div class="card step"><div class="n">٢</div><h3>اربطها بمنصة «فاتورة»</h3><p>برمز التحقق (OTP) من بوابة المكلف في «فاتورة»، تُهيّأ وحدة الفوترة الإلكترونية الخاصة بمنشأتك.</p></div>
+      <div class="card step"><div class="n">٣</div><h3>ابدأ مع محاسبك الذكي</h3><p>أصدر فواتيرك، وسجّل عملياتك، واسأل عن أرقامك، والنظام يتكفّل بالقيود والهيئة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= faq ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><div class="kicker">الأسئلة الشائعة</div><h2>أسئلة تهمّك</h2></div>
+    <div class="faq">
+      <details><summary>هل ترينازا متوافق مع الفوترة الإلكترونية (فاتورة)؟</summary><p>نعم. يصدر النظام الفواتير الضريبية والمبسطة والإشعارات الدائنة والمدينة بجميع الحقول الإلزامية ورمز QR (المرحلة الأولى)، ويرتبط مباشرة مع منصة «فاتورة» لاعتماد الفواتير والإبلاغ عنها (المرحلة الثانية).</p></details>
+      <details><summary>هل أحتاج جهازًا أو برنامجًا يُثبَّت عندي؟</summary><p>لا. ترينازا حل سحابي يعمل من المتصفح. وحدة الفوترة الإلكترونية لمنشأتك برمجية تُهيّأ على خوادمنا برمز التحقق من بوابة «فاتورة».</p></details>
+      <details><summary>هل يستطيع المحاسب الذكي تعديل حساباتي دون علمي؟</summary><p>لا. يعمل بصلاحياتك فقط، ويُجهّز أي فاتورة أو قيد كمسودة تراجعها، ولا يُحفظ شيء إلا بتأكيدك.</p></details>
+      <details><summary>هل يمكن حذف فاتورة بعد إصدارها؟</summary><p>الفاتورة المُرسلة للهيئة لا تُحذف، وتُصحَّح بإشعار دائن أو مدين يذكر الفاتورة الأصلية وسبب التعديل، كما تشترط لائحة الفوترة الإلكترونية.</p></details>
+      <details><summary>أين تُحفظ بياناتي؟</summary><p>تُحفظ بيانات كل منشأة معزولة عن غيرها، مع نسخ احتياطي وسجل تدقيق لكل عملية، ومفتاح ختم التشفير لا يُستخرج من الخادم.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= cta ================= -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <div><h2>جرّب ترينازا مع منشأتك</h2><p>تواصل معنا لعرض تجريبي وتهيئة حسابك وربطه بمنصة «فاتورة».</p></div>
+      <div class="cta-row">
+        <a class="btn light" href="mailto:info@trenaza.com">info@trenaza.com</a>
+        <a class="btn outline" data-app="/login" href="#">تسجيل الدخول</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg xmlns="http://www.w3.org/2000/svg" class="mark" aria-hidden="true" viewBox="768.56 568.08 85.34 85.35"><path fill="#0c0c0c" d="M 773.742188 653.425781 L 848.730469 653.425781 C 851.589844 653.425781 853.90625 651.105469 853.90625 648.242188 L 853.90625 573.257812 C 853.90625 570.398438 851.589844 568.078125 848.730469 568.078125 L 773.742188 568.078125 C 770.882812 568.078125 768.5625 570.398438 768.5625 573.257812 L 768.5625 648.242188 C 768.5625 651.105469 770.882812 653.425781 773.742188 653.425781 "/><path fill="#07e05f" d="M 825.972656 603.898438 L 815.507812 603.898438 L 815.507812 597.203125 L 825.972656 597.203125 Z M 825.972656 603.898438 "/><path fill="#07e05f" d="M 824.921875 627.785156 L 825.972656 627.785156 L 825.972656 633.988281 L 825.683594 634.136719 C 823.59375 635.226562 821.324219 635.777344 818.945312 635.777344 C 811.597656 635.777344 807.878906 632.402344 807.878906 625.726562 L 807.878906 603.90625 L 815.507812 603.90625 L 815.507812 625.148438 C 815.507812 626.925781 815.957031 628.019531 816.84375 628.40625 C 817.679688 628.757812 818.804688 628.941406 820.167969 628.941406 C 821.527344 628.941406 823.058594 628.566406 824.707031 627.828125 Z M 824.921875 627.785156 "/><path fill="#07e05f" d="M 807.878906 585.726562 L 807.878906 597.117188 L 796.5 597.117188 L 796.5 597.105469 Z M 807.878906 585.726562 "/></svg>
+      <span class="words"><svg xmlns="http://www.w3.org/2000/svg" class="wm" role="img" aria-label="Trenaza" viewBox="398.93 217.61 275.64 53.96"><path fill="currentColor" d="M 430.710938 237.203125 L 419.425781 237.203125 L 419.425781 229.984375 L 430.710938 229.984375 Z M 430.710938 237.203125 "/><path fill="currentColor" d="M 411.203125 217.613281 L 411.203125 229.890625 L 398.933594 229.890625 L 398.933594 229.882812 Z M 411.203125 217.613281 "/><path fill="currentColor" d="M 429.578125 262.957031 L 430.710938 262.957031 L 430.710938 269.644531 L 430.398438 269.808594 C 428.148438 270.984375 425.699219 271.574219 423.136719 271.574219 C 415.210938 271.574219 411.203125 267.9375 411.203125 260.742188 L 411.203125 237.214844 L 419.425781 237.214844 L 419.425781 260.117188 C 419.425781 262.035156 419.910156 263.210938 420.871094 263.628906 C 421.773438 264.007812 422.984375 264.207031 424.449219 264.207031 C 425.917969 264.207031 427.570312 263.800781 429.347656 263.003906 Z M 429.578125 262.957031 "/><path fill="currentColor" d="M 446.703125 235.359375 L 445.78125 229.988281 L 438.496094 229.988281 L 438.496094 270.800781 L 446.726562 270.800781 L 446.726562 243.503906 C 448.15625 241.542969 450.132812 239.984375 452.605469 238.867188 C 455.164062 237.714844 457.960938 237.128906 460.921875 237.128906 L 462.121094 237.128906 L 462.121094 229.210938 L 460.921875 229.210938 C 455.199219 229.210938 450.421875 231.277344 446.703125 235.359375 "/><path fill="currentColor" d="M 474.609375 246.546875 C 474.898438 243.300781 476.074219 240.796875 478.085938 239.097656 C 480.257812 237.273438 482.714844 236.347656 485.417969 236.347656 C 488.121094 236.347656 490.59375 237.273438 492.789062 239.097656 C 494.832031 240.796875 496.007812 243.300781 496.308594 246.546875 Z M 504.578125 250.390625 C 504.578125 244.539062 502.9375 239.503906 499.714844 235.414062 C 496.449219 231.300781 491.644531 229.210938 485.417969 229.210938 C 479.195312 229.210938 474.390625 231.300781 471.121094 235.414062 C 467.886719 239.492188 466.257812 244.734375 466.257812 250.984375 C 466.257812 257.253906 468.105469 262.300781 471.746094 266.007812 C 475.394531 269.703125 480.292969 271.574219 486.308594 271.574219 C 492.269531 271.574219 497.535156 270.328125 501.957031 267.855469 L 502.246094 267.683594 L 502.246094 259.921875 L 501.113281 259.921875 L 500.964844 260.027344 C 497.140625 262.542969 492.914062 263.8125 488.410156 263.8125 C 483.941406 263.8125 480.578125 262.84375 478.421875 260.925781 C 476.386719 259.136719 475.117188 256.617188 474.644531 253.464844 L 504.578125 253.464844 Z M 504.578125 250.390625 "/><path fill="currentColor" d="M 535.03125 229.210938 C 529.898438 229.210938 525.230469 231.304688 521.132812 235.4375 L 520.199219 229.988281 L 512.914062 229.988281 L 512.914062 270.800781 L 521.144531 270.800781 L 521.144531 243.988281 C 524.964844 239.285156 529.0625 236.898438 533.320312 236.898438 C 538.6875 236.898438 541.296875 239.8125 541.296875 245.804688 L 541.296875 270.800781 L 549.527344 270.800781 L 549.527344 245.03125 C 549.527344 240.554688 548.222656 236.765625 545.65625 233.765625 C 543.0625 230.742188 539.488281 229.210938 535.03125 229.210938 "/><path fill="currentColor" d="M 584.382812 258.730469 C 583.007812 260.253906 581.300781 261.5625 579.324219 262.601562 C 577.292969 263.664062 575.15625 264.207031 572.984375 264.207031 C 567.820312 264.207031 565.316406 262.371094 565.316406 258.59375 C 565.316406 254.886719 569.070312 252.992188 576.484375 252.992188 L 584.382812 252.992188 Z M 588.332031 233.914062 C 585.480469 230.792969 581.355469 229.210938 576.054688 229.210938 C 570.835938 229.210938 565.882812 230.214844 561.320312 232.214844 L 560.972656 232.363281 L 560.972656 239.699219 L 562.011719 239.699219 L 562.265625 239.640625 C 565.800781 237.917969 569.644531 237.054688 573.675781 237.054688 C 577.660156 237.054688 580.480469 237.757812 582.039062 239.15625 C 583.597656 240.542969 584.382812 242.886719 584.382812 246.121094 L 575.546875 246.167969 C 569.589844 246.167969 564.980469 247.355469 561.863281 249.699219 C 558.6875 252.089844 557.082031 255.253906 557.082031 259.101562 C 557.082031 262.945312 558.398438 266.019531 560.972656 268.25 C 563.539062 270.453125 566.679688 271.574219 570.339844 271.574219 C 576.019531 271.574219 580.792969 269.785156 584.53125 266.238281 L 585.316406 270.800781 L 592.605469 270.800781 L 592.605469 245.105469 C 592.605469 240.785156 591.175781 237.007812 588.332031 233.914062 "/><path fill="currentColor" d="M 601.5625 237.753906 L 623.226562 237.753906 L 600.863281 263.476562 L 600.863281 270.800781 L 633.277344 270.800781 L 633.277344 263.035156 L 611.285156 263.035156 L 633.140625 237.550781 L 633.277344 237.386719 L 633.277344 229.988281 L 601.5625 229.988281 Z M 601.5625 237.753906 "/><path fill="currentColor" d="M 666.335938 258.730469 C 664.960938 260.253906 663.265625 261.5625 661.277344 262.601562 C 659.257812 263.664062 657.121094 264.207031 654.9375 264.207031 C 649.785156 264.207031 647.28125 262.371094 647.28125 258.59375 C 647.28125 254.886719 651.03125 252.992188 658.4375 252.992188 L 666.335938 252.992188 Z M 670.296875 233.914062 C 667.445312 230.792969 663.308594 229.210938 658.007812 229.210938 C 652.800781 229.210938 647.847656 230.214844 643.285156 232.214844 L 642.9375 232.363281 L 642.9375 239.699219 L 643.976562 239.699219 L 644.230469 239.640625 C 647.765625 237.917969 651.597656 237.054688 655.640625 237.054688 C 659.625 237.054688 662.433594 237.757812 664.003906 239.15625 C 665.550781 240.542969 666.335938 242.886719 666.335938 246.121094 L 657.511719 246.167969 C 651.554688 246.167969 646.945312 247.355469 643.824219 249.699219 C 640.652344 252.089844 639.046875 255.253906 639.046875 259.101562 C 639.046875 262.945312 640.351562 266.019531 642.9375 268.25 C 645.5 270.453125 648.640625 271.574219 652.292969 271.574219 C 657.984375 271.574219 662.753906 269.785156 666.496094 266.238281 L 667.28125 270.800781 L 674.570312 270.800781 L 674.570312 245.105469 C 674.570312 240.785156 673.136719 237.007812 670.296875 233.914062 "/></svg><small>ترينازا · المحاسب الذكي</small></span>
+    </a>
+    <nav><a href="#einvoice">الفوترة الإلكترونية</a><a href="#agent">المحاسب الذكي</a><a href="#modules">المزايا</a><a href="#contact">تواصل معنا</a></nav>
+    <span>© <span id="y">2026</span> Trenaza. جميع الحقوق محفوظة.</span>
+  </div>
+</footer>
+
+<script>
+  // The app is on the same address (acc.trenaza.com): the landing page is its front door.
+  var APP_URL = '';
+  document.querySelectorAll('[data-app]').forEach(function (a) { a.href = APP_URL + a.getAttribute('data-app'); });
+  document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

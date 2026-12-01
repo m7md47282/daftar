@@ -60,6 +60,8 @@ const TB_2026_PRE: TB = { '110101': [0, 0, 300, 12, 288, 0], '110301': [0, 0, 60
 const TB_2026_ADJ1: TB = { ...TB_2026_PRE, '110301': [0, 0, 60, 41, 19, 0], '210205': [0, 0, 0, 6, 0, 6], '510104': [0, 0, 1, 0, 1, 0], '530110': [0, 0, 6, 0, 6, 0] };
 const TB_2026_ADJ2: TB = { ...TB_2026_ADJ1, '210205': [0, 0, 0, 8, 0, 8], '530110': [0, 0, 8, 0, 8, 0] };
 const TB_2027_JAN_A: TB = { '110101': [288, 0, 30, 0, 318, 0], '110301': [20, 0, 0, 10, 10, 0], '210101': [0, 60, 0, 0, 0, 60], '310101': [0, 200, 0, 0, 0, 200], '410101': [0, 100, 0, 30, 0, 130], '510101': [40, 0, 10, 0, 50, 0], '520101': [12, 0, 0, 0, 12, 0] };
+// Annual modes zero prior result accounts and carry the unclosed profit onto retained earnings once.
+const TB_2027_JAN_A_YEAR: TB = { '110101': [288, 0, 30, 0, 318, 0], '110301': [20, 0, 0, 10, 10, 0], '210101': [0, 60, 0, 0, 0, 60], '310101': [0, 200, 0, 0, 0, 200], '330101': [0, 48, 0, 0, 0, 48], '410101': [0, 0, 0, 30, 0, 30], '510101': [0, 0, 10, 0, 10, 0] };
 const TB_2027_JAN_B: TB = { ...TB_2027_JAN_A, '110301': [19, 0, 0, 10, 9, 0], '210205': [0, 6, 0, 0, 0, 6], '510104': [1, 0, 0, 0, 1, 0], '530110': [6, 0, 0, 0, 6, 0] };
 const TB_2027_JAN_C: TB = { '110101': [288, 0, 30, 0, 318, 0], '110301': [19, 0, 0, 10, 9, 0], '210101': [0, 60, 0, 0, 0, 60], '210205': [0, 6, 0, 0, 0, 6], '310101': [0, 200, 0, 0, 0, 200], '330101': [0, 41, 0, 0, 0, 41], '410101': [0, 0, 0, 30, 0, 30], '510101': [0, 0, 10, 0, 10, 0] };
 const TB_2027_JAN_D: TB = { ...TB_2027_JAN_C, '210205': [0, 8, 0, 0, 0, 8], '530110': [2, 0, 0, 0, 2, 0] };
@@ -115,7 +117,8 @@ test('ح2 — January 2027 while 2026 is under review (events 6–7)', async () 
   await assert.rejects(post('late normal', '2026-12-20', 'normal', [['520101', 1, 0], ['110101', 0, 1]]), /تحت المراجعة/);
   await post('N27-01', '2027-01-10', 'normal', [['110101', 30000, 0], ['410101', 0, 30000]]);
   await post('N27-02', '2027-01-10', 'normal', [['510101', 10000, 0], ['110301', 0, 10000]]);
-  for (const m of ['raw', 'after_adjustments', 'before_adjustments']) await checkTB('ح2', '2027-01-01', '2027-01-31', m, TB_2027_JAN_A);
+  await checkTB('ح2', '2027-01-01', '2027-01-31', 'raw', TB_2027_JAN_A);
+  for (const m of ['after_adjustments', 'before_adjustments']) await checkTB('ح2', '2027-01-01', '2027-01-31', m, TB_2027_JAN_A_YEAR);
   await checkPoint('ح2', '2027-01-01', '2027-01-31', { rev: 30, exp: 10, res: 20, a: 328, l: 60, eq: 268, perm: 200, unclosed: 68 });
 });
 
@@ -129,7 +132,8 @@ test('ح3/ح4 — first 2026 adjustments recorded after 2027 started (events 8�
   await checkTB('ح3', '2026-01-01', '2026-12-31', 'after_adjustments', TB_2026_ADJ1);
   await checkTB('ح3', '2026-01-01', '2026-12-31', 'before_adjustments', TB_2026_PRE);
   await checkPoint('ح3', '2026-01-01', '2026-12-31', { rev: 100, exp: 59, res: 41, a: 307, l: 66, eq: 241, perm: 200, unclosed: 41 });
-  for (const m of ['raw', 'after_adjustments', 'before_adjustments']) await checkTB('ح4', '2027-01-01', '2027-01-31', m, TB_2027_JAN_B);
+  await checkTB('ح4', '2027-01-01', '2027-01-31', 'raw', TB_2027_JAN_B);
+  for (const m of ['after_adjustments', 'before_adjustments']) await checkTB('ح4', '2027-01-01', '2027-01-31', m, TB_2027_JAN_C);
   await checkPoint('ح4', '2027-01-01', '2027-01-31', { rev: 30, exp: 10, res: 20, a: 327, l: 66, eq: 261, perm: 200, unclosed: 61 });
 });
 
@@ -160,7 +164,8 @@ test('ح7/ح8 — reopen 2026 and record a late adjustment (event 11)', async ()
   await checkTB('ح7', '2026-01-01', '2026-12-31', 'after_adjustments', TB_2026_ADJ2);
   await checkTB('ح7', '2026-01-01', '2026-12-31', 'before_adjustments', TB_2026_PRE);
   await checkPoint('ح7', '2026-01-01', '2026-12-31', { rev: 100, exp: 61, res: 39, a: 307, l: 68, eq: 239, perm: 241, unclosed: -2 });
-  for (const m of ['raw', 'after_adjustments', 'before_adjustments']) await checkTB('ح8', '2027-01-01', '2027-01-31', m, TB_2027_JAN_D);
+  await checkTB('ح8', '2027-01-01', '2027-01-31', 'raw', TB_2027_JAN_D);
+  for (const m of ['after_adjustments', 'before_adjustments']) await checkTB('ح8', '2027-01-01', '2027-01-31', m, TB_2027_JAN_E);
   await checkPoint('ح8', '2027-01-01', '2027-01-31', { rev: 30, exp: 10, res: 20, a: 327, l: 68, eq: 259, perm: 241, unclosed: 18 });
   // SNP-02: the frozen ح6 copy keeps 261,000 while the live report shows 259,000, with a reason
   const s: any = await T((x) => getSnapshot(x, C, snapH6));

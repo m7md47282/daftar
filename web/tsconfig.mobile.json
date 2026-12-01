@@ -1,0 +1,10 @@
+/* The phone app (src/mobile, Angular project "mobile"): its own entry and the shared app code it imports. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": []
+  },
+  "files": ["src/mobile/main.ts"],
+  "include": ["src/mobile/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
+}

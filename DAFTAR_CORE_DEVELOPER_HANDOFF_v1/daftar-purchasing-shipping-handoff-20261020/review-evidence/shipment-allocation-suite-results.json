@@ -1,0 +1,117 @@
+[
+  {
+    "suite": "erp-store.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "journal-context-review.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "multi-supplier-shipment-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "purchase-order-shipment-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-allocation-flow.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-allocation-wizard-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-context-cost-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-document-presentation.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-live-equations.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-margin-training-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-margin-training.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-method-calculations.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-price-suggestions.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-review-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-review.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-documents.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-invoices-visibility.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-orders-visibility.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-unlinked-orders.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-workflow-routing.cjs",
+    "exitCode": 0,
+    "error": null
+  }
+]

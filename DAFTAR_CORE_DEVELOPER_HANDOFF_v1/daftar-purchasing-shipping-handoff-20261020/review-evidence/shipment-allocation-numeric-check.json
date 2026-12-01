@@ -1,0 +1,520 @@
+{
+  "sharedExampleMatches": true,
+  "examples": {
+    "financial": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 309.96,
+          "total": 3109.96
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 298.89,
+          "total": 2998.89
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 282.29,
+          "total": 2832.29
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 276.75,
+          "total": 2776.75
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 332.11,
+          "total": 3332.11
+        }
+      ],
+      "shared": 1500,
+      "total": 15050
+    },
+    "physical": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 300,
+          "total": 3100
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 225,
+          "total": 2925
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 450,
+          "total": 3000
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 150,
+          "total": 2650
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 375,
+          "total": 3375
+        }
+      ],
+      "shared": 1500,
+      "total": 15050,
+      "quantityBasis": {
+        "basis": "metres",
+        "unit": {
+          "id": "metre",
+          "code": "M",
+          "name": "متر",
+          "kind": "stock",
+          "dimension": "length",
+          "conversion": "base",
+          "factor": "1",
+          "decimals": 3,
+          "active": true,
+          "version": 1
+        },
+        "quantities": {
+          "YD-101": 182.88,
+          "YD-102": 137.16,
+          "YD-103": 274.32,
+          "YD-104": 91.44,
+          "YD-105": 228.6
+        }
+      }
+    },
+    "manual": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 300,
+          "total": 3100
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 300,
+          "total": 3000
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 300,
+          "total": 2850
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 300,
+          "total": 2800
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 300,
+          "total": 3300
+        }
+      ],
+      "shared": 1500,
+      "total": 15050
+    },
+    "profit": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 298.17,
+          "total": 3098.17
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 279.49,
+          "total": 2979.49
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 307.44,
+          "total": 2857.44
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 242.3,
+          "total": 2742.3
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 372.6,
+          "total": 3372.6
+        }
+      ],
+      "shared": 1500,
+      "total": 15050
+    },
+    "margin": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 265.87,
+          "total": 3065.87
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 226.35,
+          "total": 2926.35
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 376.35,
+          "total": 2926.35
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 147.92,
+          "total": 2647.92
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 483.51,
+          "total": 3483.51
+        }
+      ],
+      "shared": 1500,
+      "total": 15050
+    },
+    "clearance": {
+      "items": [
+        {
+          "item": "YD-101",
+          "direct": 2800,
+          "shared": 309.96,
+          "total": 3109.96
+        },
+        {
+          "item": "YD-102",
+          "direct": 2700,
+          "shared": 298.89,
+          "total": 2998.89
+        },
+        {
+          "item": "YD-103",
+          "direct": 2550,
+          "shared": 282.29,
+          "total": 2832.29
+        },
+        {
+          "item": "YD-104",
+          "direct": 2500,
+          "shared": 276.75,
+          "total": 2776.75
+        },
+        {
+          "item": "YD-105",
+          "direct": 3000,
+          "shared": 332.11,
+          "total": 3332.11
+        }
+      ],
+      "shared": 1500,
+      "total": 15050,
+      "planning": {
+        "shortfall": 350,
+        "pool": 1850,
+        "rows": [
+          {
+            "item": "YD-101",
+            "normal": 3,
+            "clear": 1,
+            "buy": 650,
+            "shortfall": 150,
+            "weight": 3,
+            "recovery": 326.47,
+            "coverPrice": 758.82
+          },
+          {
+            "item": "YD-102",
+            "normal": 3,
+            "clear": 0,
+            "buy": 900,
+            "shortfall": 0,
+            "weight": 3,
+            "recovery": 326.47,
+            "coverPrice": 1008.82
+          },
+          {
+            "item": "YD-103",
+            "normal": 4,
+            "clear": 2,
+            "buy": 400,
+            "shortfall": 200,
+            "weight": 4,
+            "recovery": 435.29,
+            "coverPrice": 508.82
+          },
+          {
+            "item": "YD-104",
+            "normal": 2,
+            "clear": 0,
+            "buy": 1250,
+            "shortfall": 0,
+            "weight": 2,
+            "recovery": 217.65,
+            "coverPrice": 1358.83
+          },
+          {
+            "item": "YD-105",
+            "normal": 5,
+            "clear": 0,
+            "buy": 600,
+            "shortfall": 0,
+            "weight": 5,
+            "recovery": 544.12,
+            "coverPrice": 708.82
+          }
+        ]
+      }
+    }
+  },
+  "sourceRounding": "round each non-final row to cents; final row receives remainder in object insertion order",
+  "sharedExampleRounding": "Expected-server example policy: integer halalas, largest fractional remainders, stable sourceLineID tie-break; SKU stands in for identity in this fabricated example only. Current engine uses last-row residual.",
+  "anchor": {
+    "ok": true,
+    "targetMargin": 0.29319090909090917,
+    "anchorId": "YD-101",
+    "rows": [
+      {
+        "id": "YD-101",
+        "name": "قماش أوكسفورد سماوي",
+        "totalCost": 3109.96,
+        "quantity": 200,
+        "unitCost": 15.5498,
+        "exactPrice": 22,
+        "price": 22,
+        "grossProfit": 6.450200000000001,
+        "margin": 0.2931909090909091
+      },
+      {
+        "id": "YD-102",
+        "name": "قماش كتان بيج",
+        "totalCost": 2998.89,
+        "quantity": 150,
+        "unitCost": 19.9926,
+        "exactPrice": 28.28571428571429,
+        "price": 28.29,
+        "grossProfit": 8.2974,
+        "margin": 0.2932979851537646
+      },
+      {
+        "id": "YD-103",
+        "name": "قماش بطانة عاجي",
+        "totalCost": 2832.29,
+        "quantity": 300,
+        "unitCost": 9.440966666666666,
+        "exactPrice": 13.357166437296085,
+        "price": 13.36,
+        "grossProfit": 3.919033333333333,
+        "margin": 0.29334081836327347
+      },
+      {
+        "id": "YD-104",
+        "name": "قماش كريب كحلي",
+        "totalCost": 2776.75,
+        "quantity": 100,
+        "unitCost": 27.7675,
+        "exactPrice": 39.285714285714285,
+        "price": 39.29,
+        "grossProfit": 11.5225,
+        "margin": 0.2932680071264953
+      },
+      {
+        "id": "YD-105",
+        "name": "قماش قطني زيتي",
+        "totalCost": 3332.11,
+        "quantity": 250,
+        "unitCost": 13.32844,
+        "exactPrice": 18.857199449510606,
+        "price": 18.86,
+        "grossProfit": 5.531559999999999,
+        "margin": 0.2932958642629904
+      }
+    ]
+  },
+  "costPerRoll": [
+    {
+      "sku": "YD-101",
+      "quantity": 4,
+      "cost": 777.49
+    },
+    {
+      "sku": "YD-102",
+      "quantity": 3,
+      "cost": 999.63
+    },
+    {
+      "sku": "YD-103",
+      "quantity": 6,
+      "cost": 472.04833333333335
+    },
+    {
+      "sku": "YD-104",
+      "quantity": 2,
+      "cost": 1388.375
+    },
+    {
+      "sku": "YD-105",
+      "quantity": 5,
+      "cost": 666.422
+    }
+  ],
+  "roundingCounterexample": {
+    "inputs": {
+      "equalItems": 4,
+      "sharedSAR": 0.02
+    },
+    "engine": [
+      {
+        "item": "A",
+        "direct": 1,
+        "shared": 0.01,
+        "total": 1.01
+      },
+      {
+        "item": "B",
+        "direct": 1,
+        "shared": 0.01,
+        "total": 1.01
+      },
+      {
+        "item": "C",
+        "direct": 1,
+        "shared": 0.01,
+        "total": 1.01
+      },
+      {
+        "item": "D",
+        "direct": 1,
+        "shared": -0.01,
+        "total": 0.99
+      }
+    ],
+    "largestRemainderExpected": [
+      0.01,
+      0.01,
+      0,
+      0
+    ]
+  },
+  "referencePrices": [
+    {
+      "sku": "YD-101",
+      "assumedPricePerYard": 22,
+      "inputPricePerMetre": 24.06
+    },
+    {
+      "sku": "YD-102",
+      "assumedPricePerYard": 28,
+      "inputPricePerMetre": 30.62
+    },
+    {
+      "sku": "YD-103",
+      "assumedPricePerYard": 14,
+      "inputPricePerMetre": 15.31
+    },
+    {
+      "sku": "YD-104",
+      "assumedPricePerYard": 38,
+      "inputPricePerMetre": 41.56
+    },
+    {
+      "sku": "YD-105",
+      "assumedPricePerYard": 20,
+      "inputPricePerMetre": 21.87
+    }
+  ],
+  "referenceRevenue": [
+    {
+      "sku": "YD-101",
+      "revenue": 4400.09,
+      "preSharedProfit": 1600.09
+    },
+    {
+      "sku": "YD-102",
+      "revenue": 4199.84,
+      "preSharedProfit": 1499.84
+    },
+    {
+      "sku": "YD-103",
+      "revenue": 4199.84,
+      "preSharedProfit": 1649.84
+    },
+    {
+      "sku": "YD-104",
+      "revenue": 3800.25,
+      "preSharedProfit": 1300.25
+    },
+    {
+      "sku": "YD-105",
+      "revenue": 4999.48,
+      "preSharedProfit": 1999.48
+    }
+  ],
+  "expectedServer": {
+    "policy": "integer halalas + largest fractional remainders, tie by stable sourceLineID (sample SKU IDs stand in for these identities)",
+    "financial": [
+      309.96,
+      298.89,
+      282.29,
+      276.75,
+      332.11
+    ],
+    "physical": [
+      300,
+      225,
+      450,
+      150,
+      375
+    ],
+    "manual": [
+      300,
+      300,
+      300,
+      300,
+      300
+    ],
+    "profit": [
+      298.17,
+      279.49,
+      307.44,
+      242.3,
+      372.6
+    ],
+    "margin": [
+      265.87,
+      226.35,
+      376.35,
+      147.92,
+      483.51
+    ]
+  }
+}

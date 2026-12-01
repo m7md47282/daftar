@@ -1,0 +1,171 @@
+{
+  "suite": "connected-cycle",
+  "case_id": "CY-01",
+  "expected_declared_before_execution": true,
+  "criterion": "All five bridges of one committed accounting cycle at each stage, including same draft zero effect and its later posted-entry link",
+  "not_a_rerun": [
+    "FR-03",
+    "FR-04"
+  ],
+  "fixture_scope": "One newly created synthetic company; manually authored five classified group accounts and seven postable children, null branch/company scope all. Values and placements declared literally; BigInt cents oracle never sets expected money from product output.",
+  "period_2026": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "period_2027": [
+    "2027-01-01",
+    "2027-01-31"
+  ],
+  "fixed_statement_placements": {
+    "cash": 1,
+    "ar": 3,
+    "payable": 13,
+    "capital": 22,
+    "retained": 24,
+    "sales": 27,
+    "expense": 31
+  },
+  "stages": [
+    {
+      "stage": "00-chart-and-empty-baseline",
+      "posted_entries": 0,
+      "cash": "0.00",
+      "ar": "0.00",
+      "income": "0.00",
+      "assets": "0.00",
+      "liabilities": "0.00",
+      "equity": "0.00"
+    },
+    {
+      "stage": "01-opening",
+      "posted_entries": 1,
+      "cash": "1000.00",
+      "ar": "0.00",
+      "income": "0.00",
+      "assets": "1000.00",
+      "liabilities": "0.00",
+      "equity": "1000.00"
+    },
+    {
+      "stage": "02-credit-revenue",
+      "posted_entries": 2,
+      "cash": "1000.00",
+      "ar": "200.00",
+      "income": "200.00",
+      "assets": "1200.00",
+      "liabilities": "0.00",
+      "equity": "1200.00"
+    },
+    {
+      "stage": "03-receipt",
+      "posted_entries": 3,
+      "cash": "1050.00",
+      "ar": "150.00",
+      "income": "200.00",
+      "assets": "1200.00",
+      "liabilities": "0.00",
+      "equity": "1200.00"
+    },
+    {
+      "stage": "04-expense",
+      "posted_entries": 4,
+      "cash": "1030.00",
+      "ar": "150.00",
+      "income": "180.00",
+      "assets": "1180.00",
+      "liabilities": "0.00",
+      "equity": "1180.00"
+    },
+    {
+      "stage": "05-draft-no-financial-effect",
+      "posted_entries": 4,
+      "draft_status": "draft",
+      "draft_entry_id": null,
+      "cash": "1030.00",
+      "ar": "150.00",
+      "income": "180.00",
+      "assets": "1180.00",
+      "liabilities": "0.00",
+      "equity": "1180.00"
+    },
+    {
+      "stage": "06-same-draft-posted-and-linked",
+      "posted_entries": 5,
+      "draft_status": "posted",
+      "draft_entry_identity": "same draft.entry_id == posted returned id == journal_entries.draft_id backlink",
+      "cash": "1070.00",
+      "ar": "150.00",
+      "income": "220.00",
+      "assets": "1220.00",
+      "liabilities": "0.00",
+      "equity": "1220.00"
+    },
+    {
+      "stage": "07-adjustment",
+      "posted_entries": 6,
+      "cash": "1070.00",
+      "ar": "150.00",
+      "income": "215.00",
+      "assets": "1220.00",
+      "liabilities": "5.00",
+      "equity": "1215.00"
+    },
+    {
+      "stage": "08-generated-final-closing",
+      "posted_entries": 7,
+      "cash": "1070.00",
+      "ar": "150.00",
+      "sales_raw_balance": "0.00",
+      "expense_raw_balance": "0.00",
+      "retained": "215.00",
+      "income": "215.00",
+      "assets": "1220.00",
+      "liabilities": "5.00",
+      "equity": "1215.00",
+      "closing_lines": [
+        {
+          "account": "sales",
+          "debit": "240.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "expense",
+          "debit": "0.00",
+          "credit": "25.00"
+        },
+        {
+          "account": "retained",
+          "debit": "0.00",
+          "credit": "215.00"
+        }
+      ],
+      "closing_line_order": "unspecified remainder query order; verify literal multiset and saved actual contiguous line numbers"
+    },
+    {
+      "stage": "09-following-year-derived-opening",
+      "posted_entries": 7,
+      "opening_entries": 1,
+      "cash": "1070.00",
+      "ar": "150.00",
+      "income": "0.00",
+      "assets": "1220.00",
+      "liabilities": "5.00",
+      "equity": "1215.00"
+    }
+  ],
+  "bridge_verdict_expected": {
+    "chart_to_journal": true,
+    "journal_to_ledger": true,
+    "ledger_to_trial_balance": true,
+    "trial_balance_to_statement": true,
+    "draft_to_same_posted_entry": true
+  },
+  "trace_limits": {
+    "derived_result_members": "BS derived temporary-result rows have no account-members list. Trace retains each signed contribution and independently reconciles the whole derived item.",
+    "cashflow": "Absent in examined product; no output fabricated and no feature implemented. Exhaustive inventory in CONNECTED_CYCLE_EXISTING_EVIDENCE.json.",
+    "original_v2_ledger_line_no": "Product ledger output omits line_no. Fixture has one line per account per entry, so entry_id/number/date/account/amount join is verified unique. Actual DB line ID/no are saved, never invented as API fields.",
+    "ledger_line_identity_stage3a": "Within-period movement fields are observed from actual ledger output. Every matching movement must expose line_id/line_no equal to committed source IDs/numbers, exactly once. The original unique composite join remains an additional check for this fixture. Outside-period opening contributions do not imply a returned movement field; field presence is null."
+  },
+  "original_v2_reuse_existing": "Supplementary close already passed FR04; not rerun.",
+  "stage3a_supplementary_evidence": "FR-03/04 is separately rerun after repairs. Historical passing FR-04 remains before-change evidence only."
+}

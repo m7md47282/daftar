@@ -1,0 +1,16 @@
+PASS shipment view and legacy id alias open step one without replacing the selected ID
+PASS all four scoped source and allocation routes map to their exact ordered steps
+PASS URLSearchParams and plain objects resolve equivalently without mutation
+PASS legacy details new and training modes always retain their existing screens
+PASS shipment list and creation screens do not become the wizard even when a shipment query remains
+PASS missing or empty shipment never falls back to another shipment or global allocation
+PASS unrelated purchases sales receipts customs and settlement routes are unaffected
+PASS unknown shipment ID remains explicit so the controller can show its own missing-record error
+PASS actual app dispatch passes fixed shipmentId and exact startStep before generic modules
+PASS actual app retains normal list new training and explicit old details modules
+PASS actual app leaves purchases invoices training documents and unrelated legacy screens intact
+PASS actual app safely retains generic modules if router or wizard failed to load
+PASS margin training never resolves to the allocation wizard even when a shipment or legacy id remains in the URL
+PASS actual app dispatches the new margin training mode independently while retaining the existing training screen
+PASS HTML loads the controller wizard and resolver before app with versioned assets
+{"suite":"shipment-workflow-routing","passed":15,"failed":0,"financialPosting":false,"sampleApprovals":false}

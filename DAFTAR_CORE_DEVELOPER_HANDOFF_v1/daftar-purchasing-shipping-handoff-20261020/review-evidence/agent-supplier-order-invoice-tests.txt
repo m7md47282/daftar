@@ -1,0 +1,538 @@
+Supplier / Purchase order / Purchase invoice handoff evidence
+UTC 2026-10-20T10:08:24.166Z
+Working directory: /Users/ahmedalsharif/.codex/.chatgpt-projects/g-p-6acd34b4ece08191b4bb7dfeaad782d4/artifacts/daftar-workspace-20261017/site
+Runtime: /Users/ahmedalsharif/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node
+Scope: isolated automated tests; no customer browser or production writes.
+
+===== tests/vendor-policy.cjs =====
+{
+  "suite": "vendor master policy",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "new incomplete card is permitted while document readiness requests legal name and country",
+      "pass": true
+    },
+    {
+      "name": "display name, legal name and contact remain independent and legacy fields migrate without invented evidence",
+      "pass": true
+    },
+    {
+      "name": "default terms follow purchases settings with explicit zero, historical custom zero stays custom",
+      "pass": true
+    },
+    {
+      "name": "account eligibility excludes GRNI, ordinary prepaid expenses and wrong-branch advance markers",
+      "pass": true
+    },
+    {
+      "name": "account ancestry blocks an inactive parent and cycles",
+      "pass": true
+    },
+    {
+      "name": "account remapping requires genuine authorized actor and a reason; spoofed permissions do not work",
+      "pass": true
+    },
+    {
+      "name": "revoking current accountant permissions removes account editing and card save authority",
+      "pass": true
+    },
+    {
+      "name": "prepare then save policy evaluation does not double append the same edit audit",
+      "pass": true
+    },
+    {
+      "name": "a duplicate name or VAT produces an acknowledgment warning rather than a blanket prohibition",
+      "pass": true
+    },
+    {
+      "name": "reference is unique even after whitespace and case normalization",
+      "pass": true
+    },
+    {
+      "name": "VAT input format accepts Arabic digits and blocks malformed Saudi VAT without inventing registration",
+      "pass": true
+    },
+    {
+      "name": "legacy Arabic Saudi country cannot bypass VAT readiness and foreign tax identifiers retain their format",
+      "pass": true
+    },
+    {
+      "name": "IBAN validates syntax and mod97, allows blanks and clearly remains a local format test",
+      "pass": true
+    },
+    {
+      "name": "selected branches are enforced, all branches follows new active branches and empty selected scope is invalid",
+      "pass": true
+    },
+    {
+      "name": "existing customer link resolves a real master and never changes its receivables or a supplier balance",
+      "pass": true
+    },
+    {
+      "name": "new customer request is a retained vendor seed in one master commit without modifying ERP state",
+      "pass": true
+    },
+    {
+      "name": "reentrant vendor normalization terminates while ERP itself loads the vendor master",
+      "pass": true
+    }
+  ]
+}
+
+EXIT 0; milliseconds 43
+
+===== tests/vendor-workbook-v2.cjs =====
+{
+  "suite": "supplier-card-workbook-v2",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "incomplete card saves with stable defaults and creates no journal",
+      "pass": true
+    },
+    {
+      "name": "legacy migration preserves names, contacts, custom values and attachments",
+      "pass": true
+    },
+    {
+      "name": "default terms follow purchases settings while zero custom terms remain immediate",
+      "pass": true
+    },
+    {
+      "name": "duplicate reference blocks atomically and duplicate legal name requires explicit acknowledgment",
+      "pass": true
+    },
+    {
+      "name": "store cannot bypass permission, eligible-advance guard, or required mapping reason",
+      "pass": true
+    },
+    {
+      "name": "stale card and quota failure preserve the last saved card",
+      "pass": true
+    },
+    {
+      "name": "client linking creates one retained customer seed without financial netting",
+      "pass": true
+    },
+    {
+      "name": "new extended XLSX template has all approved-card fields and no rows",
+      "pass": true
+    },
+    {
+      "name": "XLSX extended round-trip preserves identities, zeros, branches, custom data and formulas as inert text",
+      "pass": true
+    },
+    {
+      "name": "XLSX import cannot grant a sales actor access to custom account mapping",
+      "pass": true
+    },
+    {
+      "name": "old 15-column XLSX files remain importable with new safe defaults",
+      "pass": true
+    },
+    {
+      "name": "actual XLSX formulas and numeric identifiers are rejected before import",
+      "pass": true
+    },
+    {
+      "name": "status, archive and restore share actual actor authorization and atomic audit",
+      "pass": true
+    },
+    {
+      "name": "withdrawing accountant permissions immediately blocks master mutations",
+      "pass": true
+    },
+    {
+      "name": "all listed country selections use valid ISO-sized codes including former other destinations",
+      "pass": true
+    }
+  ]
+}
+
+EXIT 0; milliseconds 868
+
+===== tests/purchase-order-review.cjs =====
+PASS A new order waits for the item purchase unit and skips a legacy order reference
+PASS Blank lines defer the purchase unit to the item profile and have separate identities
+PASS One yard and a thousandth yard retain their exact metre equivalents
+PASS A yard order prices the contracted yards and does not reprice converted metres
+PASS Mixed yard and metre lines aggregate exact known metres without changing line prices
+PASS Roll orders have no fabricated fixed metre length
+PASS Optional total planned metres remain explicitly a planning measure for rolls
+PASS Quantities reject zero, negative, excess precision, and fractional rolls
+PASS Arabic and Persian numerals parse while grouping separators and exponential text do not
+PASS Foreign currency precision and an eight-place manual rate produce SAR cents exactly
+PASS A currency with zero minor digits rejects fractional unit prices
+PASS Manual rates must be positive, have at most eight places, and SAR must remain one
+PASS Orders can be validated, saved, and approved without a trade-mode field or separate rate date
+PASS The internal rate reference follows the order date when a draft is saved or its date is changed
+PASS Every active configured order currency is available regardless of the supplier default currency
+PASS An order may override the supplier currency and keep that choice on save and approval without changing the supplier card
+PASS Removing retired input fields from an approved historical order cannot rewrite its saved data
+PASS Supplier defaults suggest currency and preserve immediate zero-day payment terms
+PASS Changing suppliers preserves an explicitly selected currency and custom payment terms
+PASS Saving supplier-based payment terms normalizes the saved days to the current supplier card
+PASS Changed supplier terms block approval until the draft is reopened and saved for review
+PASS Custom payment terms remain independent when the supplier changes its default days
+PASS A review overlay retains the original supplier ID and applies its updated defaults
+PASS A partial draft can be saved, but approval requires the missing supplier and line values
+PASS Inactive suppliers, currencies, branches, and products cannot be approved
+PASS Supplier branch restrictions and delivery warehouse ownership are checked independently
+PASS Shipment plans must use the shipment route and a distinct open matching supplier and branch
+PASS Dates reject impossible dates and deliveries preceding the order date
+PASS Optional order description and validity date survive saving, reading, and approval
+PASS Description length and entered validity dates enforce their boundaries without making them required
+PASS Flat discounts reduce the taxable estimate and cannot exceed the line value
+PASS Gross totals retain pre-discount amounts across mixed units and per-line half-up rounding
+PASS An unselected tax treatment is a partial draft and never an inferred exemption
+PASS New order tax calculations use the central treatment and ignore manual percentage overrides
+PASS Zero, exempt and outside-scope treatments require a reason before approval but permit partial drafts
+PASS Paid and unpaid import estimates remain outside the supplier amount
+PASS An active return-accounted import may be planned without invoice evidence or authority proof
+PASS Partial deductibility is only an order estimate and never changes the supplier balance
+PASS Saving captures tax version, rate and account mapping and changed sources block approval until reviewed
+PASS Changing the order date selects the effective tax version and requires saved-source review
+PASS Unknown or inactive treatments remain incomplete and cannot silently turn into a zero-rate approval
+PASS An approved central tax snapshot survives subsequent master changes and unavailable tax settings
+PASS An old approved manual-tax order keeps its stored totals and a copy must select central tax
+PASS Unreadable central tax settings block draft saving without replacing existing orders
+PASS Money rounds half up per line and incomplete lines do not masquerade as complete totals
+PASS Line IDs must remain unique and planned roll counts must be positive integers
+PASS Saving unchanged data is idempotent and edits require the latest revision
+PASS References are unique after normalization and cannot collide with legacy orders
+PASS Approval freezes a supplier and totals snapshot, and approved orders cannot be edited
+PASS Supplier contact and tax details enter snapshots from the selected card and remain historically stable
+PASS Historical approved orders without new optional header fields are readable without migration or rewrite
+PASS Cancellation requires a reason and matching revision and retains its history
+PASS Copying an approved order creates a separate unsaved draft with fresh row identities
+PASS Overdue is a planning badge and never claims connected execution status
+PASS Storage failures preserve prior data and do not emit a false saved event
+PASS Corrupt or duplicate persisted records fail safely without resetting the store
+PASS Malformed line collections and null rows return validation errors without throwing
+PASS A missing document identity is rejected before it can corrupt persisted records
+PASS Supplier or currency catalog errors block saving instead of fabricating fallback masters
+PASS Creating, approving, copying, and cancelling never posts journals or mutates legacy inventory
+PASS A central custom unit becomes purchasable only after the item profile allows it
+PASS Choosing an item proposes its purchase default rather than its retail or wholesale default
+PASS An inactive custom unit disappears from new use and cannot silently remain the item purchase default
+PASS Fixed count units are not fabric length units even when a malformed profile lists them
+PASS Custom quantity precision is honored rather than using three places for every unit
+PASS Over-limit contract quantities remain validation errors without throwing during converted totals
+PASS Custom factors retain exact eleven-place metre conversion without rounding the contract quantity
+PASS Saved unit descriptors and profile versions require review after a central rename
+PASS A changed item unit profile blocks approval even if the selected purchase unit is still allowed
+PASS Approved custom-unit names, conversions and totals remain unchanged after rename, disable and source loss
+PASS Historical orders without unit snapshots remain readable while unsafe copies must resolve current units
+PASS Previously saved drafts without unit snapshots require explicit save before approval
+PASS Corrupt central unit records block saves without replacing existing purchase orders
+PASS PO unit snapshots prevent later structural reinterpretation of a used custom unit
+PASS Unit lookup and custom-unit purchase lifecycle do not write the source ERP or post accounting movements
+PASS A source supplier removed or archived from the canonical catalog cannot be revived by its review overlay
+PASS A canonical inactive supplier remains unavailable even if a saved review overlay is active
+PASS Standalone new review suppliers stay available without pretending to be a missing canonical source
+PASS PO catalog projects central categories item barcode identity and approved review account bindings
+PASS Selecting another product replaces only a still-automatic catalog price
+PASS An edited numeric price is treated as manual even when an old automatic provenance remains
+PASS Unit helpers resuggest only an automatic price for the selected unit and preserve quantity and discount
+PASS Currency helpers never retain an automatic SAR price as USD and keep an explicit manual price
+PASS Changing the supplier currency clears only catalog prices and preserves a manual rate when currency stays the same
+PASS A catalog tax default is cleared when the next product has none while an explicit tax stays untouched
+PASS Imported-service reverse charge is excluded and cannot be injected into a fabric PO draft
+PASS Supplier legal identity contacts mapping and address changes require saved review before approval
+PASS Supplier-only snapshot edits are not swallowed by idempotent draft saving
+PASS Item description SKU category and account metadata changes block direct approval until reviewed
+PASS Delivery branch warehouse and shipment names are frozen and changes require saved review
+PASS Currency rate history changes do not replace a manual contract rate while identity changes require review
+PASS An edited saved draft can be checked before save then saved and strictly approved
+PASS Unchanged save still checks master corruption and inactive eligibility before returning idempotently
+PASS Historical item and delivery snapshots survive renaming disabling and removal without writes
+PASS A shipment assigned to another order is rejected while unassigned own ID and own reference remain valid
+PASS Cancelling an approved PO is blocked by an approved invoice but ignores draft invoices
+PASS Cancelling an approved PO is blocked by an active canonical source shipment and fails closed on unavailable invoice source
+PASS Read-only follow-up sums approved invoice source lines exactly and reports remaining without changing snapshots
+PASS Follow-up detects excess billing and does not count a mismatched unit as valid fulfillment
+PASS Explicit legacy source namespaces cannot collide with review PO IDs in shipment linking follow-up or cancellation
+PASS Follow-up reliability is independent from fulfillment and missing source references never imply zero invoicing
+PASS Canonical service cards join the PO catalog with explicit kind and no fabricated inventory unit profile
+PASS Selecting a service proposes its card label price tax and typed identity and can be approved without stock
+PASS Service quantities never enter metre totals roll counts or length conversion
+PASS A mixed goods and service PO prices every typed line while only goods contribute metres
+PASS Same service unit ID with different card labels is grouped by label rather than mixed with fabrics
+PASS Inactive services and services disabled for purchasing cannot be selected for a new order
+PASS A service line rejects metre yard and roll units and rejects planned fabric lengths
+PASS Switching fabric to service clears fabric planning while manual commercial prices are preserved
+PASS Explicit kind prevents a legacy fabric and service sharing a raw ID from resolving to the wrong card
+PASS Tax choices are typed: service RCM is allowed for planning and customs goods taxes stay on goods
+PASS A service-only order can reference other supplier primary cargo as a cost target without changing ownership
+PASS Mixed orders retain the goods supplier and primary order shipment restrictions
+PASS Service card label tax and expense metadata are frozen and changes require explicit saved review
+PASS Service price suggestions respect SAR inclusive flags and manual negotiated amounts
+PASS Legacy fabric approvals without line kinds remain byte-for-byte readable after service support
+PASS Follow-up retains service units and typed source identity without treating service quantities as fabric
+117/117 purchase-order review checks passed.
+
+EXIT 0; milliseconds 686
+
+===== tests/purchase-order-ui.cjs =====
+PASS one page exposes safe central source links without trade mode planning date or tabs
+PASS SKU barcode and category filters only change available choices and preserve selected rows
+PASS selected item remains visible when choice search no longer matches
+PASS refreshing source choices retains unsaved quantities prices descriptions and never saves
+PASS unit and currency changes call central helpers preserving manual price provenance
+PASS save and approve uses before-save check while actual approval remains core controlled
+PASS unrelated shared ERP updates have an accurate source message and retain inputs
+PASS dirty sidebar navigation asks once and can be cancelled while independent master tab is exempt
+PASS search alone does not mark order dirty or trigger sidebar warning
+PASS approved view and print use frozen master labels rather than renamed active records
+PASS historical orders missing descriptive snapshots show identifiers instead of current names
+PASS approved followup links and current invoiced quantities remain distinct from frozen header
+PASS shipment choices exclude records assigned to another order
+PASS unavailable invoice followup does not invent zero executed quantities
+PASS catalog price provenance and foreign-currency warning remain visible beside price input
+PASS service cards appear with type marker and kind filter while preserving chosen fabric
+PASS service selection uses card unit and source price without fabric length controls or goods import tax
+PASS typed selection distinguishes a service and a fabric with the same raw canonical id
+PASS mixed order retains fabric planning and keeps service quantities distinct from metre totals
+PASS approved service-only order preserves service labels and offers invoice but no cargo creation
+PASS service-only planning can reference an open same-branch cargo shipment from another supplier and order
+PASS order list separates document state from invoice progress and opens every linked shipment
+PASS invoice source changes refresh the list without resetting its current filter or saving an order
+PASS invoice and shipment updates leave an unsaved purchase-order form unchanged
+PASS cleanup removes capture guard and host class
+{"suite":"purchase-order-ui-dom-mock","passed":25,"failed":0,"browserVisualQA":false,"financialPosting":false}
+
+EXIT 0; milliseconds 65
+
+===== tests/purchase-order-list-progress.cjs =====
+{"suite":"purchase-order-list-progress","passed":27,"total":27,"financialWrites":false}
+
+EXIT 0; milliseconds 51
+
+===== tests/purchase-order-shipment-integration.cjs =====
+PASS approved review order creates a linked empty shipment without mirroring orders or copying quantities
+PASS review source may be selected by explicit stable id or unique reference
+PASS review source supplier and branch mismatches are rejected atomically at engine boundary
+PASS legacy source supplier and branch mismatches are rejected as well
+PASS draft cancelled unknown and corrupt review sources cannot open a shipment
+PASS a review order cancelled after preview is rejected before persistence
+PASS explicit source revision protects stale source selection without touching financial state
+PASS conflicting source identifiers cannot silently select another review order
+PASS new shipments reject inactive and unknown branch masters even without an order
+PASS eligible source list includes matching approved review and legacy orders and excludes other suppliers branches and drafts
+PASS explicit review namespace remains unambiguous when a legacy key equals the review id
+PASS repeating the same shipment command remains idempotent and writes no second source or accounting event
+PASS independent shipment remains supported without an order source
+PASS storage failure cannot partially save the source bridge or modify the review order
+PASS incoming approved-order link pre-fills supplier branch and namespaced source without auto-saving
+PASS shipment source dropdown hides orders outside selected supplier and branch and retains invalid incoming selection visibly
+PASS existing linked shipment opens its card directly and shows a frozen source reference link
+PASS review PO to canonical shipment to partial invoice preserves source identity and does not post physical stock
+PASS multiple linked shipments require explicit invoice choice and a different order shipment is rejected
+PASS A services-only order links costs to existing cargo but cannot become a cargo source
+{"suite":"purchase-order-shipment-nonfinancial-bridge","passed":20,"failed":0,"financialPosting":false}
+
+EXIT 0; milliseconds 858
+
+===== tests/tax-invoice-review.cjs =====
+PASS Reading catalogs and new drafts never execute or write old ERP
+PASS Local purchase defaults deduction to zero and puts the whole VAT in acquisition cost
+PASS Confirmed local input deduction uses11501 and no change to supplier gross
+PASS A positive input percentage without explicit eligibility confirmation blocks approval
+PASS Sales use1120101 and41001 with21401 and no input deduction
+PASS Zero-rated, exempt and outside-scope lines require their reason rather than becoming a15percent default
+PASS The contracted quantity and unit determine value without changing yards or assuming roll length
+PASS Invalid quantities, fractional rolls and excessive discounts cannot be saved
+PASS Paid customs VAT is a separate event and does not increase the foreign supplier balance
+PASS Multiple import goods lines share one customs calculation rather than duplicate the full declaration
+PASS Partial customs deduction capitalizes only the nonrecoverable part on the shipment
+PASS Customs invoice needs the declaration, amount, base, importer and matching shipment
+PASS An approved customs reference cannot be reused even with a different invoice or declaration date
+PASS Import VAT settlement cannot be put on the VAT-return settlement liability account
+PASS Direct RCM service uses an existing expense account and recognizes both sides without adding VAT to the supplier
+PASS RCM requires separate nonresident service and Saudi-place confirmations
+PASS A direct service cannot select inventory or an AP account as its expense account
+PASS A shipment service requires eligibility confirmation and goes to11701 without direct inventory
+PASS Authorized unpaid-import disclosure leaves tax out of the purchase-invoice journal
+PASS PO import retains stable line IDs and units but resets estimated100percent deduction and customs evidence
+PASS Cumulative approved invoices cannot exceed the PO line or switch its unit or party
+PASS An explicit invoice snapshot stays unchanged after a future effective tax-master change
+PASS Master changes after preview block approval with the stale fingerprint
+PASS Atomic evidence and invoice approval leave legacy keys and the old engine untouched
+PASS Write failure and concurrent edits preserve the last saved version
+PASS Invalid stored data is not silently replaced with an empty invoice list
+PASS Supplier invoice number duplicates and internal references are rejected in the same source scope
+PASS Foreign VAT conversion and minor currency units retain balanced exact integer journals
+PASS Direct goods imports may use11301 without a shipment while keeping customs VAT separate
+PASS A qualified shipment service may come from another supplier while goods retain supplier matching
+PASS Import and RCM flags do not silently override a local supplier classification
+PASS Customer AR mapping uses the approved foreign account and blocks an inactive optional mapping without fallback
+PASS Changing invoice party resets eligibility and the previous party customs/RCM evidence
+PASS Credit-limit warnings include existing exposure and earlier approved review sales without claiming a full check when missing
+PASS Approved UI displays frozen tax and party labels after master or card edits
+PASS Unpaid imported goods prepare disclosure without authority approval while their goods/AP entry remains ordinary
+PASS Nonrecoverable and partial unpaid-import VAT stay in disclosure rather than acquisition cost at this stage
+PASS Unpaid import disclosure still validates the customs base VAT importer and deduction evidence
+PASS Paid customs and unpaid-import disclosures share the same approved evidence registry in both directions
+PASS Multiple unpaid-import lines produce one disclosure event and do not multiply declaration VAT
+PASS Existing approved import-return snapshots with tax journals remain byte-for-byte readable without conversion
+PASS Approved unpaid-import UI displays a disclosure panel and no customs-payment control
+PASS The return-draft creation link selects only an active unpaid-import tax without assuming supplier eligibility or approval
+PASS Incoming tax parameters cannot select inactive or unrelated definitions and unsafe returnTo never becomes a link
+PASS Incoming tax selection applies only to new purchase invoices and cannot rewrite an existing draft or sales invoice
+PASS Importing a purchase order with multiple shipments never chooses the first silently
+PASS Invoice import discovers a shipment created from the approved review order after PO approval
+PASS An invoice linked to an order rejects another order shipment despite matching supplier and branch
+PASS Shipment auto-selection excludes closed, wrong-party, wrong-branch and conflicting source links
+PASS Approved PO deep link prepares a new purchase invoice without writing or granting approval
+PASS PO deep links cannot alter saved invoice drafts or import into sales and invalid ids leave a new blank document
+PASS An identically named legacy order shipment never becomes a review PO invoice source
+PASS Mixed PO import preserves each fabric and service identity unit account and unconfirmed cost route
+PASS Direct mixed costs debit fabric inventory and service card expense separately with nonrecoverable VAT
+PASS A services-only PO remains service purchase and uses card default tax when source tax is absent
+PASS Each service loaded on a mixed shipment needs a strict boolean eligibility confirmation
+PASS A mixed shipment may retain an uncapitalized service in its own expense account
+PASS Services-only orders may cost another supplier primary goods shipment in the same branch
+PASS Mixed goods retain supplier and primary-order shipment matching even when services are eligible
+PASS Registered services use only their card unit and cannot be silently changed into metres or rolls
+PASS PO service unit meaning remains frozen if the current card unit text changes before invoice import
+PASS Inactive unpurchasable or incorrectly mapped service cards prevent new approval
+PASS An imported service source line cannot masquerade as fabric even when raw ids collide
+PASS Cumulative invoice quantities enforce the typed service source line quantity
+PASS Service customs treatments and fabric RCM treatments remain type-restricted within mixed invoices
+PASS Imported fabric and RCM service VAT allocate their separate nonrecoverable costs to the correct accounts
+PASS Mixed foreign-currency rounding preserves aggregate cents without negative zero-priced costs
+PASS Approved service invoice snapshots remain unchanged after name unit expense and tax defaults change
+PASS A changed service account or descriptor after preview requires a fresh invoice review
+PASS Changing party resets each service cost eligibility and a changed service selection takes card defaults
+PASS Mixed incoming invoice UI identifies services and exposes per-line expense or confirmed shipment routing
+PASS The invoice form reads a service shipment checkbox as a boolean and persists no physical stock change
+PASS Changing the invoice shipment clears prior service capitalization confirmation in the real form handlers
+PASS Adding and removing lines after choosing a registered service keeps explicit typed invoice rows
+PASS Adding a line to an old whole-service invoice retains its legacy service interpretation
+PASS Shipment invoice launch prefills only remaining approved quantities and proportional discount without saving
+PASS Invoice drafts do not consume the remaining order and fully invoiced sources cannot launch another invoice
+PASS Remaining import omits exhausted mixed rows and derives the surviving nature
+PASS Explicit incoming shipment selects the requested matching cargo among several
+PASS Explicit shipment launch rejects closed wrong-supplier branch and order without any financial action
+PASS Corrupt prior source identity blocks remaining import instead of inventing availability
+PASS A stale remaining invoice is rechecked against subsequently approved consumption
+PASS Remaining invoice import preserves exact third-decimal quantities
+PASS Canonical goods invoices without source units block remaining launch instead of double consumption
+PASS An unbound planned cargo with operational goods blocks order double invoicing
+PASS Operational goods added after opening an order draft are rejected before review approval
+PASS Supplier-independent shipment discovers linked source orders from different vendors
+PASS Opening an invoice from a neutral cargo leaves its vendor unset until the document chooses one
+PASS A multi-vendor cargo continues to reject closed or wrong branch order invoice targets
+PASS Another vendor canonical goods on shared cargo do not consume this PO source quantity
+PASS Invoice source orders require a selected supplier and import stays disabled before that choice
+PASS Invoice source dropdown shows only the selected supplier approved orders and rerenders after supplier change
+PASS A mismatched selected supplier cannot import a different supplier order or mutate the invoice
+PASS Blank invoice order import and PO deep links still initialize the source supplier without saving
+PASS The real supplier change handler detaches an incompatible imported PO while retaining entered quantities and prices
+PASS Same supplier selection retains imported order and line identities while resetting tax evidence
+PASS Standalone goods invoice shipment choices include open neutral cargo and compatible legacy cargo only
+PASS An order invoice inherits neutral source cargo and keeps other eligible multi-vendor cargo selectable
+PASS Qualified service invoices can still select another supplier cargo without allowing wrong branch or closed cargo
+PASS Typing quantity price and discount updates exact live invoice and row totals without saving or resetting the form
+PASS Invalid entered quantity clears stale live amounts instead of keeping a previously valid total
+PASS Live summary follows the chosen central zero tax treatment and required reason without auto approval
+PASS Combined item selection can move repeatedly between goods services and mixed invoice contents
+PASS Editable goods and service filter narrows item options while preserving selected line values and automatic nature
+PASS Changing an imported mixed invoice from shipment to direct clears cargo and moves typed service to expense
+PASS Returning an invoice to the shipment route requires a fresh cargo choice without resurrecting the old target
+PASS Changing invoice branch retains an eligible same-branch cargo and clears an incompatible old cargo
+PASS All order imports default to the unbilled45 minus20 remainder with proportional discount and original contract snapshots
+PASS A pending26 is rejected after20 of45 are approved and correcting to25 can be saved and approved once
+PASS Order quantity API ignores draft invoices and receipt quantities without reserving or converting source units
+PASS Quantity validation combines split source lines and approved aliases consistently for import save and approval
+PASS Corrupt approved source identity fails closed for order quantities default import save and approval
+PASS An added catalog item cannot use missing or copied source identities to escape a referenced order
+PASS Ambiguous source references and malformed source lines never invent a trustworthy remainder
+PASS Imported invoice UI shows original45 prior20 and remaining25 while editing only the current invoice quantity
+115/115 tax invoice review checks passed
+
+EXIT 0; milliseconds 988
+
+===== tests/multi-supplier-shipment-integration.cjs =====
+PASS supplier independent empty shipment creates no accounting stock order or invoice mutation
+PASS one container links two goods vendors and a service vendor with frozen source snapshots only
+PASS multiple vendors are selectable on same branch while inactive closed and other branch containers are excluded
+PASS separate vendor purchase invoices import their own source identity into the same container without posting operational ledgers
+PASS blank invoice launched from independent shipment keeps vendor unselected until invoice choice
+PASS a source invoice may be added directly to a new container without pre linking its PO
+PASS legacy single vendor shipment retains its supplier and goods source constraints
+PASS canonical posting on independent cargo requires an explicit invoice vendor and permits separate eligible vendor cost
+PASS link command is nonfinancial and rejects duplicate invalid branch inactive vendor and stale source revisions atomically
+PASS global order quantities are consumed once across different shipments while draft invoices do not reserve them
+PASS linked source identity and invoice party cannot be substituted across vendors
+PASS open multi source link prevents PO cancellation without affecting source or accounting state
+PASS shipment adapter creates independent named cargo with multiple vendors and preserves entered header fields
+PASS shipment adapter adds new goods and services orders after independent creation without fixing supplier
+PASS adapter rechecks source becoming fully invoiced between link preview and persistence
+PASS adapter refuses source links across branches and source vendor deactivation before save
+{"suite":"multi-supplier-shipment-cross-store-integration","passed":16,"failed":0}
+
+EXIT 0; milliseconds 845
+
+===== tests/product-document-integration.cjs =====
+{"suite":"product-document-consumer-integration","passed":12,"failed":0,"financialPosting":false,"results":[{"name":"New canonical fabric immediately supplies PO purchase unit price and default tax","pass":true},{"name":"SAR catalog purchase price never silently becomes a foreign currency amount","pass":true},{"name":"Tax inclusive catalog price is not reused as a tax exclusive PO unit price","pass":true},{"name":"Explicit manual commercial price and tax choice remain unchanged when selecting product","pass":true},{"name":"Turning off product purchasing blocks a new PO and purchase invoice at domain validation","pass":true},{"name":"Turning off product sales blocks a new sales invoice while a purchasable product stays valid","pass":true},{"name":"Approved order and invoice preserve commercial amounts after product price and defaults change","pass":true},{"name":"Canonical services appear in PO choices with their price and unit, without fabric stock conversion","pass":true},{"name":"Mixed PO approval imports the actual service identity and direct service expense separately from fabric","pass":true},{"name":"Inactive purchasing on a service blocks a new purchase order without creating stock","pass":true},{"name":"Partial mixed invoices consume the correct fabric and service order lines independently","pass":true},{"name":"A saved mixed PO keeps service name, unit, account and commercial values after service card changes","pass":true}]}
+
+EXIT 0; milliseconds 1086
+
+
+===== Documentation QA =====
+{
+  "timestamp": "2026-10-20T10:17:47.829Z",
+  "documents": [
+    {
+      "file": "02_Daftar_Suppliers_Update_AR.md",
+      "lines": 195,
+      "withinTarget": true,
+      "sections": 12,
+      "tableErrors": [],
+      "pendingLinkedFiles": [
+        "01_Daftar_Core_Accounting_Integration_AR.md",
+        "00_README_Implementation_Order_AR.md"
+      ],
+      "invalidUnicode": false
+    },
+    {
+      "file": "03_Daftar_Purchase_Orders_Designer_Developer_AR.md",
+      "lines": 217,
+      "withinTarget": true,
+      "sections": 14,
+      "tableErrors": [],
+      "pendingLinkedFiles": [
+        "01_Daftar_Core_Accounting_Integration_AR.md"
+      ],
+      "invalidUnicode": false
+    },
+    {
+      "file": "05_Daftar_Purchase_Invoices_Designer_Developer_AR.md",
+      "lines": 236,
+      "withinTarget": true,
+      "sections": 13,
+      "tableErrors": [],
+      "pendingLinkedFiles": [
+        "01_Daftar_Core_Accounting_Integration_AR.md"
+      ],
+      "invalidUnicode": false
+    }
+  ],
+  "findingsJSONValid": true,
+  "testExitCodes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "allNineSuitesExitedZero": true
+}

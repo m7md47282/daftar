@@ -1,0 +1,505 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-10-14 17:16:52.900 UTC [54] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 17:16:52.901 UTC [54] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 17:16:52.902 UTC [57] LOG:  database system was shut down at 2026-10-14 17:16:52 UTC
+2026-10-14 17:16:52.904 UTC [54] LOG:  database system is ready to accept connections
+ done
+server started
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-10-14 17:16:52.988 UTC [54] LOG:  received fast shutdown request
+2026-10-14 17:16:52.988 UTC [54] LOG:  aborting any active transactions
+2026-10-14 17:16:52.990 UTC [54] LOG:  background worker "logical replication launcher" (PID 60) exited with exit code 1
+2026-10-14 17:16:52.991 UTC [55] LOG:  shutting down
+2026-10-14 17:16:52.991 UTC [55] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 17:16:52.991 UTC [55] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/14F7180, redo lsn=0/14F7180
+2026-10-14 17:16:52.994 UTC [54] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+sh: locale: not found
+2026-10-14 17:16:52.463 UTC [48] WARNING:  no usable system locales were found
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-10-14 17:16:53.103 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 17:16:53.104 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 17:16:53.105 UTC [68] LOG:  database system was shut down at 2026-10-14 17:16:52 UTC
+2026-10-14 17:16:53.108 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 17:17:03.723 UTC [92] ERROR:  القيد غير متوازن: المدين 1.00 لا يساوي الدائن 2.00
+2026-10-14 17:17:03.723 UTC [92] CONTEXT:  PL/pgSQL function check_entry_balanced() line 6 at RAISE
+2026-10-14 17:17:03.723 UTC [92] STATEMENT:  commit
+2026-10-14 17:17:03.724 UTC [92] WARNING:  there is no transaction in progress
+2026-10-14 17:17:09.290 UTC [96] ERROR:  permission denied for table cash_flow_entry_classifications
+2026-10-14 17:17:09.290 UTC [96] STATEMENT:  delete from cash_flow_entry_classifications where company_id=$1 and entry_id=$2
+2026-10-14 17:17:22.901 UTC [107] ERROR:  could not serialize access due to concurrent update
+2026-10-14 17:17:22.901 UTC [107] STATEMENT:  select id from companies where id = $1 for update
+2026-10-14 17:17:27.255 UTC [115] ERROR:  new row violates row-level security policy for table "accounts"
+2026-10-14 17:17:27.255 UTC [115] STATEMENT:  insert into accounts(company_id,classification,is_group,start_date)
+	    values($1,'asset',true,'2026-01-01')
+2026-10-14 17:17:27.495 UTC [115] ERROR:  new row violates row-level security policy for table "accounts"
+2026-10-14 17:17:27.495 UTC [115] STATEMENT:  insert into accounts(company_id,classification,is_group,start_date)
+	    values($1,'asset',true,'2026-01-01')
+2026-10-14 17:17:32.107 UTC [115] ERROR:  permission denied for table journal_entries
+2026-10-14 17:17:32.107 UTC [115] STATEMENT:  update journal_entries set description='عبث' where id=$1
+2026-10-14 17:17:32.107 UTC [115] ERROR:  permission denied for table journal_entries
+2026-10-14 17:17:32.107 UTC [115] STATEMENT:  delete from journal_entries where id=$1
+2026-10-14 17:17:32.108 UTC [115] ERROR:  permission denied for table journal_lines
+2026-10-14 17:17:32.108 UTC [115] STATEMENT:  update journal_lines set debit=6 where entry_id=$1 and line_no=1
+2026-10-14 17:17:32.108 UTC [115] ERROR:  permission denied for table journal_lines
+2026-10-14 17:17:32.108 UTC [115] STATEMENT:  delete from journal_lines where entry_id=$1
+2026-10-14 17:17:32.351 UTC [115] ERROR:  أسطر القيد تُبنى مع رأسه في معاملة واحدة؛ القيد الملتزم ثابت
+2026-10-14 17:17:32.351 UTC [115] CONTEXT:  PL/pgSQL function guard_journal_line_insert() line 6 at RAISE
+2026-10-14 17:17:32.351 UTC [115] STATEMENT:  insert into journal_lines(company_id,entry_id,line_no,account_id,account_code,account_name,debit,credit,date,purpose)
+	      values($1,$2,3,$3,'110101','البنك الرئيسي','2.00','0.00','2026-02-01','normal'),
+	            ($1,$2,4,$4,'310101','رأس المال المدفوع','0.00','2.00','2026-02-01','normal')
+2026-10-14 17:17:32.589 UTC [115] ERROR:  القيد يحتاج سطرين مؤثرين على الأقل
+2026-10-14 17:17:32.589 UTC [115] CONTEXT:  PL/pgSQL function check_entry_balanced() line 7 at RAISE
+2026-10-14 17:17:32.589 UTC [115] STATEMENT:  commit
+2026-10-14 17:17:32.589 UTC [115] WARNING:  there is no transaction in progress
+2026-10-14 17:17:32.819 UTC [115] ERROR:  شركة سطر القيد وتاريخه وغرضه ودفعة تسويته يجب أن تطابق الرأس
+2026-10-14 17:17:32.819 UTC [115] CONTEXT:  PL/pgSQL function guard_journal_line_insert() line 10 at RAISE
+2026-10-14 17:17:32.819 UTC [115] STATEMENT:  insert into journal_lines(company_id,entry_id,line_no,account_id,account_code,account_name,debit,credit,date,purpose)
+	      values($1,$2,1,$3,'110101','البنك الرئيسي','3.00','0.00','2026-06-01','opening'),
+	            ($1,$2,2,$4,'310101','رأس المال المدفوع','0.00','3.00','2026-06-01','opening')
+2026-10-14 17:17:33.846 UTC [115] ERROR:  permission denied for table audit_log
+2026-10-14 17:17:33.846 UTC [115] STATEMENT:  update audit_log set action='audit.tampered',user_name='مؤلف وهمي' where id=$1
+2026-10-14 17:17:33.846 UTC [115] ERROR:  permission denied for table audit_log
+2026-10-14 17:17:33.846 UTC [115] STATEMENT:  delete from audit_log where id=$1
+2026-10-14 17:17:39.406 UTC [119] ERROR:  permission denied for table report_snapshots
+2026-10-14 17:17:39.406 UTC [119] STATEMENT:  update report_snapshots set purpose='altered' where id=$1
+2026-10-14 17:17:59.036 UTC [157] ERROR:  تخصيص التدفق يحتاج سطرين ومبلغًا عشريًا موجبًا ونشاطًا معلومًا
+2026-10-14 17:17:59.036 UTC [157] CONTEXT:  PL/pgSQL function guard_cash_flow_metadata() line 52 at RAISE
+2026-10-14 17:17:59.036 UTC [157] STATEMENT:  insert into cash_flow_entry_classifications(company_id,entry_id,allocations,reason,created_by) values($1,$2,$3,$4,$5) returning *
+2026-10-14 17:17:59.044 UTC [157] ERROR:  تخصيص التدفق يحتاج سطرين ومبلغًا عشريًا موجبًا ونشاطًا معلومًا
+2026-10-14 17:17:59.044 UTC [157] CONTEXT:  PL/pgSQL function guard_cash_flow_metadata() line 52 at RAISE
+2026-10-14 17:17:59.044 UTC [157] STATEMENT:  insert into cash_flow_entry_classifications(company_id,entry_id,allocations,reason,created_by) values($1,$2,$3,$4,$5) returning *
+2026-10-14 17:17:59.052 UTC [157] ERROR:  أسطر التخصيص يجب أن تنتمي إلى القيد والشركة نفسيهما
+2026-10-14 17:17:59.052 UTC [157] CONTEXT:  PL/pgSQL function guard_cash_flow_metadata() line 60 at RAISE
+2026-10-14 17:17:59.052 UTC [157] STATEMENT:  insert into cash_flow_entry_classifications(company_id,entry_id,allocations,reason,created_by) values($1,$2,$3,$4,$5) returning *
+2026-10-14 17:17:59.115 UTC [157] ERROR:  permission denied for table cash_flow_entry_classifications
+2026-10-14 17:17:59.115 UTC [157] STATEMENT:  delete from cash_flow_entry_classifications where id=$1
+2026-10-14 17:18:02.335 UTC [165] ERROR:  duplicate key value violates unique constraint "one_company_opening"
+2026-10-14 17:18:02.335 UTC [165] STATEMENT:  insert into journal_entries(company_id, number, date, year_id, description, purpose, batch_id, reference, equity_class, source_entry_id, reverses_entry_id,
+	       branch_id, origin, closing_run_id, request_id, request_hash, draft_id, created_by, created_by_name, posted_by, posted_by_name, via)
+	     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22) returning id
+2026-10-14 17:18:03.725 UTC [169] ERROR:  العكس المرتبط يجب أن يعكس جميع أسطر الأصل وأبعاده دون سقوط أو تكرار
+2026-10-14 17:18:03.725 UTC [169] CONTEXT:  PL/pgSQL function check_entry_balanced() line 33 at RAISE
+2026-10-14 17:18:03.725 UTC [169] STATEMENT:  commit
+2026-10-14 17:18:03.725 UTC [169] WARNING:  there is no transaction in progress
+2026-10-14 17:18:09.296 UTC [210] ERROR:  division by zero
+2026-10-14 17:18:09.296 UTC [210] STATEMENT:  -- IAS 7 is a declared design basis for direct cash-flow reports, not an IFRS
+	-- compliance certificate. No account code/name inference or historical
+	-- financial backfill is performed: existing companies need explicit metadata.
+	alter table report_snapshots drop constraint report_snapshots_report_type_check;
+	alter table report_snapshots add constraint report_snapshots_report_type_check
+	  check (report_type in ('trial_balance','income_statement','balance_sheet','equity_changes','worksheet','ledger','cash_flow'));
+	
+	create table cash_flow_policies (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  valid_from date not null,
+	  valid_to date not null,
+	  annual_period_start date not null,
+	  regime text not null check (regime in ('ias7_before_ifrs18','ias7_ifrs18_general')),
+	  entity_basis text not null check (entity_basis='general_no_specified_main_activity'),
+	  method text not null default 'direct' check (method = 'direct'),
+	  framework text not null default 'ias7_design_basis' check (framework = 'ias7_design_basis'),
+	  interest_paid text not null check (interest_paid in ('operating','financing')),
+	  interest_received text not null check (interest_received in ('operating','investing')),
+	  dividends_received text not null check (dividends_received in ('operating','investing')),
+	  dividends_paid text not null check (dividends_paid in ('operating','financing')),
+	  -- Investing/financing tax attribution needs underlying-operation evidence
+	  -- beyond this bounded design; the supported policy is operating only.
+	  income_taxes text not null check (income_taxes = 'operating'),
+	  rationale text not null check (length(btrim(rationale)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  check (valid_to >= valid_from),
+	  -- IFRS 18 changes the general-entity options for annual periods beginning
+	  -- from 2027. The explicit annual period and entity basis prevent silently
+	  -- borrowing an older or sector-specific policy.
+	  check ((regime='ias7_before_ifrs18' and annual_period_start<date '2027-01-01')
+	    or (regime='ias7_ifrs18_general' and annual_period_start>=date '2027-01-01'
+	      and interest_paid='financing' and dividends_paid='financing'
+	      and interest_received='investing' and dividends_received='investing')),
+	  exclude using gist (company_id with =, daterange(valid_from,valid_to,'[]') with &&)
+	);
+	
+	-- A new dated definition takes effect from its stated date. Earlier definitions
+	-- stay present, allowing old snapshots to retain their original metadata.
+	create table cash_flow_account_definitions (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  account_id int not null,
+	  valid_from date not null,
+	  kind text not null check (kind in ('cash','cash_equivalent','non_cash')),
+	  activity text check (activity in ('operating','investing','financing')),
+	  semantic text not null default 'general' check (semantic in
+	    ('general','interest_paid','interest_received','dividends_received','dividends_paid','income_taxes')),
+	  rationale text not null check (length(btrim(rationale)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  foreign key (company_id,account_id) references accounts(company_id,id),
+	  unique (company_id,account_id,valid_from),
+	  check (kind='non_cash' or (activity is null and semantic='general'))
+	);
+	
+	-- Explicit allocations describe an existing immutable entry; they never alter
+	-- its amount, line, author, date or source. Latest id is the current revision.
+	create table cash_flow_entry_classifications (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  entry_id int not null,
+	  allocations jsonb not null default '[]'::jsonb check (jsonb_typeof(allocations)='array'),
+	  noncash_note text,
+	  reason text not null check (length(btrim(reason)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  foreign key (company_id,entry_id) references journal_entries(company_id,id)
+	);
+	create index cash_flow_entry_classification_revision on cash_flow_entry_classifications(company_id,entry_id,id desc);
+	
+	create function guard_cash_flow_metadata() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	declare actor int := nullif(current_setting('app.user_id',true),'')::int;
+	  a public.accounts%rowtype; annual_start date; allocation jsonb; cash_id bigint; other_id bigint;
+	begin
+	  if actor is null or current_setting('app.branch_scope',true) is distinct from 'all'
+	     or not exists(select 1 from public.users u join public.companies co on co.id=new.company_id
+	       where u.id=actor and u.active and (
+	         (co.status='active' and (co.expires_at is null or co.expires_at>clock_timestamp())
+	           and exists(select 1 from public.memberships m where m.company_id=new.company_id
+	             and m.user_id=actor and m.role='manager' and m.status='active'))
+	         -- Match resolveCtx's explicit platform-support path. A current employee
+	         -- membership in a live company takes precedence over global admin.
+	         or (u.is_platform_admin and not (co.status='active'
+	           and (co.expires_at is null or co.expires_at>clock_timestamp())
+	           and exists(select 1 from public.memberships m where m.company_id=new.company_id
+	             and m.user_id=actor and m.status='active'))))) then
+	    raise exception 'تعريفات التدفقات تحتاج مدير الشركة ونطاقها الكامل';
+	  end if;
+	  -- Metadata actor is taken from the authenticated transaction context.
+	  new.created_by := actor;
+	  new.created_at := clock_timestamp();
+	  if tg_table_name='cash_flow_policies' then
+	    select start_date into annual_start from public.fiscal_years where company_id=new.company_id
+	      and new.valid_from>=start_date and new.valid_to<=end_date;
+	    if not found or new.annual_period_start is distinct from annual_start
+	       or new.regime is distinct from (case when annual_start<date '2027-01-01'
+	         then 'ias7_before_ifrs18' else 'ias7_ifrs18_general' end) then
+	      raise exception 'سياسة التدفقات تحتاج سنة مالية واحدة وأساس إصدار متفقًا مع بدايتها';
+	    end if;
+	  elsif tg_table_name='cash_flow_account_definitions' then
+	    select * into a from public.accounts where company_id=new.company_id and id=new.account_id for share;
+	    if not found or a.is_group or a.deleted_at is not null or new.valid_from<a.start_date
+	       or (a.stop_date is not null and new.valid_from>a.stop_date) then
+	      raise exception 'تعريف التدفق يحتاج حسابًا فرعيًا محليًا ساريًا';
+	    end if;
+	    if new.kind in ('cash','cash_equivalent') and (a.classification<>'asset' or a.closing<>'permanent') then
+	      raise exception 'النقد وما في حكمه يحتاج حساب أصل دائم';
+	    end if;
+	  elsif tg_table_name='cash_flow_entry_classifications' then
+	    if not exists(select 1 from public.journal_entries where company_id=new.company_id
+	      and id=new.entry_id and purpose not in ('opening','closing')) then
+	      raise exception 'أرصدة الافتتاح والإقفال ليست أنشطة تدفق';
+	    end if;
+	    for allocation in select value from jsonb_array_elements(new.allocations) loop
+	      if jsonb_typeof(allocation) is distinct from 'object'
+	         or coalesce(allocation->>'cash_line_id','') !~ '^[1-9][0-9]*$'
+	         or coalesce(allocation->>'counterpart_line_id','') !~ '^[1-9][0-9]*$'
+	         or jsonb_typeof(allocation->'amount') is distinct from 'string'
+	         or coalesce(allocation->>'amount','') !~ '^[0-9]{1,18}(\.[0-9]{1,2})?$'
+	         or (allocation->>'amount')::numeric<=0 or (allocation->>'amount')::numeric>9999999999999999.99
+	         or coalesce(allocation->>'activity','') not in ('operating','investing','financing','internal_transfer') then
+	        raise exception 'تخصيص التدفق يحتاج سطرين ومبلغًا عشريًا موجبًا ونشاطًا معلومًا';
+	      end if;
+	      cash_id := (allocation->>'cash_line_id')::bigint;
+	      other_id := (allocation->>'counterpart_line_id')::bigint;
+	      if cash_id=other_id or not exists(select 1 from public.journal_lines
+	           where company_id=new.company_id and entry_id=new.entry_id and id=cash_id)
+	         or not exists(select 1 from public.journal_lines
+	           where company_id=new.company_id and entry_id=new.entry_id and id=other_id) then
+	        raise exception 'أسطر التخصيص يجب أن تنتمي إلى القيد والشركة نفسيهما';
+	      end if;
+	    end loop;
+	  end if;
+	  return new;
+	end $$;
+	
+	create function advance_cash_flow_revision() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	begin
+	  update public.companies set book_version=book_version+1 where id=new.company_id;
+	  if not found then raise exception 'شركة تعريف التدفق غير موجودة في النطاق المسموح'; end if;
+	  return new;
+	end $$;
+	
+	-- A dated cash meaning already promises an asset leaf. Even an account with
+	-- no journal use yet must not lose that meaning through a concurrent chart
+	-- edit. Keeping historical cash definitions also preserves snapshot tracing.
+	create function guard_cash_flow_account_structure() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	begin
+	  if (new.is_group or new.classification<>'asset' or new.closing is distinct from 'permanent'
+	      or new.deleted_at is not null) and exists(select 1 from public.cash_flow_account_definitions
+	        where company_id=old.company_id and account_id=old.id and kind in ('cash','cash_equivalent')) then
+	    raise exception 'الحساب ذو تعريف نقدي تاريخي يبقى أصلًا دائمًا فرعيًا';
+	  end if;
+	  return new;
+	end $$;
+	create trigger cash_flow_account_structure before update of classification,closing,is_group,deleted_at on accounts
+	  for each row execute function guard_cash_flow_account_structure();
+	
+	do $$
+	declare t text; app_role text := current_setting('daftar.app_role',true);
+	begin
+	  foreach t in array array['cash_flow_policies','cash_flow_account_definitions','cash_flow_entry_classifications'] loop
+	    execute format('alter table public.%I enable row level security',t);
+	    execute format('alter table public.%I force row level security',t);
+	    execute format('create policy company_only on public.%I using (company_id=public.ctx_company()) with check (company_id=public.ctx_company())',t);
+	    execute format('create trigger %I before insert on public.%I for each row execute function public.guard_cash_flow_metadata()',t||'_valid',t);
+	    execute format('create trigger %I before update or delete on public.%I for each row execute function public.forbid_evidence_change()',t||'_immutable',t);
+	    execute format('create trigger %I after insert on public.%I for each row execute function public.advance_cash_flow_revision()',t||'_revision',t);
+	    if coalesce(app_role,'')<>'' then
+	      execute format('grant select,insert on public.%I to %I',t,app_role);
+	      execute format('grant usage,select on sequence public.%I to %I',t||'_id_seq',app_role);
+	      execute format('revoke update,delete,truncate,trigger on public.%I from %I',t,app_role);
+	    end if;
+	  end loop;
+	  if coalesce(app_role,'')<>'' then
+	    execute format('revoke all on function public.guard_cash_flow_metadata(),public.advance_cash_flow_revision(),public.guard_cash_flow_account_structure() from %I',app_role);
+	  end if;
+	end $$;
+	revoke all on function guard_cash_flow_metadata(),advance_cash_flow_revision(),guard_cash_flow_account_structure() from public;
+	
+	create table r08_partial_ddl(id int);select 1/0;
+	
+2026-10-14 17:18:18.845 UTC [380] ERROR:  permission denied for schema public at character 14
+2026-10-14 17:18:18.845 UTC [380] STATEMENT:  create table public.app_cannot_ddl(id int)
+2026-10-14 17:18:18.850 UTC [381] ERROR:  permission denied for table schema_migrations
+2026-10-14 17:18:18.850 UTC [381] STATEMENT:  update public.schema_migrations set sha256=repeat('0',64)
+2026-10-14 17:18:18.853 UTC [382] ERROR:  must be owner of table journal_lines
+2026-10-14 17:18:18.853 UTC [382] STATEMENT:  alter table journal_lines disable trigger all
+2026-10-14 17:18:18.857 UTC [383] ERROR:  permission denied for table journal_entries
+2026-10-14 17:18:18.857 UTC [383] STATEMENT:  truncate journal_entries cascade
+2026-10-14 17:18:26.298 UTC [509] ERROR:  permission denied for table cash_flow_policies
+2026-10-14 17:18:26.298 UTC [509] STATEMENT:  update "cash_flow_policies" set created_by=created_by
+2026-10-14 17:18:26.302 UTC [510] ERROR:  permission denied for table cash_flow_account_definitions
+2026-10-14 17:18:26.302 UTC [510] STATEMENT:  update "cash_flow_account_definitions" set created_by=created_by
+2026-10-14 17:18:26.308 UTC [511] ERROR:  permission denied for table cash_flow_entry_classifications
+2026-10-14 17:18:26.308 UTC [511] STATEMENT:  update "cash_flow_entry_classifications" set created_by=created_by
+2026-10-14 17:18:27.841 UTC [533] ERROR:  division by zero
+2026-10-14 17:18:27.841 UTC [533] STATEMENT:  -- IAS 7 is a declared design basis for direct cash-flow reports, not an IFRS
+	-- compliance certificate. No account code/name inference or historical
+	-- financial backfill is performed: existing companies need explicit metadata.
+	alter table report_snapshots drop constraint report_snapshots_report_type_check;
+	alter table report_snapshots add constraint report_snapshots_report_type_check
+	  check (report_type in ('trial_balance','income_statement','balance_sheet','equity_changes','worksheet','ledger','cash_flow'));
+	
+	create table cash_flow_policies (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  valid_from date not null,
+	  valid_to date not null,
+	  annual_period_start date not null,
+	  regime text not null check (regime in ('ias7_before_ifrs18','ias7_ifrs18_general')),
+	  entity_basis text not null check (entity_basis='general_no_specified_main_activity'),
+	  method text not null default 'direct' check (method = 'direct'),
+	  framework text not null default 'ias7_design_basis' check (framework = 'ias7_design_basis'),
+	  interest_paid text not null check (interest_paid in ('operating','financing')),
+	  interest_received text not null check (interest_received in ('operating','investing')),
+	  dividends_received text not null check (dividends_received in ('operating','investing')),
+	  dividends_paid text not null check (dividends_paid in ('operating','financing')),
+	  -- Investing/financing tax attribution needs underlying-operation evidence
+	  -- beyond this bounded design; the supported policy is operating only.
+	  income_taxes text not null check (income_taxes = 'operating'),
+	  rationale text not null check (length(btrim(rationale)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  check (valid_to >= valid_from),
+	  -- IFRS 18 changes the general-entity options for annual periods beginning
+	  -- from 2027. The explicit annual period and entity basis prevent silently
+	  -- borrowing an older or sector-specific policy.
+	  check ((regime='ias7_before_ifrs18' and annual_period_start<date '2027-01-01')
+	    or (regime='ias7_ifrs18_general' and annual_period_start>=date '2027-01-01'
+	      and interest_paid='financing' and dividends_paid='financing'
+	      and interest_received='investing' and dividends_received='investing')),
+	  exclude using gist (company_id with =, daterange(valid_from,valid_to,'[]') with &&)
+	);
+	
+	-- A new dated definition takes effect from its stated date. Earlier definitions
+	-- stay present, allowing old snapshots to retain their original metadata.
+	create table cash_flow_account_definitions (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  account_id int not null,
+	  valid_from date not null,
+	  kind text not null check (kind in ('cash','cash_equivalent','non_cash')),
+	  activity text check (activity in ('operating','investing','financing')),
+	  semantic text not null default 'general' check (semantic in
+	    ('general','interest_paid','interest_received','dividends_received','dividends_paid','income_taxes')),
+	  rationale text not null check (length(btrim(rationale)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  foreign key (company_id,account_id) references accounts(company_id,id),
+	  unique (company_id,account_id,valid_from),
+	  check (kind='non_cash' or (activity is null and semantic='general'))
+	);
+	
+	-- Explicit allocations describe an existing immutable entry; they never alter
+	-- its amount, line, author, date or source. Latest id is the current revision.
+	create table cash_flow_entry_classifications (
+	  id serial primary key,
+	  company_id int not null references companies(id),
+	  entry_id int not null,
+	  allocations jsonb not null default '[]'::jsonb check (jsonb_typeof(allocations)='array'),
+	  noncash_note text,
+	  reason text not null check (length(btrim(reason)) between 1 and 4000),
+	  created_by int not null references users(id),
+	  created_at timestamptz not null default clock_timestamp(),
+	  foreign key (company_id,entry_id) references journal_entries(company_id,id)
+	);
+	create index cash_flow_entry_classification_revision on cash_flow_entry_classifications(company_id,entry_id,id desc);
+	
+	create function guard_cash_flow_metadata() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	declare actor int := nullif(current_setting('app.user_id',true),'')::int;
+	  a public.accounts%rowtype; annual_start date; allocation jsonb; cash_id bigint; other_id bigint;
+	begin
+	  if actor is null or current_setting('app.branch_scope',true) is distinct from 'all'
+	     or not exists(select 1 from public.users u join public.companies co on co.id=new.company_id
+	       where u.id=actor and u.active and (
+	         (co.status='active' and (co.expires_at is null or co.expires_at>clock_timestamp())
+	           and exists(select 1 from public.memberships m where m.company_id=new.company_id
+	             and m.user_id=actor and m.role='manager' and m.status='active'))
+	         -- Match resolveCtx's explicit platform-support path. A current employee
+	         -- membership in a live company takes precedence over global admin.
+	         or (u.is_platform_admin and not (co.status='active'
+	           and (co.expires_at is null or co.expires_at>clock_timestamp())
+	           and exists(select 1 from public.memberships m where m.company_id=new.company_id
+	             and m.user_id=actor and m.status='active'))))) then
+	    raise exception 'تعريفات التدفقات تحتاج مدير الشركة ونطاقها الكامل';
+	  end if;
+	  -- Metadata actor is taken from the authenticated transaction context.
+	  new.created_by := actor;
+	  new.created_at := clock_timestamp();
+	  if tg_table_name='cash_flow_policies' then
+	    select start_date into annual_start from public.fiscal_years where company_id=new.company_id
+	      and new.valid_from>=start_date and new.valid_to<=end_date;
+	    if not found or new.annual_period_start is distinct from annual_start
+	       or new.regime is distinct from (case when annual_start<date '2027-01-01'
+	         then 'ias7_before_ifrs18' else 'ias7_ifrs18_general' end) then
+	      raise exception 'سياسة التدفقات تحتاج سنة مالية واحدة وأساس إصدار متفقًا مع بدايتها';
+	    end if;
+	  elsif tg_table_name='cash_flow_account_definitions' then
+	    select * into a from public.accounts where company_id=new.company_id and id=new.account_id for share;
+	    if not found or a.is_group or a.deleted_at is not null or new.valid_from<a.start_date
+	       or (a.stop_date is not null and new.valid_from>a.stop_date) then
+	      raise exception 'تعريف التدفق يحتاج حسابًا فرعيًا محليًا ساريًا';
+	    end if;
+	    if new.kind in ('cash','cash_equivalent') and (a.classification<>'asset' or a.closing<>'permanent') then
+	      raise exception 'النقد وما في حكمه يحتاج حساب أصل دائم';
+	    end if;
+	  elsif tg_table_name='cash_flow_entry_classifications' then
+	    if not exists(select 1 from public.journal_entries where company_id=new.company_id
+	      and id=new.entry_id and purpose not in ('opening','closing')) then
+	      raise exception 'أرصدة الافتتاح والإقفال ليست أنشطة تدفق';
+	    end if;
+	    for allocation in select value from jsonb_array_elements(new.allocations) loop
+	      if jsonb_typeof(allocation) is distinct from 'object'
+	         or coalesce(allocation->>'cash_line_id','') !~ '^[1-9][0-9]*$'
+	         or coalesce(allocation->>'counterpart_line_id','') !~ '^[1-9][0-9]*$'
+	         or jsonb_typeof(allocation->'amount') is distinct from 'string'
+	         or coalesce(allocation->>'amount','') !~ '^[0-9]{1,18}(\.[0-9]{1,2})?$'
+	         or (allocation->>'amount')::numeric<=0 or (allocation->>'amount')::numeric>9999999999999999.99
+	         or coalesce(allocation->>'activity','') not in ('operating','investing','financing','internal_transfer') then
+	        raise exception 'تخصيص التدفق يحتاج سطرين ومبلغًا عشريًا موجبًا ونشاطًا معلومًا';
+	      end if;
+	      cash_id := (allocation->>'cash_line_id')::bigint;
+	      other_id := (allocation->>'counterpart_line_id')::bigint;
+	      if cash_id=other_id or not exists(select 1 from public.journal_lines
+	           where company_id=new.company_id and entry_id=new.entry_id and id=cash_id)
+	         or not exists(select 1 from public.journal_lines
+	           where company_id=new.company_id and entry_id=new.entry_id and id=other_id) then
+	        raise exception 'أسطر التخصيص يجب أن تنتمي إلى القيد والشركة نفسيهما';
+	      end if;
+	    end loop;
+	  end if;
+	  return new;
+	end $$;
+	
+	create function advance_cash_flow_revision() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	begin
+	  update public.companies set book_version=book_version+1 where id=new.company_id;
+	  if not found then raise exception 'شركة تعريف التدفق غير موجودة في النطاق المسموح'; end if;
+	  return new;
+	end $$;
+	
+	-- A dated cash meaning already promises an asset leaf. Even an account with
+	-- no journal use yet must not lose that meaning through a concurrent chart
+	-- edit. Keeping historical cash definitions also preserves snapshot tracing.
+	create function guard_cash_flow_account_structure() returns trigger language plpgsql
+	set search_path = pg_catalog, public as $$
+	begin
+	  if (new.is_group or new.classification<>'asset' or new.closing is distinct from 'permanent'
+	      or new.deleted_at is not null) and exists(select 1 from public.cash_flow_account_definitions
+	        where company_id=old.company_id and account_id=old.id and kind in ('cash','cash_equivalent')) then
+	    raise exception 'الحساب ذو تعريف نقدي تاريخي يبقى أصلًا دائمًا فرعيًا';
+	  end if;
+	  return new;
+	end $$;
+	create trigger cash_flow_account_structure before update of classification,closing,is_group,deleted_at on accounts
+	  for each row execute function guard_cash_flow_account_structure();
+	
+	do $$
+	declare t text; app_role text := current_setting('daftar.app_role',true);
+	begin
+	  foreach t in array array['cash_flow_policies','cash_flow_account_definitions','cash_flow_entry_classifications'] loop
+	    execute format('alter table public.%I enable row level security',t);
+	    execute format('alter table public.%I force row level security',t);
+	    execute format('create policy company_only on public.%I using (company_id=public.ctx_company()) with check (company_id=public.ctx_company())',t);
+	    execute format('create trigger %I before insert on public.%I for each row execute function public.guard_cash_flow_metadata()',t||'_valid',t);
+	    execute format('create trigger %I before update or delete on public.%I for each row execute function public.forbid_evidence_change()',t||'_immutable',t);
+	    execute format('create trigger %I after insert on public.%I for each row execute function public.advance_cash_flow_revision()',t||'_revision',t);
+	    if coalesce(app_role,'')<>'' then
+	      execute format('grant select,insert on public.%I to %I',t,app_role);
+	      execute format('grant usage,select on sequence public.%I to %I',t||'_id_seq',app_role);
+	      execute format('revoke update,delete,truncate,trigger on public.%I from %I',t,app_role);
+	    end if;
+	  end loop;
+	  if coalesce(app_role,'')<>'' then
+	    execute format('revoke all on function public.guard_cash_flow_metadata(),public.advance_cash_flow_revision(),public.guard_cash_flow_account_structure() from %I',app_role);
+	  end if;
+	end $$;
+	revoke all on function guard_cash_flow_metadata(),advance_cash_flow_revision(),guard_cash_flow_account_structure() from public;
+	
+	create table r08_v1_partial_ddl(id int);select 1/0;
+	

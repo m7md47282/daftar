@@ -12,7 +12,11 @@ export class Lookups {
   reps = signal<any[]>([]);
   fiscalYears = signal<any[]>([]);
 
+  // the company these were read for, so a form can tell stale lists from another company
+  loadedFor: number | null = null;
+  ensure() { return this.company() && this.loadedFor === this.api.companyId ? Promise.resolve() : this.load(); }
   async load() {
+    this.loadedFor = this.api.companyId;
     const [co, s, y] = await Promise.all([this.api.get('/company'), this.api.get('/structure'), this.api.get('/years')]);
     this.company.set(co); this.branches.set(s.branches); this.warehouses.set(s.warehouses);
     this.costCenters.set(s.cost_centers); this.reps.set(s.sales_reps); this.fiscalYears.set(y);

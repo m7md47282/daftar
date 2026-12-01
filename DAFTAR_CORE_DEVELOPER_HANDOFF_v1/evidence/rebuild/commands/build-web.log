@@ -1,0 +1,23 @@
+
+> build:web
+> cd web && node node_modules/@angular/cli/bin/ng.js build --configuration development
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         | Raw size
+main.js             | main          |  2.11 MB | 
+styles.css          | styles        | 11.57 kB | 
+
+                    | Initial total |  2.12 MB
+
+Application bundle generation complete. [3.719 seconds] - 2026-10-14T17:11:54.247Z
+
+▲ [WARNING] NG8113: All imports are unused [plugin angular-compiler]
+
+    /workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/web/src/app/setup/company.ts:119:29:
+      119 │   selector: 'accounts-view', imports: [DatePipe],
+          ╵                              ~~~~~~~
+
+
+Output location: /workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/web/dist/web
+

@@ -1,0 +1,58 @@
+{
+  "case_id": "IR-06",
+  "method": "Independent real-core boundary test; literal cash10 held before the first day. No product function calculates expected money or unsupported composition outcome.",
+  "expected": {
+    "january_cash": "10.00",
+    "new_definition_valid_from": "2026-02-01",
+    "report_from": "2026-02-01",
+    "cash_composition_change_issue": true,
+    "approval_rejected": true,
+    "journal_unchanged": true
+  },
+  "additional_case": {
+    "id": "IR-07",
+    "method": "Synthetic five-account template, actual product SQL writes then controlled fault, independent committed reader, full rollback and retry; no private reference template copied.",
+    "expected": {
+      "accounts": 5,
+      "groups": 2,
+      "leaves": 3,
+      "codes": [
+        "A",
+        "A1",
+        "Q",
+        "Q1",
+        "Q2"
+      ],
+      "result_code": "Q2",
+      "cash_code": "A1",
+      "fault_points": [
+        "first_definition",
+        "fourth_account",
+        "company_metadata",
+        "branch_cash"
+      ],
+      "replay_has_zero_effect": true
+    }
+  },
+  "frozen_before_execution_utc": "2026-10-14T16:52:20.804211+00:00",
+  "more_cases": [
+    {
+      "id": "IR-08",
+      "expected": "Case-insensitive company duplicate and blank name rejected atomically; valid company adds one company, branch, warehouse, center, tax state, sequence, invitation and platform audit."
+    },
+    {
+      "id": "IR-09",
+      "expected": {
+        "unauthenticated": 401,
+        "platform_body_spoof": 403,
+        "unpublished": 404,
+        "missing_ack": 400,
+        "false_ack": 400,
+        "string_false_ack": 400,
+        "true_ack": 200,
+        "accounts_after_true": 5,
+        "replay_zero_effect": true
+      }
+    }
+  ]
+}

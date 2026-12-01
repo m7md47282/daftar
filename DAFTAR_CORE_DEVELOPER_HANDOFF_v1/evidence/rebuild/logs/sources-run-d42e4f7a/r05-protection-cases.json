@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "suite": "r05-protection.test.ts",
+  "case_count": 5,
+  "case_ids": [
+    "S3A-R05-01",
+    "S3A-R05-02",
+    "S3A-R05-03",
+    "S3A-R05-04",
+    "S3A-R05-05"
+  ],
+  "written_before_execution": true,
+  "product_baseline_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "product_state": "Local authorized Stage3A working tree; exact source hashes recorded by the execution runner.",
+  "expected_origin": "Independent protection contract, fixed synthetic amounts and runtime-owned company/year/branch identities; no report function supplies expected amounts.",
+  "role_boundary": "All mutations and HTTP probes use actual application role and real synthetic authenticated actors. physical() uses the independent administrator observer in a read-only transaction after commit, not as a mutation principal or evidence of user access.",
+  "preconditions": [
+    "Dedicated new isolated PostgreSQL cluster, network none, Unix socket only, fresh synthetic companies.",
+    "Built-in product template and fiscal year 2026; no Fabric reference execution, production contact, existing credential mutation or public upload.",
+    "R01 shared company locking and R03 owned posting signature in place; no original v2 artifact overwritten."
+  ],
+  "cases": [
+    {
+      "id": "S3A-R05-01",
+      "remediation": "R05",
+      "prior_defect": "F01",
+      "prior_case": "FR-01",
+      "steps": [
+        "Create company and enter review",
+        "POST forged final year reopening, wrong reopening-period target, lock-to-open and period-reopen-to-final with valid action tokens",
+        "Inventory company revision, year/period states, entries, lines, runs, snapshots and period events from independent read connection",
+        "Perform valid year reopening as positive control"
+      ],
+      "expected": {
+        "status_codes": [
+          400,
+          400,
+          400,
+          400
+        ],
+        "unchanged": true
+      },
+      "positive_control": {
+        "valid_reopen_status": 200,
+        "year_status": "open"
+      },
+      "financial_effect": "No financial or fiscal state change for invalid transitions; only the valid reopening may change state/revision/event/audit."
+    },
+    {
+      "id": "S3A-R05-02",
+      "remediation": "R05",
+      "prior_defect": "F16",
+      "prior_cases": [
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-09"
+      ],
+      "steps": [
+        "Post cash debit/sales credit 12.34",
+        "Run valid final close with action confirmation and request ID",
+        "Read all five snapshots after closing commit",
+        "Replay same closing request ID and inventory committed state"
+      ],
+      "expected": {
+        "net_result": "12.34",
+        "snapshots_count": 5,
+        "each_snapshot": {
+          "company_matches": true,
+          "year_matches": true,
+          "closing_run_matches": true,
+          "integrity": true,
+          "fresh_immediately_after_commit": true,
+          "branch_id": null
+        },
+        "year_status": "final",
+        "locked_periods": 12,
+        "repeated": true,
+        "replay_unchanged": true
+      },
+      "financial_effect": "One 12.34 sale and one result transfer; five closing captures, no second transfer or capture on replay.",
+      "limits": "This is a post-close freshness/provenance supplement; CY-01 remains the full independently computed connected-cycle acceptance."
+    },
+    {
+      "id": "S3A-R05-03",
+      "remediation": "R05",
+      "prior_defects": [
+        "F01",
+        "F16"
+      ],
+      "steps": [
+        "Post valid 10.00 entry",
+        "POST snapshot with public closing_run_id, nonboolean approve, __proto__ report type and array params",
+        "Call closeYear with invalid runtime mode",
+        "Read committed inventory independently",
+        "POST normal frozen trial balance as positive control"
+      ],
+      "expected": {
+        "statuses": [
+          400,
+          400,
+          400,
+          400
+        ],
+        "invalid_close_mode_refused": true,
+        "unchanged": true
+      },
+      "positive_control": {
+        "status": 200,
+        "content_debit": "10.00",
+        "closing_run_id": null
+      },
+      "financial_effect": "Rejected commands add no financial/fiscal/snapshot artifacts; positive freeze is financially inert."
+    },
+    {
+      "id": "S3A-R05-04",
+      "remediation": "R05",
+      "prior_defect": "F16",
+      "prior_cases": [
+        "FR-09",
+        "FR-10",
+        "FR-11"
+      ],
+      "steps": [
+        "Create two independent companies",
+        "Post company A January cash/sales 10.00 and freeze January cash ledger",
+        "Post company B January 99.99",
+        "Verify A remains fresh",
+        "Post company A February 2.00 outside captured January range",
+        "Read A snapshot and compare immutable content/hash and explicit scope"
+      ],
+      "expected": {
+        "foreign_company_fresh": true,
+        "later_own_company_stale": true,
+        "preserved_content_hash": true,
+        "preserved_january_debit": "10.00",
+        "scope": "Actual A company/year, branch null, 2026-01-01 to 2026-01-31"
+      },
+      "financial_effect": "A movements 10.00 and 2.00; B independent 99.99. A stored January ledger remains exactly 10.00.",
+      "limits": "Own-company revision warning is intentionally conservative; it does not assert a February movement affects January. Deterministic old-transaction ordering remains independently exercised by FR-11."
+    },
+    {
+      "id": "S3A-R05-05",
+      "remediation": "R05",
+      "prior_defect": "F16",
+      "related_prior_cases": [
+        "FR-07",
+        "FR-08"
+      ],
+      "steps": [
+        "For each of normal and adjustment purpose create fresh company and two own branches",
+        "Post 10.00 debit to left-branch cash and 10.00 credit to right-branch sales using existing manager semantics",
+        "Approve company-wide worksheet as a balanced positive control",
+        "Extract left-branch worksheet, attempt its approval with action confirmation, inventory after rejected commit from independent read connection"
+      ],
+      "expected": {
+        "each_company_control_approved": true,
+        "normal_branch_totals": {
+          "before": {
+            "debit": "10.00",
+            "credit": "0.00"
+          },
+          "adjustments": {
+            "debit": "0.00",
+            "credit": "0.00"
+          },
+          "after": {
+            "debit": "10.00",
+            "credit": "0.00"
+          }
+        },
+        "adjustment_branch_totals": {
+          "before": {
+            "debit": "0.00",
+            "credit": "0.00"
+          },
+          "adjustments": {
+            "debit": "10.00",
+            "credit": "0.00"
+          },
+          "after": {
+            "debit": "10.00",
+            "credit": "0.00"
+          }
+        },
+        "each_branch_approval_refused": true,
+        "each_committed_state_unchanged": true
+      },
+      "financial_effect": "Exactly one balanced company entry per synthetic company. Rejected branch approval adds no financial/fiscal/snapshot artifacts.",
+      "limits": "Numerical truth guard only. The fixture retains existing accepted manager company-owned multibranch lines without deciding whether the product should retain them or the meaning of balanced branch approval. The algebra requires after = before + adjustments; a separate after-only imbalance with both earlier columns balanced cannot arise from a correct worksheet."
+    }
+  ],
+  "execution_status": "NOT_RUN_WHEN_WRITTEN"
+}

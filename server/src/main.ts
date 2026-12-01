@@ -3,6 +3,9 @@ import { buildApp } from './http/app.ts';
 import { purgeExpiredDemos } from './platform.ts';
 import { pool } from './db/pools.ts';
 import { closeBrowser } from './pdf/render.ts';
+import { ensureIndex } from './ai/knowledge.ts';
+import { ensureTrainer } from './trainer.ts';
+import { startSweep } from './einvoice/service.ts';
 
 if (process.env.NODE_ENV === 'production') {
   // refuse to run production with the development defaults
@@ -22,6 +25,11 @@ console.log(`daftar api on http://${host}:${port}`);
 const purge = () => purgeExpiredDemos().then((n) => n && console.log(`purged ${n} expired demo(s)`)).catch((e) => console.error('demo purge failed', e));
 purge();
 setInterval(purge, 3600_000).unref();
+// the reference library is re-indexed once after an indexing change
+ensureIndex().catch((e) => console.error('knowledge reindex failed', e));
+// documents waiting for the authority go out every minute (clearance and reporting, oldest first)
+if (process.env.EINVOICE_SWEEP !== 'off') startSweep();
+ensureTrainer().then(() => console.log('trainer account ready')).catch((e) => console.error('trainer seed failed', e));
 
 // Cloud Run sends SIGTERM before stopping an instance: finish in-flight requests, then close pools.
 for (const sig of ['SIGTERM', 'SIGINT'] as const) {

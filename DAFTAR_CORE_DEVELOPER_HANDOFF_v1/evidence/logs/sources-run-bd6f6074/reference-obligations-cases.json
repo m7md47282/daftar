@@ -1,0 +1,8 @@
+{"suite":"reference-obligations.test.ts","expectations_defined_before_execution":true,"cases":[
+{"id":"RO-01","reference_cases":["V1-JE-07","CORE-07"],"expected":"Line cells0.10/0.20/0.30 exact"},
+{"id":"RO-02","reference_cases":["V1-JE-01"],"expected":"One five-line entry; debit/credit100000.00"},
+{"id":"RO-03","reference_cases":["V1-JE-12","V1-JE-13","V1-RP-02","V1-RP-04","V1-RP-05","V1-RP-06","V1-RP-07","V1-RP-13"],"expected":"Independent per-line order/running balances; pre-first0, Jan110, Febopening110+2=112, Mar112-100=12; emptyrange112 unchanged; invalidrange rejected"},
+{"id":"RO-04","reference_cases":["V1-JE-14","V1-JE-15","V1-RP-08","V1-RP-09","V1-RP-10"],"expected":"Cash parent keepsD100/C60, grandclosingD100/C100 excludes parents"},
+{"id":"RO-05","reference_cases":["FIN-04"],"expected":"Unmappedasset5 remainsTB and preventsactualsnapshotapproval"},
+{"id":"RO-06","reference_cases":["V1-JE-16","CORE-07"],"expected":"Exact90071992547409.93 in ledger/position/snapshot, nofloatoracle"}
+]}

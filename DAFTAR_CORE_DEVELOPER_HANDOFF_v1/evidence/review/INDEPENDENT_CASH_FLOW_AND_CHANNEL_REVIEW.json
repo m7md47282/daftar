@@ -1,0 +1,240 @@
+{
+  "reviewed_utc": "2026-10-14T17:17:03.550865+00:00",
+  "reviewer_role": "Independent author of adversarial tests and official source review; did not implement product CF service/schema/channel money function",
+  "executor": "Root coordinator ran tests using declared isolated acceptance runner; this reviewer inspected actual source, result payloads, and run metadata",
+  "status": "reviewer_findings_closed_manual_core_and_cash_flow_scope_verified_final_delivery_gates_pending",
+  "product_scope": "cash-flow direct method, metadata protection, exact intermediary arithmetic, template boundary contracts; bounded declared test fixtures, no professional IFRS certificate",
+  "executed_runs": [
+    {
+      "run_id": "a860f73c",
+      "summary": {
+        "tests": 33,
+        "suites": 0,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_changed_during_run": [],
+      "container_stopped": true,
+      "metadata_file": "logs/run-a860f73c.json"
+    },
+    {
+      "run_id": "e9c9cc33",
+      "summary": {
+        "tests": 4,
+        "suites": 0,
+        "pass": 2,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_changed_during_run": [],
+      "container_stopped": true,
+      "metadata_file": "logs/run-e9c9cc33.json"
+    },
+    {
+      "run_id": "b78966b9",
+      "summary": {
+        "tests": 35,
+        "suites": 0,
+        "pass": 34,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_changed_during_run": [],
+      "container_stopped": true,
+      "metadata_file": "logs/run-b78966b9.json"
+    },
+    {
+      "run_id": "471a1d98",
+      "summary": {
+        "tests": 27,
+        "suites": 0,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_changed_during_run": [],
+      "container_stopped": true,
+      "metadata_file": "logs/run-471a1d98.json"
+    },
+    {
+      "run_id": "5a444cc1",
+      "summary": {
+        "tests": 146,
+        "suites": 0,
+        "pass": 145,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "source_changed_during_run": [],
+      "container_stopped": true,
+      "metadata_file": "logs/run-5a444cc1.json",
+      "commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+      "scope": "all independent cases; known IT-06 commercial failure retained visibly"
+    }
+  ],
+  "reviewer_cases": [
+    {
+      "id": "IR-01",
+      "observed": "1260 rational vectors;1084 exact accepted;176 unsafe-result rejections;0 mismatches;9 malformed input probes refused",
+      "status": "pass",
+      "file": "tests/review-independent-boundaries.test.ts"
+    },
+    {
+      "id": "IR-02",
+      "observed": "SQL basic invalid shape refused, valid-shape overflow metadata stored but safely blocks read approval; correct later annotation restores1.00 without journal mutation",
+      "status": "pass"
+    },
+    {
+      "id": "IR-03",
+      "observed": "opening10, mixed cashD40/cashC10, paired internal10, financing receipt30, noncash machine/loan10; closing40; immutable journal trace",
+      "status": "pass"
+    },
+    {
+      "id": "IR-04",
+      "observed": "company3.33 correct; branch partial with hidden counterpart explicitly blocked, no leaked flow; approval rejects",
+      "status": "pass"
+    },
+    {
+      "id": "IR-05",
+      "observed": "unsafe gross9007199254740993halala refuses even when discounted final4503599627370496safe; small gross3335discount1668net1667positive; actualjournal16.67",
+      "status": "pass"
+    },
+    {
+      "id": "IR-06",
+      "observed": "cash10 prior January, non_cash definition valid_from=report.from2026-02-01: reportopening0closing0issues[]",
+      "status": "pass_on_corrected_source",
+      "regression_run": "b78966b9",
+      "original_failure_preserved": true
+    },
+    {
+      "id": "IR-07",
+      "observed": "four actual SQL fault points (first definition, fourth account, company metadata, branch cash); full committed rollback and successful once-only retry/replay",
+      "status": "pass"
+    },
+    {
+      "id": "IR-08",
+      "observed": "case-insensitive duplicate company code and blank name rejected atomically; complete owned company shell positive adds1each8tables",
+      "status": "pass"
+    },
+    {
+      "id": "IR-09",
+      "observed": "unauth401, spoof403, drafttemplate404, missing/falseack400 correct; textfalseack200 applied5accounts",
+      "status": "pass_on_corrected_source",
+      "regression_run": "b78966b9",
+      "original_failure_preserved": true
+    },
+    {
+      "id": "IR-10",
+      "observed": "Quantity9007199254740.989 explicitly rejects with zero committed effects; correct0.151quantity posts1.51",
+      "status": "pass",
+      "run_id": "b78966b9"
+    },
+    {
+      "id": "IR-11",
+      "observed": "Text0.1000000009 and raw JSON numeric0.10000000000000001 both HTTP200; each committed100milli/100halala, two actual documents and4GLlines despite excess supplied decimals",
+      "status": "pass_on_corrected_source",
+      "run_id": "b78966b9",
+      "regression_run": "471a1d98",
+      "original_failure_preserved": true,
+      "corrected_observation": "Both excessive quantity decimals now HTTP400, before/after physical state identical;0.151text and Number both accepted with151milli and151halala."
+    }
+  ],
+  "new_findings": [
+    {
+      "id": "IR-F01",
+      "criterion": "IR-06",
+      "severity": "blocking_cash_flow_approval_boundary",
+      "required_change": "Unsupported cash component changes must include first report date and compare pre-period component definition; preserve history and journal; no plug balance.",
+      "status": "fixed_and_revalidated_on_b78966b9"
+    },
+    {
+      "id": "IR-F02",
+      "criterion": "IR-09",
+      "severity": "blocking_explicit_template_policy_contract",
+      "required_change": "Require actual boolean acknowledgement at HTTP and core boundaries, preserve omitted/false safe behavior; no coercion of textfalse/object/nonzero values.",
+      "status": "fixed_and_revalidated_on_b78966b9"
+    },
+    {
+      "id": "IR-F03",
+      "criterion": "IR-11",
+      "severity": "blocking_existing_channel_quantity_precision_contract",
+      "status": "fixed_and_revalidated_on_471a1d98",
+      "required_change": "Exact three-decimal quantity validation before Number/epsilon rounding; preserve and validate raw JSON numeric lexemes; valid0.151text and Number remain supported; no valuation policy rewrite."
+    }
+  ],
+  "source_reviews": [
+    "Policy finite intervals and annual-period start/entity basis declare2026/2027regime; full IFRS compliance false.",
+    "Direct cash flow actual immutable lines; cash transfers excluded from external sections; mixed ambiguity requires explicit allocations with exact BigInt.",
+    "Metadata RLS/manager actor/ownership/basic SQL shape protected; append-only revisions; full semantic validation before report acceptance, metadata increments book revision.",
+    "mulDiv exact BigInt product and bounded safe integer domain; channel gross/discount/net/vat/total/cost bounded before persist.",
+    "Report snapshot approval rejects unresolved cash/BS issues and partial branch scopes.",
+    "strictMilli parses exact plain decimal into BigInt mills with <=3decimal digits and declared2^42quantity cap, then safe Number; JSON reviver checks qty/free_qty source lexemes before loss.",
+    "IR06 first-day cash change detection compares prior definition before from; IR09 core boolean check plus HTTP Zod boolean forbids truthiness bypass."
+  ],
+  "limitations": [
+    "All11 reviewer cases and manual-core/four-statement criteria passed on968abb1; full independent run remains145/146 because unchanged IT-06 commercial discrepancy is explicitly deferred by owner. Do not convert it into146/146 or commercial approval.",
+    "Seven passing native reviewer cases are not an exhaustive all-state proof.",
+    "Cash-equivalent manager rationale is not professional qualification.",
+    "No full IAS7/IFRS18 text read; public official overview/effects analysis and access restrictions are documented separately.",
+    "No production, external AI, private Fabric source, UI redesign, GitHub publication or credential change performed by reviewer."
+  ],
+  "reviewed_final_source_commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+  "reviewed_final_source_git_clean": true,
+  "remaining_external_gate": "Final delivery/package measurement/browser gates remain coordinator checks. F02 owner decision is resolved by explicit keep/defer; proven commercial discrepancy remains open outside current manual-journal and four-statement acceptance scope.",
+  "current_owner_decision": {
+    "responses_ar": [
+      "نحنا حاليا نسوي قيود محاسبيه لا تدخل في هذي النقطه حاليا",
+      "إبقاء العكس العام؛ سأحدد سياسة تسوية الوثيقة والضريبة والمخزون"
+    ],
+    "acceptance_scope": "manual accounting journal core through four implemented statements; commercial invoice/returns/inventory approval excluded; F02 remains a proven open commercial blocker",
+    "generic_invoice_reversal": "explicitly_retained_now_document_vat_stock_reconciliation_policy_deferred",
+    "decision_pending": false,
+    "F02_repaired": false,
+    "commercial_approval_claimed": false,
+    "source_record": "OWNER_POLICY_DECISIONS.json"
+  },
+  "full_current_commit_scope_result": {
+    "commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+    "independent_native_cases": {
+      "tests": 146,
+      "suites": 0,
+      "pass": 145,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failed_case": "IT-06",
+    "failed_expectation_unchanged": true,
+    "failed_case_status": "known_open_commercial_discrepancy_deferred_by_owner_explicit_scope",
+    "no_skipped_or_cancelled_cases": true,
+    "manual_core_and_implemented_cash_flow_result": "passed within declared independent fixtures",
+    "all_commercial_channels_accepted": false
+  },
+  "original_suite_current_commit": {
+    "run_id": "cf37d495",
+    "commit": "968abb15f18093feeb9ac250b2c668da6280e709",
+    "summary": {
+      "tests": 39,
+      "suites": 8,
+      "pass": 39,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "source_changed_during_run": [],
+    "metadata_file": "logs/run-cf37d495.json"
+  }
+}

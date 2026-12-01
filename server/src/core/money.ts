@@ -83,12 +83,27 @@ export const qty = (m: number) => m / 1000;
 // text before any multiplication/epsilon rounding can erase an extra digit.
 export function strictMilli(value: unknown, field = 'الكمية'): number {
   if (typeof value !== 'string' && typeof value !== 'number') fail(`${field}: كمية غير صالحة`);
-  const source = String(value).trim();
+  // what a person types: Arabic/Persian digits and the Arabic decimal mark are the same number
+  const source = String(value).trim().replace(/[٠-٩]/g, (d) => String(AR.indexOf(d))).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d))).replace('٫', '.');
   if (!/^\d+(?:\.\d{1,3})?$/.test(source)) fail(`${field}: كمية غير سالبة حتى ثلاث منازل عشرية`);
   const [whole, fraction = ''] = source.split('.');
   const milli = BigInt(whole) * 1000n + BigInt((fraction + '000').slice(0, 3));
   if (milli >= (1n << 42n) * 1000n) fail(`${field}: الكمية خارج مجال حفظ كل جزء من ألف`);
   return Number(milli);
+}
+// Opening stock may be short. A leading minus is the only extra the nonnegative parser refuses.
+// Two decimal places: the shared cost engine stores hundredths, and thousandths would not match.
+export function signedMilli(value: unknown, field = 'الكمية'): number {
+  if (typeof value !== 'string' && typeof value !== 'number') fail(`${field}: كمية غير صالحة`);
+  let source = String(value).trim().replace(/[٠-٩]/g, (d) => String(AR.indexOf(d))).replace(/[۰-۹]/g, (d) => String(FA.indexOf(d))).replace('٫', '.');
+  const neg = source.startsWith('-') || source.startsWith('−');
+  if (neg) source = source.slice(1);
+  if (!/^\d+(?:\.\d{1,2})?$/.test(source)) fail(`${field}: حتى منزلتين عشريتين`);
+  const [whole, fraction = ''] = source.split('.');
+  const milli = BigInt(whole) * 1000n + BigInt((fraction + '000').slice(0, 3));
+  if (milli >= (1n << 42n) * 1000n) fail(`${field}: الكمية خارج مجال حفظ كل جزء من ألف`);
+  const n = Number(milli);
+  return neg ? -n : n;
 }
 export const mulDiv = (a: number, b: number, d: number) => {
   if (![a, b, d].every(Number.isSafeInteger) || d <= 0) fail('معاملات الحساب خارج مجال الأعداد الصحيحة الدقيقة');

@@ -1,0 +1,593 @@
+Browser tab: 39, Title: "القيود المحاسبية — دفتر", URL: "https://daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-journals?kind=customerReceipt".
+0 AXWebArea القيود المحاسبية — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	1 link Description: انتقل إلى المحتوى, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	2 container القائمة الرئيسية
+		3 link Description: دفتر — لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+		4 container Description: أقسام دفتر, ID: navigation
+			1008 link Description: لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1009 button (collapsed) المبيعات, Secondary Actions: Expand
+			1010 button (expanded) المشتريات, Secondary Actions: Collapse
+			1011 container nav-purchases
+				1012 link Description: الموردون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1013 button إضافة جديدة — الموردون
+				1014 link Description: أوامر الشراء, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1015 button إضافة جديدة — أوامر الشراء
+				1016 link Description: فواتير المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1017 button إضافة جديدة — فواتير المشتريات
+				1018 link Description: مرتجعات المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1019 button إضافة جديدة — مرتجعات المشتريات
+				1020 link Description: إشعارات المورد الدائنة والمدينة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1021 button إضافة جديدة — إشعارات المورد الدائنة والمدينة
+				1022 link Description: سندات الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1023 button إضافة جديدة — سندات الموردين
+				1024 link Description: تخصيص الدفعات والمقدمات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1025 link Description: تسويات وأرصدة الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1026 button إضافة جديدة — تسويات وأرصدة الموردين
+			1027 button (expanded) الشحنات, Secondary Actions: Collapse
+			1028 container nav-shipments
+				1029 link Description: قائمة الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1030 button إضافة جديدة — قائمة الشحنات
+				1031 link Description: الفواتير والمستندات المرتبطة بالشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1032 button إضافة جديدة — الفواتير والمستندات المرتبطة بالشحنات
+				1033 link Description: مستندات الاستيراد والجمارك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1034 button إضافة جديدة — مستندات الاستيراد والجمارك
+				1035 link Description: مركز تجميع وتخصيص التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1036 link Description: خطط توزيع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1037 button إضافة جديدة — خطط توزيع التكاليف
+				1038 link Description: مقارنة مسودات التوزيع واعتمادها, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1039 link Description: استلام الشحنات واللفات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1040 button إضافة جديدة — استلام الشحنات واللفات
+				1041 link Description: الفحص والعزل والإفراج, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1042 button إضافة جديدة — الفحص والعزل والإفراج
+				1043 link Description: مطابقة الفواتير والاستلام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1044 link Description: تسويات التكاليف المتأخرة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1045 button إضافة جديدة — تسويات التكاليف المتأخرة
+				1046 link Description: تسويات فروقات الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1047 button إضافة جديدة — تسويات فروقات الشحنات
+				1048 link Description: مطالبات الموردين والناقلين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1049 button إضافة جديدة — مطالبات الموردين والناقلين
+			1050 button (expanded) المنتجات والتكاليف, Secondary Actions: Collapse
+			1051 container nav-products
+				1052 link Description: الأصناف وبطاقات المنتجات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1053 button إضافة جديدة — الأصناف وبطاقات المنتجات
+				1054 link Description: تصنيفات وخصائص الأصناف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1055 button إضافة جديدة — تصنيفات وخصائص الأصناف
+				1056 link Description: الوحدات ووحدات التسعير, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1057 button إضافة جديدة — الوحدات ووحدات التسعير
+				1058 link Description: المستودعات والمواقع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1059 button إضافة جديدة — المستودعات والمواقع
+				1060 link Description: طلبات التحويل بين المستودعات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1061 button إضافة جديدة — طلبات التحويل بين المستودعات
+				1062 link Description: صرف التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1063 button إضافة جديدة — صرف التحويلات
+				1064 link Description: استلام التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1065 button إضافة جديدة — استلام التحويلات
+				1066 link Description: الجرد وتسوية الفروقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1067 button إضافة جديدة — الجرد وتسوية الفروقات
+				1068 link Description: التلف والإعدام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1069 button إضافة جديدة — التلف والإعدام
+				1070 link Description: انخفاض قيمة المخزون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1071 button إضافة جديدة — انخفاض قيمة المخزون
+				1072 link Description: التكلفة المتوقعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1073 button إضافة جديدة — التكلفة المتوقعة
+				1074 link Description: التكاليف المعلقة وتسويات المخزون السالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1075 button (collapsed) الأصول الثابتة, Secondary Actions: Expand
+			1076 button (collapsed) الرواتب, Secondary Actions: Expand
+			1077 button (expanded) المحاسبة, Secondary Actions: Collapse
+			1078 container nav-accounting
+				1079 link Description: شجرة الحسابات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1080 button إضافة جديدة — شجرة الحسابات
+				1081 link Description: تأسيس الدليل والأرصدة الافتتاحية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1082 button إضافة جديدة — تأسيس الدليل والأرصدة الافتتاحية
+				1083 link Description: القيود المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1084 button إضافة جديدة — القيود المحاسبية
+				1085 link Description: مسودات القيود والمراجعة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1086 link Description: قوالب القيود, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1087 button إضافة جديدة — قوالب القيود
+				1088 link Description: القيود الدورية والمتكررة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1089 button إضافة جديدة — القيود الدورية والمتكررة
+				1090 link Description: التسويات المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1091 button إضافة جديدة — التسويات المحاسبية
+				1092 link Description: البنوك والصناديق, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1093 button إضافة جديدة — البنوك والصناديق
+				1094 link Description: سندات القبض والصرف العامة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1095 button إضافة جديدة — سندات القبض والصرف العامة
+				1096 link Description: التحويلات النقدية الداخلية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1097 button إضافة جديدة — التحويلات النقدية الداخلية
+				1098 link Description: المطابقة والتسويات البنكية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1099 button إضافة جديدة — المطابقة والتسويات البنكية
+				1100 link Description: تسوية تحصيل البطاقات ووسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1101 button إضافة جديدة — تسوية تحصيل البطاقات ووسائل الدفع
+				1102 link Description: إعادة تقييم الأرصدة بالعملات الأجنبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1103 button إضافة جديدة — إعادة تقييم الأرصدة بالعملات الأجنبية
+				1104 link Description: إعداد ومراجعة الإقرارات الضريبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1105 button إضافة جديدة — إعداد ومراجعة الإقرارات الضريبية
+				1106 link Description: الموازنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1107 button إضافة جديدة — الموازنات
+				1108 link Description: فحص الربط وجودة المحاسبة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1109 link Description: دورات المراجعة والتسويات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1110 button إضافة جديدة — دورات المراجعة والتسويات
+				1111 link Description: إقفال الفترات والسنة وترحيل الأرصدة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1112 button (expanded) التقارير, Secondary Actions: Collapse
+			1113 container nav-reports
+				1114 link Description: كل التقارير, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1115 link Description: سجل التقارير والنسخ المحفوظة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1116 button تقارير المبيعات والعملاء
+				1117 button (collapsed) Description: فتح أو إغلاق تقارير المبيعات والعملاء, Secondary Actions: Expand
+				1118 button تقارير المشتريات والموردين
+				1119 button (expanded) Description: فتح أو إغلاق تقارير المشتريات والموردين, Secondary Actions: Collapse
+				1120 link Description: أوامر الشراء, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1121 link Description: فواتير المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1122 link Description: المرتجعات وإشعارات المورد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1123 link Description: كشوف الموردين وأعمار الذمم, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1124 link Description: الدفعات والمقدمات والأرصدة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1125 button تقارير الشحنات والتكاليف
+				1126 button (collapsed) Description: فتح أو إغلاق تقارير الشحنات والتكاليف, Secondary Actions: Expand
+				1127 button تقارير المنتجات والمخزون
+				1128 button (expanded) Description: فتح أو إغلاق تقارير المنتجات والمخزون, Secondary Actions: Collapse
+				1129 link Description: أرصدة وحركة الأصناف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1130 link Description: اللفات والأطوال والمتبقي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1131 link Description: قيمة المخزون ومتوسط التكلفة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1132 link Description: التحويلات والبضاعة بالطريق, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1133 link Description: الجرد والتلف والانخفاض, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1134 link Description: المخزون السالب والتكاليف المعلقة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1135 button تقارير البنوك والصناديق
+				1136 button (collapsed) Description: فتح أو إغلاق تقارير البنوك والصناديق, Secondary Actions: Expand
+				1137 button التقارير المحاسبية والقوائم المالية
+				1138 button (collapsed) Description: فتح أو إغلاق التقارير المحاسبية والقوائم المالية, Secondary Actions: Expand
+				1139 button التقارير الضريبية
+				1140 button (collapsed) Description: فتح أو إغلاق التقارير الضريبية, Secondary Actions: Expand
+				1141 button تقارير الأصول الثابتة
+				1142 button (collapsed) Description: فتح أو إغلاق تقارير الأصول الثابتة, Secondary Actions: Expand
+				1143 button تقارير الرواتب
+				1144 button (collapsed) Description: فتح أو إغلاق تقارير الرواتب, Secondary Actions: Expand
+			1145 button (expanded) الإعدادات, Secondary Actions: Collapse
+			1146 container nav-settings
+				1147 link Description: الإعدادات العامة وبيانات المنشأة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1148 link Description: الفروع والأبعاد المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1149 link Description: السنوات المالية والفترات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1150 link Description: العملات وأسعار الصرف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1151 link Description: الضرائب والاستقطاع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1152 link Description: تعيين الحسابات والربط المحاسبي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1153 link Description: إعدادات المبيعات والائتمان, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1154 link Description: إعدادات المشتريات والمطابقة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1155 link Description: إعدادات الشحنات وأنواع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1156 link Description: إعدادات المخزون والتكلفة والسالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1157 link Description: إعدادات الأصول الثابتة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1158 link Description: إعدادات الرواتب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1159 link Description: شروط الدفع, Value: …
+				1160 link Description: وسائل الدفع, Value: …
+				1161 link Description: ترقيم المستندات, Value: …
+				1162 link Description: تفاصيل الفواتير وقوالب الطباعة, Value: …
+				1163 link Description: الربط الإلكتروني والتكاملات, Value: …
+				1164 link Description: المستخدمون والأدوار والصلاحيات, Value: …
+				1165 link Description: مستويات الموافقة والاعتماد, Value: …
+				1166 link Description: الحقول الإضافية, Value: …
+				1167 link Description: إدارة المرفقات, Value: …
+				1168 link Description: التنبيهات, Value: …
+				1169 link Description: سجل التعديلات والعمليات, Value: …
+				1170 link Description: إعدادات الاشتراك, Value: …
+				1171 link Description: الملف الشخصي, Value: …
+		137 text دفتر
+	138 container
+		139 text دفتر لتجارة الأقمشة إدارة الأعمال
+		140 search text field (settable) Description: البحث عن شاشة أو تقرير, ID: global-search
+		141 text ⌘ K
+		142 button Description: خريطة الشاشات, ID: open-map
+		143 button Description: المساعدة, ID: open-help
+		144 container المالك
+			145 text م
+	146 tab group Description: الشاشات المفتوحة, ID: work-tabs
+		1172 tab (selectable, settable, boolean) لوحة المتابعة, Value: 0, ID: tab-dashboard
+		1173 tab (selectable, settable, boolean) تصنيفات وخصائص الأصناف, Value: 0, ID: tab-products-categories
+		1174 button إغلاق تبويب تصنيفات وخصائص الأصناف
+		1175 tab (selectable, settable, boolean) قائمة الشحنات, Value: 0, ID: tab-shipments-list
+		1176 button إغلاق تبويب قائمة الشحنات
+		1177 tab (selectable, settable, boolean) فواتير المشتريات, Value: 0, ID: tab-purchases-invoices
+		1178 button إغلاق تبويب فواتير المشتريات
+		1179 tab (selectable, settable, boolean) مقارنة مسودات التوزيع واعتمادها, Value: 0, ID: tab-shipments-allocation-comparison
+		1180 button إغلاق تبويب مقارنة مسودات التوزيع واعتمادها
+		1181 tab (selectable, settable, boolean) خطط توزيع التكاليف, Value: 0, ID: tab-shipments-allocation-plans
+		1182 button إغلاق تبويب خطط توزيع التكاليف
+		1183 tab (selectable, settable, boolean) الفواتير والمستندات المرتبطة بالشحنات, Value: 0, ID: tab-shipments-documents
+		1184 button إغلاق تبويب الفواتير والمستندات المرتبطة بالشحنات
+		1185 container
+			1186 tab (selected, settable, boolean) القيود المحاسبية, Value: 1, ID: tab-accounting-journals
+			1187 button إغلاق تبويب القيود المحاسبية
+		1188 tab (selectable, settable, boolean) مرتجعات المشتريات, Value: 0, ID: tab-purchases-returns
+		1189 button إغلاق تبويب مرتجعات المشتريات
+		1190 tab (selectable, settable, boolean) إشعارات المورد الدائنة والمدينة, Value: 0, ID: tab-purchases-notes
+		1191 button إغلاق تبويب إشعارات المورد الدائنة والمدينة
+		1192 tab (selectable, settable, boolean) سندات الموردين, Value: 0, ID: tab-purchases-vouchers
+		1193 button إغلاق تبويب سندات الموردين
+		1194 tab (selectable, settable, boolean) تخصيص الدفعات والمقدمات, Value: 0, ID: tab-purchases-payment-allocation
+		1195 button إغلاق تبويب تخصيص الدفعات والمقدمات
+		1196 tab (selectable, settable, boolean) تسويات وأرصدة الموردين, Value: 0, ID: tab-purchases-supplier-settlements
+		1197 button إغلاق تبويب تسويات وأرصدة الموردين
+		1198 tab (selectable, settable, boolean) مستندات الاستيراد والجمارك, Value: 0, ID: tab-shipments-customs
+		1199 button إغلاق تبويب مستندات الاستيراد والجمارك
+		1200 tab (selectable, settable, boolean) مركز تجميع وتخصيص التكاليف, Value: 0, ID: tab-shipments-cost-center
+		1201 button إغلاق تبويب مركز تجميع وتخصيص التكاليف
+		1202 tab (selectable, settable, boolean) استلام الشحنات واللفات, Value: 0, ID: tab-shipments-receipts
+		1203 button إغلاق تبويب استلام الشحنات واللفات
+		1204 tab (selectable, settable, boolean) الفحص والعزل والإفراج, Value: 0, ID: tab-shipments-inspection
+		1205 button إغلاق تبويب الفحص والعزل والإفراج
+		1206 tab (selectable, settable, boolean) مطابقة الفواتير والاستلام, Value: 0, ID: tab-shipments-matching
+		1207 button إغلاق تبويب مطابقة الفواتير والاستلام
+		1208 tab (selectable, settable, boolean) تسويات التكاليف المتأخرة, Value: 0, ID: tab-shipments-late-costs
+		1209 button إغلاق تبويب تسويات التكاليف المتأخرة
+		1210 tab (selectable, settable, boolean) تسويات فروقات الشحنات, Value: 0, ID: tab-shipments-difference-settlements
+		1211 button إغلاق تبويب تسويات فروقات الشحنات
+		1212 tab (selectable, settable, boolean) مطالبات الموردين والناقلين, Value: 0, ID: tab-shipments-claims
+		1213 button إغلاق تبويب مطالبات الموردين والناقلين
+		1214 tab (selectable, settable, boolean) قيمة المخزون ومتوسط التكلفة, Value: 0, ID: tab-reports-stock-valuation
+		1215 button إغلاق تبويب قيمة المخزون ومتوسط التكلفة
+		1216 tab (selectable, settable, boolean) كشوف الموردين وأعمار الذمم, Value: 0, ID: tab-reports-supplier-statements
+		1217 button إغلاق تبويب كشوف الموردين وأعمار الذمم
+		1218 tab (selectable, settable, boolean) الدفعات والمقدمات والأرصدة, Value: 0, ID: tab-reports-supplier-payments
+		1219 button إغلاق تبويب الدفعات والمقدمات والأرصدة
+	177 container القيود المحاسبية, ID: page-content
+		1220 link Description: دفتر, Value: …
+		1221 text ›
+		1222 text المحاسبة
+		1223 text ›
+		1224 text القيود المحاسبية
+		1225 text المحاسبة
+		1226 heading القيود المحاسبية, Value: 1
+			1227 text القيود المحاسبية
+		1228 button ملاحظات الشاشة
+		1229 link Description: ملف المبرمج, Value: …
+		1230 link Description: نسخة HTML, Value: …
+		1231 container business-page
+			1232 container
+				1233 text المحاسبة / القيود العامة
+				1234 heading قيد جديد, Value: 2
+					1235 text قيد جديد
+				1236 text مسودة بدأت حركة جديدة من هذا الرابط؛ لم تحفظ مسودة بعد.
+				1237 container
+					1238 text نوع القيد
+					1239 pop up button (collapsed, settable) Description: نوع القيد, Value: قبض من عميل, Secondary Actions: Expand
+						1240 menu
+							1241 قيد عادي
+							1242 (selected) قبض من عميل
+							1243 دفع لمورد
+							1244 تكلفة شحنة
+				1245 container
+					1246 text التاريخ
+					1247 date field (settable) Description: التاريخ, Value: 2026-10-20
+						1248 container
+							1249 stepper
+							1250 stepper
+							1251 stepper
+						1252 pop up button Show date picker Show date picker
+				1253 container
+					1254 text الفرع
+					1255 pop up button (collapsed, settable) Description: الفرع, Value: المركز الرئيسي — الرياض, Secondary Actions: Expand
+						1256 menu
+							1257 (selected) المركز الرئيسي — الرياض
+							1258 فرع جدة
+							1259 فرع الدمام
+				1260 container
+					1261 text البيان
+					1262 text field (settable) البيان
+				1263 heading قبض مرتبط بفاتورة العميل, Value: 2
+					1264 text قبض مرتبط بفاتورة العميل
+				1265 text تحدث ذمة الطرف ومتـبقي الفاتورة من المصدر نفسه.
+				1266 container
+					1267 text العميل
+					1268 pop up button (collapsed, settable) Description: العميل, Value: اختر العميل, Secondary Actions: Expand
+						1269 menu
+							1270 (selected) اختر العميل
+				1271 container
+					1272 text حساب الذمة
+					1273 container حساب الذمة
+						1274 text حدد الطرف وفاتورته
+				1275 container
+					1276 text الفاتورة المفتوحة
+					1277 pop up button (collapsed, settable) Description: الفاتورة المفتوحة, Value: اختر فاتورة من الفرع, Secondary Actions: Expand
+						1278 menu
+							1279 (selected) اختر فاتورة من الفرع
+				1280 container
+					1281 text المتبقي قبل هذه الحركة
+					1282 container المتبقي قبل هذه الحركة
+						1283 text —
+				1284 container
+					1285 text عملة الفاتورة
+					1286 container عملة الفاتورة
+						1287 text —
+				1288 container
+					1289 text المبلغ بعملة الفاتورة
+					1290 stepper (settable) المبلغ بعملة الفاتورة
+				1291 container
+					1292 text ريال لكل وحدة من عملة الفاتورة
+					1293 stepper (settable) ريال لكل وحدة من عملة الفاتورة
+				1294 container
+					1295 text حساب استلام المبلغ
+					1296 pop up button (collapsed, settable) Description: حساب استلام المبلغ, Value: اختر البنك أو الصندوق, Secondary Actions: Expand
+						1297 menu
+							1298 (selected) اختر البنك أو الصندوق
+							1299 110101 — البنك الرئيسي
+							1300 110102 — الصندوق الرئيسي
+							1301 110104 — مبالغ التحصيل الإلكتروني قيد التسوية
+							1302 110105 — شيكات تحت التحصيل
+							1303 110106 — صندوق فرع جدة
+							1304 110107 — صندوق فرع الدمام
+				1305 text مبلغ الحركة
+				1306 text —
+				1307 text المقبوض · SAR
+				1308 text —
+				1309 text المصدر
+				1310 text —
+				1311 text المسودة والمعاينة لا ترحلان حركة.
+				1312 button حفظ المسودة
+				1313 button معاينة القيد
+			1314 heading آخر القيود في الدفتر الموحد, Value: 2
+				1315 text آخر القيود في الدفتر الموحد
+			1316 table
+				1317 row
+					1318 cell
+						1319 text القيد/التاريخ
+					1320 cell
+						1321 text الحساب
+					1322 cell
+						1323 text مدين SAR
+					1324 cell
+						1325 text دائن SAR
+					1326 cell
+						1327 text الفرع
+				1328 row
+					1329 cell
+						1330 text JE-0021
+						1331 text 2026-10-18
+					1332 cell
+						1333 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1334 cell
+						1335 text 200.00
+					1336 cell
+						1337 text 0.00
+					1338 cell
+						1339 text R
+				1340 row
+					1341 cell
+						1342 text JE-0021
+						1343 text 2026-10-18
+					1344 cell
+						1345 text 210101 — ذمم موردين محليين
+					1346 cell
+						1347 text 0.00
+					1348 cell
+						1349 text 230.00
+					1350 cell
+						1351 text R
+				1352 row
+					1353 cell
+						1354 text JE-0021
+						1355 text 2026-10-18
+					1356 cell
+						1357 text 110501 — ضريبة مدخلات قابلة للخصم
+					1358 cell
+						1359 text 30.00
+					1360 cell
+						1361 text 0.00
+					1362 cell
+						1363 text R
+				1364 row
+					1365 cell
+						1366 text JE-0022
+						1367 text 2026-10-19
+					1368 cell
+						1369 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1370 cell
+						1371 text 200.00
+					1372 cell
+						1373 text 0.00
+					1374 cell
+						1375 text R
+				1376 row
+					1377 cell
+						1378 text JE-0022
+						1379 text 2026-10-19
+					1380 cell
+						1381 text 210101 — ذمم موردين محليين
+					1382 cell
+						1383 text 0.00
+					1384 cell
+						1385 text 230.00
+					1386 cell
+						1387 text R
+				1388 row
+					1389 cell
+						1390 text JE-0022
+						1391 text 2026-10-19
+					1392 cell
+						1393 text 110501 — ضريبة مدخلات قابلة للخصم
+					1394 cell
+						1395 text 30.00
+					1396 cell
+						1397 text 0.00
+					1398 cell
+						1399 text R
+				1400 row
+					1401 cell
+						1402 text JE-0023
+						1403 text 2026-10-19
+					1404 cell
+						1405 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1406 cell
+						1407 text 100.00
+					1408 cell
+						1409 text 0.00
+					1410 cell
+						1411 text R
+				1412 row
+					1413 cell
+						1414 text JE-0023
+						1415 text 2026-10-19
+					1416 cell
+						1417 text 210101 — ذمم موردين محليين
+					1418 cell
+						1419 text 0.00
+					1420 cell
+						1421 text 115.00
+					1422 cell
+						1423 text R
+				1424 row
+					1425 cell
+						1426 text JE-0023
+						1427 text 2026-10-19
+					1428 cell
+						1429 text 110501 — ضريبة مدخلات قابلة للخصم
+					1430 cell
+						1431 text 15.00
+					1432 cell
+						1433 text 0.00
+					1434 cell
+						1435 text R
+				1436 row
+					1437 cell
+						1438 text JE-0024
+						1439 text 2026-10-19
+					1440 cell
+						1441 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1442 cell
+						1443 text 4,500.00
+					1444 cell
+						1445 text 0.00
+					1446 cell
+						1447 text R
+				1448 row
+					1449 cell
+						1450 text JE-0024
+						1451 text 2026-10-19
+					1452 cell
+						1453 text 210101 — ذمم موردين محليين
+					1454 cell
+						1455 text 0.00
+					1456 cell
+						1457 text 5,175.00
+					1458 cell
+						1459 text R
+				1460 row
+					1461 cell
+						1462 text JE-0024
+						1463 text 2026-10-19
+					1464 cell
+						1465 text 110501 — ضريبة مدخلات قابلة للخصم
+					1466 cell
+						1467 text 675.00
+					1468 cell
+						1469 text 0.00
+					1470 cell
+						1471 text R
+				1472 row
+					1473 cell
+						1474 text JE-0025
+						1475 text 2026-10-19
+					1476 cell
+						1477 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1478 cell
+						1479 text 500.00
+					1480 cell
+						1481 text 0.00
+					1482 cell
+						1483 text R
+				1484 row
+					1485 cell
+						1486 text JE-0025
+						1487 text 2026-10-19
+					1488 cell
+						1489 text 210101 — ذمم موردين محليين
+					1490 cell
+						1491 text 0.00
+					1492 cell
+						1493 text 575.00
+					1494 cell
+						1495 text R
+				1496 row
+					1497 cell
+						1498 text JE-0025
+						1499 text 2026-10-19
+					1500 cell
+						1501 text 110501 — ضريبة مدخلات قابلة للخصم
+					1502 cell
+						1503 text 75.00
+					1504 cell
+						1505 text 0.00
+					1506 cell
+						1507 text R
+				1508 row
+					1509 cell
+						1510 text JE-0026
+						1511 text 2026-10-19
+					1512 cell
+						1513 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1514 cell
+						1515 text 0.00
+					1516 cell
+						1517 text 1,000.00
+					1518 cell
+						1519 text R
+				1520 row
+					1521 cell
+						1522 text JE-0026
+						1523 text 2026-10-19
+					1524 cell
+						1525 text 110301 — مخزون الأقمشة
+					1526 cell
+						1527 text 1,000.00
+					1528 cell
+						1529 text 0.00
+					1530 cell
+						1531 text R
+				1532 row
+					1533 cell
+						1534 text JE-0027
+						1535 text 2026-10-19
+					1536 cell
+						1537 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1538 cell
+						1539 text 0.00
+					1540 cell
+						1541 text 1,500.00
+					1542 cell
+						1543 text R
+				1544 row
+					1545 cell
+						1546 text JE-0027
+						1547 text 2026-10-19
+					1548 cell
+						1549 text 110301 — مخزون الأقمشة
+					1550 cell
+						1551 text 1,500.00
+					1552 cell
+						1553 text 0.00
+					1554 cell
+						1555 text R
+				1556 row
+					1557 cell
+						1558 text JE-0028
+						1559 text 2026-10-19
+					1560 cell
+						1561 text 110901 — تكاليف شحنات مؤهلة قيد التوزيع
+					1562 cell
+						1563 text 0.00
+					1564 cell
+						1565 text 2,500.00
+					1566 cell
+						1567 text R
+				1568 row
+					1569 cell
+						1570 text JE-0028
+						1571 text 2026-10-19
+					1572 cell
+						1573 text 110301 — مخزون الأقمشة
+					1574 cell
+						1575 text 2,500.00
+					1576 cell
+						1577 text 0.00
+					1578 cell
+						1579 text R
+			1580 link Description: فتح ميزان المراجعة, Value: …
+	1007 text  دفتر
+
+The focused UI element is 0 AXWebArea القيود المحاسبية — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/

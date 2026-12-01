@@ -1,0 +1,29 @@
+{
+  "review_date": "2026-10-20",
+  "source_version": 48,
+  "source_commit": "c7b27f0791898a2e5b14acc6be13043e33417611",
+  "main_document_count": 11,
+  "relative_markdown_links_checked": 70,
+  "broken_links": [],
+  "table_column_mismatches": [],
+  "credential_like_text_in_main_documents": false,
+  "utf8_decoding": "passed",
+  "common_fixture_checks": [
+    "five new fabrics",
+    "yard_to_metre exact 0.9144",
+    "purchase 13200",
+    "direct 350",
+    "shared 1500",
+    "final 15050",
+    "metres 914.4",
+    "largest-remainder expected shares",
+    "assumed eligible local VAT178.50",
+    "first receipt1554.98 and target stock value2954.98"
+  ],
+  "independent_arithmetic": "Python Decimal and Fraction; validates expected fixture, not the current ERP implementation",
+  "cross_review": "All main documents cross-reviewed by a specialist other than their author; identified source/wording issues corrected or explicitly left as implementation gaps. Index independently cross-reviewed.",
+  "implementation_status": "open",
+  "site_changed_in_this_review": false,
+  "customer_transactions_posted_in_this_review": false,
+  "source_checkout_clean": true
+}

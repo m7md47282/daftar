@@ -82,13 +82,14 @@ export class AccountPicker extends SearchBox<any> {
   required = input(false);
   readonly = input(false);
   groups = input(false);
+  parents = input(false);
   picked = output<any>();
   label = signal('');
   constructor() {
     super();
     effect(() => { const v = this.value(); this.label.set(v ? `${v.code} - ${v.name}` : ''); });
   }
-  fetch(q: string) { return this.api.get('/accounts/search', { q, all: this.groups() ? '1' : undefined }); }
+  fetch(q: string) { return this.api.get('/accounts/search', { q, all: this.groups() ? '1' : undefined, groups: this.parents() ? '1' : undefined }); }
   choose(a: any) { this.value.set(a); this.picked.emit(a); }
   override onInput(v: string) { this.label.set(v); super.onInput(v); }
 }
@@ -100,7 +101,7 @@ export class AccountPicker extends SearchBox<any> {
     <input #box [value]="text()" [readonly]="readonly()" placeholder="{{ placeholder() }}"
       (input)="text.set($any($event.target).value); onInput($any($event.target).value)" (focus)="onFocus()" (keydown)="onKey($event)" (blur)="blur()" />
     @if (open() && !readonly()) {
-      <div class="list" style="min-width: 380px">
+      <div class="list" style="min-width: min(380px, 90vw)">
         @for (it of results(); track it.id; let i = $index) {
           <div [class.on]="i === hi()" (mousedown)="pick(it)"><span>{{ it.name_ar }}</span><small>{{ it.code }} · متوفر {{ it.qty }}</small></div>
         } @empty { <div class="muted">لا نتائج</div> }
@@ -115,4 +116,29 @@ export class ItemPicker extends SearchBox<any> {
   picked = output<any>();
   fetch(q: string) { return this.api.get('/items', { q }); }
   choose(it: any) { this.picked.emit(it); }
+}
+
+// An open sales invoice of any customer, searched by number or customer name, oldest due first (receipt voucher).
+@Component({
+  selector: 'open-invoice-picker',
+  template: `
+  <div class="picker">
+    <input class="inp" [value]="label()" placeholder="رقم الفاتورة أو اسم العميل…" (input)="label.set($any($event.target).value); onInput($any($event.target).value)"
+      (focus)="onFocus()" (keydown)="onKey($event)" (blur)="blur()" />
+    @if (open()) {
+      <div class="list">
+        @for (i of results(); track i.document_id; let n = $index) {
+          <div [class.on]="n === hi()" (mousedown)="pick(i)"><span>فاتورة {{ i.number }} — {{ i.party_name }}</span>
+            <small>{{ i.date }}{{ i.due_date ? ' · تستحق ' + i.due_date : '' }} · المتبقي {{ fmt(+i.remaining) }}{{ i.currency !== 'SAR' ? ' (' + i.currency + ')' : '' }}</small></div>
+        } @empty { <div class="muted">لا فواتير مفتوحة مطابقة</div> }
+      </div>
+    }
+  </div>`,
+})
+export class OpenInvoicePicker extends SearchBox<any> {
+  label = signal('');
+  picked = output<any>();
+  fmt = money;
+  fetch(q: string) { return this.api.get('/sales/open-invoices', { q }); }
+  choose(i: any) { this.label.set(''); this.results.set([]); this.picked.emit(i); }
 }

@@ -1,0 +1,910 @@
+TAP version 13
+# Subtest: R01-01 invalid leaf closing/class pairs reject before any write and valid pairs remain supported
+ok 1 - R01-01 invalid leaf closing/class pairs reject before any write and valid pairs remain supported
+  ---
+  duration_ms: 1268.990557
+  type: 'test'
+  ...
+# Subtest: R01-02 one-field patch validates the full closing/class state while a valid combined unused-account change succeeds
+ok 2 - R01-02 one-field patch validates the full closing/class state while a valid combined unused-account change succeeds
+  ---
+  duration_ms: 409.529225
+  type: 'test'
+  ...
+# Subtest: R01-03 start/stop and definition dates reject impossible calendars and inverted intervals without history edits
+ok 3 - R01-03 start/stop and definition dates reject impossible calendars and inverted intervals without history edits
+  ---
+  duration_ms: 377.427911
+  type: 'test'
+  ...
+# Subtest: R01-04 the designated result account keeps its valid role even before its first posting
+ok 4 - R01-04 the designated result account keeps its valid role even before its first posting
+  ---
+  duration_ms: 414.603993
+  type: 'test'
+  ...
+# Subtest: R01-05 account branch requires actual company ownership and the local branch remains usable
+ok 5 - R01-05 account branch requires actual company ownership and the local branch remains usable
+  ---
+  duration_ms: 782.499623
+  type: 'test'
+  ...
+# Subtest: R01-06 descriptive nature keeps the prior contract; omitted patch values never detach a used child
+ok 6 - R01-06 descriptive nature keeps the prior contract; omitted patch values never detach a used child
+  ---
+  duration_ms: 475.656927
+  type: 'test'
+  ...
+# Subtest: BP01 actual HTTP direct journal refuses each foreign party, cost and header/line branch reference
+ok 7 - BP01 actual HTTP direct journal refuses each foreign party, cost and header/line branch reference
+  ---
+  duration_ms: 1917.200576
+  type: 'test'
+  ...
+# Subtest: BP02 ordinary direct HTTP journal cannot spoof a real unrelated creator or document origin
+ok 8 - BP02 ordinary direct HTTP journal cannot spoof a real unrelated creator or document origin
+  ---
+  duration_ms: 990.174068
+  type: 'test'
+  ...
+# Subtest: BP03 actual HTTP artifact mutations preserve company isolation while branch sharing is recorded as policy
+ok 9 - BP03 actual HTTP artifact mutations preserve company isolation while branch sharing is recorded as policy
+  ---
+  duration_ms: 1487.267641
+  type: 'test'
+  ...
+# Subtest: BP04 actual application SQL deferred balance guard rejects at commit and fully rolls back
+ok 10 - BP04 actual application SQL deferred balance guard rejects at commit and fully rolls back
+  ---
+  duration_ms: 456.106465
+  type: 'test'
+  ...
+# Subtest: CF-T01 independent literal cash cycle, accrual settlements, repeated lines, reversal and three periods
+ok 11 - CF-T01 independent literal cash cycle, accrual settlements, repeated lines, reversal and three periods
+  ---
+  duration_ms: 1945.660113
+  type: 'test'
+  ...
+# Subtest: CF-T02 net-zero mixed cash is not an internal transfer; full allocations validate directions, capacities and pairs
+ok 12 - CF-T02 net-zero mixed cash is not an internal transfer; full allocations validate directions, capacities and pairs
+  ---
+  duration_ms: 415.814556
+  type: 'test'
+  ...
+# Subtest: CF-T03 actual year close and next-year carry preserve cash; closing and foundational opening are separate
+ok 13 - CF-T03 actual year close and next-year carry preserve cash; closing and foundational opening are separate
+  ---
+  duration_ms: 437.539045
+  type: 'test'
+  ...
+# Subtest: CF-T04 dated analytical meaning never leaks future policy backwards; membership changes block approval
+ok 14 - CF-T04 dated analytical meaning never leaks future policy backwards; membership changes block approval
+  ---
+  duration_ms: 500.149298
+  type: 'test'
+  ...
+# Subtest: CF-T05 ownership at company and line level; manager-only writes and company-only approval
+ok 15 - CF-T05 ownership at company and line level; manager-only writes and company-only approval
+  ---
+  duration_ms: 987.265497
+  type: 'test'
+  ...
+# Subtest: CF-T06 missing data and policy-semantic conflicts prevent approval; noncash revisions stay separate and immutable
+ok 16 - CF-T06 missing data and policy-semantic conflicts prevent approval; noncash revisions stay separate and immutable
+  ---
+  duration_ms: 789.189985
+  type: 'test'
+  ...
+# Subtest: CF-T07 existing cash API, CSV, frozen snapshot and as-issued comparison agree without live rewriting
+ok 17 - CF-T07 existing cash API, CSV, frozen snapshot and as-issued comparison agree without live rewriting
+  ---
+  duration_ms: 473.085006
+  type: 'test'
+  ...
+# Subtest: CF-T08 exact decimal text above Number halala range survives flow, ledger and BS
+ok 18 - CF-T08 exact decimal text above Number halala range survives flow, ledger and BS
+  ---
+  duration_ms: 164.589462
+  type: 'test'
+  ...
+# Subtest: CF-T09 annual fiscal start selects dated policy regime; cross-year and incompatible2027 choices reject
+ok 19 - CF-T09 annual fiscal start selects dated policy regime; cross-year and incompatible2027 choices reject
+  ---
+  duration_ms: 331.385739
+  type: 'test'
+  ...
+# (node:39812) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: CH-01 invoice intent replay, normalized money and conflicting contents after commit
+ok 20 - CH-01 invoice intent replay, normalized money and conflicting contents after commit
+  ---
+  duration_ms: 917.885649
+  type: 'test'
+  ...
+# Subtest: CH-02 voucher intent replay, different content and distinct legitimate request
+ok 21 - CH-02 voucher intent replay, different content and distinct legitimate request
+  ---
+  duration_ms: 342.751832
+  type: 'test'
+  ...
+# Subtest: CH-03 same invoice request on two real connections under proved company lock
+ok 22 - CH-03 same invoice request on two real connections under proved company lock
+  ---
+  duration_ms: 305.124036
+  type: 'test'
+  ...
+# Subtest: CH-04 same voucher request on two real connections under proved company lock
+ok 23 - CH-04 same voucher request on two real connections under proved company lock
+  ---
+  duration_ms: 405.937906
+  type: 'test'
+  ...
+# Subtest: CH-05 invoice controlled failure after real SQL stock
+ok 24 - CH-05 invoice controlled failure after real SQL stock
+  ---
+  duration_ms: 289.532305
+  type: 'test'
+  ...
+# Subtest: CH-06 invoice controlled failure after real SQL first_line
+ok 25 - CH-06 invoice controlled failure after real SQL first_line
+  ---
+  duration_ms: 302.154972
+  type: 'test'
+  ...
+# Subtest: CH-07 invoice controlled failure after real SQL tax_state
+ok 26 - CH-07 invoice controlled failure after real SQL tax_state
+  ---
+  duration_ms: 301.078594
+  type: 'test'
+  ...
+# Subtest: CH-08 voucher controlled failure after real SQL first_line
+ok 27 - CH-08 voucher controlled failure after real SQL first_line
+  ---
+  duration_ms: 320.156409
+  type: 'test'
+  ...
+# Subtest: CH-09 voucher controlled failure after real SQL document_link
+ok 28 - CH-09 voucher controlled failure after real SQL document_link
+  ---
+  duration_ms: 298.214025
+  type: 'test'
+  ...
+# Subtest: CH-10 AI changed valuation with identical sale total requires a fresh preview
+ok 29 - CH-10 AI changed valuation with identical sale total requires a fresh preview
+  ---
+  duration_ms: 439.25781
+  type: 'test'
+  ...
+# Subtest: CH-11 AI post-draft changed same total accounts requires new preview
+ok 30 - CH-11 AI post-draft changed same total accounts requires new preview
+  ---
+  duration_ms: 400.287297
+  type: 'test'
+  ...
+# Subtest: CH-12 AI callback failure restores pending and exact retry writes once
+ok 31 - CH-12 AI callback failure restores pending and exact retry writes once
+  ---
+  duration_ms: 335.923541
+  type: 'test'
+  ...
+# Subtest: CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+ok 32 - CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+  ---
+  duration_ms: 364.817829
+  type: 'test'
+  ...
+# Subtest: CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+ok 33 - CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+  ---
+  duration_ms: 569.30207
+  type: 'test'
+  ...
+# Subtest: CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+ok 34 - CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+  ---
+  duration_ms: 364.285229
+  type: 'test'
+  ...
+# Subtest: CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+ok 35 - CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+  ---
+  duration_ms: 503.341577
+  type: 'test'
+  ...
+# Subtest: CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+ok 36 - CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+  ---
+  duration_ms: 380.587052
+  type: 'test'
+  ...
+# Subtest: CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+ok 37 - CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+  ---
+  duration_ms: 401.26522
+  type: 'test'
+  ...
+# Subtest: CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+ok 38 - CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+  ---
+  duration_ms: 390.669308
+  type: 'test'
+  ...
+# Subtest: CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+ok 39 - CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+  ---
+  duration_ms: 405.014178
+  type: 'test'
+  ...
+# Subtest: CC-01 same draft is posted once under a proven row-lock wait
+ok 40 - CC-01 same draft is posted once under a proven row-lock wait
+  ---
+  duration_ms: 836.098283
+  type: 'test'
+  ...
+# Subtest: CC-02 same direct request: inspect financial effect separately from replay response
+ok 41 - CC-02 same direct request: inspect financial effect separately from replay response
+  ---
+  duration_ms: 329.318176
+  type: 'test'
+  ...
+# Subtest: CC-03 declared one-opening policy survives two distinct concurrent identities
+ok 42 - CC-03 declared one-opening policy survives two distinct concurrent identities
+  ---
+  duration_ms: 293.768544
+  type: 'test'
+  ...
+# Subtest: CC-04 first posting holds the shared guard before a competing structural check
+ok 43 - CC-04 first posting holds the shared guard before a competing structural check
+  ---
+  duration_ms: 549.608399
+  type: 'test'
+  ...
+# Subtest: CC-05 opposite concurrent parent changes cannot commit a two-account cycle
+ok 44 - CC-05 opposite concurrent parent changes cannot commit a two-account cycle
+  ---
+  duration_ms: 630.420525
+  type: 'test'
+  ...
+# Subtest: CC-06 posting company guard commits before competing period tightening
+ok 45 - CC-06 posting company guard commits before competing period tightening
+  ---
+  duration_ms: 322.88754
+  type: 'test'
+  ...
+# Subtest: CC-07 period tightening company guard commits before competing posting
+ok 46 - CC-07 period tightening company guard commits before competing posting
+  ---
+  duration_ms: 311.72872
+  type: 'test'
+  ...
+# Subtest: CC-08 stale close uses actual isolation, rolls back, and caller retry closes committed posting
+ok 47 - CC-08 stale close uses actual isolation, rolls back, and caller retry closes committed posting
+  ---
+  duration_ms: 377.902761
+  type: 'test'
+  ...
+# Subtest: CY-01 one connected cycle with committed trace at every bridge
+ok 48 - CY-01 one connected cycle with committed trace at every bridge
+  ---
+  duration_ms: 1091.437851
+  type: 'test'
+  ...
+# Subtest: NF-01 company creation does not inherit another company chart or journal
+ok 49 - NF-01 company creation does not inherit another company chart or journal
+  ---
+  duration_ms: 875.543724
+  type: 'test'
+  ...
+# Subtest: NF-02 actual application role cannot read foreign company accounting rows
+ok 50 - NF-02 actual application role cannot read foreign company accounting rows
+  ---
+  duration_ms: 554.190164
+  type: 'test'
+  ...
+# Subtest: NF-03 foreign company account is refused with no partial posting or sequence increment
+ok 51 - NF-03 foreign company account is refused with no partial posting or sequence increment
+  ---
+  duration_ms: 484.643696
+  type: 'test'
+  ...
+# Subtest: NF-04 RLS WITH CHECK refuses writing a foreign company row
+ok 52 - NF-04 RLS WITH CHECK refuses writing a foreign company row
+  ---
+  duration_ms: 507.933189
+  type: 'test'
+  ...
+# Subtest: NF-05 absent company context sees no accounting data and cannot write
+ok 53 - NF-05 absent company context sees no accounting data and cannot write
+  ---
+  duration_ms: 239.523721
+  type: 'test'
+  ...
+# Subtest: NF-06 account parent must be a group from the same company
+ok 54 - NF-06 account parent must be a group from the same company
+  ---
+  duration_ms: 536.015814
+  type: 'test'
+  ...
+# Subtest: NF-07 structural moves cannot introduce self or descendant cycles
+ok 55 - NF-07 structural moves cannot introduce self or descendant cycles
+  ---
+  duration_ms: 254.444755
+  type: 'test'
+  ...
+# Subtest: NF-08 group with children cannot become a posting account
+ok 56 - NF-08 group with children cannot become a posting account
+  ---
+  duration_ms: 269.580816
+  type: 'test'
+  ...
+# Subtest: NF-09 dated definitions preserve account identity and posting-time labels
+ok 57 - NF-09 dated definitions preserve account identity and posting-time labels
+  ---
+  duration_ms: 250.810397
+  type: 'test'
+  ...
+# Subtest: NF-10 all historical codes remain reserved after rename and deletion
+ok 58 - NF-10 all historical codes remain reserved after rename and deletion
+  ---
+  duration_ms: 248.245592
+  type: 'test'
+  ...
+# Subtest: NF-11 used leaf and its ancestors resist deletion and structural changes
+ok 59 - NF-11 used leaf and its ancestors resist deletion and structural changes
+  ---
+  duration_ms: 254.069752
+  type: 'test'
+  ...
+# Subtest: NF-12 F14 classification-only patch must preserve parent classification
+ok 60 - NF-12 F14 classification-only patch must preserve parent classification
+  ---
+  duration_ms: 238.184054
+  type: 'test'
+  ...
+# Subtest: NF-13 F14 classification-only group patch must preserve child classifications
+ok 61 - NF-13 F14 classification-only group patch must preserve child classifications
+  ---
+  duration_ms: 260.335218
+  type: 'test'
+  ...
+# Subtest: NF-14 incomplete and unbalanced drafts have no financial effect or book bump
+ok 62 - NF-14 incomplete and unbalanced drafts have no financial effect or book bump
+  ---
+  duration_ms: 251.272823
+  type: 'test'
+  ...
+# Subtest: NF-15 posting validation rejects malformed inputs atomically
+ok 63 - NF-15 posting validation rejects malformed inputs atomically
+  ---
+  duration_ms: 256.78426
+  type: 'test'
+  ...
+# Subtest: NF-16 account start and stop dates are inclusive and block new out-of-range entries
+ok 64 - NF-16 account start and stop dates are inclusive and block new out-of-range entries
+  ---
+  duration_ms: 249.467865
+  type: 'test'
+  ...
+# Subtest: NF-17 text money preserves exact halalas beyond the JS safe integer and at line limit
+ok 65 - NF-17 text money preserves exact halalas beyond the JS safe integer and at line limit
+  ---
+  duration_ms: 296.510751
+  type: 'test'
+  ...
+# Subtest: NF-18 money validator must reject negative and over-limit BigInt inputs
+ok 66 - NF-18 money validator must reject negative and over-limit BigInt inputs
+  ---
+  duration_ms: 1.015737
+  type: 'test'
+  ...
+# Subtest: NF-19 unsafe JSON numeric money cannot silently lose a halala while remaining balanced
+ok 67 - NF-19 unsafe JSON numeric money cannot silently lose a halala while remaining balanced
+  ---
+  duration_ms: 277.188593
+  type: 'test'
+  ...
+# Subtest: NF-20 trader strictHalala must protect integer precision before returning Number
+ok 68 - NF-20 trader strictHalala must protect integer precision before returning Number
+  ---
+  duration_ms: 0.820867
+  type: 'test'
+  ...
+# Subtest: NF-21 sequential same-key retry yields one entry, conflict is refused, key is company scoped
+ok 69 - NF-21 sequential same-key retry yields one entry, conflict is refused, key is company scoped
+  ---
+  duration_ms: 468.80055
+  type: 'test'
+  ...
+# Subtest: NF-22 no-key repeated direct posting is two authorized postings under the current contract
+ok 70 - NF-22 no-key repeated direct posting is two authorized postings under the current contract
+  ---
+  duration_ms: 235.422546
+  type: 'test'
+  ...
+# Subtest: NF-23 application SQL cannot UPDATE or DELETE posted header or lines
+ok 71 - NF-23 application SQL cannot UPDATE or DELETE posted header or lines
+  ---
+  duration_ms: 263.54479
+  type: 'test'
+  ...
+# Subtest: NF-24 F10 app SQL cannot append a balanced pair to an already committed journal
+ok 72 - NF-24 F10 app SQL cannot append a balanced pair to an already committed journal
+  ---
+  duration_ms: 242.600897
+  type: 'test'
+  ...
+# Subtest: NF-25 F10 app SQL cannot commit a journal header with no lines
+ok 73 - NF-25 F10 app SQL cannot commit a journal header with no lines
+  ---
+  duration_ms: 238.573771
+  type: 'test'
+  ...
+# Subtest: NF-26 SQL journal line copies must agree with header date and purpose
+ok 74 - NF-26 SQL journal line copies must agree with header date and purpose
+  ---
+  duration_ms: 252.521535
+  type: 'test'
+  ...
+# Subtest: NF-27 linked full reversal preserves party and cost dimensions and clears subsidiary balance
+ok 75 - NF-27 linked full reversal preserves party and cost dimensions and clears subsidiary balance
+  ---
+  duration_ms: 268.417269
+  type: 'test'
+  ...
+# Subtest: NF-28 F15 linked reversal must refuse swapping original party and cost dimensions
+ok 76 - NF-28 F15 linked reversal must refuse swapping original party and cost dimensions
+  ---
+  duration_ms: 253.793072
+  type: 'test'
+  ...
+# Subtest: NF-29 F17 direct journal creation cannot spoof its creator identity from input
+ok 77 - NF-29 F17 direct journal creation cannot spoof its creator identity from input
+  ---
+  duration_ms: 250.825359
+  type: 'test'
+  ...
+# Subtest: NF-30 F11 audit evidence cannot be UPDATEd or DELETEd by the application DB role
+ok 78 - NF-30 F11 audit evidence cannot be UPDATEd or DELETEd by the application DB role
+  ---
+  duration_ms: 230.418432
+  type: 'test'
+  ...
+# Subtest: NF-31 continuous ledger carries prior balances into next year without a second opening
+ok 79 - NF-31 continuous ledger carries prior balances into next year without a second opening
+  ---
+  duration_ms: 254.728199
+  type: 'test'
+  ...
+# Subtest: FR-01 HTTP year transition controls and final-through-reopen bypass
+ok 80 - FR-01 HTTP year transition controls and final-through-reopen bypass
+  ---
+  duration_ms: 1742.285553
+  type: 'test'
+  ...
+# Subtest: FR-02 authorized fiscal transitions and posting controls
+ok 81 - FR-02 authorized fiscal transitions and posting controls
+  ---
+  duration_ms: 431.896
+  type: 'test'
+  ...
+# Subtest: FR-03/04 independent BigInt financial oracle and supplementary closing
+ok 82 - FR-03/04 independent BigInt financial oracle and supplementary closing
+  ---
+  duration_ms: 633.25612
+  type: 'test'
+  ...
+# Subtest: FR-05 same branch TB and ledger must agree with line/header dimension mismatch
+ok 83 - FR-05 same branch TB and ledger must agree with line/header dimension mismatch
+  ---
+  duration_ms: 320.555189
+  type: 'test'
+  ...
+# Subtest: FR-06 company artifact isolation and branch-policy observation
+ok 84 - FR-06 company artifact isolation and branch-policy observation
+  ---
+  duration_ms: 823.051847
+  type: 'test'
+  ...
+# Subtest: FR-07 approval must reject explicitly unbalanced trial balance
+ok 85 - FR-07 approval must reject explicitly unbalanced trial balance
+  ---
+  duration_ms: 342.762292
+  type: 'test'
+  ...
+# Subtest: FR-08 equity approval must retain underlying unbalanced BS blocker
+ok 86 - FR-08 equity approval must retain underlying unbalanced BS blocker
+  ---
+  duration_ms: 333.074567
+  type: 'test'
+  ...
+# Subtest: FR-09 frozen content integrity, latest change and normal stale signal
+ok 87 - FR-09 frozen content integrity, latest change and normal stale signal
+  ---
+  duration_ms: 268.009474
+  type: 'test'
+  ...
+# Subtest: FR-10 ledger snapshot must track year reopening like TB snapshot
+ok 88 - FR-10 ledger snapshot must track year reopening like TB snapshot
+  ---
+  duration_ms: 329.512494
+  type: 'test'
+  ...
+# Subtest: FR-11 deterministic old transaction commits after freeze and must mark stale
+ok 89 - FR-11 deterministic old transaction commits after freeze and must mark stale
+  ---
+  duration_ms: 355.262027
+  type: 'test'
+  ...
+# Subtest: IT-01 actual posting rollback after head, observed independently after transaction
+ok 90 - IT-01 actual posting rollback after head, observed independently after transaction
+  ---
+  duration_ms: 849.072008
+  type: 'test'
+  ...
+# Subtest: IT-02 actual posting rollback after first_line, observed independently after transaction
+ok 91 - IT-02 actual posting rollback after first_line, observed independently after transaction
+  ---
+  duration_ms: 304.957854
+  type: 'test'
+  ...
+# Subtest: IT-03 actual posting rollback after draft_link, observed independently after transaction
+ok 92 - IT-03 actual posting rollback after draft_link, observed independently after transaction
+  ---
+  duration_ms: 312.496208
+  type: 'test'
+  ...
+# Subtest: IT-04 current membership revocation blocks an existing real HTTP session
+ok 93 - IT-04 current membership revocation blocks an existing real HTTP session
+  ---
+  duration_ms: 469.030426
+  type: 'test'
+  ...
+# Subtest: IT-05 changing company header does not grant company membership
+ok 94 - IT-05 changing company header does not grant company membership
+  ---
+  duration_ms: 630.468295
+  type: 'test'
+  ...
+# (node:39959) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: IT-06 generic full reversal of a document entry needs an explicit ownership/correction contract
+not ok 95 - IT-06 generic full reversal of a document entry needs an explicit ownership/correction contract
+  ---
+  duration_ms: 467.143487
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/extracted-readiness-fixed/tests/integration-contracts.test.ts:99:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    IT-06: Generic document cancellation cannot silently leave active tax document inconsistent with ledger
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    check (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/extracted-readiness-fixed/tests/audit-helpers.ts:66:10)
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/extracted-readiness-fixed/tests/integration-contracts.test.ts:121:7)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: IT-07 internal AI preview has no committed financial effect, then exact stable confirmation saves once
+ok 96 - IT-07 internal AI preview has no committed financial effect, then exact stable confirmation saves once
+  ---
+  duration_ms: 361.437009
+  type: 'test'
+  ...
+# Subtest: IT-08 changed resolved default amount needs a new AI confirmation
+ok 97 - IT-08 changed resolved default amount needs a new AI confirmation
+  ---
+  duration_ms: 321.010841
+  type: 'test'
+  ...
+# Subtest: IT-09 AI rechecks an actual period change before confirmation and leaves no document
+ok 98 - IT-09 AI rechecks an actual period change before confirmation and leaves no document
+  ---
+  duration_ms: 365.989633
+  type: 'test'
+  ...
+# Subtest: IT-10 receipt voucher requires an eligible cash or bank account on the server
+ok 99 - IT-10 receipt voucher requires an eligible cash or bank account on the server
+  ---
+  duration_ms: 301.317955
+  type: 'test'
+  ...
+# Subtest: IT-11 membership branch must belong to its company
+ok 100 - IT-11 membership branch must belong to its company
+  ---
+  duration_ms: 613.36125
+  type: 'test'
+  ...
+# Subtest: IT-12 CSV preserves exact financial text and neutralizes executable text
+ok 101 - IT-12 CSV preserves exact financial text and neutralizes executable text
+  ---
+  duration_ms: 1.446016
+  type: 'test'
+  ...
+# Subtest: MC-01 real HTTP rejects already lossy or fractional JSON lexemes, preserving exact large text
+ok 102 - MC-01 real HTTP rejects already lossy or fractional JSON lexemes, preserving exact large text
+  ---
+  duration_ms: 1053.662863
+  type: 'test'
+  ...
+# Subtest: MC-02 bigint line limits and Number converter limits are independent, with exact core maximum
+ok 103 - MC-02 bigint line limits and Number converter limits are independent, with exact core maximum
+  ---
+  duration_ms: 276.302709
+  type: 'test'
+  ...
+# Subtest: MC-03 channel adapter preserves safe integer halalas without an intermediate SAR Number
+ok 104 - MC-03 channel adapter preserves safe integer halalas without an intermediate SAR Number
+  ---
+  duration_ms: 260.764478
+  type: 'test'
+  ...
+# (node:40018) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+ok 105 - IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+  ---
+  duration_ms: 857.869234
+  type: 'test'
+  ...
+# Subtest: IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+ok 106 - IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+  ---
+  duration_ms: 442.914901
+  type: 'test'
+  ...
+# Subtest: S3A-R05-01 runtime state allowlists reject forged final and invalid period targets without changes
+ok 107 - S3A-R05-01 runtime state allowlists reject forged final and invalid period targets without changes
+  ---
+  duration_ms: 1242.709652
+  type: 'test'
+  ...
+# Subtest: S3A-R05-02 legitimate final close captures five consistent fresh immutable references
+ok 108 - S3A-R05-02 legitimate final close captures five consistent fresh immutable references
+  ---
+  duration_ms: 420.314759
+  type: 'test'
+  ...
+# Subtest: S3A-R05-03 public snapshot inputs cannot forge closing provenance or runtime approval type
+ok 109 - S3A-R05-03 public snapshot inputs cannot forge closing provenance or runtime approval type
+  ---
+  duration_ms: 479.360118
+  type: 'test'
+  ...
+# Subtest: S3A-R05-04 conservative company revision staleness distinguishes independent companies and preserves range/content
+ok 110 - S3A-R05-04 conservative company revision staleness distinguishes independent companies and preserves range/content
+  ---
+  duration_ms: 611.538174
+  type: 'test'
+  ...
+# Subtest: S3A-R05-05 worksheet approval retains known before/adjustment column imbalances
+ok 111 - S3A-R05-05 worksheet approval retains known before/adjustment column imbalances
+  ---
+  duration_ms: 726.08435
+  type: 'test'
+  ...
+# Subtest: RO-01 independent decimal 0.10 plus 0.20 equals 0.30, with committed line-level values
+ok 112 - RO-01 independent decimal 0.10 plus 0.20 equals 0.30, with committed line-level values
+  ---
+  duration_ms: 887.742855
+  type: 'test'
+  ...
+# Subtest: RO-02 five committed journal lines balance to independently fixed 100000 per side
+ok 113 - RO-02 five committed journal lines balance to independently fixed 100000 per side
+  ---
+  duration_ms: 305.753991
+  type: 'test'
+  ...
+# Subtest: RO-03 report boundaries, backdated ordering, running balances, reversal dates and no-movement range
+ok 114 - RO-03 report boundaries, backdated ordering, running balances, reversal dates and no-movement range
+  ---
+  duration_ms: 340.514649
+  type: 'test'
+  ...
+# Subtest: RO-04 mixed debit/credit child balances are not netted or double-counted into grand total
+ok 115 - RO-04 mixed debit/credit child balances are not netted or double-counted into grand total
+  ---
+  duration_ms: 271.245444
+  type: 'test'
+  ...
+# Subtest: RO-05 unmapped effective account remains in trial balance and actually blocks approved snapshot
+ok 116 - RO-05 unmapped effective account remains in trial balance and actually blocks approved snapshot
+  ---
+  duration_ms: 322.395788
+  type: 'test'
+  ...
+# Subtest: RO-06 exact text money survives ledger, position and immutable snapshot beyond Number safe precision
+ok 117 - RO-06 exact text money survives ledger, position and immutable snapshot beyond Number safe precision
+  ---
+  duration_ms: 273.075258
+  type: 'test'
+  ...
+# Subtest: IR-06 cash composition change effective exactly on first report date cannot silently approve
+ok 118 - IR-06 cash composition change effective exactly on first report date cannot silently approve
+  ---
+  duration_ms: 712.444071
+  type: 'test'
+  ...
+# Subtest: IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+ok 119 - IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+  ---
+  duration_ms: 267.293002
+  type: 'test'
+  ...
+# Subtest: IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+ok 120 - IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+  ---
+  duration_ms: 56.363735
+  type: 'test'
+  ...
+# Subtest: IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+ok 121 - IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+  ---
+  duration_ms: 432.46835
+  type: 'test'
+  ...
+# Subtest: IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+ok 122 - IR-01 independent rational arithmetic at safe boundaries, signs, ties and refusal domain
+  ---
+  duration_ms: 580.951814
+  type: 'test'
+  ...
+# Subtest: IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+ok 123 - IR-02 ordinary-role SQL polluted allocations fail closed and append-only correction preserves journals
+  ---
+  duration_ms: 237.073992
+  type: 'test'
+  ...
+# Subtest: IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+ok 124 - IR-03 mixed internal and external cash traces each line and separately discloses noncash residual
+  ---
+  duration_ms: 111.151646
+  type: 'test'
+  ...
+# Subtest: IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+ok 125 - IR-04 partial branch with hidden counterpart is visibly incomplete while full company remains correct
+  ---
+  duration_ms: 170.306196
+  type: 'test'
+  ...
+# Subtest: IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+ok 126 - IR-05 channel refuses unsafe gross sum even when discounted final amount is safe, with positive small control
+  ---
+  duration_ms: 293.563257
+  type: 'test'
+  ...
+# Subtest: S3A-ID01 same draft identity replays once, conflicting content is refused, equal amounts with distinct identities remain legitimate
+ok 127 - S3A-ID01 same draft identity replays once, conflicting content is refused, equal amounts with distinct identities remain legitimate
+  ---
+  duration_ms: 873.501472
+  type: 'test'
+  ...
+# Subtest: S3A-R01-07 one company opening holds when another branch cannot see the first opening through RLS
+ok 128 - S3A-R01-07 one company opening holds when another branch cannot see the first opening through RLS
+  ---
+  duration_ms: 944.614935
+  type: 'test'
+  ...
+# Subtest: S3A-R02-01 a balanced visible subset cannot masquerade as a complete linked reversal
+ok 129 - S3A-R02-01 a balanced visible subset cannot masquerade as a complete linked reversal
+  ---
+  duration_ms: 978.310619
+  type: 'test'
+  ...
+# Subtest: S3A-TR01 two same-account lines retain unique journal-to-ledger trace and reach TB and statements once
+ok 130 - S3A-TR01 two same-account lines retain unique journal-to-ledger trace and reach TB and statements once
+  ---
+  duration_ms: 856.274322
+  type: 'test'
+  ...
+# Subtest: S3A-TR02 independent companies and current employee/manager scopes keep exact operations isolated
+ok 131 - S3A-TR02 independent companies and current employee/manager scopes keep exact operations isolated
+  ---
+  duration_ms: 949.248892
+  type: 'test'
+  ...
+# Subtest: S3A-TR03 actual draft author stays distinct from authenticated poster
+ok 132 - S3A-TR03 actual draft author stays distinct from authenticated poster
+  ---
+  duration_ms: 368.486245
+  type: 'test'
+  ...
+# Subtest: R08-01 exact baseline identity and populated legacy preflight
+ok 133 - R08-01 exact baseline identity and populated legacy preflight
+  ---
+  duration_ms: 1174.968816
+  type: 'test'
+  ...
+# Subtest: R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+ok 134 - R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+  ---
+  duration_ms: 766.440223
+  type: 'test'
+  ...
+# Subtest: R08-03 migration replay is idempotent and applied checksum changes are blocked
+ok 135 - R08-03 migration replay is idempotent and applied checksum changes are blocked
+  ---
+  duration_ms: 251.733082
+  type: 'test'
+  ...
+# Subtest: R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+ok 136 - R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+  ---
+  duration_ms: 810.719918
+  type: 'test'
+  ...
+# Subtest: R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+ok 137 - R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+  ---
+  duration_ms: 924.869005
+  type: 'test'
+  ...
+# Subtest: R08-06 unsafe legacy fixtures are blocked and not rewritten
+ok 138 - R08-06 unsafe legacy fixtures are blocked and not rewritten
+  ---
+  duration_ms: 7770.579641
+  type: 'test'
+  ...
+# Subtest: R08-07 an unknown existing schema cannot be adopted
+ok 139 - R08-07 an unknown existing schema cannot be adopted
+  ---
+  duration_ms: 633.031644
+  type: 'test'
+  ...
+# Subtest: R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+ok 140 - R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+  ---
+  duration_ms: 89.599996
+  type: 'test'
+  ...
+# Subtest: R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+ok 141 - R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+  ---
+  duration_ms: 2911.788644
+  type: 'test'
+  ...
+# Subtest: R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+ok 142 - R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+  ---
+  duration_ms: 1061.700855
+  type: 'test'
+  ...
+# Subtest: E-11 new database and generated schema snapshot have the same final semantic catalogue
+ok 143 - E-11 new database and generated schema snapshot have the same final semantic catalogue
+  ---
+  duration_ms: 1006.697844
+  type: 'test'
+  ...
+# Subtest: E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+ok 144 - E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+  ---
+  duration_ms: 1137.736313
+  type: 'test'
+  ...
+# Subtest: E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+ok 145 - E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+  ---
+  duration_ms: 1404.95024
+  type: 'test'
+  ...
+# Subtest: E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+ok 146 - E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+  ---
+  duration_ms: 2476.211721
+  type: 'test'
+  ...
+1..146
+# tests 146
+# suites 0
+# pass 145
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94850.042712

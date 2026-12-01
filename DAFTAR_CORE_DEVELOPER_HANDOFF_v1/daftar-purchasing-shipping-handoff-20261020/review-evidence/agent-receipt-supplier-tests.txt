@@ -1,0 +1,673 @@
+Receipt/supplier handoff review — 2026-10-20T10:09:14.613002+00:00
+Environment: isolated Node/vm tests; no customer browser actions; no production database execution.
+
+### tests/supplier-ledger.cjs
+exit_code=0
+{
+  "passed": 49,
+  "failed": 0,
+  "cases": [
+    "preview validates without persisting",
+    "order has no journal or balance",
+    "advance independent: 230",
+    "invoice: 1000 + 150",
+    "allocation consumes advance once",
+    "partial payment: 460",
+    "credit: 200 + 30",
+    "final payment: supplier and advance zero",
+    "overpayment is rejected",
+    "overallocation is rejected",
+    "credit after settlement creates refundable debit balance",
+    "refund does not reverse VAT again",
+    "duplicate refund is rejected",
+    "credit cannot exceed original net/tax caps",
+    "duplicate ref including whitespace and case is rejected",
+    "mismatched vendor is rejected",
+    "mismatched currency is rejected",
+    "date before source is rejected",
+    "invalid date and pre-chart dates rejected",
+    "integer cents and rate precision enforced",
+    "shipment bill stays in clearing before receipt",
+    "shipment cannot bypass clearing account",
+    "receipt requires distribution approval",
+    "partial receipt never repeats VAT/AP",
+    "shipment credit after partial receipt reduces received inventory",
+    "remaining receipt clears pending shipment exactly",
+    "direct invoice cannot generate second stock receipt",
+    "foreign payment produces realized loss",
+    "foreign payment produces realized gain",
+    "foreign advances with differing rates are blocked without fake FX",
+    "reverse cannot be duplicated and preserves original date",
+    "source with active dependents cannot reverse",
+    "history account IDs/names are snapshots",
+    "period ledger/trial reconcile after reversals",
+    "quota failure leaves no new saved document",
+    "corrupt storage is reported and not overwritten",
+    "all posted journals remain balanced",
+    "regression: separate net and VAT bases exhaust exactly across split credits",
+    "regression: component rounding does not change original VAT on a partially paid bill",
+    "regression: unused current invalid vendor mapping cannot block old invoice settlement",
+    "regression: unused current stopped vendor mapping cannot block old invoice settlement",
+    "regression: earlier credit cannot use a future stock receipt",
+    "regression: earlier invoice settlement cannot ignore a later reversal",
+    "regression: earlier refund cannot price a source after a future allocation",
+    "regression: receipt cannot reverse while a credit depends on its inventory",
+    "regression: corrupt storage fails closed for supplier deletion protection",
+    "regression: unavailable storage fails closed for supplier deletion protection",
+    "partition invariant: full split credit clears original net, tax, AP and rounding",
+    "regression: split credits use the actual received cost without negative stock value"
+  ]
+}
+
+
+
+### tests/erp-store.cjs
+exit_code=0
+Reused sales cases: 47
+Reused purchase cases: 40
+{
+  "suite": "unified ERP store",
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "fresh unified state has masters and no financial postings, default warning policy",
+      "pass": true
+    },
+    {
+      "name": "direct purchase preview is pure and execution is atomic direct INV/AP/VAT",
+      "pass": true
+    },
+    {
+      "name": "direct purchase requires actual unequal roll lengths and never partially saves",
+      "pass": true
+    },
+    {
+      "name": "one ledger reconciles purchase, sale, receipt and trial with snapshots",
+      "pass": true
+    },
+    {
+      "name": "warn preview includes exact metrics and execute requires acknowledgment",
+      "pass": true
+    },
+    {
+      "name": "block policy preserves numeric warning, requires authorized reason and records actor",
+      "pass": true
+    },
+    {
+      "name": "low-privilege actor cannot override a blocked credit limit",
+      "pass": true
+    },
+    {
+      "name": "UI metadata does not invalidate financial revision or alter journals",
+      "pass": true
+    },
+    {
+      "name": "stale preview revision is rejected atomically",
+      "pass": true
+    },
+    {
+      "name": "shipment goods and freight clear only on approved allocation and partial receipt",
+      "pass": true
+    },
+    {
+      "name": "allocation drafts become stale after cost sources change",
+      "pass": true
+    },
+    {
+      "name": "direct operating purchase does not create inventory",
+      "pass": true
+    },
+    {
+      "name": "supplier control account remains historical after live card remapping",
+      "pass": true
+    },
+    {
+      "name": "foreign supplier uses external AP and settlement realized FX without changing inventory",
+      "pass": true
+    },
+    {
+      "name": "service only invoice posts AR115 service100 VAT15 without inventory or COGS, collection closes AR",
+      "pass": true
+    },
+    {
+      "name": "mixed service/fabric invoice is explicitly unavailable rather than consuming fake stock",
+      "pass": true
+    },
+    {
+      "name": "cash, bank and mada collection choose correct ledger account",
+      "pass": true
+    },
+    {
+      "name": "historical as-of inventory exists only for an ordered event sequence",
+      "pass": true
+    },
+    {
+      "name": "closed period and number precision are enforced without partial state",
+      "pass": true
+    },
+    {
+      "name": "storage failure does not save any partial financial action",
+      "pass": true
+    },
+    {
+      "name": "manual journal rejects both sides, negative, zero and unbalanced lines atomically",
+      "pass": true
+    },
+    {
+      "name": "manual journal cannot bypass supplier/customer or stock control source documents",
+      "pass": true
+    },
+    {
+      "name": "unused supplier, retail customer and alternative inventory controls cannot bypass their source documents",
+      "pass": true
+    },
+    {
+      "name": "manual journal posts to the same ledger and unauthorized posting is rejected",
+      "pass": true
+    },
+    {
+      "name": "canonical reversal retains original audit, old account snapshots and linked journal",
+      "pass": true
+    },
+    {
+      "name": "payment and reversal cannot be backdated before their source",
+      "pass": true
+    },
+    {
+      "name": "purchase price credit cannot use future inventory state",
+      "pass": true
+    },
+    {
+      "name": "product account bindings affect actual inventory, COGS and revenue account IDs",
+      "pass": true
+    },
+    {
+      "name": "wrong role account classification is rejected, not silently posted",
+      "pass": true
+    },
+    {
+      "name": "asset supplier addition participates in the same AP and payment ledger",
+      "pass": true
+    },
+    {
+      "name": "custom warehouse branch is enforced using its master, not caller supplied scope",
+      "pass": true
+    },
+    {
+      "name": "supplier invoice reference normalizes case and spaces, while the same action remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "neither duplicate reversal nor reversal of a reversal is allowed",
+      "pass": true
+    },
+    {
+      "name": "service document uses service unit and immutable card snapshot rather than fictitious metres",
+      "pass": true
+    },
+    {
+      "name": "optional approved-order credit exposure is not counted twice after partial invoicing",
+      "pass": true
+    },
+    {
+      "name": "negative partial demo previews without saving and atomically adds independent reconciled documents",
+      "pass": true
+    },
+    {
+      "name": "negative partial demo rejects unauthorized actors or disabled negative stock without partial masters",
+      "pass": true
+    },
+    {
+      "name": "incomplete legacy supplier can be read but a new invoice or advance is blocked without partial postings",
+      "pass": true
+    },
+    {
+      "name": "local VAT recovery checks registration, VAT format and evidence address at the domain boundary",
+      "pass": true
+    },
+    {
+      "name": "historic supplier settlement still works after current card becomes incomplete or restricted",
+      "pass": true
+    },
+    {
+      "name": "selected supplier branches block new business outside scope, while all branches follow the organization",
+      "pass": true
+    },
+    {
+      "name": "purchase terms inherit the settings including zero and each invoice preserves its due date",
+      "pass": true
+    },
+    {
+      "name": "changed supplier masters invalidate preview despite unchanged financial revision",
+      "pass": true
+    },
+    {
+      "name": "supplier customer seed appears immediately without a journal and never overwrites a customer",
+      "pass": true
+    },
+    {
+      "name": "an archived supplier retains its atomic customer seed without forcing a supplier balance",
+      "pass": true
+    },
+    {
+      "name": "supplier advance role rejects other prepaid expenses at the posting boundary",
+      "pass": true
+    },
+    {
+      "name": "revoked accountant permissions remain revoked after canonical initialization",
+      "pass": true
+    },
+    {
+      "name": "removing a supplier advance role prevents new use but preserves historical advance refund account",
+      "pass": true
+    },
+    {
+      "name": "reused sales acceptance scenarios retain expected figures under canonical account snapshots",
+      "pass": true
+    },
+    {
+      "name": "reused purchasing acceptance fixtures run with full sx context and one shared journal",
+      "pass": true
+    }
+  ]
+}
+
+
+
+### tests/erp-reports.cjs
+exit_code=0
+{
+  "test": "erp-report-independent-fixed-expectations",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    "trial balance uses partial-period opening and movements independently",
+    "parent keeps separate child debit and credit columns and totals do not double count",
+    "exact parent level is selectable",
+    "ledger begins at real opening and reaches the same AR closing",
+    "customer-filtered journal retains counterpart entries through the source",
+    "account identity survives a later display rename",
+    "saved dataset is an independent frozen copy",
+    "CSV escapes quotes and neutralizes formula-shaped source text",
+    "VAT report includes a role-bound new account rather than only fixed codes",
+    "electronic clearing balance stays visible as pending bank settlement",
+    "aging separates original currencies and uses SAR buckets",
+    "unsupported payroll sources are not replaced with invented balances",
+    "project review keeps proposed asset details distinguishable from approvals"
+  ],
+  "scope": "pure report calculations, not browser acceptance"
+}
+
+
+
+### tests/units-integration.cjs
+exit_code=0
+PASS Creating a unit writes into the existing canonical ERP unit collection only
+PASS A product card saves allowed and default units in the canonical item
+PASS PO catalog and selecting an item use its central purchase default and unit rules
+PASS Approving the PO freezes central unit and item-profile snapshots without posting
+PASS Importing a custom-unit PO into an invoice retains quantity price unit and source line
+PASS Renaming a used unit updates new choices while approved PO and invoice remain frozen
+PASS A used unit factor cannot be changed and inactive units stop new use
+PASS A stale central revision cannot overwrite settings
+PASS Rolls require whole counts and an actual total length rather than a fixed factor
+PASS Unit product PO and invoice review operations leave physical stock and the real simulation ledger unchanged
+{"suite":"central-unit-product-PO-invoice-integration","passed":10,"failed":0,"financialPosting":false}
+
+
+
+### tests/allocation-units-engine.cjs
+exit_code=0
+PASS configured names codes custom length units and inactive filtering drive available bases
+PASS yard weights use exact 0.9144 conversion and share the metre distribution without side effects
+PASS custom fixed lengths convert from base metres while variable rolls use actual count
+PASS changing a common length unit does not move a cent at floating rounding boundaries
+PASS new saves freeze the current trusted unit and discard supplied snapshots
+PASS historic snapshot survives unit rename stop and changed custom factor and approval injection
+PASS legacy metre and roll drafts without a stored descriptor still approve after a stop
+PASS unknown invalid and zero-factor units cannot silently fall back to metres
+PASS financial allocation ignores arbitrary quantity metadata and persists no misleading snapshot
+PASS eligible direct costs reject an item outside this shipment atomically
+{"suite":"allocation-units-engine","passed":10,"failed":0}
+
+
+
+### tests/journal-context-review.cjs
+exit_code=0
+{
+  "suite": "journal context review",
+  "passed": 28,
+  "total": 28,
+  "results": [
+    {
+      "name": "catalog exposes canonical open invoices, historical control accounts, real shipment items and cash accounts",
+      "pass": true
+    },
+    {
+      "name": "shared paid shipment cost previews purely and atomically posts CLEAR/BANK without invoice or stock",
+      "pass": true
+    },
+    {
+      "name": "shared cost participates once in normal financial allocation",
+      "pass": true
+    },
+    {
+      "name": "shipment catalog and cash posting preserve historical CLEAR after the current mapping changes",
+      "pass": true
+    },
+    {
+      "name": "direct paid cost affects only the selected shipment item",
+      "pass": true
+    },
+    {
+      "name": "late cash cost preserves allocated and stock until redistribution settles inventory and sold shares",
+      "pass": true
+    },
+    {
+      "name": "new paid cost makes previously saved allocation draft stale",
+      "pass": true
+    },
+    {
+      "name": "duplicate normalized external references are rejected across shipments",
+      "pass": true
+    },
+    {
+      "name": "known operational or review invoice cannot be re-recorded as cash cost",
+      "pass": true
+    },
+    {
+      "name": "shipment cost requires open owned same-branch shipment and an existing direct item",
+      "pass": true
+    },
+    {
+      "name": "source type, eligibility and external evidence cannot be omitted",
+      "pass": true
+    },
+    {
+      "name": "shipment cash cost needs explicit confirmation that the source contains no recoverable VAT",
+      "pass": true
+    },
+    {
+      "name": "handler itself rejects unsafe bank, foreign currency and direct-item injection atomically",
+      "pass": true
+    },
+    {
+      "name": "inactive banks or parents and future account dates do not reach posting",
+      "pass": true
+    },
+    {
+      "name": "stale canonical revision rejects execution without another journal",
+      "pass": true
+    },
+    {
+      "name": "external account or invoice catalog changes invalidate a preview without revision change",
+      "pass": true
+    },
+    {
+      "name": "tampered preview and repeated execution do not add postings",
+      "pass": true
+    },
+    {
+      "name": "closed periods, permissions, branch scope and stock chronology are enforced by canonical guard",
+      "pass": true
+    },
+    {
+      "name": "local storage failure preserves both ledger and cost source atomically",
+      "pass": true
+    },
+    {
+      "name": "last-action canonical reversal restores cost sources and allocation alongside the ledger",
+      "pass": true
+    },
+    {
+      "name": "cash cost with a later redistribution cannot be reversed independently from its dependents",
+      "pass": true
+    },
+    {
+      "name": "future closed periods and an inactive source branch are rejected without writes",
+      "pass": true
+    },
+    {
+      "name": "supplier context settles its actual invoice and historical AP without inventory or another invoice",
+      "pass": true
+    },
+    {
+      "name": "supplier context refuses another party, source branch, overpayment or absent invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context uses exact invoice allocation, with no customer advance or new invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context refuses mismatched party, branch, amount and foreign cash account",
+      "pass": true
+    },
+    {
+      "name": "foreign invoice settlement preserves original currency and recognizes canonical FX only",
+      "pass": true
+    },
+    {
+      "name": "ordinary context preserves manualJournal validation and never opens a control account",
+      "pass": true
+    }
+  ]
+}
+
+{
+  "isolated_vm": true,
+  "not_customer_browser": true,
+  "scope": "two exact decimal examples of late allocation; not a solution of the separate average-precision defect",
+  "cases": [
+    {
+      "shipmentMetres": 100,
+      "receivedMetres": 100,
+      "soldMetres": 60,
+      "remainingInInventory": 40,
+      "unreceivedMetres": 0,
+      "costDelta": 100,
+      "before": {
+        "qty": 40,
+        "value": 400
+      },
+      "after": {
+        "qty": 40,
+        "value": 440
+      },
+      "adjustment": {
+        "INV": 40,
+        "COGS": 60,
+        "CLEAR": -100,
+        "unreceivedNewCostRetainedInCLEAR": 0
+      },
+      "journal": {
+        "id": "JE-0006",
+        "source": "LATE-7",
+        "date": "2026-10-20",
+        "label": "تسوية تكاليف متأخرة على المخزون والمباع",
+        "lines": [
+          {
+            "account": "تكلفة البضاعة المباعة",
+            "signed": 60,
+            "item": "A",
+            "shipment": "LATE-SH",
+            "branch": "R",
+            "accountId": "chart:510101",
+            "accountRole": "COGS",
+            "accountCode": "510101",
+            "accountName": "تكلفة الأقمشة المباعة",
+            "accountSnapshot": {
+              "id": "chart:510101",
+              "code": "510101",
+              "name": "تكلفة الأقمشة المباعة",
+              "category": "expense",
+              "proposed": false
+            },
+            "debit": 60,
+            "credit": 0,
+            "debitCents": 6000,
+            "creditCents": 0
+          },
+          {
+            "account": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "signed": -100,
+            "shipment": "LATE-SH",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110901",
+            "accountRole": "CLEAR",
+            "accountCode": "110901",
+            "accountName": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "accountSnapshot": {
+              "id": "chart:110901",
+              "code": "110901",
+              "name": "تكاليف شحنات مؤهلة قيد التوزيع",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 0,
+            "credit": 100,
+            "debitCents": 0,
+            "creditCents": 10000
+          },
+          {
+            "account": "مخزون الأقمشة",
+            "signed": 40,
+            "warehouse": "R",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110301",
+            "accountRole": "INV",
+            "accountCode": "110301",
+            "accountName": "مخزون الأقمشة",
+            "accountSnapshot": {
+              "id": "chart:110301",
+              "code": "110301",
+              "name": "مخزون الأقمشة",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 40,
+            "credit": 0,
+            "debitCents": 4000,
+            "creditCents": 0
+          }
+        ],
+        "simulation": true,
+        "sourceType": "allocate",
+        "actor": "owner"
+      },
+      "passed": true
+    },
+    {
+      "shipmentMetres": 100,
+      "receivedMetres": 80,
+      "soldMetres": 50,
+      "remainingInInventory": 30,
+      "unreceivedMetres": 20,
+      "costDelta": 100,
+      "before": {
+        "qty": 30,
+        "value": 300
+      },
+      "after": {
+        "qty": 30,
+        "value": 330
+      },
+      "adjustment": {
+        "INV": 30,
+        "COGS": 50,
+        "CLEAR": -80,
+        "unreceivedNewCostRetainedInCLEAR": 20
+      },
+      "journal": {
+        "id": "JE-0006",
+        "source": "LATE-7",
+        "date": "2026-10-20",
+        "label": "تسوية تكاليف متأخرة على المخزون والمباع",
+        "lines": [
+          {
+            "account": "تكلفة البضاعة المباعة",
+            "signed": 50,
+            "item": "A",
+            "shipment": "LATE-SH",
+            "branch": "R",
+            "accountId": "chart:510101",
+            "accountRole": "COGS",
+            "accountCode": "510101",
+            "accountName": "تكلفة الأقمشة المباعة",
+            "accountSnapshot": {
+              "id": "chart:510101",
+              "code": "510101",
+              "name": "تكلفة الأقمشة المباعة",
+              "category": "expense",
+              "proposed": false
+            },
+            "debit": 50,
+            "credit": 0,
+            "debitCents": 5000,
+            "creditCents": 0
+          },
+          {
+            "account": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "signed": -80,
+            "shipment": "LATE-SH",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110901",
+            "accountRole": "CLEAR",
+            "accountCode": "110901",
+            "accountName": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "accountSnapshot": {
+              "id": "chart:110901",
+              "code": "110901",
+              "name": "تكاليف شحنات مؤهلة قيد التوزيع",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 0,
+            "credit": 80,
+            "debitCents": 0,
+            "creditCents": 8000
+          },
+          {
+            "account": "مخزون الأقمشة",
+            "signed": 30,
+            "warehouse": "R",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110301",
+            "accountRole": "INV",
+            "accountCode": "110301",
+            "accountName": "مخزون الأقمشة",
+            "accountSnapshot": {
+              "id": "chart:110301",
+              "code": "110301",
+              "name": "مخزون الأقمشة",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 30,
+            "credit": 0,
+            "debitCents": 3000,
+            "creditCents": 0
+          }
+        ],
+        "simulation": true,
+        "sourceType": "allocate",
+        "actor": "owner"
+      },
+      "passed": true
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}
+
+### Review evidence metadata
+source_commit=c7b27f0791898a2e5b14acc6be13043e33417611
+Six suites:160 named cases; two independent late-allocation cases:2; total:162.
+Known receipt-value defect independently reproduced, not counted as a successful production acceptance test.
+Arithmetic: receipt-shared-example-arithmetic.json
+Defect: receipt-average-reproduction.json

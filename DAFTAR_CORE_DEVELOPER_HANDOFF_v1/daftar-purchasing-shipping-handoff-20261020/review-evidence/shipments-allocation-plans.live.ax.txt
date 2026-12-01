@@ -1,0 +1,523 @@
+Browser tab: 39, Title: "خطط توزيع التكاليف — دفتر", URL: "https://daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-allocation-plans".
+0 AXWebArea خطط توزيع التكاليف — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	1 link Description: انتقل إلى المحتوى, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	2 container القائمة الرئيسية
+		3 link Description: دفتر — لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+		4 container Description: أقسام دفتر, ID: navigation
+			1008 link Description: لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1009 button (collapsed) المبيعات, Secondary Actions: Expand
+			1010 button (expanded) المشتريات, Secondary Actions: Collapse
+			1011 container nav-purchases
+				1012 link Description: الموردون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1013 button إضافة جديدة — الموردون
+				1014 link Description: أوامر الشراء, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1015 button إضافة جديدة — أوامر الشراء
+				1016 link Description: فواتير المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1017 button إضافة جديدة — فواتير المشتريات
+				1018 link Description: مرتجعات المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1019 button إضافة جديدة — مرتجعات المشتريات
+				1020 link Description: إشعارات المورد الدائنة والمدينة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1021 button إضافة جديدة — إشعارات المورد الدائنة والمدينة
+				1022 link Description: سندات الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1023 button إضافة جديدة — سندات الموردين
+				1024 link Description: تخصيص الدفعات والمقدمات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1025 link Description: تسويات وأرصدة الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1026 button إضافة جديدة — تسويات وأرصدة الموردين
+			1027 button (expanded) الشحنات, Secondary Actions: Collapse
+			1028 container nav-shipments
+				1029 link Description: قائمة الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1030 button إضافة جديدة — قائمة الشحنات
+				1031 link Description: الفواتير والمستندات المرتبطة بالشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1032 button إضافة جديدة — الفواتير والمستندات المرتبطة بالشحنات
+				1033 link Description: مستندات الاستيراد والجمارك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1034 button إضافة جديدة — مستندات الاستيراد والجمارك
+				1035 link Description: مركز تجميع وتخصيص التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1036 link Description: خطط توزيع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1037 button إضافة جديدة — خطط توزيع التكاليف
+				1038 link Description: مقارنة مسودات التوزيع واعتمادها, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1039 link Description: استلام الشحنات واللفات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1040 button إضافة جديدة — استلام الشحنات واللفات
+				1041 link Description: الفحص والعزل والإفراج, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1042 button إضافة جديدة — الفحص والعزل والإفراج
+				1043 link Description: مطابقة الفواتير والاستلام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1044 link Description: تسويات التكاليف المتأخرة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1045 button إضافة جديدة — تسويات التكاليف المتأخرة
+				1046 link Description: تسويات فروقات الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1047 button إضافة جديدة — تسويات فروقات الشحنات
+				1048 link Description: مطالبات الموردين والناقلين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1049 button إضافة جديدة — مطالبات الموردين والناقلين
+			1050 button (expanded) المنتجات والتكاليف, Secondary Actions: Collapse
+			1051 container nav-products
+				1052 link Description: الأصناف وبطاقات المنتجات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1053 button إضافة جديدة — الأصناف وبطاقات المنتجات
+				1054 link Description: تصنيفات وخصائص الأصناف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1055 button إضافة جديدة — تصنيفات وخصائص الأصناف
+				1056 link Description: الوحدات ووحدات التسعير, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1057 button إضافة جديدة — الوحدات ووحدات التسعير
+				1058 link Description: المستودعات والمواقع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1059 button إضافة جديدة — المستودعات والمواقع
+				1060 link Description: طلبات التحويل بين المستودعات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1061 button إضافة جديدة — طلبات التحويل بين المستودعات
+				1062 link Description: صرف التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1063 button إضافة جديدة — صرف التحويلات
+				1064 link Description: استلام التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1065 button إضافة جديدة — استلام التحويلات
+				1066 link Description: الجرد وتسوية الفروقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1067 button إضافة جديدة — الجرد وتسوية الفروقات
+				1068 link Description: التلف والإعدام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1069 button إضافة جديدة — التلف والإعدام
+				1070 link Description: انخفاض قيمة المخزون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1071 button إضافة جديدة — انخفاض قيمة المخزون
+				1072 link Description: التكلفة المتوقعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1073 button إضافة جديدة — التكلفة المتوقعة
+				1074 link Description: التكاليف المعلقة وتسويات المخزون السالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1075 button (collapsed) الأصول الثابتة, Secondary Actions: Expand
+			1076 button (collapsed) الرواتب, Secondary Actions: Expand
+			1077 button (expanded) المحاسبة, Secondary Actions: Collapse
+			1078 container nav-accounting
+				1079 link Description: شجرة الحسابات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1080 button إضافة جديدة — شجرة الحسابات
+				1081 link Description: تأسيس الدليل والأرصدة الافتتاحية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1082 button إضافة جديدة — تأسيس الدليل والأرصدة الافتتاحية
+				1083 link Description: القيود المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1084 button إضافة جديدة — القيود المحاسبية
+				1085 link Description: مسودات القيود والمراجعة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1086 link Description: قوالب القيود, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1087 button إضافة جديدة — قوالب القيود
+				1088 link Description: القيود الدورية والمتكررة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1089 button إضافة جديدة — القيود الدورية والمتكررة
+				1090 link Description: التسويات المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1091 button إضافة جديدة — التسويات المحاسبية
+				1092 link Description: البنوك والصناديق, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1093 button إضافة جديدة — البنوك والصناديق
+				1094 link Description: سندات القبض والصرف العامة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1095 button إضافة جديدة — سندات القبض والصرف العامة
+				1096 link Description: التحويلات النقدية الداخلية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1097 button إضافة جديدة — التحويلات النقدية الداخلية
+				1098 link Description: المطابقة والتسويات البنكية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1099 button إضافة جديدة — المطابقة والتسويات البنكية
+				1100 link Description: تسوية تحصيل البطاقات ووسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1101 button إضافة جديدة — تسوية تحصيل البطاقات ووسائل الدفع
+				1102 link Description: إعادة تقييم الأرصدة بالعملات الأجنبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1103 button إضافة جديدة — إعادة تقييم الأرصدة بالعملات الأجنبية
+				1104 link Description: إعداد ومراجعة الإقرارات الضريبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1105 button إضافة جديدة — إعداد ومراجعة الإقرارات الضريبية
+				1106 link Description: الموازنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1107 button إضافة جديدة — الموازنات
+				1108 link Description: فحص الربط وجودة المحاسبة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1109 link Description: دورات المراجعة والتسويات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1110 button إضافة جديدة — دورات المراجعة والتسويات
+				1111 link Description: إقفال الفترات والسنة وترحيل الأرصدة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1112 button (collapsed) التقارير, Secondary Actions: Expand
+			1113 button (expanded) الإعدادات, Secondary Actions: Collapse
+			1114 container nav-settings
+				1115 link Description: الإعدادات العامة وبيانات المنشأة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1116 link Description: الفروع والأبعاد المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1117 link Description: السنوات المالية والفترات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1118 link Description: العملات وأسعار الصرف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1119 link Description: الضرائب والاستقطاع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1120 link Description: تعيين الحسابات والربط المحاسبي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1121 link Description: إعدادات المبيعات والائتمان, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1122 link Description: إعدادات المشتريات والمطابقة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1123 link Description: إعدادات الشحنات وأنواع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1124 link Description: إعدادات المخزون والتكلفة والسالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1125 link Description: إعدادات الأصول الثابتة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1126 link Description: إعدادات الرواتب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1127 link Description: شروط الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1128 link Description: وسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1129 link Description: ترقيم المستندات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1130 link Description: تفاصيل الفواتير وقوالب الطباعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1131 link Description: الربط الإلكتروني والتكاملات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1132 link Description: المستخدمون والأدوار والصلاحيات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1133 link Description: مستويات الموافقة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1134 link Description: الحقول الإضافية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1135 link Description: إدارة المرفقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1136 link Description: التنبيهات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1137 link Description: سجل التعديلات والعمليات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1138 link Description: إعدادات الاشتراك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1139 link Description: الملف الشخصي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+		137 text دفتر
+	138 container
+		139 text دفتر لتجارة الأقمشة إدارة الأعمال
+		140 search text field (settable) Description: البحث عن شاشة أو تقرير, ID: global-search
+		141 text ⌘ K
+		142 button Description: خريطة الشاشات, ID: open-map
+		143 button Description: المساعدة, ID: open-help
+		144 container المالك
+			145 text م
+	146 tab group Description: الشاشات المفتوحة, ID: work-tabs
+		1140 tab (selectable, settable, boolean) لوحة المتابعة, Value: 0, ID: tab-dashboard
+		1141 tab (selectable, settable, boolean) الموردون, Value: 0, ID: tab-purchases-suppliers
+		1142 button إغلاق تبويب الموردون
+		1143 tab (selectable, settable, boolean) أوامر الشراء, Value: 0, ID: tab-purchases-orders
+		1144 button إغلاق تبويب أوامر الشراء
+		1145 tab (selectable, settable, boolean) الضرائب والاستقطاع, Value: 0, ID: tab-settings-tax
+		1146 button إغلاق تبويب الضرائب والاستقطاع
+		1147 tab (selectable, settable, boolean) إعداد ومراجعة الإقرارات الضريبية, Value: 0, ID: tab-accounting-tax-returns
+		1148 button إغلاق تبويب إعداد ومراجعة الإقرارات الضريبية
+		1149 tab (selectable, settable, boolean) شجرة الحسابات, Value: 0, ID: tab-accounting-chart
+		1150 button إغلاق تبويب شجرة الحسابات
+		1151 tab (selectable, settable, boolean) الوحدات ووحدات التسعير, Value: 0, ID: tab-products-units
+		1152 button إغلاق تبويب الوحدات ووحدات التسعير
+		1153 tab (selectable, settable, boolean) الأصناف وبطاقات المنتجات, Value: 0, ID: tab-products-items
+		1154 button إغلاق تبويب الأصناف وبطاقات المنتجات
+		1155 tab (selectable, settable, boolean) تصنيفات وخصائص الأصناف, Value: 0, ID: tab-products-categories
+		1156 button إغلاق تبويب تصنيفات وخصائص الأصناف
+		1157 tab (selectable, settable, boolean) قائمة الشحنات, Value: 0, ID: tab-shipments-list
+		1158 button إغلاق تبويب قائمة الشحنات
+		1159 tab (selectable, settable, boolean) فواتير المشتريات, Value: 0, ID: tab-purchases-invoices
+		1160 button إغلاق تبويب فواتير المشتريات
+		1161 tab (selectable, settable, boolean) مقارنة مسودات التوزيع واعتمادها, Value: 0, ID: tab-shipments-allocation-comparison
+		1162 button إغلاق تبويب مقارنة مسودات التوزيع واعتمادها
+		1163 container
+			1164 tab (selected, settable, boolean) خطط توزيع التكاليف, Value: 1, ID: tab-shipments-allocation-plans
+			1165 button إغلاق تبويب خطط توزيع التكاليف
+		1166 tab (selectable, settable, boolean) الفواتير والمستندات المرتبطة بالشحنات, Value: 0, ID: tab-shipments-documents
+		1167 button إغلاق تبويب الفواتير والمستندات المرتبطة بالشحنات
+		1168 tab (selectable, settable, boolean) القيود المحاسبية, Value: 0, ID: tab-accounting-journals
+		1169 button إغلاق تبويب القيود المحاسبية
+		1170 tab (selectable, settable, boolean) مرتجعات المشتريات, Value: 0, ID: tab-purchases-returns
+		1171 button إغلاق تبويب مرتجعات المشتريات
+		1172 tab (selectable, settable, boolean) إشعارات المورد الدائنة والمدينة, Value: 0, ID: tab-purchases-notes
+		1173 button إغلاق تبويب إشعارات المورد الدائنة والمدينة
+		1174 tab (selectable, settable, boolean) سندات الموردين, Value: 0, ID: tab-purchases-vouchers
+		1175 button إغلاق تبويب سندات الموردين
+		1176 tab (selectable, settable, boolean) تخصيص الدفعات والمقدمات, Value: 0, ID: tab-purchases-payment-allocation
+		1177 button إغلاق تبويب تخصيص الدفعات والمقدمات
+		1178 tab (selectable, settable, boolean) تسويات وأرصدة الموردين, Value: 0, ID: tab-purchases-supplier-settlements
+		1179 button إغلاق تبويب تسويات وأرصدة الموردين
+		1180 tab (selectable, settable, boolean) مستندات الاستيراد والجمارك, Value: 0, ID: tab-shipments-customs
+		1181 button إغلاق تبويب مستندات الاستيراد والجمارك
+		1182 tab (selectable, settable, boolean) مركز تجميع وتخصيص التكاليف, Value: 0, ID: tab-shipments-cost-center
+		1183 button إغلاق تبويب مركز تجميع وتخصيص التكاليف
+	177 container خطط توزيع التكاليف, ID: page-content
+		1184 link Description: دفتر, Value: …
+		1185 text ›
+		1186 text الشحنات
+		1187 text ›
+		1188 text خطط توزيع التكاليف
+		1189 text الشحنات
+		1190 heading خطط توزيع التكاليف, Value: 1
+			1191 text خطط توزيع التكاليف
+		1192 button ملاحظات الشاشة
+		1193 link Description: ملف المبرمج, Value: …
+		1194 link Description: نسخة HTML, Value: …
+		1195 container business-page
+			1196 text دفتر موحّد لدورة الأقمشة
+			1197 text محاكاة محفوظة في هذا المتصفح؛ المشتريات والمخزون والمبيعات والقيود تستخدم النواة نفسها.
+			1198 link Description: فواتير المشتريات, Value: …
+			1199 link Description: الشحنات, Value: …
+			1200 link Description: تجميع التكاليف, Value: …
+			1201 link Description: مقارنة التوزيع, Value: …
+			1202 link Description: استلام اللفات, Value: …
+			1203 link Description: كشف المورد, Value: …
+			1204 button مسودة توزيع تكاليف
+			1205 container
+				1206 heading خطط توزيع التكاليف, Value: 2
+					1207 text خطط توزيع التكاليف
+				1208 text مصادر أصلية مترابطة دون تكرار الفاتورة أو القيد
+				1209 text الشحنة
+				1210 pop up button (collapsed, settable) الشحنة, Value: جميع الشحنات, ID: epu-filterShipment, Secondary Actions: Expand
+					1211 menu
+						1212 (selected) جميع الشحنات
+						1213 DTR20-SH-01 — —
+						1214 DTR20-SH-02 — —
+						1215 DTR20-SH-03 — —
+						1216 DTR20-SH-04 — —
+						1217 DTR20-SH-05 — —
+						1218 DTR20-SH-06 — —
+						1219 DTR38-SH-07 — —
+						1220 QA-LINK43-SH01 — —
+				1221 text المورد
+				1222 pop up button (collapsed, settable) المورد, Value: جميع الموردين, ID: epu-filterSupplier, Secondary Actions: Expand
+					1223 menu
+						1224 (selected) جميع الموردين
+						1225 SUP-001 — مؤسسة النسيج الحديث — مثال
+						1226 SUP-002 — شركة أقمشة الشرق — مثال
+						1227 SUP-003 — شركة نقل الأقمشة — مثال
+						1228 DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1229 DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1230 DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1231 DTR38-MARGIN-SUP-G — مورد الأقمشة الثلاثة — تدريب الربح الموحد
+						1232 DTR38-MARGIN-SUP-C — شركة نقل الأقمشة — تدريب الربح الموحد
+				1233 button تطبيق
+				1234 button إعادة تعيين
+				1235 heading التوزيع النسبي على أساس التكلفة, Value: 3
+					1236 text التوزيع النسبي على أساس التكلفة
+				1237 text يحمل كل صنف جزءًا من التكلفة المشتركة بنسبة قيمته المباشرة إلى قيمة البضاعة المستفيدة.
+				1238 button فتح الطريقة وحفظ مسودة
+				1239 heading التوزيع على أساس الكميات المادية, Value: 3
+					1240 text التوزيع على أساس الكميات المادية
+				1241 text يوزع التكلفة المشتركة بحسب كمية مادية موحدة تعكس الاستفادة من الخدمة.
+				1242 button فتح الطريقة وحفظ مسودة
+				1243 heading التوزيع المخصص الموثّق — يدوي, Value: 3
+					1244 text التوزيع المخصص الموثّق — يدوي
+				1245 text يدخل المالك أنصبة التوزيع التي حسبها خارج النظام، مع مطابقة المصدر وحفظ سبب الاختيار.
+				1246 button فتح الطريقة وحفظ مسودة
+				1247 heading التوزيع وفق القدرة على التحمل, Value: 3
+					1248 text التوزيع وفق القدرة على التحمل
+				1249 text يعطي الصنف ذا الربح المرجعي الأعلى قبل التكاليف المشتركة نصيبًا أكبر منها.
+				1250 button فتح الطريقة وحفظ مسودة
+				1251 heading توحيد نسبة مجمل الربح, Value: 3
+					1252 text توحيد نسبة مجمل الربح
+				1253 text يحسب توزيعًا يجعل نسبة مجمل الربح المرجعية متساوية بين الأصناف المستفيدة، متى سمحت المدخلات بذلك.
+				1254 button فتح الطريقة وحفظ مسودة
+				1255 heading تخطيط التصفية وتغطية التكلفة, Value: 3
+					1256 text تخطيط التصفية وتغطية التكلفة
+				1257 text نموذج تخطيطي خاص بدفتر لتقدير ما تحتاج البضاعة المتوقع بيعها معتادًا إلى تغطيته عند تصفية جزء من شراء مشروط.
+				1258 button فتح الطريقة وحفظ مسودة
+				1259 text احفظ أي عدد من مسودات الطرق الست للشحنة نفسها، ثم قارن أنصبة الأصناف قبل اعتماد مسودة واحدة. حفظ المسودة لا يرحّل تكلفة أو كمية. الاعتماد يعيد فحص مصادر الشحنة؛ تغييرها يستلزم تحديث المسودة.
+				1260 table
+					1261 row
+						1262 cell
+							1263 text المسودة
+						1264 cell
+							1265 text الشحنة
+						1266 cell
+							1267 text الطريقة
+						1268 cell
+							1269 text المشتركة · SAR
+						1270 cell
+							1271 text إجمالي التكلفة
+						1272 cell
+							1273 text الحالة
+						1274 cell
+							1275 text الخيارات
+					1276 row
+						1277 cell
+							1278 text مثال مكتمل — التوزيع المالي حسب قيمة البضاعة والتكاليف المباشرة
+						1279 cell
+							1280 text DTR20-SH-01
+						1281 cell
+							1282 text التوزيع النسبي على أساس التكلفة
+						1283 cell
+							1284 text 300.00
+						1285 cell
+							1286 text 2,143.00
+						1287 cell
+							1288 text معتمدة
+						1289 cell
+							1290 button فتح
+					1291 row
+						1292 cell
+							1293 text للمقارنة فقط — توزيع بالأمتار، غير معتمد
+						1294 cell
+							1295 text DTR20-SH-01
+						1296 cell
+							1297 text التوزيع على أساس الكميات المادية
+						1298 cell
+							1299 text 300.00
+						1300 cell
+							1301 text 2,143.00
+						1302 cell
+							1303 text مسودة
+						1304 cell
+							1305 button فتح
+							1306 button فحص واعتماد
+					1307 row
+						1308 cell
+							1309 text مثال مكتمل — التوزيع حسب الأمتار
+						1310 cell
+							1311 text DTR20-SH-05
+						1312 cell
+							1313 text التوزيع على أساس الكميات المادية
+						1314 cell
+							1315 text 400.00
+						1316 cell
+							1317 text 3,900.00
+						1318 cell
+							1319 text معتمدة
+						1320 cell
+							1321 button فتح
+					1322 row
+						1323 cell
+							1324 text مثال مكتمل — توزيع يدوي وفق بيان النقل التدريبي
+						1325 cell
+							1326 text DTR20-SH-06
+						1327 cell
+							1328 text التوزيع المخصص الموثّق — يدوي
+						1329 cell
+							1330 text 600.00
+						1331 cell
+							1332 text 4,800.00
+						1333 cell
+							1334 text معتمدة
+						1335 cell
+							1336 button فتح
+					1337 row
+						1338 cell
+							1339 text مراجعة — توزيع بالقيمة
+						1340 cell
+							1341 text DTR20-SH-02
+						1342 cell
+							1343 text التوزيع النسبي على أساس التكلفة
+						1344 cell
+							1345 text 600.00
+						1346 cell
+							1347 text 4,600.00
+						1348 cell
+							1349 text مسودة
+						1350 cell
+							1351 button فتح
+							1352 button فحص واعتماد
+					1353 row
+						1354 cell
+							1355 text مراجعة — توزيع بالأمتار
+						1356 cell
+							1357 text DTR20-SH-02
+						1358 cell
+							1359 text التوزيع على أساس الكميات المادية
+						1360 cell
+							1361 text 600.00
+						1362 cell
+							1363 text 4,600.00
+						1364 cell
+							1365 text مسودة
+						1366 cell
+							1367 button فتح
+							1368 button فحص واعتماد
+					1369 row
+						1370 cell
+							1371 text سيناريو التصريف المتوقع
+						1372 cell
+							1373 text DTR38-SH-07
+						1374 cell
+							1375 text تخطيط التصفية وتغطية التكلفة
+						1376 cell
+							1377 text 500.00
+						1378 cell
+							1379 text 5,000.00
+						1380 cell
+							1381 text معتمدة
+						1382 cell
+							1383 button فتح
+				1384 heading مقارنة الأصناف في الشحنة DTR20-SH-01, Value: 3
+					1385 text مقارنة الأصناف في الشحنة DTR20-SH-01
+				1386 text كل عمود يعرض حصة التكلفة المشتركة ثم تكلفة الصنف الكلية وفق المسودة المحفوظة.
+				1387 table
+					1388 row
+						1389 cell
+							1390 text الصنف
+						1391 cell
+							1392 text مثال مكتمل — التوزيع المالي حسب قيمة البضاعة والتكاليف المباشرة
+						1393 cell
+							1394 text للمقارنة فقط — توزيع بالأمتار، غير معتمد
+					1395 row
+						1396 cell
+							1397 text قماش قطني أبيض — تدريب ١
+						1398 cell
+							1399 text مشتركة  202.33
+							1400 text التكلفة الكلية 1,445.33 SAR
+						1401 cell
+							1402 text مشتركة  143.29
+							1403 text التكلفة الكلية 1,386.29 SAR
+					1404 row
+						1405 cell
+							1406 text قماش بطانة كحلي — تدريب ١
+						1407 cell
+							1408 text مشتركة  97.67
+							1409 text التكلفة الكلية 697.67 SAR
+						1410 cell
+							1411 text مشتركة  156.71
+							1412 text التكلفة الكلية 756.71 SAR
+				1413 heading مقارنة الأصناف في الشحنة DTR20-SH-05, Value: 3
+					1414 text مقارنة الأصناف في الشحنة DTR20-SH-05
+				1415 text كل عمود يعرض حصة التكلفة المشتركة ثم تكلفة الصنف الكلية وفق المسودة المحفوظة.
+				1416 table
+					1417 row
+						1418 cell
+							1419 text الصنف
+						1420 cell
+							1421 text مثال مكتمل — التوزيع حسب الأمتار
+					1422 row
+						1423 cell
+							1424 text قماش كتان فاتح — تدريب ٥
+						1425 cell
+							1426 text مشتركة  100.00
+							1427 text التكلفة الكلية 2,100.00 SAR
+					1428 row
+						1429 cell
+							1430 text قماش بطانة سوداء — تدريب ٥
+						1431 cell
+							1432 text مشتركة  300.00
+							1433 text التكلفة الكلية 1,800.00 SAR
+				1434 heading مقارنة الأصناف في الشحنة DTR20-SH-06, Value: 3
+					1435 text مقارنة الأصناف في الشحنة DTR20-SH-06
+				1436 text كل عمود يعرض حصة التكلفة المشتركة ثم تكلفة الصنف الكلية وفق المسودة المحفوظة.
+				1437 table
+					1438 row
+						1439 cell
+							1440 text الصنف
+						1441 cell
+							1442 text مثال مكتمل — توزيع يدوي وفق بيان النقل التدريبي
+					1443 row
+						1444 cell
+							1445 text قماش قطني مخطط — تدريب ٦
+						1446 cell
+							1447 text مشتركة  450.00
+							1448 text التكلفة الكلية 1,650.00 SAR
+					1449 row
+						1450 cell
+							1451 text قماش مفروشات بيج — تدريب ٦
+						1452 cell
+							1453 text مشتركة  150.00
+							1454 text التكلفة الكلية 3,150.00 SAR
+				1455 heading مقارنة الأصناف في الشحنة DTR20-SH-02, Value: 3
+					1456 text مقارنة الأصناف في الشحنة DTR20-SH-02
+				1457 text كل عمود يعرض حصة التكلفة المشتركة ثم تكلفة الصنف الكلية وفق المسودة المحفوظة.
+				1458 table
+					1459 row
+						1460 cell
+							1461 text الصنف
+						1462 cell
+							1463 text مراجعة — توزيع بالقيمة
+						1464 cell
+							1465 text مراجعة — توزيع بالأمتار
+					1466 row
+						1467 cell
+							1468 text قماش بطانة أبيض — تدريب ٢
+						1469 cell
+							1470 text مشتركة  240.00
+							1471 text التكلفة الكلية 1,840.00 SAR
+						1472 cell
+							1473 text مشتركة  400.00
+							1474 text التكلفة الكلية 2,000.00 SAR
+					1475 row
+						1476 cell
+							1477 text قماش بدلات رمادي — تدريب ٢
+						1478 cell
+							1479 text مشتركة  360.00
+							1480 text التكلفة الكلية 2,760.00 SAR
+						1481 cell
+							1482 text مشتركة  200.00
+							1483 text التكلفة الكلية 2,600.00 SAR
+				1484 heading مقارنة الأصناف في الشحنة DTR38-SH-07, Value: 3
+					1485 text مقارنة الأصناف في الشحنة DTR38-SH-07
+				1486 text كل عمود يعرض حصة التكلفة المشتركة ثم تكلفة الصنف الكلية وفق المسودة المحفوظة.
+				1487 table
+					1488 row
+						1489 cell
+							1490 text الصنف
+						1491 cell
+							1492 text سيناريو التصريف المتوقع
+					1493 row
+						1494 cell
+							1495 text قماش بطانة أبيض — تدريب ٧
+						1496 cell
+							1497 text مشتركة  100.00
+							1498 text التكلفة الكلية 1,000.00 SAR
+					1499 row
+						1500 cell
+							1501 text قماش قطني سكري — تدريب ٧
+						1502 cell
+							1503 text مشتركة  150.00
+							1504 text التكلفة الكلية 1,500.00 SAR
+					1505 row
+						1506 cell
+							1507 text قماش بدلات رمادي — تدريب ٧
+						1508 cell
+							1509 text مشتركة  250.00
+							1510 text التكلفة الكلية 2,500.00 SAR
+	1007 text  دفتر
+
+The focused UI element is 0 AXWebArea خطط توزيع التكاليف — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/

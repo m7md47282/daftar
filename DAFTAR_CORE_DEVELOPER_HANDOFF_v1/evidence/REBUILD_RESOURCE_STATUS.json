@@ -1,0 +1,16 @@
+{
+  "checked_utc": "2026-10-14T17:21:26.763552+00:00",
+  "source": "read-only docker ps -a local socket",
+  "all_rebuild_containers_stopped": true,
+  "containers": {
+    "0cbf2c74": "Exited (0)",
+    "2324a758": "Exited (0)",
+    "6dbf1108": "Exited (0)",
+    "afb93b95": "Exited (0)",
+    "7046de45": "Exited (0)",
+    "c9a238de": "Exited (0)",
+    "bc816878": "Exited (0)",
+    "d42e4f7a": "Exited (137), own new container stopped after preflight failed during initdb"
+  },
+  "existing_resources_started_modified_deleted": false
+}

@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "suite": "channel-contracts.test.ts",
+  "execution_status": "Previous19 passed in a860f73c;20-case and SQL-text-read revision awaiting rerun",
+  "unique_case_count": 20,
+  "cases": [
+    {
+      "id": "CH-01",
+      "requirement_or_defect": "F12",
+      "acceptance": "invoice intent replay/canonical money/content conflict and distinct request",
+      "layer": "Core service, real PostgreSQL and independent after-commit observer",
+      "independent_expected": {
+        "sale_total": "115.00",
+        "vat": "15.00",
+        "cost": "50.00",
+        "same_identity": true,
+        "conflict_status": 409,
+        "unchanged_on_retry_or_conflict": true
+      }
+    },
+    {
+      "id": "CH-02",
+      "requirement_or_defect": "F12",
+      "acceptance": "voucher intent replay/canonical money/content conflict and distinct request",
+      "layer": "Core service and independent observer",
+      "independent_expected": {
+        "total": "10.10",
+        "same_identity": true,
+        "conflict_status": 409,
+        "unchanged_on_retry_or_conflict": true
+      }
+    },
+    {
+      "id": "CH-03",
+      "requirement_or_defect": "F12",
+      "acceptance": "same invoice identity concurrent replay",
+      "layer": "Two actual connections, real company row lock, pg_blocking_pids and independent observer",
+      "independent_expected": {
+        "successful_responses": 2,
+        "same_id": true,
+        "documents": 1
+      }
+    },
+    {
+      "id": "CH-04",
+      "requirement_or_defect": "F12",
+      "acceptance": "same voucher identity concurrent replay",
+      "layer": "Two actual connections, real company row lock, pg_blocking_pids and independent observer",
+      "independent_expected": {
+        "successful_responses": 2,
+        "same_id": true,
+        "documents": 1
+      }
+    },
+    {
+      "id": "CH-05",
+      "requirement_or_defect": "R07",
+      "acceptance": "invoice rollback after stock update",
+      "layer": "Actual SQL after-write fault injection",
+      "independent_expected": {
+        "injected": true,
+        "all_state_unchanged": true,
+        "retry_total": "115.00"
+      }
+    },
+    {
+      "id": "CH-06",
+      "requirement_or_defect": "R07",
+      "acceptance": "invoice rollback after first journal line",
+      "layer": "Actual SQL after-write fault injection",
+      "independent_expected": {
+        "injected": true,
+        "all_state_unchanged": true,
+        "retry_total": "115.00"
+      }
+    },
+    {
+      "id": "CH-07",
+      "requirement_or_defect": "R07",
+      "acceptance": "invoice rollback after tax-state update",
+      "layer": "Actual SQL after-write fault injection",
+      "independent_expected": {
+        "injected": true,
+        "all_state_unchanged": true,
+        "retry_total": "115.00"
+      }
+    },
+    {
+      "id": "CH-08",
+      "requirement_or_defect": "R07",
+      "acceptance": "voucher rollback after first journal line",
+      "layer": "Actual SQL after-write fault injection",
+      "independent_expected": {
+        "injected": true,
+        "all_state_unchanged": true,
+        "retry_total": "10.10"
+      }
+    },
+    {
+      "id": "CH-09",
+      "requirement_or_defect": "R07",
+      "acceptance": "voucher rollback after document link",
+      "layer": "Actual SQL after-write fault injection",
+      "independent_expected": {
+        "injected": true,
+        "all_state_unchanged": true,
+        "retry_total": "10.10"
+      }
+    },
+    {
+      "id": "CH-10",
+      "requirement_or_defect": "F19",
+      "acceptance": "AI resolved journal valuation changes while sale total stays identical",
+      "layer": "Internal assistant preview/confirmation, real invoice and exact journal fingerprint; no external model",
+      "independent_expected": {
+        "same_sale_total": "115.00",
+        "old_cost": "50.00",
+        "new_cost": "60.00",
+        "reject_status": 409,
+        "all_state_unchanged": true,
+        "fresh_preview_accepted": true
+      }
+    },
+    {
+      "id": "CH-11",
+      "requirement_or_defect": "F19",
+      "acceptance": "AI draft accounts change while total stays identical",
+      "layer": "Internal assistant and real draft-to-post path",
+      "independent_expected": {
+        "total": "10.00",
+        "reject_status": 409,
+        "no_draft_post_or_pending_consumption": true,
+        "fresh_account_accepted": true
+      }
+    },
+    {
+      "id": "CH-12",
+      "requirement_or_defect": "F19",
+      "acceptance": "assistant callback failure and exact same-pending retry",
+      "layer": "Actual financial write followed by controlled callback exception",
+      "independent_expected": {
+        "complete_rollback": true,
+        "pending_restored": true,
+        "retry_total": "115.00",
+        "replay_rejected": true
+      }
+    },
+    {
+      "id": "CH-13",
+      "requirement_or_defect": "R07",
+      "acceptance": "current permission recheck on confirmation",
+      "layer": "Real membership revocation; stale internal context deliberately reused",
+      "independent_expected": {
+        "reject_status": 403,
+        "all_state_unchanged": true
+      }
+    },
+    {
+      "id": "CH-14",
+      "requirement_or_defect": "F18",
+      "acceptance": "cash/bank semantic eligibility",
+      "layer": "Real voucher service, product bank positive control, noncash member of cash group, expense and foreign company negative controls",
+      "independent_expected": {
+        "positive_total": "10.10",
+        "all_negatives_rejected": true,
+        "all_state_unchanged_after_negative": true
+      }
+    },
+    {
+      "id": "CH-15",
+      "requirement_or_defect": "F02",
+      "acceptance": "source-owned voucher void",
+      "layer": "Real source service plus after-link SQL fault, linked reversal and independent observer",
+      "independent_expected": {
+        "rollback_complete": true,
+        "status": "voided",
+        "all_balances_zero": true,
+        "duplicate_rejected": true
+      }
+    },
+    {
+      "id": "CH-16",
+      "requirement_or_defect": "F12",
+      "acceptance": "unproved legacy request identity",
+      "layer": "Synthetic NULL-hash legacy metadata at current schema; actual legacy upgrade covered separately; real HTTP",
+      "independent_expected": {
+        "status": 409,
+        "saved_reference_exposed": true,
+        "all_state_unchanged": true
+      }
+    },
+    {
+      "id": "CH-17",
+      "requirement_or_defect": "F18",
+      "acceptance": "custom dated cash meaning",
+      "layer": "Actual cash-flow metadata service and voucher service",
+      "independent_expected": {
+        "future_not_borrowed": true,
+        "dated_positive_total": "10.10",
+        "later_noncash_rejected": true,
+        "history_preserved": true
+      }
+    },
+    {
+      "id": "CH-18",
+      "requirement_or_defect": "F13",
+      "acceptance": "HTTP source lexemes preserve subcent rejection",
+      "layer": "Real HTTP payload strings for price, paid and amount; independent postcommit state",
+      "independent_expected": {
+        "lexeme": "0.10000000000000001",
+        "all_bad_status": 400,
+        "zero_effect": true,
+        "valid_invoice_total": "0.12",
+        "valid_voucher_total": "0.10"
+      }
+    },
+    {
+      "id": "CH-19",
+      "requirement_or_defect": "F13",
+      "acceptance": "exact intermediate, aggregate bounds and exact wire",
+      "layer": "Actual document/core SQL; BigInt oracle independent of product money helpers",
+      "independent_expected": {
+        "price_halalas": "9007199254740990",
+        "qty_milli": "151",
+        "gross_halalas": "1360087087465889",
+        "gross_text": "13600870874658.89",
+        "cost_halalas": "755",
+        "over_domain_aggregate_rejected": true,
+        "large_safe_voucher_exact": "90071992547409.91",
+        "qr_total_exact": "90071992547409.91"
+      }
+    },
+    {
+      "id": "CH-20",
+      "requirement_or_defect": "F13/legacy read compatibility",
+      "acceptance": "Exact SQL text reads preserve synthetic imported int8 money beyond numeric creation domain without rewriting source or claiming historical business/tax validation",
+      "layer": "Ordinary-role synthetic imported header/line fixture with exact linked GL; get/list read APIs and independent observer",
+      "independent_expected": {
+        "raw_halalas": "9007199254740993",
+        "exact_sar": "90071992547409.93",
+        "remaining_after_one_halala": "90071992547409.92",
+        "read_no_effect": true,
+        "new_creation_domain_still_rejects": true
+      }
+    }
+  ],
+  "limits": [
+    "No external model/API/service",
+    "No production or existing database writes",
+    "No new return/stock-valuation business logic",
+    "Generic source-entry reversal policy remains pending product decision; no F02 negative guard claimed yet",
+    "Generated serial surrogate gaps are not financial rollback failures",
+    "Request identity is optional for existing UI compatibility; callers need a stable key for replay guarantee"
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ترينازا</string>
+    <string name="title_activity_main">ترينازا</string>
+    <string name="package_name">com.trenaza.app</string>
+    <string name="custom_url_scheme">com.trenaza.app</string>
+</resources>

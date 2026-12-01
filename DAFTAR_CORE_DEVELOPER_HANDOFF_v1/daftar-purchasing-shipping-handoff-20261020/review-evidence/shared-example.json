@@ -1,0 +1,133 @@
+{
+  "example_only": true,
+  "not_persisted_in_customer_site": true,
+  "currency": "SAR",
+  "yard_to_metre": "0.9144",
+  "goods_vat_assumption": "Imported goods supplier invoice without Saudi supplier VAT; import VAT requires separate customs evidence, not inferred from this arithmetic example. Customs duty 660 is assumed for testing and is not a tariff ruling. Local services, if taxable at15%, have separate eligible VAT.",
+  "shared_costs": [
+    {
+      "type": "رسوم جمارك",
+      "net": 660,
+      "input_vat": null
+    },
+    {
+      "type": "أتعاب تخليص جمركي",
+      "net": 300,
+      "assumed_local_eligible_vat": 45
+    },
+    {
+      "type": "نقل وارد",
+      "net": 540,
+      "assumed_local_eligible_vat": 81
+    }
+  ],
+  "direct_cost_assumption": "Two separately supported local service costs200 and150; if15% eligible, VAT30 and22.50 excluded from inventory.",
+  "allocation_method": "التوزيع النسبي على أساس التكلفة",
+  "rounding": "Integer halalas; floor exact shares then distribute residual by greatest fractional remainder. Production ties use immutable sourceLineId. This fixture uses SKU only as a stable surrogate for source-line identity.",
+  "rows": [
+    {
+      "sku": "YD-101",
+      "name": "قماش أوكسفورد سماوي",
+      "quantity_yards": 200,
+      "price_per_yard": 13,
+      "goods_value": 2600,
+      "direct_cost": 200,
+      "planned_rolls_for_example": 4,
+      "metres": 182.88,
+      "allocation_base": 2800,
+      "shared_allocation": 309.96,
+      "final_cost": 3109.96,
+      "cost_per_yard": "15.5498",
+      "cost_per_metre": "17.0054680664916885389326334208"
+    },
+    {
+      "sku": "YD-102",
+      "name": "قماش كتان بيج",
+      "quantity_yards": 150,
+      "price_per_yard": 18,
+      "goods_value": 2700,
+      "direct_cost": 0,
+      "planned_rolls_for_example": 3,
+      "metres": 137.16,
+      "allocation_base": 2700,
+      "shared_allocation": 298.89,
+      "final_cost": 2998.89,
+      "cost_per_yard": "19.9926",
+      "cost_per_metre": "21.8641732283464566929133858268"
+    },
+    {
+      "sku": "YD-103",
+      "name": "قماش بطانة عاجي",
+      "quantity_yards": 300,
+      "price_per_yard": 8,
+      "goods_value": 2400,
+      "direct_cost": 150,
+      "planned_rolls_for_example": 6,
+      "metres": 274.32,
+      "allocation_base": 2550,
+      "shared_allocation": 282.29,
+      "final_cost": 2832.29,
+      "cost_per_yard": "9.44096666666666666666666666667",
+      "cost_per_metre": "10.3247666958296879556722076407"
+    },
+    {
+      "sku": "YD-104",
+      "name": "قماش كريب كحلي",
+      "quantity_yards": 100,
+      "price_per_yard": 25,
+      "goods_value": 2500,
+      "direct_cost": 0,
+      "planned_rolls_for_example": 2,
+      "metres": 91.44,
+      "allocation_base": 2500,
+      "shared_allocation": 276.75,
+      "final_cost": 2776.75,
+      "cost_per_yard": "27.7675",
+      "cost_per_metre": "30.3669072615923009623797025372"
+    },
+    {
+      "sku": "YD-105",
+      "name": "قماش قطني زيتي",
+      "quantity_yards": 250,
+      "price_per_yard": 12,
+      "goods_value": 3000,
+      "direct_cost": 0,
+      "planned_rolls_for_example": 5,
+      "metres": 228.6,
+      "allocation_base": 3000,
+      "shared_allocation": 332.11,
+      "final_cost": 3332.11,
+      "cost_per_yard": "13.32844",
+      "cost_per_metre": "14.5761592300962379702537182852"
+    }
+  ],
+  "totals": {
+    "yards": 1000,
+    "metres": 914.4,
+    "goods": 13200,
+    "direct": 350,
+    "shared": 1500,
+    "inventory_cost": 15050,
+    "local_service_eligible_vat_assumed": 178.5,
+    "customs_import_vat": "not specified; separate document required"
+  },
+  "first_item_receipt": {
+    "opening_metres": "100",
+    "opening_unit_cost": "14",
+    "opening_value": "1400",
+    "first_receipt_yards": "100",
+    "first_receipt_metres": "91.44",
+    "first_receipt_cost": "1554.98",
+    "after_quantity_metres": "191.44",
+    "after_value": "2954.98",
+    "after_average_cost": "15.4355411617216882574174676139",
+    "result_status": "Expected precision-preserving server acceptance; current engine value-rounding defect is documented separately."
+  },
+  "anchor_pricing": {
+    "anchor_sku": "YD-101",
+    "anchor_sale_price_per_yard": "22",
+    "gross_margin_percent": "29.3190909090909090909090909091",
+    "formula": "p_i = c_i * anchor_price / anchor_unit_cost; fixed approved-cost scenario; derived suggestions require user acceptance and do not rewrite item-card prices."
+  },
+  "allocation_result_status": "Expected server acceptance fixture, independently calculated; not a claim that the current ERP rounding engine produced these amounts."
+}

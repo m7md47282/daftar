@@ -1,0 +1,300 @@
+TAP version 13
+# Subtest: الأساس والمستخدمون
+    # Subtest: BAS-03 a fresh install has no companies, accounts or entries
+    ok 1 - BAS-03 a fresh install has no companies, accounts or entries
+      ---
+      duration_ms: 443.309345
+      type: 'test'
+      ...
+    # Subtest: TEN-01/03 a manager cannot read another company, and the refusal reveals nothing
+    ok 2 - TEN-01/03 a manager cannot read another company, and the refusal reveals nothing
+      ---
+      duration_ms: 644.781609
+      type: 'test'
+      ...
+    # Subtest: TEN-04/05/06 two seats: the third invitation is refused; an expired invitation frees its seat
+    ok 3 - TEN-04/05/06 two seats: the third invitation is refused; an expired invitation frees its seat
+      ---
+      duration_ms: 59.88979
+      type: 'test'
+      ...
+    # Subtest: TEN-07/08/12 stopping a membership refuses the next action but keeps the person and other companies
+    ok 4 - TEN-07/08/12 stopping a membership refuses the next action but keeps the person and other companies
+      ---
+      duration_ms: 654.51769
+      type: 'test'
+      ...
+    # Subtest: TEN-10/09 the seat limit cannot drop below seats in use
+    ok 5 - TEN-10/09 the seat limit cannot drop below seats in use
+      ---
+      duration_ms: 41.982273
+      type: 'test'
+      ...
+    1..5
+ok 1 - الأساس والمستخدمون
+  ---
+  duration_ms: 2384.247205
+  type: 'suite'
+  ...
+# Subtest: القالب
+    # Subtest: TPL-01/03 the fabric template gives 157 accounts (41 group, 116 postable) once
+    ok 1 - TPL-01/03 the fabric template gives 157 accounts (41 group, 116 postable) once
+      ---
+      duration_ms: 409.631155
+      type: 'test'
+      ...
+    # Subtest: TPL-05 a template is never applied over existing accounts; TPL-02 nothing posts before setup
+    ok 2 - TPL-05 a template is never applied over existing accounts; TPL-02 nothing posts before setup
+      ---
+      duration_ms: 45.205417
+      type: 'test'
+      ...
+    # Subtest: TPL-07 a published version is immutable
+    ok 3 - TPL-07 a published version is immutable
+      ---
+      duration_ms: 5.16178
+      type: 'test'
+      ...
+    1..3
+ok 2 - القالب
+  ---
+  duration_ms: 460.562089
+  type: 'suite'
+  ...
+# Subtest: تاريخ الحساب والعرض
+    # Subtest: ACC-01/03/04 dated definitions keep identity and history; codes are reserved forever
+    ok 1 - ACC-01/03/04 dated definitions keep identity and history; codes are reserved forever
+      ---
+      duration_ms: 344.834981
+      type: 'test'
+      ...
+    # Subtest: ACC-02 an account starting in 2027 refuses a 2026 date and has no invented balance
+    ok 2 - ACC-02 an account starting in 2027 refuses a 2026 date and has no invented balance
+      ---
+      duration_ms: 311.668265
+      type: 'test'
+      ...
+    # Subtest: ACC-05/06 a used account cannot be deleted or restructured; a stopped account refuses new entries
+    ok 3 - ACC-05/06 a used account cannot be deleted or restructured; a stopped account refuses new entries
+      ---
+      duration_ms: 387.50496
+      type: 'test'
+      ...
+    # Subtest: ACC-08/09 Appendix C presentation cases (contra, variable, partners never netted)
+    ok 4 - ACC-08/09 Appendix C presentation cases (contra, variable, partners never netted)
+      ---
+      duration_ms: 351.130552
+      type: 'test'
+      ...
+    # Subtest: ACC-10 an effective account without a presentation rule blocks approval; no balancing figure
+    ok 5 - ACC-10 an effective account without a presentation rule blocks approval; no balancing figure
+      ---
+      duration_ms: 261.781562
+      type: 'test'
+      ...
+    1..5
+ok 3 - تاريخ الحساب والعرض
+  ---
+  duration_ms: 1657.525599
+  type: 'suite'
+  ...
+# Subtest: السنوات والفترات
+    # Subtest: YR-02/03 overlapping years are refused; a short first year starting mid-month gets partial periods; leap February
+    ok 1 - YR-02/03 overlapping years are refused; a short first year starting mid-month gets partial periods; leap February
+      ---
+      duration_ms: 57.131761
+      type: 'test'
+      ...
+    # Subtest: YR-04 a date outside any year is refused
+    ok 2 - YR-04 a date outside any year is refused
+      ---
+      duration_ms: 321.427773
+      type: 'test'
+      ...
+    # Subtest: YR-05/06/08/09/10 period states, re-confirmation rules, and lockout
+    ok 3 - YR-05/06/08/09/10 period states, re-confirmation rules, and lockout
+      ---
+      duration_ms: 682.309267
+      type: 'test'
+      ...
+    1..3
+ok 4 - السنوات والفترات
+  ---
+  duration_ms: 1061.257507
+  type: 'suite'
+  ...
+# Subtest: اليومية
+    # Subtest: JRN-06/07/12 money parsing: Arabic digits, ambiguity, decimals, limits, no lost halala
+    ok 1 - JRN-06/07/12 money parsing: Arabic digits, ambiguity, decimals, limits, no lost halala
+      ---
+      duration_ms: 1.126612
+      type: 'test'
+      ...
+    # Subtest: JRN-12 huge balanced amounts keep the last halala end to end
+    ok 2 - JRN-12 huge balanced amounts keep the last halala end to end
+      ---
+      duration_ms: 349.400792
+      type: 'test'
+      ...
+    # Subtest: JRN-01/02/05 drafts: unbalanced allowed, no effect, version conflict, idempotent post
+    ok 3 - JRN-01/02/05 drafts: unbalanced allowed, no effect, version conflict, idempotent post
+      ---
+      duration_ms: 296.757284
+      type: 'test'
+      ...
+    # Subtest: JRN-03 copying produces an independent identical entry; §2.4 a request id never duplicates
+    ok 4 - JRN-03 copying produces an independent identical entry; §2.4 a request id never duplicates
+      ---
+      duration_ms: 279.820528
+      type: 'test'
+      ...
+    # Subtest: JRN-08/09 posted entries are immutable even in SQL; closing purpose is not selectable
+    ok 5 - JRN-08/09 posted entries are immutable even in SQL; closing purpose is not selectable
+      ---
+      duration_ms: 319.213443
+      type: 'test'
+      ...
+    # Subtest: JRN-10 one linked reversal; history before and after the reversal date
+    ok 6 - JRN-10 one linked reversal; history before and after the reversal date
+      ---
+      duration_ms: 348.399491
+      type: 'test'
+      ...
+    # Subtest: §15 lines: zero row, both sides, unbalanced, single line, group account
+    ok 7 - §15 lines: zero row, both sides, unbalanced, single line, group account
+      ---
+      duration_ms: 292.540884
+      type: 'test'
+      ...
+    1..7
+ok 5 - اليومية
+  ---
+  duration_ms: 1887.817081
+  type: 'suite'
+  ...
+# Subtest: المرفقات
+    # Subtest: DOC-01/02/03/04 type by content, limits, isolation, exclusion with reason
+    ok 1 - DOC-01/02/03/04 type by content, limits, isolation, exclusion with reason
+      ---
+      duration_ms: 593.251206
+      type: 'test'
+      ...
+    1..1
+ok 6 - المرفقات
+  ---
+  duration_ms: 593.436891
+  type: 'suite'
+  ...
+# Subtest: النسخ والإقفال
+    # Subtest: SNP-01/03/04 a frozen copy keeps its numbers and names; integrity hash holds
+    ok 1 - SNP-01/03/04 a frozen copy keeps its numbers and names; integrity hash holds
+      ---
+      duration_ms: 304.295966
+      type: 'test'
+      ...
+    # Subtest: SNP-06 a later year cannot be approved before the earlier one is final
+    ok 2 - SNP-06 a later year cannot be approved before the earlier one is final
+      ---
+      duration_ms: 316.392322
+      type: 'test'
+      ...
+    # Subtest: CLS-04/05/06/07 closing rules: result account, losses, zero result, no movement
+    ok 3 - CLS-04/05/06/07 closing rules: result account, losses, zero result, no movement
+      ---
+      duration_ms: 844.032077
+      type: 'test'
+      ...
+    # Subtest: CLS-13/14 open drafts block the final close; closing entries cannot be reversed or copied
+    ok 4 - CLS-13/14 open drafts block the final close; closing entries cannot be reversed or copied
+      ---
+      duration_ms: 362.620425
+      type: 'test'
+      ...
+    # Subtest: FIN-05 an unclassified direct equity movement blocks the final close
+    ok 5 - FIN-05 an unclassified direct equity movement blocks the final close
+      ---
+      duration_ms: 291.339525
+      type: 'test'
+      ...
+    1..5
+ok 7 - النسخ والإقفال
+  ---
+  duration_ms: 2119.119826
+  type: 'suite'
+  ...
+# Subtest: support access and demo users
+    # Subtest: SUP-01 the platform admin enters without membership, attributed and visible in the owner log
+    ok 1 - SUP-01 the platform admin enters without membership, attributed and visible in the owner log
+      ---
+      duration_ms: 99.903308
+      type: 'test'
+      ...
+    # Subtest: SUP-02 demo users cannot sign in with the login form
+    ok 2 - SUP-02 demo users cannot sign in with the login form
+      ---
+      duration_ms: 32.335654
+      type: 'test'
+      ...
+    1..2
+ok 8 - support access and demo users
+  ---
+  duration_ms: 132.474802
+  type: 'suite'
+  ...
+# Subtest: ح1 — 2026 before adjustments (events 1–5)
+ok 9 - ح1 — 2026 before adjustments (events 1–5)
+  ---
+  duration_ms: 939.433021
+  type: 'test'
+  ...
+# Subtest: ح2 — January 2027 while 2026 is under review (events 6–7)
+ok 10 - ح2 — January 2027 while 2026 is under review (events 6–7)
+  ---
+  duration_ms: 39.695615
+  type: 'test'
+  ...
+# Subtest: ح3/ح4 — first 2026 adjustments recorded after 2027 started (events 8–9)
+ok 11 - ح3/ح4 — first 2026 adjustments recorded after 2027 started (events 8–9)
+  ---
+  duration_ms: 42.748625
+  type: 'test'
+  ...
+# Subtest: ح5/ح6 — first final close of 2026 (event 10 generated by the procedure)
+ok 12 - ح5/ح6 — first final close of 2026 (event 10 generated by the procedure)
+  ---
+  duration_ms: 152.860686
+  type: 'test'
+  ...
+# Subtest: ح7/ح8 — reopen 2026 and record a late adjustment (event 11)
+ok 13 - ح7/ح8 — reopen 2026 and record a late adjustment (event 11)
+  ---
+  duration_ms: 77.859266
+  type: 'test'
+  ...
+# Subtest: ح9/ح10 — supplementary close transfers only the difference (event 12)
+ok 14 - ح9/ح10 — supplementary close transfers only the difference (event 12)
+  ---
+  duration_ms: 126.238682
+  type: 'test'
+  ...
+# Subtest: ح11/ح12 — close 2027 after 2026 is final, then open 2028 with no opening entry (event 13)
+ok 15 - ح11/ح12 — close 2027 after 2026 is final, then open 2028 with no opening entry (event 13)
+  ---
+  duration_ms: 125.370418
+  type: 'test'
+  ...
+# Subtest: equity statement: closing transfer nets to zero and ties to the balance sheet
+ok 16 - equity statement: closing transfer nets to zero and ties to the balance sheet
+  ---
+  duration_ms: 8.131111
+  type: 'test'
+  ...
+1..16
+# tests 39
+# suites 8
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12173.852802

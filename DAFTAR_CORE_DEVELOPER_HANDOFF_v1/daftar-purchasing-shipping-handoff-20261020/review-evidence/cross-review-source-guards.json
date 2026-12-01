@@ -1,0 +1,67 @@
+{
+  "reviewedAt": "2026-10-20",
+  "source": {
+    "version": "v48",
+    "commit": "c7b27f0",
+    "checkout": "artifacts/daftar-workspace-20261017/site"
+  },
+  "execution": {
+    "alreadyExecuted": true,
+    "reexecutedForThisEvidenceFile": false,
+    "runtime": "/Users/ahmedalsharif/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "method": "Read the existing test harness prefixes in memory and invoke their isolated VM stores with fabricated inputs. Their localStorage is an in-memory Map; no test file was edited or written.",
+    "harnesses": ["tests/tax-invoice-review.cjs", "tests/purchase-order-review.cjs"],
+    "customerBrowserAccessed": false,
+    "customerDataWritten": false,
+    "siteCodeChanged": false,
+    "sourcesChanged": false
+  },
+  "cases": [
+    {
+      "id": "CROSS-VAT-READY-01",
+      "title_ar": "مسار فاتورة المراجعة لا يفرض جاهزية تسجيل المورد وعنوانه قبل خصم VAT محلية",
+      "source": ["dist/tax-invoice-review-store.js:101", "dist/tax-invoice-review-store.js:124", "dist/tax-invoice-review-store.js:158"],
+      "comparisonSource": ["dist/vendor-policy.js:103-123"],
+      "input": {
+        "supplierType": "local",
+        "supplierStatus": "active",
+        "branchAccess": "all",
+        "payablesAccountCode": "2110101",
+        "legalName": "",
+        "vatStatus": "unknown",
+        "taxNumber": "",
+        "billing": {"country": "SA", "street": "", "city": "", "district": "", "building": "", "postalCode": ""},
+        "invoiceNetSAR": "100.00",
+        "taxId": "tax-domestic-standard",
+        "deductiblePercent": "100",
+        "deductionConfirmed": true
+      },
+      "steps": ["Create a standalone purchase draft from the existing fabricated ready() fixture.", "Set the supplier fields above.", "Call save(draft, 0), preview(saved), then approve(saved.id, saved.revision, preview.fingerprint)."],
+      "actualOutput": {"previewOk": true, "inputVATMinor": "1500", "approved": "approved", "legacyExecutions": 0},
+      "meaning": "Confirmed local review guard gap. The explicit checkbox currently permits the deduction calculation without checking the supplier readiness fields enforced by the separate operational vendor policy.",
+      "handoffCorrection": "05 section8, PINV-10 and production gaps; do not attribute the operational readiness checks described in02 to the invoice review store."
+    },
+    {
+      "id": "CROSS-PO-CANCEL-02",
+      "title_ar": "حماية إلغاء الأمر تفوّت رابط فاتورة معتمدة بصيغة review:",
+      "source": ["dist/purchase-order-review-store.js:259", "dist/purchase-order-review-store.js:341"],
+      "comparisonSource": ["dist/tax-invoice-review-store.js:68-74", "dist/purchase-order-review-store.js:269-272"],
+      "input": {
+        "order": "An isolated ready purchase order, saved then approved.",
+        "invoice": "A fabricated approved purchase invoice returned by the invoice-list stub, using orderId='review:'+order.id and matching supplier, branch, currency, sourceOrderLineId, item, kind and unit; quantity1.",
+        "cancelReason": "isolated audit only"
+      },
+      "steps": ["Save and approve the fabricated purchase order.", "Replace only the isolated invoice-list stub with the approved invoice above.", "Call followUp(order), then cancel(order.id, reason, order.revision)."],
+      "actualOutput": {"followUpInvoices": 0, "followUpErrors": [], "cancelResult": "cancelled", "legacyExecutions": 0},
+      "meaning": "Confirmed local identity-resolution mismatch: remaining-quantity logic accepts the explicit review namespace while followUp, used by cancellation, omits that invoice alias.",
+      "handoffCorrection": "03 cancellation statement and PO-13; qualify current protection and require one resolver across follow-up and cancellation."
+    }
+  ],
+  "limits": [
+    "These are two targeted isolated reproductions, not a new full-suite run or browser end-to-end test.",
+    "No canonical ERP action was executed; local review saves and approvals affected only each disposable harness Map.",
+    "The supplier example demonstrates a missing local readiness guard; it does not establish a real supplier's registration, tax deduction entitlement or legal document validity.",
+    "The cancellation example uses a controlled invoice-list stub; it proves the local guard's handling of a source-identity format accepted elsewhere, not the existence of that record in customer data.",
+    "The evidence records the observed v48 behavior and does not claim either source defect has been fixed."
+  ]
+}

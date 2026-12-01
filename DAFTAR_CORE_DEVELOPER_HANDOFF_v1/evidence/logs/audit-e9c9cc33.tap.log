@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: IR-06 cash composition change effective exactly on first report date cannot silently approve
+not ok 1 - IR-06 cash composition change effective exactly on first report date cannot silently approve
+  ---
+  duration_ms: 597.663903
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-cash-composition-boundary.test.ts:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    IR-06: First-day cash composition change cannot silently remove opening cash
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    check (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:66:10)
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-cash-composition-boundary.test.ts:25:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+ok 2 - IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+  ---
+  duration_ms: 270.993423
+  type: 'test'
+  ...
+# Subtest: IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+ok 3 - IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+  ---
+  duration_ms: 53.785633
+  type: 'test'
+  ...
+# Subtest: IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+not ok 4 - IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+  ---
+  duration_ms: 331.218366
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-cash-composition-boundary.test.ts:108:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    IR-09: string false is not boolean consent rejects with correct status
+    
+    200 !== 400
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 400
+  actual: 200
+  operator: 'deepStrictEqual'
+  stack: |-
+    check (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:66:10)
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/review-cash-composition-boundary.test.ts:131:7)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1638.590138

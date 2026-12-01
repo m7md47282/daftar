@@ -1,0 +1,11 @@
+{
+  "utc": "2026-10-14T16:55:01.995611+00:00",
+  "confirmed_before_run": "e9c9cc33",
+  "requirement": "IR-06",
+  "change": "Compare definitions starting inclusively at report.from with prior strictly before from; unknown old-line definitions remain fail-closed; no oracle or schema change.",
+  "files": {
+    "server/src/core/cashflow.ts": "61d58ce0acf18f42f3dcc20e733822cc2a7e86b6b354c2654fc1a0fecbf3636b",
+    "server/src/core/snapshots.ts": "863595b863c7fb107fc75069ac2b01322ef89fd2e09f9968ac498f80afe57f82"
+  },
+  "status": "syntax_checked_pending_runtime_retest"
+}

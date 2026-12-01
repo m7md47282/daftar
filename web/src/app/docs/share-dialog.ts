@@ -2,15 +2,17 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { Api } from '../core/api';
 import { Ui } from '../core/ui';
 import { money } from '../core/fmt';
+import { Icon } from '../core/icon';
 
 // Send an invoice to the customer: download the PDF, or create a private link
 // and open it in the user's own WhatsApp / email (no third party sees the data).
 @Component({
+  imports: [Icon],
   selector: 'share-dialog',
   template: `
   <div class="overlay" (click)="closed.emit()">
     <div class="dialog" style="width:min(560px,100%)" (click)="$event.stopPropagation()">
-      <header><span>إرسال {{ doc().label }} رقم {{ doc().number }}</span><button class="x" (click)="closed.emit()">✕</button></header>
+      <header><span>إرسال {{ doc().label }} رقم {{ doc().number }}</span><button class="x" (click)="closed.emit()" aria-label="إغلاق"><icon name="x" /></button></header>
       <div class="body">
         <div class="banner info">رابط خاص صالح لمدة 30 يوماً، يفتح هذه الفاتورة فقط ولا يكشف أي بيانات أخرى.</div>
         <div class="f"><label>جوال العميل</label><input class="inp num" [value]="phone()" (input)="phone.set($any($event.target).value)" placeholder="05xxxxxxxx" /></div>
@@ -19,9 +21,9 @@ import { money } from '../core/fmt';
         }
       </div>
       <footer>
-        <button class="btn primary" (click)="whatsapp()">إرسال عبر واتساب</button>
-        <button class="btn" (click)="email()">إرسال بالبريد</button>
-        <button class="btn" (click)="copy()">نسخ الرابط</button>
+        <button class="btn primary" (click)="whatsapp()"><icon name="send" />إرسال عبر واتساب</button>
+        <button class="btn" (click)="email()"><icon name="send" />إرسال بالبريد</button>
+        <button class="btn" (click)="copy()"><icon name="copy" />نسخ الرابط</button>
         <a class="btn" [href]="'/api/invoices/id/' + doc().id + '/pdf?company=' + api.companyId" target="_blank">تنزيل PDF</a>
       </footer>
     </div>
@@ -54,7 +56,9 @@ export class ShareDialog {
   }
   async copy() {
     const url = await this.ensure();
-    await navigator.clipboard.writeText(url).catch(() => {});
-    this.ui.toast('تم نسخ الرابط', 'ok');
+    // the clipboard API exists only over HTTPS; on plain HTTP show the link to copy by hand
+    const ok = await navigator.clipboard?.writeText(url).then(() => true, () => false);
+    if (ok) this.ui.toast('تم نسخ الرابط', 'ok');
+    else await this.ui.confirm('انسخ الرابط', url, 'تم');
   }
 }

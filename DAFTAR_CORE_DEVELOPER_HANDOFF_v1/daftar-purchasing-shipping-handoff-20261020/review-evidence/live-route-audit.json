@@ -1,0 +1,238 @@
+{
+  "date": "2026-10-20",
+  "version": 48,
+  "scope": "Read-only route availability and rendered controls; no new approvals or stock postings.",
+  "routes": [
+    {
+      "route": "purchases-suppliers",
+      "headings": [
+        "1179 heading الموردون, Value: 1",
+        "1193 heading قائمة الموردين 3, Value: 2"
+      ],
+      "controls": 19,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-orders",
+      "headings": [
+        "1176 heading قائمة أوامر الشراء, Value: 1",
+        "1188 heading الأوامر 29, Value: 3"
+      ],
+      "controls": 29,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-invoices",
+      "headings": [
+        "1178 heading فواتير المشتريات, Value: 1"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-returns",
+      "headings": [
+        "1178 heading مرتجعات المشتريات, Value: 1",
+        "1194 heading مرتجعات المشتريات, Value: 2"
+      ],
+      "controls": 6,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-notes",
+      "headings": [
+        "1180 heading إشعارات المورد الدائنة والمدينة, Value: 1",
+        "1197 heading إشعارات المورد الدائنة والمدينة, Value: 2"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-vouchers",
+      "headings": [
+        "1182 heading سندات الموردين, Value: 1",
+        "1201 heading سندات الموردين, Value: 2"
+      ],
+      "controls": 9,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-payment-allocation",
+      "headings": [
+        "1184 heading تخصيص الدفعات والمقدمات, Value: 1",
+        "1201 heading تخصيص الدفعات والمقدمات, Value: 2"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "purchases-supplier-settlements",
+      "headings": [
+        "1186 heading تسويات وأرصدة الموردين, Value: 1",
+        "1202 heading تسويات وأرصدة الموردين, Value: 2",
+        "1331 heading الفواتير والمقدمات والأرصدة, Value: 3"
+      ],
+      "controls": 31,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-list",
+      "headings": [
+        "1187 heading قائمة الشحنات, Value: 1",
+        "1222 heading الشحنات, Value: 2",
+        "1378 heading أوامر شراء بانتظار ربطها بشحنة, Value: 2"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-documents",
+      "headings": [
+        "1186 heading الفواتير والمستندات المرتبطة بالشحنات, Value: 1",
+        "1203 heading الفواتير والمستندات المرتبطة بالشحنات, Value: 2"
+      ],
+      "controls": 32,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-customs",
+      "headings": [
+        "1188 heading مستندات الاستيراد والجمارك, Value: 1",
+        "1205 heading مستندات الاستيراد والجمارك, Value: 2"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-cost-center",
+      "headings": [
+        "1190 heading مركز تجميع وتخصيص التكاليف, Value: 1",
+        "1207 heading مركز تجميع وتخصيص التكاليف, Value: 2",
+        "1830 heading مقارنة الأصناف في الشحنة DTR20-SH-01, Value: 3",
+        "1859 heading مقارنة الأصناف في الشحنة DTR20-SH-05, Value: 3",
+        "1880 heading مقارنة الأصناف في الشحنة DTR20-SH-06, Value: 3",
+        "1901 heading مقارنة الأصناف في الشحنة DTR20-SH-02, Value: 3",
+        "1930 heading مقارنة الأصناف في الشحنة DTR38-SH-07, Value: 3"
+      ],
+      "controls": 42,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-allocation-plans",
+      "headings": [
+        "1190 heading خطط توزيع التكاليف, Value: 1",
+        "1206 heading خطط توزيع التكاليف, Value: 2",
+        "1235 heading التوزيع النسبي على أساس التكلفة, Value: 3",
+        "1239 heading التوزيع على أساس الكميات المادية, Value: 3",
+        "1243 heading التوزيع المخصص الموثّق — يدوي, Value: 3",
+        "1247 heading التوزيع وفق القدرة على التحمل, Value: 3",
+        "1251 heading توحيد نسبة مجمل الربح, Value: 3",
+        "1255 heading تخطيط التصفية وتغطية التكلفة, Value: 3",
+        "1384 heading مقارنة الأصناف في الشحنة DTR20-SH-01, Value: 3",
+        "1413 heading مقارنة الأصناف في الشحنة DTR20-SH-05, Value: 3",
+        "1434 heading مقارنة الأصناف في الشحنة DTR20-SH-06, Value: 3",
+        "1455 heading مقارنة الأصناف في الشحنة DTR20-SH-02, Value: 3",
+        "1484 heading مقارنة الأصناف في الشحنة DTR38-SH-07, Value: 3"
+      ],
+      "controls": 22,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-allocation-comparison",
+      "headings": [
+        "1190 heading مقارنة مسودات التوزيع واعتمادها, Value: 1",
+        "1206 heading مقارنة مسودات التوزيع واعتمادها, Value: 2",
+        "1360 heading مقارنة الأصناف في الشحنة DTR20-SH-01, Value: 3",
+        "1389 heading مقارنة الأصناف في الشحنة DTR20-SH-05, Value: 3",
+        "1410 heading مقارنة الأصناف في الشحنة DTR20-SH-06, Value: 3",
+        "1431 heading مقارنة الأصناف في الشحنة DTR20-SH-02, Value: 3",
+        "1460 heading مقارنة الأصناف في الشحنة DTR38-SH-07, Value: 3"
+      ],
+      "controls": 16,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-receipts",
+      "headings": [
+        "1192 heading استلام الشحنات واللفات, Value: 1",
+        "1209 heading استلام الشحنات واللفات, Value: 2"
+      ],
+      "controls": 10,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-inspection",
+      "headings": [
+        "1194 heading الفحص والعزل والإفراج, Value: 1",
+        "1212 heading الفحص والعزل والإفراج, Value: 2"
+      ],
+      "controls": 8,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-matching",
+      "headings": [
+        "1194 heading مطابقة الفواتير والاستلام, Value: 1",
+        "1210 heading مطابقة الفواتير والاستلام, Value: 2"
+      ],
+      "controls": 6,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-late-costs",
+      "headings": [
+        "1194 heading تسويات التكاليف المتأخرة, Value: 1",
+        "1211 heading تسويات التكاليف المتأخرة, Value: 2",
+        "1834 heading مقارنة الأصناف في الشحنة DTR20-SH-01, Value: 3",
+        "1863 heading مقارنة الأصناف في الشحنة DTR20-SH-05, Value: 3",
+        "1884 heading مقارنة الأصناف في الشحنة DTR20-SH-06, Value: 3",
+        "1905 heading مقارنة الأصناف في الشحنة DTR20-SH-02, Value: 3",
+        "1934 heading مقارنة الأصناف في الشحنة DTR38-SH-07, Value: 3"
+      ],
+      "controls": 42,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-difference-settlements",
+      "headings": [
+        "1194 heading تسويات فروقات الشحنات, Value: 1",
+        "1212 heading تسويات فروقات الشحنات, Value: 2"
+      ],
+      "controls": 8,
+      "placeholder": false
+    },
+    {
+      "route": "shipments-claims",
+      "headings": [
+        "1194 heading مطالبات الموردين والناقلين, Value: 1",
+        "1211 heading مطالبات الموردين والناقلين, Value: 2"
+      ],
+      "controls": 7,
+      "placeholder": false
+    },
+    {
+      "route": "reports-stock-valuation",
+      "headings": [
+        "1223 heading قيمة المخزون ومتوسط التكلفة, Value: 1",
+        "1229 heading قيمة المخزون ومتوسط التكلفة, Value: 2"
+      ],
+      "placeholder": false
+    },
+    {
+      "route": "reports-supplier-statements",
+      "headings": [
+        "1228 heading كشوف الموردين وأعمار الذمم, Value: 1",
+        "1234 heading كشوف الموردين وأعمار الذمم, Value: 2"
+      ],
+      "placeholder": false
+    },
+    {
+      "route": "reports-supplier-payments",
+      "headings": [
+        "1228 heading الدفعات والمقدمات والأرصدة, Value: 1",
+        "1234 heading الدفعات والمقدمات والأرصدة, Value: 2"
+      ],
+      "placeholder": false
+    }
+  ]
+}

@@ -1,0 +1,988 @@
+Read-only isolated shipment/allocation audit; source HEAD c7b27f0; 2026-10-20.
+No customer browser or site data was used.
+
+===== erp-store.cjs =====
+Reused sales cases: 47
+Reused purchase cases: 40
+{
+  "suite": "unified ERP store",
+  "passed": 50,
+  "total": 50,
+  "results": [
+    {
+      "name": "fresh unified state has masters and no financial postings, default warning policy",
+      "pass": true
+    },
+    {
+      "name": "direct purchase preview is pure and execution is atomic direct INV/AP/VAT",
+      "pass": true
+    },
+    {
+      "name": "direct purchase requires actual unequal roll lengths and never partially saves",
+      "pass": true
+    },
+    {
+      "name": "one ledger reconciles purchase, sale, receipt and trial with snapshots",
+      "pass": true
+    },
+    {
+      "name": "warn preview includes exact metrics and execute requires acknowledgment",
+      "pass": true
+    },
+    {
+      "name": "block policy preserves numeric warning, requires authorized reason and records actor",
+      "pass": true
+    },
+    {
+      "name": "low-privilege actor cannot override a blocked credit limit",
+      "pass": true
+    },
+    {
+      "name": "UI metadata does not invalidate financial revision or alter journals",
+      "pass": true
+    },
+    {
+      "name": "stale preview revision is rejected atomically",
+      "pass": true
+    },
+    {
+      "name": "shipment goods and freight clear only on approved allocation and partial receipt",
+      "pass": true
+    },
+    {
+      "name": "allocation drafts become stale after cost sources change",
+      "pass": true
+    },
+    {
+      "name": "direct operating purchase does not create inventory",
+      "pass": true
+    },
+    {
+      "name": "supplier control account remains historical after live card remapping",
+      "pass": true
+    },
+    {
+      "name": "foreign supplier uses external AP and settlement realized FX without changing inventory",
+      "pass": true
+    },
+    {
+      "name": "service only invoice posts AR115 service100 VAT15 without inventory or COGS, collection closes AR",
+      "pass": true
+    },
+    {
+      "name": "mixed service/fabric invoice is explicitly unavailable rather than consuming fake stock",
+      "pass": true
+    },
+    {
+      "name": "cash, bank and mada collection choose correct ledger account",
+      "pass": true
+    },
+    {
+      "name": "historical as-of inventory exists only for an ordered event sequence",
+      "pass": true
+    },
+    {
+      "name": "closed period and number precision are enforced without partial state",
+      "pass": true
+    },
+    {
+      "name": "storage failure does not save any partial financial action",
+      "pass": true
+    },
+    {
+      "name": "manual journal rejects both sides, negative, zero and unbalanced lines atomically",
+      "pass": true
+    },
+    {
+      "name": "manual journal cannot bypass supplier/customer or stock control source documents",
+      "pass": true
+    },
+    {
+      "name": "unused supplier, retail customer and alternative inventory controls cannot bypass their source documents",
+      "pass": true
+    },
+    {
+      "name": "manual journal posts to the same ledger and unauthorized posting is rejected",
+      "pass": true
+    },
+    {
+      "name": "canonical reversal retains original audit, old account snapshots and linked journal",
+      "pass": true
+    },
+    {
+      "name": "payment and reversal cannot be backdated before their source",
+      "pass": true
+    },
+    {
+      "name": "purchase price credit cannot use future inventory state",
+      "pass": true
+    },
+    {
+      "name": "product account bindings affect actual inventory, COGS and revenue account IDs",
+      "pass": true
+    },
+    {
+      "name": "wrong role account classification is rejected, not silently posted",
+      "pass": true
+    },
+    {
+      "name": "asset supplier addition participates in the same AP and payment ledger",
+      "pass": true
+    },
+    {
+      "name": "custom warehouse branch is enforced using its master, not caller supplied scope",
+      "pass": true
+    },
+    {
+      "name": "supplier invoice reference normalizes case and spaces, while the same action remains idempotent",
+      "pass": true
+    },
+    {
+      "name": "neither duplicate reversal nor reversal of a reversal is allowed",
+      "pass": true
+    },
+    {
+      "name": "service document uses service unit and immutable card snapshot rather than fictitious metres",
+      "pass": true
+    },
+    {
+      "name": "optional approved-order credit exposure is not counted twice after partial invoicing",
+      "pass": true
+    },
+    {
+      "name": "negative partial demo previews without saving and atomically adds independent reconciled documents",
+      "pass": true
+    },
+    {
+      "name": "negative partial demo rejects unauthorized actors or disabled negative stock without partial masters",
+      "pass": true
+    },
+    {
+      "name": "incomplete legacy supplier can be read but a new invoice or advance is blocked without partial postings",
+      "pass": true
+    },
+    {
+      "name": "local VAT recovery checks registration, VAT format and evidence address at the domain boundary",
+      "pass": true
+    },
+    {
+      "name": "historic supplier settlement still works after current card becomes incomplete or restricted",
+      "pass": true
+    },
+    {
+      "name": "selected supplier branches block new business outside scope, while all branches follow the organization",
+      "pass": true
+    },
+    {
+      "name": "purchase terms inherit the settings including zero and each invoice preserves its due date",
+      "pass": true
+    },
+    {
+      "name": "changed supplier masters invalidate preview despite unchanged financial revision",
+      "pass": true
+    },
+    {
+      "name": "supplier customer seed appears immediately without a journal and never overwrites a customer",
+      "pass": true
+    },
+    {
+      "name": "an archived supplier retains its atomic customer seed without forcing a supplier balance",
+      "pass": true
+    },
+    {
+      "name": "supplier advance role rejects other prepaid expenses at the posting boundary",
+      "pass": true
+    },
+    {
+      "name": "revoked accountant permissions remain revoked after canonical initialization",
+      "pass": true
+    },
+    {
+      "name": "removing a supplier advance role prevents new use but preserves historical advance refund account",
+      "pass": true
+    },
+    {
+      "name": "reused sales acceptance scenarios retain expected figures under canonical account snapshots",
+      "pass": true
+    },
+    {
+      "name": "reused purchasing acceptance fixtures run with full sx context and one shared journal",
+      "pass": true
+    }
+  ]
+}
+
+EXIT 0
+
+===== journal-context-review.cjs =====
+{
+  "suite": "journal context review",
+  "passed": 28,
+  "total": 28,
+  "results": [
+    {
+      "name": "catalog exposes canonical open invoices, historical control accounts, real shipment items and cash accounts",
+      "pass": true
+    },
+    {
+      "name": "shared paid shipment cost previews purely and atomically posts CLEAR/BANK without invoice or stock",
+      "pass": true
+    },
+    {
+      "name": "shared cost participates once in normal financial allocation",
+      "pass": true
+    },
+    {
+      "name": "shipment catalog and cash posting preserve historical CLEAR after the current mapping changes",
+      "pass": true
+    },
+    {
+      "name": "direct paid cost affects only the selected shipment item",
+      "pass": true
+    },
+    {
+      "name": "late cash cost preserves allocated and stock until redistribution settles inventory and sold shares",
+      "pass": true
+    },
+    {
+      "name": "new paid cost makes previously saved allocation draft stale",
+      "pass": true
+    },
+    {
+      "name": "duplicate normalized external references are rejected across shipments",
+      "pass": true
+    },
+    {
+      "name": "known operational or review invoice cannot be re-recorded as cash cost",
+      "pass": true
+    },
+    {
+      "name": "shipment cost requires open owned same-branch shipment and an existing direct item",
+      "pass": true
+    },
+    {
+      "name": "source type, eligibility and external evidence cannot be omitted",
+      "pass": true
+    },
+    {
+      "name": "shipment cash cost needs explicit confirmation that the source contains no recoverable VAT",
+      "pass": true
+    },
+    {
+      "name": "handler itself rejects unsafe bank, foreign currency and direct-item injection atomically",
+      "pass": true
+    },
+    {
+      "name": "inactive banks or parents and future account dates do not reach posting",
+      "pass": true
+    },
+    {
+      "name": "stale canonical revision rejects execution without another journal",
+      "pass": true
+    },
+    {
+      "name": "external account or invoice catalog changes invalidate a preview without revision change",
+      "pass": true
+    },
+    {
+      "name": "tampered preview and repeated execution do not add postings",
+      "pass": true
+    },
+    {
+      "name": "closed periods, permissions, branch scope and stock chronology are enforced by canonical guard",
+      "pass": true
+    },
+    {
+      "name": "local storage failure preserves both ledger and cost source atomically",
+      "pass": true
+    },
+    {
+      "name": "last-action canonical reversal restores cost sources and allocation alongside the ledger",
+      "pass": true
+    },
+    {
+      "name": "cash cost with a later redistribution cannot be reversed independently from its dependents",
+      "pass": true
+    },
+    {
+      "name": "future closed periods and an inactive source branch are rejected without writes",
+      "pass": true
+    },
+    {
+      "name": "supplier context settles its actual invoice and historical AP without inventory or another invoice",
+      "pass": true
+    },
+    {
+      "name": "supplier context refuses another party, source branch, overpayment or absent invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context uses exact invoice allocation, with no customer advance or new invoice",
+      "pass": true
+    },
+    {
+      "name": "customer context refuses mismatched party, branch, amount and foreign cash account",
+      "pass": true
+    },
+    {
+      "name": "foreign invoice settlement preserves original currency and recognizes canonical FX only",
+      "pass": true
+    },
+    {
+      "name": "ordinary context preserves manualJournal validation and never opens a control account",
+      "pass": true
+    }
+  ]
+}
+
+EXIT 0
+
+===== multi-supplier-shipment-integration.cjs =====
+PASS supplier independent empty shipment creates no accounting stock order or invoice mutation
+PASS one container links two goods vendors and a service vendor with frozen source snapshots only
+PASS multiple vendors are selectable on same branch while inactive closed and other branch containers are excluded
+PASS separate vendor purchase invoices import their own source identity into the same container without posting operational ledgers
+PASS blank invoice launched from independent shipment keeps vendor unselected until invoice choice
+PASS a source invoice may be added directly to a new container without pre linking its PO
+PASS legacy single vendor shipment retains its supplier and goods source constraints
+PASS canonical posting on independent cargo requires an explicit invoice vendor and permits separate eligible vendor cost
+PASS link command is nonfinancial and rejects duplicate invalid branch inactive vendor and stale source revisions atomically
+PASS global order quantities are consumed once across different shipments while draft invoices do not reserve them
+PASS linked source identity and invoice party cannot be substituted across vendors
+PASS open multi source link prevents PO cancellation without affecting source or accounting state
+PASS shipment adapter creates independent named cargo with multiple vendors and preserves entered header fields
+PASS shipment adapter adds new goods and services orders after independent creation without fixing supplier
+PASS adapter rechecks source becoming fully invoiced between link preview and persistence
+PASS adapter refuses source links across branches and source vendor deactivation before save
+{"suite":"multi-supplier-shipment-cross-store-integration","passed":16,"failed":0}
+
+EXIT 0
+
+===== purchase-order-shipment-integration.cjs =====
+PASS approved review order creates a linked empty shipment without mirroring orders or copying quantities
+PASS review source may be selected by explicit stable id or unique reference
+PASS review source supplier and branch mismatches are rejected atomically at engine boundary
+PASS legacy source supplier and branch mismatches are rejected as well
+PASS draft cancelled unknown and corrupt review sources cannot open a shipment
+PASS a review order cancelled after preview is rejected before persistence
+PASS explicit source revision protects stale source selection without touching financial state
+PASS conflicting source identifiers cannot silently select another review order
+PASS new shipments reject inactive and unknown branch masters even without an order
+PASS eligible source list includes matching approved review and legacy orders and excludes other suppliers branches and drafts
+PASS explicit review namespace remains unambiguous when a legacy key equals the review id
+PASS repeating the same shipment command remains idempotent and writes no second source or accounting event
+PASS independent shipment remains supported without an order source
+PASS storage failure cannot partially save the source bridge or modify the review order
+PASS incoming approved-order link pre-fills supplier branch and namespaced source without auto-saving
+PASS shipment source dropdown hides orders outside selected supplier and branch and retains invalid incoming selection visibly
+PASS existing linked shipment opens its card directly and shows a frozen source reference link
+PASS review PO to canonical shipment to partial invoice preserves source identity and does not post physical stock
+PASS multiple linked shipments require explicit invoice choice and a different order shipment is rejected
+PASS A services-only order links costs to existing cargo but cannot become a cargo source
+{"suite":"purchase-order-shipment-nonfinancial-bridge","passed":20,"failed":0,"financialPosting":false}
+
+EXIT 0
+
+===== shipment-allocation-flow.cjs =====
+PASS fixed shipment read is pure and reconciles actual invoice sources with goods direct shared and VAT
+PASS paid journal cost keeps its stable source and reference in allocation without becoming an invoice
+PASS preview is pure and save persists exactly the frozen inputs once without posting or receiving
+PASS all six supported methods use the existing canonical allocation engine
+PASS calculate returns the same engine results for all six methods without save tokens or persistence
+PASS repeated calculations neither change prior save inputs nor invalidate an existing allocation preview token
+PASS calculate enforces the same fixed shipment input source and permission guards as preview
+PASS an approved open shipment remains calculable like preview without changing the approved allocation
+PASS prepare and confirm approve retain checks and never mutate the other shipment
+PASS tokens cannot be used for another controller or operation and no foreign draft can be approved
+PASS input whitelist prevents switching shipment branch actor date draft or operation
+PASS invalid and foreign item numeric inputs reject before any persistence
+PASS a stale save or approval preview cannot execute after any canonical revision change
+PASS cost source fingerprint invalidates a saved draft until a new one is saved
+PASS replacing a prior approved allocation preserves both drafts and supersedes only its own shipment draft
+PASS closed unowned and empty physical shipments remain readable without permitting writes
+PASS missing hidden and direct-purchase lots are not silently replaced with a different shipment
+PASS permission and branch guards are derived from the fixed shipment and remain enforced at execution
+PASS approval respects closed financial month and latest stock date without changing the saved draft
+PASS storage rejection is atomic and retrying the same unchanged token does not duplicate drafts
+PASS invoice source display keeps foreign document amounts apart from SAR allocation totals
+PASS quantity options follow active central settings and yard calculations retain precise converted quantities
+PASS common pricing units use the active product profile intersection for every shipment item without writes
+PASS unavailable or invalid product unit profiles cannot inherit globally available pricing units
+PASS missing unit engine only permits implicit legacy pricing units and warns for explicit configuration
+PASS card sale defaults keep wholesale and retail separate and prefer exact metre prices without writes
+PASS card sale defaults convert eligible yard and custom length prices to two decimal metre prices
+PASS card defaults reject inactive unsellable tax inclusive invalid duplicate roll only and legacy price sources
+PASS a malformed wholesale price cannot replace retail or silently fall through to a different wholesale unit
+PASS configured custom units participate while saved yard basis stays historical after settings changes
+PASS metre invoice quantities cannot silently change to a roll basis and existing roll totals do not affect the shares
+PASS roll invoice quantities supply roll counts directly while metre and yard bases are rejected
+PASS original invoice yard contract stays visible and converts without rounding the displayed basis
+PASS mixed metre and roll source invoices leave value and manual allocation available without combining incompatible quantities
+PASS missing zero malformed unknown and contradictory invoice quantities disable quantity allocation instead of falling back to shipment roll totals
+PASS draft freezes invoice quantity evidence so current invoice edits cannot rewrite the historical display
+PASS legacy pending roll allocation for metre invoices cannot be approved while approved historical results remain readable
+PASS saved comparison assumptions are read as isolated whitelisted inputs without operation context
+{"suite":"shipment-allocation-fixed-flow","passed":38,"failed":0}
+
+EXIT 0
+
+===== shipment-allocation-wizard-ui.cjs =====
+PASS normal shipment first step shows remaining linked orders and their invoices in separate ordered sections
+PASS invoice approval refresh moves a fully invoiced order out of open orders while keeping its reference with the invoice
+PASS document-only events update document displays without revoking an existing distribution preview or changing inputs
+PASS document read failure keeps actual shipment invoices costs and allocation controls available
+PASS linked document text and URLs are escaped while unknown remaining status cannot create an invoice
+PASS unproven remaining cannot create invoices and unresolved sources do not generate empty navigation links
+PASS entry opens a fixed shipment first screen without automatic preview save or approval
+PASS invoice detail stays inline with original document currency while shipment totals and VAT are separate
+PASS first step separates multiple direct costs for one item from shared costs with independent totals
+PASS paid journal cost remains a distinct source in the correct cost list without adding a supplier invoice
+PASS empty direct or shared lists remain visible with zero totals and never inherit the other list costs
+PASS ordered navigation changes screen within shipment without hash navigation
+PASS physical basis and manual allocations are explicit inputs tied only to current item IDs
+PASS 300 direct and 600 shared remain separate throughout preview selected draft confirmation and approved result
+PASS display unit changes preview selected draft comparison confirmation and readonly costs without recalculation or losing tokens
+PASS roll counts appear beside their own fabric in the result table without a separate entry table
+PASS historical display conversions use saved invoice roll proof instead of changed stock quantities
+PASS metre invoices request manual roll counts even when shipment stock and historical fingerprints contain seeded rolls
+PASS manual roll display accepts positive integers only and never changes allocation inputs or revokes its preview token
+PASS invoice roll quantities are used directly without showing a manual display count
+PASS manual display counts stay separate across drafts and remain usable on readonly results without dirty navigation
+PASS display unit choices follow available units and fall back safely when the selected unit becomes inactive
+PASS historic draft breakdown and metre costs use saved sources after the current shipment changes
+PASS missing malformed or mismatched historic sources display a labelled combined amount without guessing
+PASS quantity choices and draft labels use configured units and historical unit snapshots
+PASS additional methods retain profit margin clearance and all required input maps
+PASS all six UI submissions satisfy production controller validation and irrelevant invalid maps stay local
+PASS all-method comparison shows six side-by-side methods while previewing only methods with explicit sufficient inputs
+PASS comparison setup uses entered manual shares explicit prices shared by profit and margin and explicit clearance counts
+PASS comparison exposes only unit costs in each method cell while retaining the separately chosen method and single-save guard
+PASS expanding and returning from the comparison changes display only and retains the chosen method and unit-cost trial results
+PASS saving one compared method makes a fresh preview and one explicit draft save while preserving historical drafts and separate approval
+PASS source changes invalidate unsaved method comparison without changing historical drafts and blocked or readonly shipments cannot save trials
+PASS preview does not save; explicit save sends its token and advances to current shipment comparison
+PASS editing after preview revokes the save token without discarding entered values
+PASS preview and stale-save errors preserve user inputs and require a fresh preview
+PASS saved comparison shows per-item unit costs only and does not use a foreign draft URL
+PASS approval requires separate fresh review and explicit confirmation
+PASS choosing a different draft cancels a prepared approval and approval failures require review again
+PASS already approved shipment still opens step one and shows a readonly result when continued
+PASS readiness explains blocked shipment without offering enabled posting controls
+PASS source changes preserve form entries while invalidating preview and prepared approval
+PASS unrelated storage changes do not invalidate current preview
+PASS dirty navigation guard covers search links new close page actions and browser unload
+PASS unsaved inputs survive component cleanup and reopening same shipment but preview tokens do not
+PASS missing hidden mismatched or unavailable shipment does not show another shipment content
+PASS all visible shipment invoice cost and draft labels are escaped
+PASS cleanup removes all owned listeners including document capture guard
+PASS ability-to-bear detail exposes expected gross profit before shared and its allocation ratios from a real engine preview
+PASS uniform gross-margin detail displays 38.75 percent of reference sales rather than markup on final cost
+PASS clearance detail exposes the engine shortfall pool and required cover price while separating direct costs from planning
+PASS historical ability-to-bear detail uses saved prices and source quantities in selected draft approval and readonly result
+PASS historical method detail never replaces a missing saved price or broken source with current form or shipment values
+PASS negative margin preview shows an unsaved diagnostic that is invalidated on editing and replaced only by a fresh valid preview
+PASS pricing requires an explicit valid allocation source without creating one or changing shipment state
+PASS pricing covers all three fabrics with an arbitrary anchor and leaves costs allocation token and persistent state intact
+PASS saved pricing uses historical quantities and final costs even after current shipment quantities costs and roll counts change
+PASS pricing converts yards consistently and requires explicit manual roll counts instead of seeded stock rolls
+PASS saved invoice roll proof supplies pricing quantities while manual counts remain isolated between pricing sources
+PASS saved count-only invoice sources price proven or explicit rolls while missing metres and seeded stock rolls stay unusable
+PASS pricing choices obey common pricing units and block an unavailable requested unit without silently falling back
+PASS all pricing inputs clear the previous result and source or unit changes also clear the old price without changing allocation inputs
+PASS native source change events invalidate pricing source and results so stale previews cannot be reused
+PASS a source change without a native event is detected by the pricing read before any stale prices are shown
+PASS readonly approved allocation still allows local pricing from its saved source without dirty navigation or writes
+PASS corrupt incomplete duplicate and mismatched saved cost sources cannot silently use current shipment data for pricing
+PASS invalid prices and manual roll counts block price results without NaN Infinity or persistent writes
+PASS card wholesale defaults fill reference prices while manual edits and explicit blanks survive tier method and session changes
+PASS linked margin prices update all three fabrics from an arbitrary editable anchor while frozen source costs stay unchanged
+PASS explicitly reloading card prices releases the margin link and updates local references without saving catalog prices
+PASS changing the cost source pricing unit or native source revision releases the margin link and clears its old price output
+PASS fresh main margin form updates every fabric immediately from any typed anchor without a preview button or separate pricing panel
+PASS main margin baseline uses the selected current calculation or matching saved draft and blocks outdated saved sources
+PASS independent margin mode keeps manually entered prices independent across mode and method changes
+PASS an unavailable main margin base shows an incomplete live calculation instead of reusing an old result or creating a save token
+PASS main reference preview preserves live equations and its fixed cost base while a later anchor edit revokes the save token
+PASS returning to reference mode uses the current anchor field instead of restoring its older reference value
+PASS unknown main margin source values are rejected while retaining the valid source and its calculation
+PASS changing the planning source or unit clears derived main margin prices along with the obsolete live equations
+PASS typing and previewing reference prices rechecks current quantities even when no native source change event arrived
+PASS valid margin entry parameters open the customer reference form on fresh or clean cached entry
+PASS invalid entry method parameters are ignored without replacing the default method or creating a preview
+PASS a conflicting entry method parameter cannot overwrite dirty cached method prices or manual allocations
+PASS customer allocation screens retain business controls and live results without training copy examples or equations
+PASS clearance Arabic count updates its complementary count beside the item without changing source rolls or creating tokens
+PASS editing normal rolls complements clearance rolls including both boundaries and preserves an explicitly confirmed zero price
+PASS blank invalid negative fractional and excess clearance counts stay typed and remove stale derived counts and coverage
+PASS clearance prices update the same engine shortfall pool and cover price live while direct costs stay outside coverage
+PASS required clearance prices and an all-clearance plan show visible errors without stale cover prices
+PASS editing a clearance plan after explicit preview revokes its save token and removes the old saveable output
+PASS comparison uses the current derived clearance pair and unchanged no-clearance rows without a second manual entry
+PASS a price is required only for actual clearance rolls in live calculations preview and comparison
+PASS a source roll-count change invalidates the preserved clearance pair and never silently repairs its assumptions
+{"suite":"shipment-allocation-wizard-ui","passed":93,"failed":0,"browserVisualQA":false}
+
+EXIT 0
+
+===== shipment-context-cost-ui.cjs =====
+PASS scoped invoice fixes the shipment, shows only cargo direct targets and no global navigation or filters
+PASS first cost posts to fixed shipment then returns to its first step
+PASS a second independent cost targets the same cargo item without replacing the first
+PASS tampering with readonly shipment is rejected before preview and execution
+PASS closing shipment after preview is rechecked before execution
+PASS cancel returns to same shipment without posting
+PASS missing closed or direct purchase source is explicit and cannot fall back to another shipment
+PASS ordinary operational cost form preserves editable shipment choice and navigation
+{"suite":"shipment-context-cost-ui","passed":8,"failed":0}
+
+EXIT 0
+
+===== shipment-document-presentation.cjs =====
+PASS open approved POs retain exact remaining quantities while fully invoiced POs leave the open list
+PASS draft POs stay excluded and unknown or inconsistent completion remains visible
+PASS saved invoice drafts appear without amounts or consuming the displayed PO remaining
+PASS approved review amounts come from original currency minor totals rather than SAR or line estimates
+PASS operational snapshot amounts and original contract lines retain their currency and do not mutate input
+PASS operational and review invoices dedupe by exact identity while equal references remain separate
+PASS a full PO remains accessible from its invoice after leaving openOrders
+PASS training projections merge with normal POs and use exact contract quantities to determine completion
+PASS training invoices without quantity proof keep the order open with unknown remaining
+PASS unavailable documents warn and preserve operational invoices without changing allocation data
+PASS a mismatched fixed shipment ID exposes no document from the other shipment
+PASS cross shipment invoice rows are excluded and supplier fallback plus zero-decimal currency remain explicit
+PASS real stores expose an approved planned PO but never its draft, without creating financial state
+PASS real partial invoice keeps the PO remaining open while draft invoices do not consume it
+PASS real full invoicing shifts presentation to invoice with source PO link without relinking or posting
+{"suite":"shipment-document-presentation","passed":15,"failed":0,"financialPosting":false}
+
+EXIT 0
+
+===== shipment-live-equations.cjs =====
+PASS financial live equations use actual 200 and 100 metre shipment goods direct shared and engine unit costs
+PASS physical yard equations use the authoritative engine quantity basis and converted quantities
+PASS manual zero is a valid explicit share while a missing share stays incomplete and does not reuse old totals
+PASS profit equations parse Arabic prices and show positive current weights with engine shares
+PASS independent margin shows revenue proportions times actual total cost minus each direct base
+PASS reference margin uses frozen source unit costs and updates the actual equations from 30 to 35
+PASS Arabic labels remain outside explicit left to right numeric equations and result values
+PASS reference margin covers all three source fabrics and suppresses stale suggestions on incomplete inputs
+PASS reference margin shows current product rows with dashes and guidance before choosing a source and anchor
+PASS reference readiness requires unique exact matching current source and result item sets
+PASS clearance equations use the actual engine planning rows and retain the direct cost coverage limitation
+PASS labels errors source names and unit names are escaped and rendering cannot mutate inputs or write stores
+PASS missing numeric source data never becomes fabricated zero and invalid previews never expose stale final calculations
+PASS all shared cost references use the complete التكاليف المشتركة terminology
+{"suite":"shipment-live-equations","passed":14,"failed":0}
+
+EXIT 0
+
+===== shipment-margin-training-ui.cjs =====
+PASS customer summary reads actual shipment values and offers normal business routes without tutorial or fixture creation
+PASS missing shipment never creates sample data and has a normal list exit
+PASS read errors remain explicit and refresh can recover without writes
+PASS model errors disable allocation entry and item labels and URLs are escaped
+PASS change notifications refresh read-only state and cleanup releases listeners
+{"suite":"shipment-margin-training-ui","passed":5,"failed":0,"browserVisualQA":false}
+
+EXIT 0
+
+===== shipment-margin-training.cjs =====
+PASS loading and reading are pure and do not install the optional fixture
+PASS one atomic command creates three products two approved orders and two own-vendor invoices in a separate owned shipment
+PASS the visible card prices and active metre profiles supply 20 30 50 to all three reference-price rows
+PASS financial cost source is 10 15 25 per metre and arbitrary anchor edits suggest all three prices at the common gross margin
+PASS recoverable VAT remains outside the 5000 cost pool and every payable retains its own validated supplier
+PASS fixture stops before allocation receipt payment or inventory and writes no review stores
+PASS document data is read-only and exposes the two actual orders invoices source lines and current totals
+PASS repeated preparation verifies its marker and sources without resetting the user allocation or card edits
+PASS adding the independent case preserves all six previous cases their invoices journals and account mappings
+PASS all reserved master document inventory and execution-reference collisions block atomically
+PASS marked missing or foreign source records fail read and repeat preparation without reinstallation
+PASS storage failure and nested invoice readiness failure leave no partial supplier product or financial state
+PASS settings permission branch access and closed-period boundaries are enforced before a write
+PASS the chosen date respects latest stock activity while earlier explicit nested invoices stay blocked
+{"suite":"shipment-margin-training","passed":14,"failed":0}
+
+EXIT 0
+
+===== shipment-method-calculations.cjs =====
+✓ profit displays actual reference revenue, pre-shared profit, weight percentage, and preview allocation
+✓ non-positive ability-to-bear base identifies the affected item without showing allocation readiness
+✓ missing reference price stays a dash and warning rather than becoming zero revenue
+✓ valid constant gross margin shows final cost, expected profit and target margin for each item
+✓ invalid constant-margin scenario identifies negative allocation for suiting at prices 20/30
+✓ clearance shows the full 10-roll, two-at-80 explanation ending in 130 per normal roll
+✓ all-clearance item in a mixed plan has no invented cover price
+✓ a missing clearance price invalidates displayed coverage instead of accepting an engine zero default
+✓ no normal rolls has no ready planning result
+✓ malicious product text and item IDs are HTML escaped
+✓ helper never renders controls and hides unrequested or non-advanced results
+✓ الأرقام العربية والفاصلة العشرية تحسب القدرة على التحمل دون تغيير النتيجة
+✓ الأرقام الفارسية تعمل في الهوامش وأعداد الرولات وسعر التصفية
+✓ الأرقام الناقصة أو المشوهة لا تتحول إلى أصفار أو حسابات صالحة
+✓ customer results omit formula tutorials while retaining cost coverage warnings and actual business values
+15 method calculation tests passed.
+
+EXIT 0
+
+===== shipment-price-suggestions.cjs =====
+✓ actual 2165.12 / 200 and 2734.88 / 100 snapshot produces 30 and 75.79
+✓ any item can be the anchor and every other item uses its full precision cost ratio
+✓ one item is sufficient and keeps the anchor price without requiring another item
+✓ negative target margins remain valid and identify a below-cost selling scenario
+✓ actual row margin and profit use the rounded price while the target and exact price retain precision
+✓ anchor parsed value remains the exact input and prices round halfway values to the nearest cent
+✓ Arabic and Persian digits and the Arabic decimal separator produce the same snapshot result
+✓ commas are accepted only as complete three-digit thousands groups
+✓ blank, junk, non-finite, boolean and object numbers never become valid prices or costs
+✓ zero and negative costs, quantities and anchor prices are rejected explicitly
+✓ missing items, malformed items and an anchor outside the snapshot cannot produce suggestions
+✓ missing and duplicate IDs including numeric-string collisions are rejected
+✓ overflow, underflow and prices rounded to zero are rejected without partial rows
+✓ rounding below a break-even unit cost triggers the actual loss warning
+✓ calculation is deterministic and cannot mutate the selected items or access a store
+15 shipment price suggestion tests passed.
+
+EXIT 0
+
+===== shipment-review-ui.cjs =====
+PASS missing adapter yields explicit load error without invented list
+PASS empty independent shipment list offers all approved unbilled goods and services before invoice exists
+PASS complete and unavailable orders do not receive new shipment action
+PASS list supplier filter derives membership from linked orders and invoices
+PASS new shipment has required identity date branch but no supplier or primary order chooser
+PASS incoming order previews independent document vendor and currency without header supplier fields
+PASS refresh preserves unsaved metadata and source revisions without inventing a vendor
+PASS successful independent save has zero source orders and no supplier identity
+PASS save rejection displays reason and preserves unsaved fields
+PASS unavailable requested PO shows useful failure instead of invented source
+PASS missing detail gives navigation back and never fabricates shipment
+PASS detail displays multiple vendors goods and service sources without supplier ownership header
+PASS empty shipment offers independent invoice and link orders actions
+PASS order picker accepts goods and services from multiple vendors limited to branch
+PASS linking passes only newly selected IDs and captured revision to additive adapter
+PASS no selected order produces explicit error without mutation
+PASS link rejection preserves selection and displayed stale revision failure
+PASS picker search retains choices outside filtered rows
+PASS refresh preserves picker selection and renews explicitly requested revision
+PASS cancel linking resets pending selection without mutation
+PASS partially invoiced detail keeps source-specific remaining links and units
+PASS fully invoiced linked orders remain visible with no source remaining invoice action
+PASS legacy primary and inferred service sources remain rendered without migration loss
+PASS legacy single-source shipment preserves sources and explains unavailable multi-source linking
+PASS closed shipment offers source view but no linking or any new invoice action
+PASS unavailable linked source exposes underlying error without misleading zero remaining
+PASS review drafts approved reviews and posted invoices remain distinct by currency
+PASS populated training invoices precede source orders and do not show a misleading empty review panel
+PASS canonical source orders open their readonly documents without a tutorial route
+PASS existing operational invoices are also promoted and empty review copy is hidden outside training
+PASS saved review drafts remain visible alongside promoted actual invoices
+PASS a genuinely empty shipment retains helpful review and operational empty states with add invoice action
+PASS actual goods use product master names and exclude service quantities
+PASS source and metadata labels are escaped with accessible table regions
+PASS dirty new form guard can cancel sidebar navigation and independent source tabs are exempt
+PASS dirty picker choices also guard leaving the shipment
+PASS cleanup removes all listeners and host class
+{"suite":"shipment-review-ui-dom","passed":37,"failed":0,"browserVisualQA":false}
+
+EXIT 0
+
+===== shipment-review.cjs =====
+PASS fresh approved PO appears before any invoice with original ordered unit and complete remaining quantity
+PASS partial approved invoice reduces only its original source line and keeps PO selectable
+PASS fully invoiced goods PO remains visible as complete but is not a new cargo source
+PASS invoice draft remains visible and never consumes the approved PO remaining quantity
+PASS draft and cancelled POs are excluded while approved services can plan shipment costs without fabric quantities
+PASS supplier and branch scopes filter eligible remaining orders
+PASS all read and source selection methods leave canonical PO invoice and master storage unchanged
+PASS creation persists only an empty canonical shipment source link without journal inventory PO or invoice mutation
+PASS stable review namespace wins when a legacy order key equals the review PO id
+PASS multiple shipments preserve global unbilled quantity and never reserve or clone PO rows
+PASS independent cargo creation remains available without a purchase order
+PASS ERP revision staleness and source revision staleness reject atomically
+PASS fully invoiced after source selection prevents shipment creation even without ERP revision change
+PASS cancelled source after selection cannot open a shipment
+PASS supplier branch mismatch inactive supplier and inactive branch are rejected before writes
+PASS corrupt invoice storage closes all remaining calculations and blocks writes without replacing source data
+PASS unknown invoice source line mismatched units and mismatched supplier each fail closed
+PASS canonical goods invoice makes original-unit remaining unavailable instead of reporting false open quantities
+PASS approved review invoices and actual invoices stay in separate groups without summed financial totals
+PASS read-only planned service order from another supplier appears on target shipment without changing cargo ownership
+PASS closed existing shipments remain visible without making source remaining a per-shipment reservation
+PASS storage failure after preview cannot save partial canonical or rewrite review data
+PASS malformed dates ownership and IDs cannot write a shipment
+PASS a changed source between preview and execute is rechecked without persistence
+PASS mixed PO with fully invoiced goods but open services remains eligible to plan remaining service costs
+PASS invalid approved source quantities or duplicate source line identities fail closed
+PASS over-invoiced source is visibly unavailable rather than silently complete
+PASS canonical goods invoice on an unbound PO shipment target also prevents unverified remaining
+PASS a service-only planned target is not invalidated by that cargo original goods invoice
+PASS hidden and direct-purchase batches remain outside physical cargo list while items are available for display
+PASS an empty supplier-independent shipment can add two goods vendors and a third service vendor without mutating sources
+PASS new shipment creation accepts several goods and service sources and rejects branch conflicts and duplicates
+PASS link action rejects already linked duplicate closed stale and wrong branch without partial writes
+PASS source changes between link preview and execution are rejected without saving links
+PASS legacy single vendor and source shipment preserves its original header and source semantics
+PASS independent canonical invoice requires explicit vendor and supports goods and cost from different vendors
+PASS direct engine source link creation revalidates per order branch supplier revision and duplicates
+PASS canonical goods invoice from the same vendor never consumes a linked service-only order quantity
+PASS source links are nonfinancial metadata and remain available in a closed accounting month
+{"suite":"shipment-open-order-review","passed":39,"failed":0,"financialPosting":false,"poReservation":false}
+
+EXIT 0
+
+===== shipment-training-documents.cjs =====
+PASS first page boot installs once and every subsequent call returns the original result
+PASS existing training and user drafts remain untouched during boot and projections
+PASS failed installation stays failed and never fabricates document records
+PASS missing core or thrown reads show explicit boot errors with no success assertion
+PASS real first-page boot installs six shipments atomically and preserves the three untouched practice cases
+PASS all goods and service purchase orders project exact suppliers currency state and posted totals
+PASS invoice projections expose all actual goods costs VAT vendor balances and source references
+PASS yard contracts remain 100 yards at 11.43 with the correct 91.44 metre equivalent
+PASS all document details have valid paired document and shipment links with no mutation controls
+PASS direct service costs identify their target fabric and preserve service quantities
+PASS projection detail rendering and repeated boot perform no further writes or reseeding
+PASS rendering escapes supplied labels and encodes arbitrary route identifiers
+{"suite":"shipment-training-documents","passed":12,"failed":0}
+
+EXIT 0
+
+===== shipment-training-integration.cjs =====
+PASS loading and reading training data never saves or creates financial records
+PASS one atomic installation creates six independent shipments and three approved distributions
+PASS the experiment stops before receipt with no physical quantity or inventory journal
+PASS recoverable local VAT remains separate from goods and eligible cost pools
+PASS each invoice credits its own vendor and preserves validated account snapshots
+PASS approved distributions conserve all direct and shared source costs exactly
+PASS the three practice shipments are ready with no allocation and no saved draft
+PASS repeated installation is idempotent and preserves a user distribution
+PASS installation preserves existing records and makes one append-only financial event
+PASS storage failure never leaves partial suppliers goods invoices or journal records
+PASS an inaccessible owner cannot install financial training data
+PASS the training command respects an explicit closed financial month without partially saving
+PASS financial physical and manual examples match independently calculated amounts
+PASS training source quantities remain metres or yards while stored roll counts never become an allocation basis
+{"suite":"shipment-training-independent-integration","passed":14,"failed":0,"results":[{"name":"loading and reading training data never saves or creates financial records","pass":true},{"name":"one atomic installation creates six independent shipments and three approved distributions","pass":true},{"name":"the experiment stops before receipt with no physical quantity or inventory journal","pass":true},{"name":"recoverable local VAT remains separate from goods and eligible cost pools","pass":true},{"name":"each invoice credits its own vendor and preserves validated account snapshots","pass":true},{"name":"approved distributions conserve all direct and shared source costs exactly","pass":true},{"name":"the three practice shipments are ready with no allocation and no saved draft","pass":true},{"name":"repeated installation is idempotent and preserves a user distribution","pass":true},{"name":"installation preserves existing records and makes one append-only financial event","pass":true},{"name":"storage failure never leaves partial suppliers goods invoices or journal records","pass":true},{"name":"an inaccessible owner cannot install financial training data","pass":true},{"name":"the training command respects an explicit closed financial month without partially saving","pass":true},{"name":"financial physical and manual examples match independently calculated amounts","pass":true},{"name":"training source quantities remain metres or yards while stored roll counts never become an allocation basis","pass":true}]}
+
+EXIT 0
+
+===== shipment-training-invoices-visibility.cjs =====
+PASS purchase list includes goods and service operational invoices with supplier snapshots and separate VAT
+PASS training invoice links use the readonly operational route with no review edit actions
+PASS same list filter finds training invoices by reference and supplier and existing invoices by supplier reference
+PASS existing normal draft view and edit actions preserve their original navigation
+PASS existing approved review invoices retain their original party and status
+PASS sales list never reads or displays training purchase documents or training CTA
+PASS missing training script remains compatible and duplicate IDs do not duplicate existing rows
+PASS only purchase training rows are accepted and supplier snapshot fallback works
+PASS training invoice text and identifiers are escaped without writing the review store
+{"suite":"shipment-training-invoices-visibility","passed":9,"failed":0,"postingPerformed":false}
+
+EXIT 0
+
+===== shipment-training-orders-visibility.cjs =====
+PASS normal list merges training orders with frozen supplier and branch labels and totals
+PASS training rows expose only their read-only view and training shipment links
+PASS training order supplier reference and shipment ID participate in search
+PASS supplier branch currency dates and training status filter the combined list
+PASS training rows paginate with normal rows without bypassing page size
+PASS ID collision preserves the existing review order and ignores unmarked rows
+PASS adapter failure retains regular records and exposes an accurate warning
+PASS missing adapter preserves existing normal actions and copy behavior
+PASS stale edit or copy actions cannot mutate an operational training order
+PASS training labels and identifiers are escaped in rows and filters
+{"suite":"shipment-training-orders-visibility","passed":10,"failed":0,"financialPosting":false}
+
+EXIT 0
+
+===== shipment-training-ui.cjs =====
+PASS mount reads only and offers manual training preparation
+PASS explicit preparation installs once then displays one completed and three practice shipments
+PASS existing installed model never invokes installer and all actions address their own shipment
+PASS six-case dataset groups three examples using different methods and leaves three practice actions
+PASS actual operational core contract renders all six cases with real invoice cost unit and allocation results
+PASS source order and actual invoice references and original yard quantity remain visible
+PASS cost and recoverable VAT summaries are distinct and completed result separates goods from direct cost
+PASS refresh reflects user approved practice allocation without resetting or reinstalling
+PASS retains user-created drafts status and does not claim no drafts
+PASS actual receipt quantity takes precedence over pending-stock copy after user continuation
+PASS install storage failure is visible and does not falsely display completed shipments
+PASS thrown install failure retains prepare button for retry
+PASS duplicate preparation reports preserved user changes rather than rebuilt data
+PASS read error is visible and recoverable via later refresh
+PASS safe escaping protects all source labels and route identifiers
+PASS subscription refreshes current financial state and cleanup removes all owned listeners
+PASS missing core shows useful reload message without mutation or unsafe controls
+{"suite":"shipment-training-ui-dom-mock","passed":17,"failed":0,"browserVisualQA":false,"postingPerformed":false}
+
+EXIT 0
+
+===== shipment-training.cjs =====
+PASS descriptor is pure and install atomically creates six owned vendor independent cargos
+PASS only demonstration has drafts and an actual financially approved allocation
+PASS yard contract 100 by 11.43 invoices exactly 91.44 metres by 12.50 with source identity
+PASS costs from several vendors reconcile AP VAT and inventory clearing without tax capitalization
+PASS service source orders retain real service units and direct item costs remain targeted
+PASS all goods stay outside inventory no receipt rolls or payments and no review store writes
+PASS install twice never duplicates tax postings drafts or master records and does not reset user allocation
+PASS existing operational data and account mapping preserved exactly
+PASS namespace collision fails atomically without creating any training record
+PASS storage failure leaves no partial orders invoices suppliers or drafts
+PASS permission boundary rejects accountant and viewer before side effects
+PASS install picks valid open date after latest activity and never reopens a closed period
+PASS marked incomplete dataset surfaces missing records and never reseeds or resets it
+PASS nested invoices fail vendor readiness before any atomic save
+{"suite":"shipment-training","passed":14,"failed":0}
+
+EXIT 0
+
+===== shipment-unlinked-orders.cjs =====
+PASS general list offers only approved orders without planned or tracked shipment relationships
+PASS explicit primary multi-source and invoice-inferred associations suppress duplicate general-list calls to action
+PASS legacy source identity collision does not hide an unrelated canonical review order
+PASS search and supplier filters do not reintroduce linked orders or hide their shipment
+PASS linked unavailable orders stay inside their shipment while unlinked source errors remain discoverable
+PASS real planned PO remains in the global PO store and shipment detail but leaves general shipment candidates
+PASS real direct PO leaves general candidates when a shipment invoice draft establishes its actual association
+{"suite":"shipment-unlinked-orders","passed":7,"failed":0,"financialPosting":false}
+
+EXIT 0
+
+===== shipment-workflow-routing.cjs =====
+PASS shipment view and legacy id alias open step one without replacing the selected ID
+PASS all four scoped source and allocation routes map to their exact ordered steps
+PASS URLSearchParams and plain objects resolve equivalently without mutation
+PASS legacy details new and training modes always retain their existing screens
+PASS shipment list and creation screens do not become the wizard even when a shipment query remains
+PASS missing or empty shipment never falls back to another shipment or global allocation
+PASS unrelated purchases sales receipts customs and settlement routes are unaffected
+PASS unknown shipment ID remains explicit so the controller can show its own missing-record error
+PASS actual app dispatch passes fixed shipmentId and exact startStep before generic modules
+PASS actual app retains normal list new training and explicit old details modules
+PASS actual app leaves purchases invoices training documents and unrelated legacy screens intact
+PASS actual app safely retains generic modules if router or wizard failed to load
+PASS margin training never resolves to the allocation wizard even when a shipment or legacy id remains in the URL
+PASS actual app dispatches the new margin training mode independently while retaining the existing training screen
+PASS HTML loads the controller wizard and resolver before app with versioned assets
+{"suite":"shipment-workflow-routing","passed":15,"failed":0,"financialPosting":false,"sampleApprovals":false}
+
+EXIT 0
+
+SUMMARY [
+  {
+    "suite": "erp-store.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "journal-context-review.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "multi-supplier-shipment-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "purchase-order-shipment-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-allocation-flow.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-allocation-wizard-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-context-cost-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-document-presentation.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-live-equations.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-margin-training-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-margin-training.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-method-calculations.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-price-suggestions.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-review-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-review.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-documents.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-integration.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-invoices-visibility.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-orders-visibility.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training-ui.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-training.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-unlinked-orders.cjs",
+    "exitCode": 0,
+    "error": null
+  },
+  {
+    "suite": "shipment-workflow-routing.cjs",
+    "exitCode": 0,
+    "error": null
+  }
+]

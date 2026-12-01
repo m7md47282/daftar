@@ -1,0 +1,111 @@
+{
+  "fixture": "isolated canonical receipt from a seeded approved allocation snapshot",
+  "not_customer_browser": true,
+  "not_full_five_item_source_execution": true,
+  "source": {
+    "shipment_metres": 182.88,
+    "allocated_cost": 3109.96,
+    "receipt_metres": 91.44,
+    "receipt_yards_equivalent": 100,
+    "lengths": [
+      45,
+      46.44
+    ]
+  },
+  "before": {
+    "qty": 100,
+    "value": 1400,
+    "average": 14
+  },
+  "expected": {
+    "qty": 191.44,
+    "value": 2954.98,
+    "average": 15.435541161721689,
+    "sourceCost": 1554.98
+  },
+  "actual": {
+    "qty": 191.44,
+    "value": 2955.83,
+    "average": 15.44,
+    "sourceCost": 1554.98
+  },
+  "difference": {
+    "value": 0.85
+  },
+  "journal": {
+    "id": "JE-0002",
+    "source": "REPRO-3",
+    "date": "2026-10-20",
+    "label": "استلام لفات الأقمشة",
+    "lines": [
+      {
+        "account": "تكاليف شحنات مؤهلة قيد التوزيع",
+        "signed": -1554.98,
+        "shipment": "REPRO-SH",
+        "item": "A",
+        "branch": "R",
+        "accountId": "chart:110901",
+        "accountRole": "CLEAR",
+        "accountCode": "110901",
+        "accountName": "تكاليف شحنات مؤهلة قيد التوزيع",
+        "accountSnapshot": {
+          "id": "chart:110901",
+          "code": "110901",
+          "name": "تكاليف شحنات مؤهلة قيد التوزيع",
+          "category": "asset",
+          "proposed": false
+        },
+        "debit": 0,
+        "credit": 1554.98,
+        "debitCents": 0,
+        "creditCents": 155498
+      },
+      {
+        "account": "مخزون الأقمشة",
+        "signed": 1555.83,
+        "warehouse": "R",
+        "item": "A",
+        "branch": "R",
+        "accountId": "chart:110301",
+        "accountRole": "INV",
+        "accountCode": "110301",
+        "accountName": "مخزون الأقمشة",
+        "accountSnapshot": {
+          "id": "chart:110301",
+          "code": "110301",
+          "name": "مخزون الأقمشة",
+          "category": "asset",
+          "proposed": false
+        },
+        "debit": 1555.83,
+        "credit": 0,
+        "debitCents": 155583,
+        "creditCents": 0
+      },
+      {
+        "account": "فروق تقريب المخزون",
+        "signed": -0.85,
+        "branch": "R",
+        "accountId": "chart:510108",
+        "accountRole": "ROUND",
+        "accountCode": "510108",
+        "accountName": "فروق تقريب تكلفة المخزون",
+        "accountSnapshot": {
+          "id": "chart:510108",
+          "code": "510108",
+          "name": "فروق تقريب تكلفة المخزون",
+          "category": "expense",
+          "proposed": false
+        },
+        "debit": 0,
+        "credit": 0.85,
+        "debitCents": 0,
+        "creditCents": 85
+      }
+    ],
+    "simulation": true,
+    "sourceType": "receipt",
+    "actor": "owner"
+  },
+  "finding": "cycle-engine reconcileStock rounds average to two decimals and regenerates inventory value from that rounded average"
+}

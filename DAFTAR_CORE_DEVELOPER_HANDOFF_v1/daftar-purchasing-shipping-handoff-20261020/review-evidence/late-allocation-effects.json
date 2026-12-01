@@ -1,0 +1,209 @@
+{
+  "isolated_vm": true,
+  "not_customer_browser": true,
+  "scope": "two exact decimal examples of late allocation; not a solution of the separate average-precision defect",
+  "cases": [
+    {
+      "shipmentMetres": 100,
+      "receivedMetres": 100,
+      "soldMetres": 60,
+      "remainingInInventory": 40,
+      "unreceivedMetres": 0,
+      "costDelta": 100,
+      "before": {
+        "qty": 40,
+        "value": 400
+      },
+      "after": {
+        "qty": 40,
+        "value": 440
+      },
+      "adjustment": {
+        "INV": 40,
+        "COGS": 60,
+        "CLEAR": -100,
+        "unreceivedNewCostRetainedInCLEAR": 0
+      },
+      "journal": {
+        "id": "JE-0006",
+        "source": "LATE-7",
+        "date": "2026-10-20",
+        "label": "تسوية تكاليف متأخرة على المخزون والمباع",
+        "lines": [
+          {
+            "account": "تكلفة البضاعة المباعة",
+            "signed": 60,
+            "item": "A",
+            "shipment": "LATE-SH",
+            "branch": "R",
+            "accountId": "chart:510101",
+            "accountRole": "COGS",
+            "accountCode": "510101",
+            "accountName": "تكلفة الأقمشة المباعة",
+            "accountSnapshot": {
+              "id": "chart:510101",
+              "code": "510101",
+              "name": "تكلفة الأقمشة المباعة",
+              "category": "expense",
+              "proposed": false
+            },
+            "debit": 60,
+            "credit": 0,
+            "debitCents": 6000,
+            "creditCents": 0
+          },
+          {
+            "account": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "signed": -100,
+            "shipment": "LATE-SH",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110901",
+            "accountRole": "CLEAR",
+            "accountCode": "110901",
+            "accountName": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "accountSnapshot": {
+              "id": "chart:110901",
+              "code": "110901",
+              "name": "تكاليف شحنات مؤهلة قيد التوزيع",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 0,
+            "credit": 100,
+            "debitCents": 0,
+            "creditCents": 10000
+          },
+          {
+            "account": "مخزون الأقمشة",
+            "signed": 40,
+            "warehouse": "R",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110301",
+            "accountRole": "INV",
+            "accountCode": "110301",
+            "accountName": "مخزون الأقمشة",
+            "accountSnapshot": {
+              "id": "chart:110301",
+              "code": "110301",
+              "name": "مخزون الأقمشة",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 40,
+            "credit": 0,
+            "debitCents": 4000,
+            "creditCents": 0
+          }
+        ],
+        "simulation": true,
+        "sourceType": "allocate",
+        "actor": "owner"
+      },
+      "passed": true
+    },
+    {
+      "shipmentMetres": 100,
+      "receivedMetres": 80,
+      "soldMetres": 50,
+      "remainingInInventory": 30,
+      "unreceivedMetres": 20,
+      "costDelta": 100,
+      "before": {
+        "qty": 30,
+        "value": 300
+      },
+      "after": {
+        "qty": 30,
+        "value": 330
+      },
+      "adjustment": {
+        "INV": 30,
+        "COGS": 50,
+        "CLEAR": -80,
+        "unreceivedNewCostRetainedInCLEAR": 20
+      },
+      "journal": {
+        "id": "JE-0006",
+        "source": "LATE-7",
+        "date": "2026-10-20",
+        "label": "تسوية تكاليف متأخرة على المخزون والمباع",
+        "lines": [
+          {
+            "account": "تكلفة البضاعة المباعة",
+            "signed": 50,
+            "item": "A",
+            "shipment": "LATE-SH",
+            "branch": "R",
+            "accountId": "chart:510101",
+            "accountRole": "COGS",
+            "accountCode": "510101",
+            "accountName": "تكلفة الأقمشة المباعة",
+            "accountSnapshot": {
+              "id": "chart:510101",
+              "code": "510101",
+              "name": "تكلفة الأقمشة المباعة",
+              "category": "expense",
+              "proposed": false
+            },
+            "debit": 50,
+            "credit": 0,
+            "debitCents": 5000,
+            "creditCents": 0
+          },
+          {
+            "account": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "signed": -80,
+            "shipment": "LATE-SH",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110901",
+            "accountRole": "CLEAR",
+            "accountCode": "110901",
+            "accountName": "تكاليف شحنات مؤهلة قيد التوزيع",
+            "accountSnapshot": {
+              "id": "chart:110901",
+              "code": "110901",
+              "name": "تكاليف شحنات مؤهلة قيد التوزيع",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 0,
+            "credit": 80,
+            "debitCents": 0,
+            "creditCents": 8000
+          },
+          {
+            "account": "مخزون الأقمشة",
+            "signed": 30,
+            "warehouse": "R",
+            "item": "A",
+            "branch": "R",
+            "accountId": "chart:110301",
+            "accountRole": "INV",
+            "accountCode": "110301",
+            "accountName": "مخزون الأقمشة",
+            "accountSnapshot": {
+              "id": "chart:110301",
+              "code": "110301",
+              "name": "مخزون الأقمشة",
+              "category": "asset",
+              "proposed": false
+            },
+            "debit": 30,
+            "credit": 0,
+            "debitCents": 3000,
+            "creditCents": 0
+          }
+        ],
+        "simulation": true,
+        "sourceType": "allocate",
+        "actor": "owner"
+      },
+      "passed": true
+    }
+  ],
+  "passed": 2,
+  "failed": 0
+}

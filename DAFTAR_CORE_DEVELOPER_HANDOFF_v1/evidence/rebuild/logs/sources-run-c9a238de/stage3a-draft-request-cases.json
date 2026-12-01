@@ -1,0 +1,13 @@
+{
+  "suite":"stage3a-draft-request.test.ts",
+  "stage":"3A",
+  "written_before_execution":true,
+  "unique_cases":1,
+  "cases":[{
+    "id":"S3A-ID01","refs":["R06"],
+    "fixture":{"debit_cash":"8.17","credit_capital":"8.17","distinct_legitimate_draft_requests":2},
+    "expected":{"same_identity_same_content":"Same draft ID and version; no additional audit or mutation.","same_identity_different_content":"409; same complete committed state.","different_identity_same_content":"Distinct legitimate draft and journal entries.","same_creation_identity_after_post":"Same original draft, posted status and entry reference.","post_retry":"Same posted entry ID.","final":{"entries":2,"lines":4,"debit":"16.34","credit":"16.34","next":3}},
+    "financial_oracle":"Independent constant 8.17 + 8.17 = 16.34 SAR; request identity is not inferred from amount.",
+    "limits":"Core draft identity only. No acceptance of invoice/voucher/AI request or preview contract is inferred."
+  }]
+}

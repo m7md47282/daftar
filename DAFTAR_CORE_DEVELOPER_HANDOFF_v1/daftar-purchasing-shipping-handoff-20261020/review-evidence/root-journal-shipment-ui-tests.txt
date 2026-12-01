@@ -1,0 +1,9 @@
+PASS scoped invoice fixes the shipment, shows only cargo direct targets and no global navigation or filters
+PASS first cost posts to fixed shipment then returns to its first step
+PASS a second independent cost targets the same cargo item without replacing the first
+PASS tampering with readonly shipment is rejected before preview and execution
+PASS closing shipment after preview is rechecked before execution
+PASS cancel returns to same shipment without posting
+PASS missing closed or direct purchase source is explicit and cannot fall back to another shipment
+PASS ordinary operational cost form preserves editable shipment choice and navigation
+{"suite":"shipment-context-cost-ui","passed":8,"failed":0}

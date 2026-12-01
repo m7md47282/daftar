@@ -3,10 +3,12 @@ import { Api } from '../core/api';
 import { Auth } from '../core/auth';
 import { Lookups } from '../core/lookups';
 import { Ui } from '../core/ui';
-import { money, today, hijri, viaLabel } from '../core/fmt';
+import { money, today, hijri, viaLabel, parseNum } from '../core/fmt';
 import { Tabs } from '../shell/tabs';
+import { docUrl } from '../core/urls';
 import { AccountPicker, PartyPicker } from './pickers';
 import { DocSearch } from './doc-search';
+import { Icon } from '../core/icon';
 
 type Kind = 'receipt' | 'payment' | 'journal';
 type Line = { account: any; party: any; description: string; amount: number | null; debit: number | null; credit: number | null };
@@ -15,7 +17,7 @@ const TITLES: Record<Kind, string> = { receipt: 'سند قبض', payment: 'سن�
 
 @Component({
   selector: 'voucher-form',
-  imports: [AccountPicker, PartyPicker, DocSearch],
+  imports: [Icon, AccountPicker, PartyPicker, DocSearch],
   styles: [`
     .head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px 28px; }
     .col { display: flex; flex-direction: column; gap: 8px; }
@@ -24,7 +26,9 @@ const TITLES: Record<Kind, string> = { receipt: 'سند قبض', payment: 'سن�
     .lines { min-height: 220px; max-height: 40vh; }
     .lines td.acc { width: 300px; } .lines td.amt { width: 140px; }
     .lines td.del { width: 34px; text-align: center; padding: 0; }
-    .lines td.del button { border: 0; background: transparent; color: var(--danger); cursor: pointer; width: 30px; height: 30px; }
+    .lines td.del button { border: 0; background: transparent; color: var(--ink-3); cursor: pointer; width: 30px; height: 30px; border-radius: 6px; font-size: 15px; display: inline-grid; place-items: center; opacity: .55; }
+    .lines tr:hover td.del button, .lines tr:focus-within td.del button { opacity: 1; }
+    .lines td.del button:hover { background: var(--danger-soft); color: var(--danger); }
     .bottom { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; }
     .sum { display: grid; grid-template-columns: auto 150px; gap: 6px 10px; align-items: center; justify-self: end; }
     .sum label { color: var(--ink-2); font-size: 13px; }
@@ -113,7 +117,7 @@ const TITLES: Record<Kind, string> = { receipt: 'سند قبض', payment: 'سن�
                 } @else {
                   <td class="c-input amt"><input class="num" [readonly]="ro()" [value]="l.amount ?? ''" (input)="l.amount = num($event); touch()" /></td>
                 }
-                <td class="del">@if (!ro()) { <button title="حذف السطر" (click)="removeRow(r)">✕</button> }</td>
+                <td class="del">@if (!ro()) { <button title="حذف السطر" (click)="removeRow(r)" aria-label="حذف السطر"><icon name="trash" /></button> }</td>
               </tr>
             }
           </tbody>
@@ -129,9 +133,9 @@ const TITLES: Record<Kind, string> = { receipt: 'سند قبض', payment: 'سن�
           </div>
         </div>
         <div class="nav" style="align-self:center">
-          <button (click)="go('first')" [disabled]="!nav().length">⏮</button><button (click)="go('prev')" [disabled]="!nav().length">◀</button>
+          <button (click)="go('first')" [disabled]="!nav().length"><icon name="chevron-last" /></button><button (click)="go('prev')" [disabled]="!nav().length"><icon name="chevron-right" /></button>
           <div class="pos">{{ navText() }}</div>
-          <button (click)="go('next')" [disabled]="!nav().length">▶</button><button (click)="go('last')" [disabled]="!nav().length">⏭</button>
+          <button (click)="go('next')" [disabled]="!nav().length"><icon name="chevron-left" /></button><button (click)="go('last')" [disabled]="!nav().length"><icon name="chevron-first" /></button>
         </div>
         <div class="sum">
           @if (kind() === 'journal') {
@@ -144,14 +148,14 @@ const TITLES: Record<Kind, string> = { receipt: 'سند قبض', payment: 'سن�
       </div>
     </div>
     <div class="actions">
-      <button class="btn" (click)="add()">إضافة <span class="k">F2</span></button>
-      <button class="btn primary" (click)="save()" [disabled]="ro() || saving()">حفظ <span class="k">F3</span></button>
-      <button class="btn" (click)="edit()">تعديل <span class="k">F4</span></button>
-      <button class="btn" (click)="searchOpen.set(true)">بحث <span class="k">F5</span></button>
-      <button class="btn danger" (click)="remove()">حذف <span class="k">F6</span></button>
-      <button class="btn" (click)="print()" [disabled]="mode() !== 'view'">طباعة <span class="k">F7</span></button>
+      <button class="btn" (click)="add()"><icon name="plus" />إضافة <span class="k">F2</span></button>
+      <button class="btn primary" (click)="save()" [disabled]="ro() || saving()"><icon name="save" />حفظ <span class="k">F3</span></button>
+      <button class="btn" (click)="edit()"><icon name="pencil" />تعديل <span class="k">F4</span></button>
+      <button class="btn" (click)="searchOpen.set(true)"><icon name="search" />بحث <span class="k">F5</span></button>
+      <button class="btn danger" (click)="remove()"><icon name="trash" />حذف <span class="k">F6</span></button>
+      <button class="btn" (click)="print()" [disabled]="mode() !== 'view'"><icon name="printer" />طباعة <span class="k">F7</span></button>
       <span class="spacer"></span>
-      <button class="btn" (click)="tabs.close(tabId())">خروج <span class="k">Esc</span></button>
+      <button class="btn" (click)="tabs.close(tabId())"><icon name="x" />خروج <span class="k">Esc</span></button>
     </div>
   </div>
   @if (searchOpen()) { <doc-search type="vouchers" [kind]="kind()" (picked)="openNumber($event)" (closed)="searchOpen.set(false)" /> }
@@ -173,7 +177,22 @@ export class VoucherForm implements OnInit {
   lines = signal<Line[]>([]); version = signal(0); cur = signal(0); balance = signal(0);
 
   ro = computed(() => this.mode() === 'view');
-  cashAccounts = computed(() => { const g = this.lk.company()?.pack_accounts?.cash_group; return this.allAccounts().filter((a) => !a.is_group && a.parent_id === g && (!a.branch_id || a.branch_id === this.branchId())); });
+  cashAccounts = computed(() => {
+    const pack = this.lk.company()?.pack_accounts ?? {};
+    const roots = new Set([pack.cash_group, pack.bank_group].filter((id: number) => !!id));
+    const byId = new Map(this.allAccounts().map((a) => [a.id, a]));
+    const under = (a: any) => {
+      const seen = new Set<number>();
+      let cur = a;
+      while (cur && !seen.has(cur.id)) {
+        if (roots.has(cur.id)) return true;
+        seen.add(cur.id);
+        cur = cur.parent_id ? byId.get(cur.parent_id) : null;
+      }
+      return false;
+    };
+    return this.allAccounts().filter((a) => !a.is_group && under(a) && (!a.branch_id || a.branch_id === this.branchId()));
+  });
   sumA = computed(() => { this.version(); return Math.round(this.lines().reduce((s, l) => s + (l.amount ?? 0) * 100, 0)) / 100; });
   sumD = computed(() => { this.version(); return Math.round(this.lines().reduce((s, l) => s + (l.debit ?? 0) * 100, 0)) / 100; });
   sumC = computed(() => { this.version(); return Math.round(this.lines().reduce((s, l) => s + (l.credit ?? 0) * 100, 0)) / 100; });
@@ -184,14 +203,14 @@ export class VoucherForm implements OnInit {
       F2: () => this.add(), F3: () => this.save(), F4: () => this.edit(), F5: () => this.searchOpen.set(true), F6: () => this.remove(), F7: () => this.print(), F11: () => this.addRow(),
       beforeClose: async () => this.mode() === 'view' || !this.lines().some((l) => l.account || l.party) || this.ui.confirm('إغلاق السند', 'لم يتم حفظ السند. الإغلاق دون حفظ؟', 'إغلاق دون حفظ', true),
     });
-    if (!this.lk.branches().length) await this.lk.load();
+    await this.lk.ensure();
     this.allAccounts.set(await this.api.get('/accounts'));
     this.nav.set(await this.api.get(`/vouchers/${this.kind()}/nav`));
     if (this.number()) await this.openNumber(this.number()!); else this.reset();
   }
 
   touch() { this.version.update((v) => v + 1); }
-  num(e: Event) { const v = (e.target as HTMLInputElement).value.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))); return v === '' ? null : Number(v); }
+  num(e: Event) { const v = parseNum((e.target as HTMLInputElement).value); return v === null || isNaN(v) ? null : v; }
   setBranch(id: number) { this.branchId.set(id); this.cashId.set(this.cashAccounts()[0]?.id ?? 0); }
 
   reset() {
@@ -202,7 +221,7 @@ export class VoucherForm implements OnInit {
     this.cashId.set(bc ?? this.cashAccounts()[0]?.id ?? 0);
     this.costCenterId.set(null); this.repId.set(null);
     this.lines.set(Array.from({ length: 6 }, blank)); this.balance.set(0);
-    this.tabs.setTitle(this.tabId(), TITLES[this.kind()]);
+    this.tabs.retarget(this.tabId(), docUrl(this.kind()), TITLES[this.kind()]);
   }
   addRow() { if (!this.lines().some((l) => !l.account && !l.party)) this.lines.update((ls) => [...ls, blank()]); }
   removeRow(r: number) { this.lines.update((ls) => { const n = ls.filter((_, i) => i !== r); while (n.length < 6) n.push(blank()); return n; }); this.touch(); }
@@ -262,7 +281,7 @@ export class VoucherForm implements OnInit {
     this.lines.set(d.lines.map((l: any) => ({ account: { id: l.account_id, code: l.account_code, name: l.account_name }, party: l.party_id ? { id: l.party_id, name: l.party_name } : null, description: l.description ?? '',
       amount: l.amount, debit: l.debit || null, credit: l.credit || null })));
     this.touch();
-    this.tabs.setTitle(this.tabId(), `${TITLES[this.kind()]} ${d.number}`);
+    this.tabs.retarget(this.tabId(), docUrl(this.kind(), d.number), `${TITLES[this.kind()]} ${d.number}`);
   }
   async go(where: 'first' | 'prev' | 'next' | 'last') {
     const n = this.nav(); if (!n.length) return;

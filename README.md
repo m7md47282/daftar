@@ -27,11 +27,15 @@ docs/manual/      Arabic user manual (one file per area, front-matter ids) — a
 
 ```bash
 pnpm install
-pnpm db:up            # Postgres 16 on :5438
+pnpm dev              # database (Docker or Homebrew PG16 on :5438), setup, API :8094 + web :8085
+pnpm db:local         # only start Postgres on :5438 if it is not already up
+pnpm db:local:stop    # stop brew PG16 or docker compose db
+pnpm db:up            # Postgres 16 on :5438 (Docker only)
 pnpm db:setup         # database, schema, super admin (from .env), fabric template — never creates companies
 pnpm db:setup -- --fresh   # local only: drop and rebuild the database
 pnpm dev:api          # API on :8094
-cd web && npx ng serve   # web on :8085 (proxies /api to :8094)
+pnpm dev:web          # web on :8085 (proxies /api to :8094)
+pnpm manual:pdf       # docs/manual/daftar-user-manual.pdf
 pnpm test             # oracle + acceptance tests, each against its own throwaway database (run in sequence)
 ```
 

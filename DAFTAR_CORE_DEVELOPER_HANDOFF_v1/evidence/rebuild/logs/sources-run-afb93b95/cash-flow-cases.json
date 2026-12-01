@@ -1,0 +1,204 @@
+{
+  "suite": "cash-flow-independent-accounting-oracle",
+  "oracle_status": "literal financial expectations declared before first execution; product money/classification functions are not used to calculate expected values",
+  "design_basis": "IAS 7 design basis authorized by owner, direct method, SAR, company financial statements; no claim of full IFRS compliance",
+  "cases": [
+    {
+      "id": "CF-T01",
+      "requirement": "C interconnected multi-period cash cycle",
+      "layer": "real core + independent read-only committed observer + ledger/TB/IS/BS bridge",
+      "expected": {
+        "january": {
+          "operating": "94.00",
+          "investing": "-125.00",
+          "financing": "311.00",
+          "net_cash_flow": "280.00",
+          "opening_cash": "0.00",
+          "foundational_opening": "1000.00",
+          "closing_cash": "1280.00",
+          "cash_accounts": {
+            "bank": "1220.00",
+            "equivalent": "60.00"
+          },
+          "balance_sheet": {
+            "assets": "1560.00",
+            "liabilities": "345.00",
+            "equity": "1215.00"
+          },
+          "income": "160.00"
+        },
+        "february": {
+          "operating": "60.00",
+          "investing": "0.00",
+          "financing": "65.00",
+          "net_cash_flow": "125.00",
+          "opening_cash": "1280.00",
+          "foundational_opening": "0.00",
+          "closing_cash": "1405.00",
+          "cash_accounts": {
+            "bank": "1345.00",
+            "equivalent": "60.00"
+          },
+          "balance_sheet": {
+            "assets": "1595.00",
+            "liabilities": "310.00",
+            "equity": "1285.00"
+          },
+          "income": "5.00"
+        },
+        "march": {
+          "operating": "0.00",
+          "investing": "0.00",
+          "financing": "0.00",
+          "net_cash_flow": "0.00",
+          "opening_cash": "1405.00",
+          "foundational_opening": "0.00",
+          "closing_cash": "1405.00"
+        }
+      },
+      "coverage": [
+        "operating receipt/payment",
+        "manual asset purchase/sale",
+        "manual loan receipt/repayment",
+        "contribution/distribution",
+        "cash-equivalent internal transfer",
+        "noncash asset/loan and accrual",
+        "later accrual settlement",
+        "linked refund/reversal with both line identities",
+        "repeated same cash account lines",
+        "explicit mixed allocation with shared counterpart capacity",
+        "policy interest/dividend/tax semantics",
+        "three periods in same company",
+        "every cash line trace, date, amount, no omissions/duplicates",
+        "cash closing to BS components"
+      ]
+    },
+    {
+      "id": "CF-T02",
+      "requirement": "C no guessing mixed net-zero and explicit allocation integrity",
+      "layer": "real core + committed observer",
+      "expected": {
+        "unallocated_mixed_net_zero": "issues and approval rejection even when net cash zero",
+        "allocation_validation": "reject incomplete cash coverage, oversized counterpart capacity, wrong direction/activity, one-sided internal pair, duplicate allocation fields; no revision/book/journal effect",
+        "valid_mixed": {
+          "operating": "0.00",
+          "investing": "-30.00",
+          "financing": "30.00",
+          "net_cash_flow": "0.00",
+          "closing_cash": "100.00"
+        },
+        "paired_internal": "both mirrored internal allocations; zero external flow"
+      }
+    },
+    {
+      "id": "CF-T03",
+      "requirement": "C foundational opening and actual year closing are not external flows",
+      "layer": "actual fiscal review/close + real core",
+      "expected": {
+        "year_2026": {
+          "foundational_opening": "1000.00",
+          "operating": "10.00",
+          "net_cash_flow": "10.00",
+          "closing_cash": "1010.00",
+          "closing_entry_cash": "0.00"
+        },
+        "following_year": {
+          "opening_cash": "1010.00",
+          "operating": "0.00",
+          "net_cash_flow": "0.00",
+          "closing_cash": "1010.00"
+        },
+        "policy": "ended2026 policy is not inherited; missing policy blocks approval; explicit new2027 general-entity policy permits unchanged cash carry and company approval",
+        "journals": "one foundational opening; generated closing noncash; next year creates no cash or opening entry"
+      }
+    },
+    {
+      "id": "CF-T04",
+      "requirement": "C effective dates and policy coverage",
+      "layer": "real dated definitions/policies + snapshot approval",
+      "expected": {
+        "future_definition": "does not silently classify a historical used line",
+        "dated_activity": {
+          "january_operating": "11.00",
+          "january_investing": "0.00",
+          "february_operating": "0.00",
+          "february_investing": "7.00"
+        },
+        "cash_membership_change": "blocking issue over spanning range without balancing plug",
+        "policy_without_full_coverage": "approval rejected",
+        "frozen_history": "stored report content unchanged after new analytical revision; stale revision visible"
+      }
+    },
+    {
+      "id": "CF-T05",
+      "requirement": "C company ownership and formal approval scope",
+      "layer": "real roles/core/API + committed observer",
+      "expected": {
+        "foreign_account_definition": "reject",
+        "foreign_entry_classification": "reject",
+        "foreign_cash_or_counterpart_line": "reject",
+        "employee_writes": "403",
+        "foreign_branch_or_explicit_full_scope": "reject unauthorized scope",
+        "branch_report": "partial_scope true; no formal company approval",
+        "company_approval": "allowed when complete and reconciled",
+        "cross_company_reads": "no foreign definition/line/policy contents"
+      }
+    },
+    {
+      "id": "CF-T06",
+      "requirement": "C missing/ambiguous information and semantics block incomplete approval",
+      "layer": "real core + snapshot approval + observer",
+      "expected": {
+        "missing_definition": "blocking issue; reject approval",
+        "missing_activity": "blocking issue; reject approval",
+        "missing_policy": "blocking issue; reject approval",
+        "policy_semantic_override": "allocation conflicting with interest/dividend/tax policy rejected",
+        "noncash_only": "no external cash flows; journal operation is disclosed separately",
+        "noncash_note": "immutable classification revision without journal mutation"
+      }
+    },
+    {
+      "id": "CF-T07",
+      "requirement": "C existing API/export/snapshot/comparison integration",
+      "layer": "actual HTTP in-process with real sessions + core saved reports",
+      "expected": {
+        "cash_flow_endpoint": "same financial totals and trace as core",
+        "CSV": "exact13.37 and posted entry number/entry ID/cash line ID/line number/date/code/counterpart ID; formula-looking account name =1+1 is apostrophe escaped",
+        "freeze": "cash_flow snapshot preserves content/hash/scope/year",
+        "changed_classification": "new revision changes live analytical result and marks original snapshot stale; saved content unchanged",
+        "foreign_snapshot": "unavailable",
+        "comparison": "as_issued returns frozen original; current February investing2.00 is compared to independent historical January operating13.37"
+      }
+    },
+    {
+      "id": "CF-T08",
+      "requirement": "C exact large decimal money and halalas",
+      "layer": "actual core text posting + cash flow + ledger/BS",
+      "expected": {
+        "amount": "90071992547409.93",
+        "operating": "90071992547409.93",
+        "net_cash_flow": "90071992547409.93",
+        "closing_cash": "90071992547409.93",
+        "trace": "one exact source cash line; no Number conversion or rounded balancing adjustment"
+      }
+    },
+    {
+      "id": "CF-T09",
+      "requirement": "C explicit annual fiscal start and policy effective dates",
+      "layer": "real core + independent committed observer",
+      "expected": {
+        "calendar2027": "reject interest/dividend policy choices outside general2027 classification; reject unsupported financial entity basis; reject policy spanning two fiscal years; new explicit correct2027 policy records annual_period_start2027-01-01 and ias7_ifrs18_general",
+        "noncalendar": "annual fiscal start2026-10-01 retains explicit pre2027 rule across January2027 rather than silently applying a newer annual regime",
+        "noncalendar_january": {
+          "operating": "-4.00",
+          "investing": "0.00",
+          "financing": "0.00",
+          "net_cash_flow": "-4.00",
+          "opening_cash": "100.00",
+          "closing_cash": "96.00",
+          "difference": "0.00"
+        }
+      }
+    }
+  ]
+}

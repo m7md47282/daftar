@@ -1,0 +1,179 @@
+{
+  "reviewer": "agent-receipt-supplier",
+  "reviewed_at": "2026-10-20T10:17:58.552836+00:00",
+  "source_label": "v48 local source as designated by parent reviewer",
+  "source_commit": "c7b27f0791898a2e5b14acc6be13043e33417611",
+  "authored_files": [
+    "08_Daftar_Receipts_Inventory_AR.md",
+    "09_Daftar_Supplier_Financial_Transactions_AR.md"
+  ],
+  "scope_limits": [
+    "No customer browser or production database actions",
+    "No source application edits",
+    "Proposed server acceptance remains open",
+    "Legacy supplier-ledger tests do not establish review-to-ERP integration"
+  ],
+  "tests": {
+    "suite_results": [
+      {
+        "suite": "supplier-ledger",
+        "passed": 49,
+        "exit_code": 0,
+        "scope": "legacy isolated ledger"
+      },
+      {
+        "suite": "erp-store",
+        "passed": 50,
+        "exit_code": 0,
+        "scope": "canonical isolated ERP suite; inherited cases not counted again"
+      },
+      {
+        "suite": "erp-reports",
+        "passed": 13,
+        "exit_code": 0,
+        "scope": "pure fixed-expectation report tests"
+      },
+      {
+        "suite": "units-integration",
+        "passed": 10,
+        "exit_code": 0,
+        "scope": "review master/unit integration without financial posting"
+      },
+      {
+        "suite": "allocation-units-engine",
+        "passed": 10,
+        "exit_code": 0,
+        "scope": "canonical allocation units"
+      },
+      {
+        "suite": "journal-context-review",
+        "passed": 28,
+        "exit_code": 0,
+        "scope": "canonical linked journal actions"
+      }
+    ],
+    "named_suite_cases_passed": 160,
+    "independent_late_allocation_cases_passed": 2,
+    "total_named_cases_passed": 162,
+    "failed": 0,
+    "known_receipt_average_defect_reproduced": true,
+    "log": "agent-receipt-supplier-tests.txt"
+  },
+  "findings": [
+    {
+      "id": "RCV-VALUE-001",
+      "severity": "production_blocker",
+      "status": "confirmed_reproduced_open",
+      "source": "dist/erp/cycle-engine.js:15",
+      "issue": "Inventory average is rounded to two decimals and inventory value is regenerated from that rounded average.",
+      "expected": {
+        "qty": "191.44",
+        "value": "2954.98",
+        "average": "15.435541161721688..."
+      },
+      "actual": {
+        "qty": "191.44",
+        "value": "2955.83",
+        "average": "15.44",
+        "invented_rounding_credit": "0.85"
+      },
+      "evidence": [
+        "reproduce-receipt-average.cjs",
+        "receipt-average-reproduction.json"
+      ],
+      "reproduction_scope": "Receipt isolated against seeded approved allocation; not full five-item source invoice conversion.",
+      "required_acceptance": "Independent actual inventory value; sufficient internal average precision; two-decimal display only."
+    },
+    {
+      "id": "SOURCE-REVIEW-002",
+      "severity": "production_blocker",
+      "status": "confirmed_code_gap_open",
+      "sources": [
+        "dist/app.js:124",
+        "dist/tax-invoice-review-store.js:158",
+        "dist/erp-purchases-ui.js:84",
+        "dist/erp-reports-ui.js:31"
+      ],
+      "issue": "Default modern invoice review approval persists approvalSnapshot in a separate store; supplier settlements, physical receipt and old reports use canonical ERP invoices.",
+      "required_acceptance": "One canonical source identity and tested atomic integration before claiming complete review-to-inventory/payment/report workflow."
+    },
+    {
+      "id": "RCV-UNIT-003",
+      "severity": "high",
+      "status": "confirmed_code_constraint_open",
+      "sources": [
+        "dist/units-core.js:11",
+        "dist/erp-purchases-ui.js:168",
+        "dist/erp-store.js:validateNumbers"
+      ],
+      "issue": "The exact yard factor is 0.9144, but legacy receipt lengths and canonical numeric validation permit only two decimal places; one yard cannot be represented exactly as 0.9144m through this receipt input.",
+      "required_acceptance": "Preserve contract units/snapshots and adequate base quantity precision without silent rounding or a fixed roll length."
+    },
+    {
+      "id": "SUP-REVALUE-004",
+      "severity": "high",
+      "status": "confirmed_code_scope_gap_open",
+      "source": "dist/erp/cycle-settlement.js:160",
+      "issue": "Currency revaluation loops through all open invoice and credit balances of the selected currency; the supplier filter on the settlements page does not constrain this action.",
+      "required_acceptance": "Display and enforce an explicit entity/branch/supplier/source scope; preview the affected source set."
+    },
+    {
+      "id": "SUP-REPORT-005",
+      "severity": "high",
+      "status": "confirmed_report_boundary_open",
+      "sources": [
+        "dist/erp-reports-ui.js:31",
+        "dist/erp-reports-ui.js:50",
+        "dist/erp-reports-ui.js:75"
+      ],
+      "issue": "Supplier statements currently list open invoices and aging, while advances and credit lots are not all movements in that table; supplier payments is an event register rather than full allocation detail.",
+      "required_acceptance": "Full supplier movement and source reconciliation with ledger; label partial report scope until integrated."
+    },
+    {
+      "id": "SUP-DISCOUNT-006",
+      "severity": "scope_decision",
+      "status": "not_implemented_proposal_open",
+      "sources": [
+        "dist/erp-purchases-ui.js:8",
+        "dist/erp/cycle-settlement.js"
+      ],
+      "issue": "No independent early-settlement discount action or complete operational specification was found. Invoice line discount and generic supplier credit note are not an implemented early-payment discount workflow.",
+      "required_acceptance": "Approved source/rule/timing/partial-payment/currency/tax/correction specification, then implementation and server tests."
+    },
+    {
+      "id": "RCV-LATE-007",
+      "severity": "acceptance_rule",
+      "status": "confirmed_user_rule_and_two_isolated_cases_pass",
+      "sources": [
+        "dist/erp/cycle-engine.js:18",
+        "dist/erp/cycle-engine.js:allocate"
+      ],
+      "issue": "Late allocated cost follows same-source remaining inventory, sold/disposed shares and unreceived quantities; no new quantity.",
+      "verified_cases": [
+        {
+          "source_qty": 100,
+          "received": 100,
+          "sold": 60,
+          "inventory_delta": 40,
+          "cogs_delta": 60,
+          "clear_credit": 100,
+          "unreceived_cost_retained": 0
+        },
+        {
+          "source_qty": 100,
+          "received": 80,
+          "sold": 50,
+          "inventory_delta": 30,
+          "cogs_delta": 50,
+          "clear_credit": 80,
+          "unreceived_cost_retained": 20
+        }
+      ],
+      "evidence": [
+        "verify-late-allocation-effects.cjs",
+        "late-allocation-effects.json"
+      ],
+      "limitation": "These exact-cent cases do not resolve RCV-VALUE-001."
+    }
+  ]
+}

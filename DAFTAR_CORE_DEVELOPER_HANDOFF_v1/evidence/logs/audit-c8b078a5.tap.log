@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: R08-01 exact baseline identity and populated legacy preflight
+ok 1 - R08-01 exact baseline identity and populated legacy preflight
+  ---
+  duration_ms: 1093.525062
+  type: 'test'
+  ...
+# Subtest: R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+ok 2 - R08-02 populated numbered upgrade preserves financial rows, history, links and sequences
+  ---
+  duration_ms: 732.691463
+  type: 'test'
+  ...
+# Subtest: R08-03 migration replay is idempotent and applied checksum changes are blocked
+ok 3 - R08-03 migration replay is idempotent and applied checksum changes are blocked
+  ---
+  duration_ms: 239.136162
+  type: 'test'
+  ...
+# Subtest: R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+ok 4 - R08-04 a controlled mid-DDL failure fully rolls back adoption, permissions and schema
+  ---
+  duration_ms: 876.001977
+  type: 'test'
+  ...
+# Subtest: R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+ok 5 - R08-05 actual custom-backup restore matches data, snapshots, names, links, sequences, privileges and old guards
+  ---
+  duration_ms: 1046.088201
+  type: 'test'
+  ...
+# Subtest: R08-06 unsafe legacy fixtures are blocked and not rewritten
+ok 6 - R08-06 unsafe legacy fixtures are blocked and not rewritten
+  ---
+  duration_ms: 7456.945409
+  type: 'test'
+  ...
+# Subtest: R08-07 an unknown existing schema cannot be adopted
+ok 7 - R08-07 an unknown existing schema cannot be adopted
+  ---
+  duration_ms: 628.213804
+  type: 'test'
+  ...
+# Subtest: R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+ok 8 - R08-08 application cannot run DDL/write migration history and setup preserves existing credentials
+  ---
+  duration_ms: 88.382372
+  type: 'test'
+  ...
+# Subtest: R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+ok 9 - R08-09 PUBLIC and inherited legacy write privileges block upgrade without changing roles or data
+  ---
+  duration_ms: 2737.009784
+  type: 'test'
+  ...
+# Subtest: R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+ok 10 - R08-10 versioned trigger drift and effective inherited permissions are checked on replay
+  ---
+  duration_ms: 984.500582
+  type: 'test'
+  ...
+# Subtest: E-11 new database and generated schema snapshot have the same final semantic catalogue
+ok 11 - E-11 new database and generated schema snapshot have the same final semantic catalogue
+  ---
+  duration_ms: 862.899988
+  type: 'test'
+  ...
+# Subtest: E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+ok 12 - E-12 populated Stage3A version one upgrades to final three without data, sequence or old migration mutation
+  ---
+  duration_ms: 959.747216
+  type: 'test'
+  ...
+# Subtest: E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+ok 13 - E-13 final custom backup restores actual cash-flow metadata, frozen report, all rows, attachments, ACLs and triggers
+  ---
+  duration_ms: 1229.543319
+  type: 'test'
+  ...
+# Subtest: E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+ok 14 - E-14 failed forward migration from version one restores cleanly and then upgrades successfully
+  ---
+  duration_ms: 2051.945262
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21111.748627

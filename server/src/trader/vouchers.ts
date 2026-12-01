@@ -1,6 +1,6 @@
 import type { Tx } from '../db/pools.ts';
 import type { Ctx, VoucherKind } from '../core/types.ts';
-import { VOUCHER_LABEL } from '../core/types.ts';
+import { VOUCHER_LABEL, requireOp } from '../core/types.ts';
 import { fail } from '../core/errors.ts';
 import { audit, today, isDate } from '../core/audit.ts';
 import { sar, strictHalala, numberHalalasToStr, toStr } from '../core/money.ts';
@@ -8,6 +8,8 @@ import { postOwnedEntry, reverseAndPost, getEntry } from '../core/journal.ts';
 import { lockCompanyWrite } from '../core/write-lock.ts';
 import { resolveBranch, branchCash, packAccounts, channelRequestKey, channelRequestHash, conflictingDocument } from './invoices.ts';
 import { commandObject, optionalId, optionalText } from '../core/command-validation.ts';
+import { controlAccounts, partyControl } from './control.ts';
+import { pageOf, pageQuery, type PageQuery } from '../core/paging.ts';
 
 
 const VOUCHER_FIELDS = ['kind', 'branch_id', 'date', 'ref', 'sales_rep_id', 'cost_center_id', 'counterparty', 'method', 'cheque_no', 'cheque_date',
@@ -43,13 +45,19 @@ async function assertVoucherCash(tx: Tx, c: Ctx, id: number, branchId: number, d
   // absence of a dated definition may use the existing product-role fallback.
   const { explicitCashAccountKind } = await import('../core/cashflow.ts');
   const kind = await explicitCashAccountKind(tx, c, id, date);
-  if (kind !== 'cash' && kind !== 'cash_equivalent' && (kind !== null || (id !== pack.cash && id !== pack.bank)))
+  // The cash box the system itself created for this branch carries the same product role as pack.cash/bank
+  // (branches added before their boxes were defined explicitly keep working).
+  const branchBox = kind === null && id !== pack.cash && id !== pack.bank
+    && (await tx.query('select 1 from branches where id = $1 and company_id = $2 and cash_account_id = $3', [branchId, c.companyId, id])).rows.length > 0;
+  // Sitting under the cash group is not evidence: that group also holds non-cash items (collections pending settlement).
+  if (kind !== 'cash' && kind !== 'cash_equivalent' && (kind !== null || (id !== pack.cash && id !== pack.bank && !branchBox)))
     fail('الحساب غير معرف صراحةً كنقد أو ما في حكمه في تاريخ السند — لا يكفي اسمه أو مجموعته');
 }
 
 // سند قبض: cash/bank debited, lines credited.  سند صرف: lines debited, cash/bank credited.
 // A line may name a customer/supplier: its control account is used with the party on the line (subsidiary ledger).
 export async function createVoucher(tx: Tx, c: Ctx, input: any) {
+  requireOp(c, 'post');
   await lockCompanyWrite(tx, c.companyId);
   commandObject(input, VOUCHER_FIELDS, 'السند');
   const kind: VoucherKind = input.kind;
@@ -79,7 +87,16 @@ export async function createVoucher(tx: Tx, c: Ctx, input: any) {
     if (partyId) {
       const { rows: [p] } = await tx.query('select kind from parties where id = $1 and company_id = $2', [partyId, c.companyId]);
       if (!p) fail(`السطر ${i + 1}: الطرف غير موجود`);
-      accountId = p.kind === 'customer' ? pack.customers : pack.suppliers;
+      // A named account must be one of this kind's control accounts (to settle a balance kept on its source account).
+      if (accountId && !(await controlAccounts(tx, c, p.kind)).includes(Number(accountId)))
+        fail(`السطر ${i + 1}: حساب الطرف يكون أحد حسابات ${p.kind === 'customer' ? 'العملاء' : 'الموردين'} المرتبطة`);
+      // a supplier whose invoices live on the purchasing engine is paid against those invoices (سندات الموردين), so the
+      // supplier's open balances and the ledger stay one; a general voucher would lower the ledger and not the invoice
+      if (p.kind === 'supplier') {
+        const { rows: lots } = await tx.query('select 1 from supplier_open where company_id = $1 and party_id = $2 limit 1', [c.companyId, partyId]);
+        if (lots.length) fail(`السطر ${i + 1}: هذا المورد له فواتير على دورة المشتريات؛ سدده من «سندات الموردين» على فاتورته`);
+      }
+      accountId = accountId ? Number(accountId) : await partyControl(tx, c, partyId);
     }
     if (!accountId) fail(`السطر ${i + 1}: اختر الحساب أو العميل/المورد`);
     lines.push({ account_id: accountId, party_id: partyId, amount, description: l.description ?? null, cost_center_id: l.cost_center_id ?? input.cost_center_id ?? null });
@@ -118,6 +135,7 @@ export async function createVoucher(tx: Tx, c: Ctx, input: any) {
 
 // Vouchers are never deleted: voiding posts a linked full reversal (§17.2) and marks the voucher.
 export async function voidVoucher(tx: Tx, c: Ctx, id: number, reason?: string, date?: string) {
+  requireOp(c, 'reverse');
   await lockCompanyWrite(tx, c.companyId);
   const { rows: [v] } = await tx.query('select * from vouchers where id = $1 and company_id = $2 for update', [id, c.companyId]);
   if (!v) fail('السند غير موجود', 404);
@@ -165,11 +183,14 @@ export async function voucherNav(tx: Tx, c: Ctx, kind: VoucherKind) {
   return rows.map((r) => r.number as number);
 }
 
-export async function listVouchers(tx: Tx, c: Ctx, f: { kind?: VoucherKind; from?: string; to?: string; branch_id?: number }) {
-  const { rows } = await tx.query(
+export async function listVouchers(tx: Tx, c: Ctx, f: { kind?: VoucherKind; from?: string; to?: string; branch_id?: number } & PageQuery) {
+  const sql =
     `select v.id, v.kind, v.number, v.date, v.counterparty, v.about, v.total, v.total::text as _total_halalas, v.status, b.name as branch_name, v.created_by_name, v.via
      from vouchers v join branches b on b.id = v.branch_id
      where v.company_id = $1 and ($2::text is null or kind = $2) and ($3::date is null or date >= $3) and ($4::date is null or date <= $4) and ($5::int is null or v.branch_id = $5)
-     order by date desc, number desc limit 500`, [c.companyId, f.kind ?? null, f.from ?? null, f.to ?? null, f.branch_id ?? null]);
-  return rows.map((r) => { const { _total_halalas, ...publicFields } = r; return { ...publicFields, label: VOUCHER_LABEL[r.kind as VoucherKind], total: sar(r.total), total_exact: toStr(BigInt(_total_halalas)) }; });
+     order by date desc, number desc`;
+  const args = [c.companyId, f.kind ?? null, f.from ?? null, f.to ?? null, f.branch_id ?? null];
+  const shape = (r: any) => { const { _total_halalas, ...publicFields } = r; return { ...publicFields, label: VOUCHER_LABEL[r.kind as VoucherKind], total: sar(r.total), total_exact: toStr(BigInt(_total_halalas)) }; };
+  if (pageOf(f)) { const pg = await pageQuery(tx, sql, args, f); return { ...pg, rows: pg.rows.map(shape) }; }
+  return (await tx.query(`${sql} limit 500`, args)).rows.map(shape);
 }

@@ -1,0 +1,510 @@
+Browser tab: 39, Title: "أوامر الشراء — دفتر", URL: "https://daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-orders".
+0 AXWebArea أوامر الشراء — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-orders
+	1 link Description: انتقل إلى المحتوى, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#page-content
+	2 container القائمة الرئيسية
+		3 link Description: دفتر — لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/dashboard
+		4 container Description: أقسام دفتر, ID: navigation
+			1008 link Description: لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/dashboard
+			1009 button (collapsed) المبيعات, Secondary Actions: Expand
+			1010 button (expanded) المشتريات, Secondary Actions: Collapse
+			1011 container nav-purchases
+				1012 link Description: الموردون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-suppliers
+				1013 button إضافة جديدة — الموردون
+				1014 link Description: أوامر الشراء, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-orders
+				1015 button إضافة جديدة — أوامر الشراء
+				1016 link Description: فواتير المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-invoices
+				1017 button إضافة جديدة — فواتير المشتريات
+				1018 link Description: مرتجعات المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-returns
+				1019 button إضافة جديدة — مرتجعات المشتريات
+				1020 link Description: إشعارات المورد الدائنة والمدينة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-notes
+				1021 button إضافة جديدة — إشعارات المورد الدائنة والمدينة
+				1022 link Description: سندات الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-vouchers
+				1023 button إضافة جديدة — سندات الموردين
+				1024 link Description: تخصيص الدفعات والمقدمات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-payment-allocation
+				1025 link Description: تسويات وأرصدة الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-supplier-settlements
+				1026 button إضافة جديدة — تسويات وأرصدة الموردين
+			1027 button (expanded) الشحنات, Secondary Actions: Collapse
+			1028 container nav-shipments
+				1029 link Description: قائمة الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-list
+				1030 button إضافة جديدة — قائمة الشحنات
+				1031 link Description: الفواتير والمستندات المرتبطة بالشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-documents
+				1032 button إضافة جديدة — الفواتير والمستندات المرتبطة بالشحنات
+				1033 link Description: مستندات الاستيراد والجمارك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-customs
+				1034 button إضافة جديدة — مستندات الاستيراد والجمارك
+				1035 link Description: مركز تجميع وتخصيص التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-cost-center
+				1036 link Description: خطط توزيع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-allocation-plans
+				1037 button إضافة جديدة — خطط توزيع التكاليف
+				1038 link Description: مقارنة مسودات التوزيع واعتمادها, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-allocation-comparison
+				1039 link Description: استلام الشحنات واللفات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-receipts
+				1040 button إضافة جديدة — استلام الشحنات واللفات
+				1041 link Description: الفحص والعزل والإفراج, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-inspection
+				1042 button إضافة جديدة — الفحص والعزل والإفراج
+				1043 link Description: مطابقة الفواتير والاستلام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-matching
+				1044 link Description: تسويات التكاليف المتأخرة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-late-costs
+				1045 button إضافة جديدة — تسويات التكاليف المتأخرة
+				1046 link Description: تسويات فروقات الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-difference-settlements
+				1047 button إضافة جديدة — تسويات فروقات الشحنات
+				1048 link Description: مطالبات الموردين والناقلين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-claims
+				1049 button إضافة جديدة — مطالبات الموردين والناقلين
+			1050 button (expanded) المنتجات والتكاليف, Secondary Actions: Collapse
+			1051 container nav-products
+				1052 link Description: الأصناف وبطاقات المنتجات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-items
+				1053 button إضافة جديدة — الأصناف وبطاقات المنتجات
+				1054 link Description: تصنيفات وخصائص الأصناف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-categories
+				1055 button إضافة جديدة — تصنيفات وخصائص الأصناف
+				1056 link Description: الوحدات ووحدات التسعير, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-units
+				1057 button إضافة جديدة — الوحدات ووحدات التسعير
+				1058 link Description: المستودعات والمواقع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-warehouses
+				1059 button إضافة جديدة — المستودعات والمواقع
+				1060 link Description: طلبات التحويل بين المستودعات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-transfer-requests
+				1061 button إضافة جديدة — طلبات التحويل بين المستودعات
+				1062 link Description: صرف التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-transfer-dispatch
+				1063 button إضافة جديدة — صرف التحويلات
+				1064 link Description: استلام التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-transfer-receipts
+				1065 button إضافة جديدة — استلام التحويلات
+				1066 link Description: الجرد وتسوية الفروقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-stocktaking
+				1067 button إضافة جديدة — الجرد وتسوية الفروقات
+				1068 link Description: التلف والإعدام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-disposal
+				1069 button إضافة جديدة — التلف والإعدام
+				1070 link Description: انخفاض قيمة المخزون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-impairment
+				1071 button إضافة جديدة — انخفاض قيمة المخزون
+				1072 link Description: التكلفة المتوقعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-expected-cost
+				1073 button إضافة جديدة — التكلفة المتوقعة
+				1074 link Description: التكاليف المعلقة وتسويات المخزون السالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/products-pending-costs
+			1075 button (collapsed) الأصول الثابتة, Secondary Actions: Expand
+			1076 button (collapsed) الرواتب, Secondary Actions: Expand
+			1077 button (expanded) المحاسبة, Secondary Actions: Collapse
+			1078 container nav-accounting
+				1079 link Description: شجرة الحسابات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-chart
+				1080 button إضافة جديدة — شجرة الحسابات
+				1081 link Description: تأسيس الدليل والأرصدة الافتتاحية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-opening
+				1082 button إضافة جديدة — تأسيس الدليل والأرصدة الافتتاحية
+				1083 link Description: القيود المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-journals
+				1084 button إضافة جديدة — القيود المحاسبية
+				1085 link Description: مسودات القيود والمراجعة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-drafts
+				1086 link Description: قوالب القيود, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-templates
+				1087 button إضافة جديدة — قوالب القيود
+				1088 link Description: القيود الدورية والمتكررة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-recurring
+				1089 button إضافة جديدة — القيود الدورية والمتكررة
+				1090 link Description: التسويات المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-adjustments
+				1091 button إضافة جديدة — التسويات المحاسبية
+				1092 link Description: البنوك والصناديق, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-cash-accounts
+				1093 button إضافة جديدة — البنوك والصناديق
+				1094 link Description: سندات القبض والصرف العامة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-vouchers
+				1095 button إضافة جديدة — سندات القبض والصرف العامة
+				1096 link Description: التحويلات النقدية الداخلية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-cash-transfers
+				1097 button إضافة جديدة — التحويلات النقدية الداخلية
+				1098 link Description: المطابقة والتسويات البنكية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-bank-reconciliation
+				1099 button إضافة جديدة — المطابقة والتسويات البنكية
+				1100 link Description: تسوية تحصيل البطاقات ووسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-card-settlements
+				1101 button إضافة جديدة — تسوية تحصيل البطاقات ووسائل الدفع
+				1102 link Description: إعادة تقييم الأرصدة بالعملات الأجنبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-fx-revaluation
+				1103 button إضافة جديدة — إعادة تقييم الأرصدة بالعملات الأجنبية
+				1104 link Description: إعداد ومراجعة الإقرارات الضريبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-tax-returns
+				1105 button إضافة جديدة — إعداد ومراجعة الإقرارات الضريبية
+				1106 link Description: الموازنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-budgets
+				1107 button إضافة جديدة — الموازنات
+				1108 link Description: فحص الربط وجودة المحاسبة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/accounting-quality
+				1109 link Description: دورات المراجعة والتسويات, Value: …
+				1110 button إضافة جديدة — دورات المراجعة والتسويات
+				1111 link Description: إقفال الفترات والسنة وترحيل الأرصدة, Value: …
+			1112 button (collapsed) التقارير, Secondary Actions: Expand
+			1113 button (expanded) الإعدادات, Secondary Actions: Collapse
+			1114 container nav-settings
+				1115 link Description: الإعدادات العامة وبيانات المنشأة, Value: …
+				1116 link Description: الفروع والأبعاد المحاسبية, Value: …
+				1117 link Description: السنوات المالية والفترات, Value: …
+				1118 link Description: العملات وأسعار الصرف, Value: …
+				1119 link Description: الضرائب والاستقطاع, Value: …
+				1120 link Description: تعيين الحسابات والربط المحاسبي, Value: …
+				1121 link Description: إعدادات المبيعات والائتمان, Value: …
+				1122 link Description: إعدادات المشتريات والمطابقة, Value: …
+				1123 link Description: إعدادات الشحنات وأنواع التكاليف, Value: …
+				1124 link Description: إعدادات المخزون والتكلفة والسالب, Value: …
+				1125 link Description: إعدادات الأصول الثابتة, Value: …
+				1126 link Description: إعدادات الرواتب, Value: …
+				1127 link Description: شروط الدفع, Value: …
+				1128 link Description: وسائل الدفع, Value: …
+				1129 link Description: ترقيم المستندات, Value: …
+				1130 link Description: تفاصيل الفواتير وقوالب الطباعة, Value: …
+				1131 link Description: الربط الإلكتروني والتكاملات, Value: …
+				1132 link Description: المستخدمون والأدوار والصلاحيات, Value: …
+				1133 link Description: مستويات الموافقة والاعتماد, Value: …
+				1134 link Description: الحقول الإضافية, Value: …
+				1135 link Description: إدارة المرفقات, Value: …
+				1136 link Description: التنبيهات, Value: …
+				1137 link Description: سجل التعديلات والعمليات, Value: …
+				1138 link Description: إعدادات الاشتراك, Value: …
+				1139 link Description: الملف الشخصي, Value: …
+		137 text دفتر
+	138 container
+		139 text دفتر لتجارة الأقمشة إدارة الأعمال
+		140 search text field (settable) Description: البحث عن شاشة أو تقرير, ID: global-search
+		141 text ⌘ K
+		142 button Description: خريطة الشاشات, ID: open-map
+		143 button Description: المساعدة, ID: open-help
+		144 container المالك
+			145 text م
+	146 tab group Description: الشاشات المفتوحة, ID: work-tabs
+		1140 tab (selectable, settable, boolean) لوحة المتابعة, Value: 0, ID: tab-dashboard
+		1141 tab (selectable, settable, boolean) الموردون, Value: 0, ID: tab-purchases-suppliers
+		1142 button إغلاق تبويب الموردون
+		1143 container
+			1144 tab (selected, settable, boolean) أوامر الشراء, Value: 1, ID: tab-purchases-orders
+			1145 button إغلاق تبويب أوامر الشراء
+		1146 tab (selectable, settable, boolean) الضرائب والاستقطاع, Value: 0, ID: tab-settings-tax
+		1147 button إغلاق تبويب الضرائب والاستقطاع
+		1148 tab (selectable, settable, boolean) إعداد ومراجعة الإقرارات الضريبية, Value: 0, ID: tab-accounting-tax-returns
+		1149 button إغلاق تبويب إعداد ومراجعة الإقرارات الضريبية
+		1150 tab (selectable, settable, boolean) شجرة الحسابات, Value: 0, ID: tab-accounting-chart
+		1151 button إغلاق تبويب شجرة الحسابات
+		1152 tab (selectable, settable, boolean) الوحدات ووحدات التسعير, Value: 0, ID: tab-products-units
+		1153 button إغلاق تبويب الوحدات ووحدات التسعير
+		1154 tab (selectable, settable, boolean) الأصناف وبطاقات المنتجات, Value: 0, ID: tab-products-items
+		1155 button إغلاق تبويب الأصناف وبطاقات المنتجات
+		1156 tab (selectable, settable, boolean) تصنيفات وخصائص الأصناف, Value: 0, ID: tab-products-categories
+		1157 button إغلاق تبويب تصنيفات وخصائص الأصناف
+		1158 tab (selectable, settable, boolean) قائمة الشحنات, Value: 0, ID: tab-shipments-list
+		1159 button إغلاق تبويب قائمة الشحنات
+		1160 tab (selectable, settable, boolean) فواتير المشتريات, Value: 0, ID: tab-purchases-invoices
+		1161 button إغلاق تبويب فواتير المشتريات
+		1162 tab (selectable, settable, boolean) مقارنة مسودات التوزيع واعتمادها, Value: 0, ID: tab-shipments-allocation-comparison
+		1163 button إغلاق تبويب مقارنة مسودات التوزيع واعتمادها
+		1164 tab (selectable, settable, boolean) خطط توزيع التكاليف, Value: 0, ID: tab-shipments-allocation-plans
+		1165 button إغلاق تبويب خطط توزيع التكاليف
+		1166 tab (selectable, settable, boolean) الفواتير والمستندات المرتبطة بالشحنات, Value: 0, ID: tab-shipments-documents
+		1167 button إغلاق تبويب الفواتير والمستندات المرتبطة بالشحنات
+		1168 tab (selectable, settable, boolean) القيود المحاسبية, Value: 0, ID: tab-accounting-journals
+		1169 button إغلاق تبويب القيود المحاسبية
+	177 container أوامر الشراء, ID: page-content
+		1170 link Description: دفتر, Value: …
+		1171 text ›
+		1172 text المشتريات
+		1173 text ›
+		1174 text أوامر الشراء
+		1175 container business-page
+			1176 heading قائمة أوامر الشراء, Value: 1
+				1177 text قائمة أوامر الشراء
+			1178 button إضافة أمر شراء
+			1179 container
+				1180 text إجمالي أوامر الشراء 29
+			1181 container
+				1182 text مسودات 1
+			1183 container
+				1184 text معتمدة 28
+			1185 container
+				1186 text تجاوز تاريخها المتوقع 0
+			1187 container
+				1188 heading الأوامر 29, Value: 3
+					1189 text الأوامر  29
+				1190 text وحدة مستقلة لكل بند • طول الرول يُحدد عند الاستلام
+				1191 text بحث عن أمر أو مورد
+				1192 text field (settable) بحث عن أمر أو مورد, ID: por-filter-q
+				1193 text المورد
+				1194 pop up button (collapsed, settable) المورد, Value: جميع الموردين, ID: por-filter-supplierId, Secondary Actions: Expand
+					1195 menu
+						1196 (selected) جميع الموردين
+						1197 SUP-001 — مؤسسة النسيج الحديث — مثال
+						1198 SUP-002 — شركة أقمشة الشرق — مثال
+						1199 SUP-003 — شركة نقل الأقمشة — مثال
+						1200 DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1201 DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1202 DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1203 DTR38-MARGIN-SUP-G — مورد الأقمشة الثلاثة — تدريب الربح الموحد
+						1204 DTR38-MARGIN-SUP-C — شركة نقل الأقمشة — تدريب الربح الموحد
+				1205 text الفرع
+				1206 pop up button (collapsed, settable) الفرع, Value: جميع الفروع, ID: por-filter-branchId, Secondary Actions: Expand
+					1207 menu
+						1208 (selected) جميع الفروع
+						1209 المركز الرئيسي — الرياض
+						1210 فرع جدة
+						1211 فرع الدمام
+				1212 text العملة
+				1213 pop up button (collapsed, settable) العملة, Value: جميع العملات, ID: por-filter-currency, Secondary Actions: Expand
+					1214 menu
+						1215 (selected) جميع العملات
+						1216 SAR — ريال سعودي
+				1217 text حالة الأمر
+				1218 pop up button (collapsed, settable) حالة الأمر, Value: جميع الحالات, ID: por-filter-state, Secondary Actions: Expand
+					1219 menu
+						1220 (selected) جميع الحالات
+						1221 مسودة
+						1222 معتمد
+						1223 ملغى
+						1224 للعرض فقط
+				1225 text تاريخ الأمر من
+				1226 date field (settable) تاريخ الأمر من, ID: por-filter-from
+					1227 container
+						1228 stepper
+						1229 stepper
+						1230 stepper
+					1231 pop up button Show date picker Show date picker
+				1232 text إلى
+				1233 date field (settable) إلى, ID: por-filter-to
+					1234 container
+						1235 stepper
+						1236 stepper
+						1237 stepper
+					1238 pop up button Show date picker Show date picker
+				1239 button إعادة تعيين
+				1240 button بحث
+				1241 table
+					1242 row
+						1243 cell
+							1244 text الأمر / التاريخ
+						1245 cell
+							1246 text المورد / الفرع
+						1247 cell
+							1248 text حالة الأمر
+						1249 cell
+							1250 text حالة الفوترة
+						1251 cell
+							1252 text الشحنات المرتبطة
+						1253 cell
+							1254 text التسليم المتوقع
+						1255 cell
+							1256 text الإجمالي التقديري
+						1257 cell
+							1258 text المسار المخطط
+						1259 cell
+							1260 text الإجراءات
+					1261 row
+						1262 cell
+							1263 link Description: DEMO-YARD-001, Value: …
+							1264 text 18/10/2026
+						1265 cell
+							1266 text مؤسسة النسيج الحديث — مثال
+							1267 text المركز الرئيسي — الرياض
+						1268 cell
+							1269 text مسودة
+						1270 cell
+							1271 container لا تنطبق الفوترة قبل اعتماد الأمر
+								1272 text —
+						1273 cell
+							1274 text —
+						1275 cell
+							1276 text —
+						1277 cell
+							1278 text غير مكتمل
+							1279 text SAR
+						1280 cell
+							1281 text يحدد لاحقًا
+						1282 cell
+							1283 button عرض
+							1284 button تعديل
+							1285 button نسخ
+					1286 row
+						1287 cell
+							1288 link Description: QA-LINK43-PO01, Value: …
+							1289 text 20/10/2026
+						1290 cell
+							1291 text مؤسسة النسيج الحديث — مثال
+							1292 text المركز الرئيسي — الرياض
+						1293 cell
+							1294 text معتمد
+						1295 cell
+							1296 text مفوتر بالكامل
+						1297 cell
+							1298 link Description: فتح الشحنة QA-LINK43-SH01, Value: …
+						1299 cell
+							1300 text —
+						1301 cell
+							1302 text 149.50
+							1303 text SAR
+						1304 cell
+							1305 text مرتبط بشحنة
+						1306 cell
+							1307 button عرض
+							1308 button نسخ
+					1309 row
+						1310 cell
+							1311 link Description: QA-LINK44-PO02, Value: …
+							1312 text 20/10/2026
+						1313 cell
+							1314 text مؤسسة النسيج الحديث — مثال
+							1315 text المركز الرئيسي — الرياض
+						1316 cell
+							1317 text معتمد
+						1318 cell
+							1319 text مفوتر جزئيًا
+						1320 cell
+							1321 link Description: فتح الشحنة QA-LINK43-SH01, Value: …
+						1322 cell
+							1323 text —
+						1324 cell
+							1325 text 149.50
+							1326 text SAR
+						1327 cell
+							1328 text مرتبط بشحنة
+						1329 cell
+							1330 button عرض
+							1331 button نسخ
+					1332 row
+						1333 cell
+							1334 link Description: QA-FILTER45-PO03, Value: …
+							1335 text 20/10/2026
+						1336 cell
+							1337 text شركة أقمشة الشرق — مثال
+							1338 text المركز الرئيسي — الرياض
+						1339 cell
+							1340 text معتمد
+						1341 cell
+							1342 text لم يُفوتر
+						1343 cell
+							1344 link Description: فتح الشحنة QA-LINK43-SH01, Value: …
+						1345 cell
+							1346 text —
+						1347 cell
+							1348 text 149.50
+							1349 text SAR
+						1350 cell
+							1351 text مرتبط بشحنة
+						1352 cell
+							1353 button عرض
+							1354 button نسخ
+					1355 row
+						1356 cell
+							1357 link Description: DTR20-SH-01-PO-G1, Value: …
+							1358 text 18/10/2026
+						1359 cell
+							1360 text مورد أقمشة النسيج — تدريب
+							1361 text المركز الرئيسي — الرياض
+						1362 cell
+							1363 text معتمد
+						1364 cell
+							1365 text مفوتر بالكامل
+						1366 cell
+							1367 link Description: فتح الشحنة DTR20-SH-01, Value: …
+						1368 cell
+							1369 text —
+						1370 cell
+							1371 text 1,314.45
+							1372 text SAR
+						1373 cell
+							1374 text مرتبط بشحنة
+						1375 cell
+							1376 link Description: عرض, Value: …
+							1377 link Description: الشحنة والتوزيع, Value: …
+					1378 row
+						1379 cell
+							1380 link Description: DTR20-SH-01-PO-G2, Value: …
+							1381 text 18/10/2026
+						1382 cell
+							1383 text مورد أقمشة النسيج — تدريب
+							1384 text المركز الرئيسي — الرياض
+						1385 cell
+							1386 text معتمد
+						1387 cell
+							1388 text مفوتر بالكامل
+						1389 cell
+							1390 link Description: فتح الشحنة DTR20-SH-01, Value: …
+						1391 cell
+							1392 text —
+						1393 cell
+							1394 text 690.00
+							1395 text SAR
+						1396 cell
+							1397 text مرتبط بشحنة
+						1398 cell
+							1399 link Description: عرض, Value: …
+							1400 link Description: الشحنة والتوزيع, Value: …
+					1401 row
+						1402 cell
+							1403 link Description: DTR20-SH-01-PO-C1, Value: …
+							1404 text 18/10/2026
+						1405 cell
+							1406 text شركة نقل وتجهيز — تدريب
+							1407 text المركز الرئيسي — الرياض
+						1408 cell
+							1409 text معتمد
+						1410 cell
+							1411 text غير متاح
+						1412 cell
+							1413 link Description: فتح الشحنة DTR20-SH-01, Value: …
+						1414 cell
+							1415 text —
+						1416 cell
+							1417 text 345.00
+							1418 text SAR
+						1419 cell
+							1420 text مرتبط بشحنة
+						1421 cell
+							1422 link Description: عرض, Value: …
+							1423 link Description: الشحنة والتوزيع, Value: …
+					1424 row
+						1425 cell
+							1426 link Description: DTR20-SH-01-PO-C2, Value: …
+							1427 text 18/10/2026
+						1428 cell
+							1429 text شركة نقل وتجهيز — تدريب
+							1430 text المركز الرئيسي — الرياض
+						1431 cell
+							1432 text معتمد
+						1433 cell
+							1434 text غير متاح
+						1435 cell
+							1436 link Description: فتح الشحنة DTR20-SH-01, Value: …
+						1437 cell
+							1438 text —
+						1439 cell
+							1440 text 115.00
+							1441 text SAR
+						1442 cell
+							1443 text مرتبط بشحنة
+						1444 cell
+							1445 link Description: عرض, Value: …
+							1446 link Description: الشحنة والتوزيع, Value: …
+					1447 row
+						1448 cell
+							1449 link Description: DTR20-SH-02-PO-G1, Value: …
+							1450 text 18/10/2026
+						1451 cell
+							1452 text مورد أقمشة النسيج — تدريب
+							1453 text المركز الرئيسي — الرياض
+						1454 cell
+							1455 text معتمد
+						1456 cell
+							1457 text مفوتر بالكامل
+						1458 cell
+							1459 link Description: فتح الشحنة DTR20-SH-02, Value: …
+						1460 cell
+							1461 text —
+						1462 cell
+							1463 text 1,840.00
+							1464 text SAR
+						1465 cell
+							1466 text مرتبط بشحنة
+						1467 cell
+							1468 link Description: عرض, Value: …
+							1469 link Description: الشحنة والتوزيع, Value: …
+					1470 row
+						1471 cell
+							1472 link Description: DTR20-SH-02-PO-G2, Value: …
+							1473 text 18/10/2026
+						1474 cell
+							1475 text مورد أقمشة الألوان — تدريب
+							1476 text المركز الرئيسي — الرياض
+						1477 cell
+							1478 text معتمد
+						1479 cell
+							1480 text مفوتر بالكامل
+						1481 cell
+							1482 link Description: فتح الشحنة DTR20-SH-02, Value: …
+						1483 cell
+							1484 text —
+						1485 cell
+							1486 text 2,760.00
+							1487 text SAR
+						1488 cell
+							1489 text مرتبط بشحنة
+						1490 cell
+							1491 link Description: عرض, Value: …
+							1492 link Description: الشحنة والتوزيع, Value: …
+				1493 text عرض 1–10 من 29
+				1494 button (disabled) السابق
+				1495 text 1 / 3
+				1496 button التالي
+			1497 text حالة الفوترة من الفواتير المعتمدة؛ استلام البضاعة يُتابع بشكل مستقل.
+	1007 text  دفتر
+
+The focused UI element is 0 AXWebArea أوامر الشراء — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/purchases-orders

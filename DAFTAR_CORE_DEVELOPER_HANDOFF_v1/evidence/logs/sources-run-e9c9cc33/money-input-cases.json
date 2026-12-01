@@ -1,0 +1,28 @@
+{
+  "status": "independent_expected_literals_fixed_before_execution",
+  "cases": [
+    {
+      "id": "MC-01",
+      "scope": "R04 / F13 / real HTTP JSON",
+      "invalid_lexemes": [
+        "90071992547409.91",
+        "0.10000000000000001",
+        "1e2"
+      ],
+      "expected": "4xx and no journal writes for each; large quoted text 90071992547409.91 and Number0.29 post exactly",
+      "oracle": "decimal lexical literals, not product money functions"
+    },
+    {
+      "id": "MC-02",
+      "scope": "R04 / F13 / internal and converter bounds",
+      "expected": "negative/overmax bigint refused; exact LINE_MAX core text committed; strict numeric converter refuses 9007199254740993 halalas but accepts 9007199254740991",
+      "oracle": "literal BigInt and decimal identities"
+    },
+    {
+      "id": "MC-03",
+      "scope": "R04 limited current channel monetary adapter",
+      "expected": "safe integer halalas 9007199254740990 become 90071992547409.90 and actualpostretains exact; unsafeinteger/negative refused",
+      "oracle": "independent decimal and integer literal, not commercial calculation certification"
+    }
+  ]
+}

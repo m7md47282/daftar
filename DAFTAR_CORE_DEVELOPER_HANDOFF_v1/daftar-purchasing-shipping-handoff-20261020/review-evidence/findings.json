@@ -1,0 +1,280 @@
+{
+  "authorScope": "04 shipment documents / 06 costs and settlements / 07 allocation and comparison",
+  "reviewedAt": "2026-10-20",
+  "source": {
+    "version": "v48",
+    "commit": "c7b27f0",
+    "checkout": "artifacts/daftar-workspace-20261017/site",
+    "siteCodeModifiedByThisAudit": false,
+    "sourcesModified": false,
+    "checkoutCleanAtFinalRead": true
+  },
+  "documents": [
+    {
+      "file": "04_Daftar_Shipments_Documents_AR.md",
+      "lines": 202
+    },
+    {
+      "file": "06_Daftar_Shipment_Costs_Settlements_AR.md",
+      "lines": 222
+    },
+    {
+      "file": "07_Daftar_Allocation_Comparison_Approval_AR.md",
+      "lines": 255
+    }
+  ],
+  "evidenceScope": {
+    "customerBrowserAccessedByThisAgent": false,
+    "customerDataWritten": false,
+    "examplesPersistedInSite": false,
+    "liveAxEvidenceProvidedByRoot": "availability-only; not save/approve or end-to-end acceptance"
+  },
+  "tests": {
+    "suites": [
+      {
+        "suite": "erp-store.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "journal-context-review.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "multi-supplier-shipment-integration.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "purchase-order-shipment-integration.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-allocation-flow.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-allocation-wizard-ui.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-context-cost-ui.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-document-presentation.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-live-equations.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-margin-training-ui.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-margin-training.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-method-calculations.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-price-suggestions.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-review-ui.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-review.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training-documents.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training-integration.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training-invoices-visibility.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training-orders-visibility.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training-ui.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-training.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-unlinked-orders.cjs",
+        "exitCode": 0,
+        "error": null
+      },
+      {
+        "suite": "shipment-workflow-routing.cjs",
+        "exitCode": 0,
+        "error": null
+      }
+    ],
+    "passed": 23,
+    "failed": 0,
+    "log": "agent-shipment-allocation-tests.txt",
+    "summary": "shipment-allocation-suite-results.json",
+    "extra": [
+      {
+        "evidence": "shipment-allocation-numeric-check.json",
+        "scope": "six methods, shared example, expected server shares, anchor pricing and negative residual counterexample"
+      },
+      {
+        "evidence": "shipment-cost-guard-check.json",
+        "scope": "two confirmed legacy importTax guard gaps, four assertions"
+      },
+      {
+        "evidence": "late-allocation-effects.json",
+        "scope": "root-provided isolated INV/COGS/CLEAR examples, two passed cases; not a fix for average precision"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "SHIP-ROUND-01",
+      "priority": "P1",
+      "state": "confirmed-production-blocker",
+      "title_ar": "حصة سالبة من تقريب آخر صف",
+      "source": [
+        "dist/erp/cycle-engine.js:68",
+        "dist/erp/cycle-engine.js:70"
+      ],
+      "evidence": "shipment-allocation-numeric-check.json#roundingCounterexample",
+      "observed": "Four equal positive bases of 1 with shared 0.02 produce [0.01,0.01,0.01,-0.01]. Final item total drops below its direct base.",
+      "required": "Integer minor units plus largest fractional remainders with stable sourceLineID ties; exact sum, nonnegative valid shares and order independence. Shared-example values are expected-server policy; current source does not implement it.",
+      "document": "07_Daftar_Allocation_Comparison_Approval_AR.md"
+    },
+    {
+      "id": "SHIP-BRIDGE-02",
+      "priority": "P1",
+      "state": "confirmed-production-integration-gap",
+      "title_ar": "اعتماد المراجعة لا يرحل الفاتورة إلى نواة الشحنة",
+      "source": [
+        "dist/tax-invoice-review-store.js:158",
+        "dist/shipment-allocation-flow.js:172",
+        "dist/shipment-document-presentation.js:110"
+      ],
+      "observed": "approve writes an approvalSnapshot to the review invoice store; allocation reads operational invoices/sh.lines/sh.costs. Presenting a review card does not create canonical accounting or stock.",
+      "required": "An explicit idempotent atomic source bridge preserving line IDs, units, party, tax and historical account identities, with ledger and quantity reconciliation; no second manual link or duplicated cost.",
+      "document": "04_Daftar_Shipments_Documents_AR.md"
+    },
+    {
+      "id": "SHIP-POLICY-03",
+      "priority": "P1",
+      "state": "confirmed-policy-gate-gap",
+      "title_ar": "سيناريو الربحية ليس إذن رسملة",
+      "source": [
+        "dist/erp/cycle-engine.js:68",
+        "dist/erp/cycle-engine.js:70",
+        "dist/erp/cycle-engine.js:71"
+      ],
+      "observed": "profit/margin can be used by the posting allocation engine without an independently recorded accounting cost-driver policy. clearance planning shortfall is not itself added to actual allocated cost.",
+      "required": "Separate management scenario/pricing approval from inventory-cost posting; require documented acquisition-cost eligibility and a defensible allocation driver. IAS2 does not automatically allow clearance loss capitalization into other goods.",
+      "document": "07_Daftar_Allocation_Comparison_Approval_AR.md"
+    },
+    {
+      "id": "SHIP-CUSTOMS-04",
+      "priority": "P1",
+      "state": "confirmed-production-blocker",
+      "title_ar": "مسار ضريبة الاستيراد القديم يفتقد حماية المصدر",
+      "source": [
+        "dist/erp/cycle-engine.js:57"
+      ],
+      "evidence": "shipment-cost-guard-check.json",
+      "observed": "Two different action IDs using the same external reference each post VAT50. A closed/unowned shipment is accepted by this legacy handler.",
+      "required": "Customs source identity and uniqueness, evidence/importer binding, closed and ownership guards, atomic consistency across review and legacy sources. Review customs dedupe does not prove legacy protection.",
+      "document": "06_Daftar_Shipment_Costs_Settlements_AR.md"
+    },
+    {
+      "id": "SHIP-CLAIM-05",
+      "priority": "P2",
+      "state": "confirmed-model-gap",
+      "title_ar": "المطالبات رصيد مجمع دون دفتر مصدر",
+      "source": [
+        "dist/erp/cycle-engine.js:84",
+        "dist/erp/cycle-engine.js:85"
+      ],
+      "observed": "claim uses a supported boolean and claimCollect checks only aggregate CLAIM balance; no individual claim source matching or loss evidence binding.",
+      "required": "claimId, counterparty, shipment and loss source, status, approved amount and collections; prevent settling one claim against another aggregate balance.",
+      "document": "06_Daftar_Shipment_Costs_Settlements_AR.md"
+    },
+    {
+      "id": "SHIP-RECEIPT-06",
+      "priority": "P1",
+      "state": "cross-file-production-blocker",
+      "title_ar": "واجهة الاستلام قديمة ودقة المتوسط تحتاج معالجة",
+      "source": [
+        "dist/erp/cycle-engine.js:13",
+        "dist/erp/cycle-engine.js:14",
+        "dist/erp-reports-ui.js"
+      ],
+      "evidence": "receipt-average-reproduction.json",
+      "observed": "Receipt and stock valuation screens are existing legacy frames; reconcileStock rounds the unit average to two decimals then rewrites value. Route availability is not proof of completed receipt/average workflow.",
+      "required": "Follow production precision/value policy and receipt acceptance in files01/08; preserve invoice acquisition value and reconcile stock ledger/report. This audit does not change the core.",
+      "documents": [
+        "04_Daftar_Shipments_Documents_AR.md",
+        "07_Daftar_Allocation_Comparison_Approval_AR.md",
+        "08_Daftar_Receipts_Inventory_AR.md"
+      ]
+    }
+  ],
+  "explicitUserDecision": {
+    "topic": "Late cost follows source quantity disposition",
+    "rule": "Received remaining -> INV; sold -> COGS; unreceived -> CLEAR. No quantity increase on redistribution; no sold share loaded into remaining stock; no COGS solely because first allocation precedes receipt.",
+    "examples": [
+      "100m received,60 sold,40 remain; delta100 => INV40 COGS60 CLEAR credit100",
+      "100m source:20 unreceived,30 remaining inventory,50 sold; delta100 => INV30 COGS50 CLEAR credit80;20 remains in CLEAR"
+    ],
+    "exceptions": "Negative stock, negative cost and future pending cost require explicit policy; not generalized from these simple positive examples.",
+    "crossReferences": [
+      "01_Daftar_Core_Accounting_Integration_AR.md",
+      "08_Daftar_Receipts_Inventory_AR.md"
+    ]
+  },
+  "productionAcceptance": [
+    "Resolve rounding and value precision blockers",
+    "Complete review-to-canonical invoice bridge",
+    "Gate inventory posting independently of administrative pricing scenarios",
+    "Implement customs and claim source registers",
+    "Test end-to-end order/invoice/shipment/distribution/receipt/sale/late-cost/report across periods and branches",
+    "Prove server authorization, atomicity, concurrency, idempotency, historical identity and protected evidence"
+  ],
+  "conclusion": "23 existing isolated suites passed; this is source review and local behavior evidence, not production certification. No site code was edited."
+}

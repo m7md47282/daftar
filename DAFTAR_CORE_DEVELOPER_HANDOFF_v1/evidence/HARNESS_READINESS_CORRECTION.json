@@ -1,0 +1,12 @@
+{
+  "id": "HARNESS-READINESS-01",
+  "recorded_utc": "2026-10-14T17:15:55.117178+00:00",
+  "first_attempt": "d42e4f7a",
+  "product_test_executed": false,
+  "failure": "pg_isready accepted the temporary initdb PostgreSQL process; Unix socket disappeared during controlled startup shutdown before host preflight",
+  "evidence": "/workspace/dh-proof-968abb1/logs/postgres-d42e4f7a.log",
+  "repair": "Require /proc/1/comm=postgres as well as pg_isready before the unchanged DB isolation preflight",
+  "financial_expected_or_product_source_changed": false,
+  "old_runner_sha256": "e92b25ffa7775d93958e50e1c2b4a5cf5e5f331fb2bf26919d2ca70e4f473984",
+  "new_runner_sha256": "5fc4a55e0eff5785b2f1182ec52d544d696e0e2c105b1b877a7594ab2d2a193d"
+}

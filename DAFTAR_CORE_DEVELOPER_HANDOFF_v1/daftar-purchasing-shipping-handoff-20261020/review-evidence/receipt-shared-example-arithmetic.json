@@ -1,0 +1,14 @@
+{
+  "scope": "independent Decimal verification of shared acceptance example, not customer posting",
+  "yards": "1000",
+  "metres": "914.4",
+  "inventory_cost": "15050",
+  "first_receipt_metres": "91.44",
+  "first_receipt_cost": "1554.98",
+  "after_qty": "191.44",
+  "after_value": "2954.98",
+  "after_average": "15.43554116172168825741746761387379857919",
+  "after_second_A_receipt_qty": "282.88",
+  "after_second_A_receipt_value": "4509.96",
+  "checked": true
+}

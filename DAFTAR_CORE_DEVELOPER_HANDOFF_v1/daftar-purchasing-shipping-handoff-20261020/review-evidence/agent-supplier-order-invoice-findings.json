@@ -1,0 +1,82 @@
+{
+  "reviewDate": "2026-10-20",
+  "source": "artifacts/daftar-workspace-20261017/site (v48 local source)",
+  "filesOwned": [
+    "02_Daftar_Suppliers_Update_AR.md",
+    "03_Daftar_Purchase_Orders_Designer_Developer_AR.md",
+    "05_Daftar_Purchase_Invoices_Designer_Developer_AR.md"
+  ],
+  "scope": {
+    "websiteSourcesModified": false,
+    "customerBrowserUsed": false,
+    "customerDataWritten": false,
+    "sharedExampleImported": false,
+    "sharedExampleIsExpectedResultNotERPProof": true,
+    "testLog": "review-evidence/agent-supplier-order-invoice-tests.txt",
+    "suitesPassed": 9,
+    "reportedChecksPassed": 364,
+    "note": "أعداد الفحوص تخص مجموعات متداخلة؛ ليست ضمان تغطية إنتاجية شاملة. الفحوص معزولة ولا تختبر خادمًا أو نشرًا أو واجهة بصرية جديدة."
+  },
+  "findings": [
+    {
+      "id": "SUP-SOURCE-01",
+      "priority": "P1",
+      "confirmed": true,
+      "summary": "حفظ supplier-review يكتب مسودة مستقلة ولا يحدّث DaftarVendorStore، ولا يستدعي حراسة DaftarVendorPolicy المشتركة.",
+      "evidence": ["dist/app.js:124", "dist/supplier-review.js:165-180", "dist/vendors.js:518-532", "dist/vendor-policy.js:71-102"],
+      "requirement": "مصدر مورد واحد وخريطة هوية وصلاحية خادمية؛ نقل يحافظ على Excel والمرفقات والأرشيف والحقول القديمة."
+    },
+    {
+      "id": "ACCOUNT-IDENTITY-02",
+      "priority": "P1",
+      "confirmed": true,
+      "summary": "شجرة حسابات المراجعة وأرقام AP/advance والمخزون لا تطابق معرفات شجرة ERP canonical تلقائيًا.",
+      "evidence": ["dist/supplier-review.js:33-46", "dist/vendor-policy.js:38-41", "dist/tax-invoice-review-store.js:143-156"],
+      "requirement": "مرجع التوحيد واللقطات التاريخية هو الملف01؛ يمنع استبدال معرف حساب بتشابه الاسم أو الرقم."
+    },
+    {
+      "id": "PO-REVIEW-03",
+      "priority": "P1",
+      "confirmed": true,
+      "summary": "أمر المراجعة له حفظ/اعتماد محليان بلا ERP.execute أو جلسة خادم؛ لا توجد دورة تعديل معتمد أو إلغاء متبقٍ إنتاجية مكتملة.",
+      "evidence": ["dist/purchase-order-review-store.js:228-254", "dist/purchase-order-review-store.js:341-342"],
+      "requirement": "حفظ ذري وصلاحيات وتزامن خادمي؛ تبقى قرارات التعديل والإلغاء والسماحيات مفتوحة ولا تستنتج من نجاح القائمة."
+    },
+    {
+      "id": "PO-DUE-04",
+      "priority": "P2",
+      "confirmed": true,
+      "summary": "تعريف تجاوز موعد التسليم الحالي يفحص المعتمد والتاريخ المتوقع فقط، دون اشتراط بقاء كمية غير مفوترة.",
+      "evidence": ["dist/purchase-order-review-store.js:343"],
+      "requirement": "يعرض كحقيقة تنفيذية؛ لا يغير التعريف أو يعتبره اعتماد مالك ضمن توثيق حالة الفوترة."
+    },
+    {
+      "id": "PINV-POSTING-05",
+      "priority": "P1",
+      "confirmed": true,
+      "summary": "approve في فاتورة المراجعة يثبت approvalSnapshot في سجل مستقل؛ لا يرحّل الأستاذ أو المخزون أو ذمة ERP canonical.",
+      "evidence": ["dist/tax-invoice-review-store.js:157-159", "dist/app.js:124"],
+      "requirement": "جسر مصدر واحد يمنع التكرار، ويراجع المستندات والمساعد والأستاذ والمخزون حسب مرحلته؛ لا تستخدم المعاينة دليل ترحيل إنتاجي."
+    },
+    {
+      "id": "PINV-SNAPSHOT-06",
+      "priority": "P1",
+      "confirmed": true,
+      "summary": "اعتماد فاتورة قماش مستقلة لا ينشئ itemSnapshot للقماش كما يفعل للخدمة؛ عرض المعتمد قد يرجع إلى اسم البطاقة الحالي. المستورد من الأمر قد يملك لقطة أصلًا.",
+      "evidence": ["dist/tax-invoice-review-store.js:158", "dist/tax-invoice-review.js:41", "dist/tax-invoice-review.js:65"],
+      "requirement": "تثبيت الاسم وSKU وهوية القماش تاريخيًا واختبار عرض/طباعة بعد تغيير البطاقة؛ اختبار القيم التجارية الحالي لا يغطي هذا وحده."
+    },
+    {
+      "id": "REVIEW-LIMITS-07",
+      "priority": "P2",
+      "confirmed": true,
+      "summary": "مرفقات المراجعة بيانات وصفية، وبعض حدود النصوص غير موحدة، وتفرد فاتورة المورد/البيان محصور في سجل المراجعة.",
+      "evidence": ["dist/supplier-review.js:159", "dist/purchase-order-review.js:129,139", "dist/tax-invoice-review-store.js:157"],
+      "requirement": "حفظ ملفات فعلي وفهارس تفرد موحدة وتحقق واجهة/API/قاعدة بيانات قبل قبول الإنتاج."
+    }
+  ],
+  "crossFileOpenItems": [
+    "فروق هللات توزيع التكلفة وقيمة المخزون موثقة بالأدلة لدى01/07/08؛ المثال المشترك ليس نجاحًا فعليًا لها.",
+    "قرار المستخدم الصريح: فرق إعادة التوزيع بعد receipt/sale يوزع إلى INV للمتبقي وCOGS للمباع وCLEAR لغير المستلم دون كمية جديدة؛ أحيل في05 إلى01/06/07/08 كقبول مطلوب."
+  ]
+}

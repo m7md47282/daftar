@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { Tx } from '../db/pools.ts';
 import type { Ctx } from './types.ts';
-import { requireManager } from './types.ts';
+import { requireOp } from './types.ts';
 import { fail } from './errors.ts';
 import { audit } from './audit.ts';
 import { consumeReauth } from './reauth.ts';
@@ -11,6 +11,7 @@ import { yearForDate } from './fiscal.ts';
 import { lockCompanyWrite } from './write-lock.ts';
 import { resolveBranch } from './command-validation.ts';
 import { cashFlowStatement } from './cashflow.ts';
+import { cap } from './paging.ts';
 
 export type ReportType = 'trial_balance' | 'income_statement' | 'balance_sheet' | 'equity_changes' | 'cash_flow' | 'worksheet' | 'ledger';
 export const REPORT_LABEL: Record<ReportType, string> = {
@@ -39,7 +40,6 @@ export const contentHash = (x: unknown) => createHash('sha256').update(canon(x))
 // write. Content and its recorded revision therefore describe the same state,
 // including callers that use a read-committed transaction.
 export async function freeze(tx: Tx, c: Ctx, input: { report_type: ReportType; params: any; purpose?: string; approve?: boolean; reauth?: string }, owned: { closingRunId?: number } = {}) {
-  requireManager(c);
   if (!input || typeof input !== 'object' || Array.isArray(input)) fail('طلب حفظ التقرير غير صالح');
   const fields = new Set(['report_type', 'params', 'purpose', 'approve', 'reauth']);
   if (Object.keys(input).some((k) => !fields.has(k))) fail('طلب حفظ التقرير يحتوي حقولًا غير مسموحة');
@@ -47,8 +47,13 @@ export async function freeze(tx: Tx, c: Ctx, input: { report_type: ReportType; p
   if (!input.params || typeof input.params !== 'object' || Array.isArray(input.params)) fail('معلمات التقرير غير صالحة');
   if (input.approve !== undefined && typeof input.approve !== 'boolean') fail('طلب اعتماد التقرير غير صالح');
   if (input.purpose !== undefined && typeof input.purpose !== 'string') fail('غرض حفظ التقرير غير صالح');
+  if (!owned.closingRunId) requireOp(c, input.approve ? 'approve' : 'export');
   await lockCompanyWrite(tx, c.companyId);
-  const params = { ...input.params, branch_id: await resolveBranch(tx, c, input.params.branch_id) };
+  // company-level rows only is an extra scope; ordinary reports keep exactly the parameters they always had,
+  // so strict report commands (cash flow) and stored snapshot params are unchanged by it
+  const { company_level: _cl, ...rest } = input.params;
+  const companyLevel = input.params.branch_id === 'company' || input.params.company_level === true;
+  const params = companyLevel ? { ...rest, company_level: true, branch_id: null } : { ...rest, branch_id: await resolveBranch(tx, c, input.params.branch_id) };
   const content = await runReport(tx, c, input.report_type, params);
   // A raw ledger/TB may cover several years. Do not label it as only the year
   // containing its last day; year_id is set only for a provably contained range.
@@ -57,7 +62,7 @@ export async function freeze(tx: Tx, c: Ctx, input: { report_type: ReportType; p
   const year = await yearForDate(tx, c.companyId, from);
   const yearId = year && to >= year.start_date && to <= year.end_date ? year.id : null;
   if (input.approve) {
-    if (params.branch_id !== null) fail('تقارير الفروع تحليلية جزئية؛ الاعتماد الرسمي لتقرير الشركة الكامل فقط');
+    if (params.branch_id !== null || params.company_level) fail('تقارير الفروع تحليلية جزئية؛ الاعتماد الرسمي لتقرير الشركة الكامل فقط');
     await consumeReauth(tx, input.reauth, c.userId, c.companyId, 'snapshot.approve');
     await assertApprovable(tx, c, content);
   }
@@ -115,7 +120,7 @@ export async function getSnapshot(tx: Tx, c: Ctx, id: number) {
 export async function listSnapshots(tx: Tx, c: Ctx, f: { report_type?: string; year_id?: number } = {}) {
   const { rows } = await tx.query(
     `select id, report_type, params, status, year_id, closing_run_id, purpose, book_version, issued_by_name, issued_at, content_hash
-     from report_snapshots where company_id = $1 and ($2::text is null or report_type = $2) and ($3::int is null or year_id = $3) order by id desc limit 300`,
+     from report_snapshots where company_id = $1 and ($2::text is null or report_type = $2) and ($3::int is null or year_id = $3) order by id desc limit ${cap(300)}`,
     [c.companyId, f.report_type ?? null, f.year_id ?? null]);
   return rows.map((r) => ({ ...r, label: REPORT_LABEL[r.report_type as ReportType] }));
 }

@@ -1,0 +1,58 @@
+{
+  "run_id": "bc816878",
+  "chromium": "see environment observation",
+  "observations": [
+    {
+      "id": "UI-ENV",
+      "actual": {
+        "chromium": "Chrome/154.0.8037.57",
+        "web_origin": "http://127.0.0.1:36869",
+        "api_origin": "http://127.0.0.1:42103",
+        "browser_sandbox_disabled_for_cloud": false,
+        "database_role": "audit_handoff_app"
+      },
+      "limits": "loopback-only synthetic account; requests to every external host aborted, including fonts; no product security guard changed"
+    },
+    {
+      "id": "UI-01",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-02",
+      "expected": {
+        "cash": true,
+        "sales": true
+      },
+      "actual": {
+        "cash": true,
+        "sales": true
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-03",
+      "expected": {
+        "draft_status": "draft",
+        "financial_lines": 0
+      },
+      "actual": {
+        "draft_status": "draft",
+        "financial_lines": 0
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-HARNESS-ERROR",
+      "error": "Timed out after waiting 10000ms"
+    }
+  ],
+  "financial_api_responses": [],
+  "page_errors": [],
+  "external_hosts_blocked": [
+    "fonts.googleapis.com"
+  ],
+  "scope": "existing login/chart/draft/same-draft posting/ledger/TB/income/position/equity screens, bounded values; no cash-flow screen exists",
+  "credentials": "ephemeral, only memory; no cookies, passwords, tokens or login DOM persisted"
+}

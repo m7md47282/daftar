@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "bac2a7d6a571e443b452a730a70028a222d1d08c",
+  "baseline_sql_sha256": "010d3b64401327e6981d5f9a6a90b405b6af0826e7b7803e316877970a7e684b",
+  "catalogue_sha256": "61db53f897f97906edc405df83f7d4733766cd5ba4272edd04be1001038d8594",
+  "catalogue_method": "schemaIdentity: definitions/constraints/indexes/triggers/policies/functions/extensions; excludes data/owners/ACLs",
+  "postgres_major": 16
+}

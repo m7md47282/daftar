@@ -1,0 +1,214 @@
+{
+  "suite": "fiscal-reports",
+  "expected_written_before_execution": true,
+  "oracle": "Own BigInt cents; values derive exclusively from declared fixture events, not Daftar financial helpers.",
+  "scope": "Isolated synthetic companies. Daftar runtime only; fabric reference static. All observations after commit from separate app-role transactions.",
+  "cases": [
+    {
+      "id": "FR-01",
+      "previous_findings": [
+        "F01"
+      ],
+      "criterion": "API year.reopen rejects final; normal close remains sole final transition. Wrong token/action/company, employee, missing reason reject without mutation; valid open/under_review reopen works.",
+      "expected": {
+        "controls_reject": true,
+        "valid_reopen": true,
+        "bypass_refused": true,
+        "year_status": "under_review",
+        "unresolved_drafts": 1,
+        "closing_runs": 0,
+        "snapshots": 0
+      }
+    },
+    {
+      "id": "FR-02",
+      "criterion": "Valid period tightening blocks ordinary posting; authorized reasoned reopen permits posting; final close locks all periods, stores five snapshots, zeros temporary balances, refuses subsequent ordinary posting.",
+      "expected": {
+        "lock_reopen_controls": true,
+        "closed": "final",
+        "locked_periods": 12,
+        "snapshots": 5,
+        "normal_after_close_refused": true
+      }
+    },
+    {
+      "id": "FR-03",
+      "criterion": "Independent six-event oracle agrees with persisted journal lines, all account ledgers, TB leaf totals, parent rollups, income, BS and equity; drafts do not affect figures.",
+      "events": [
+        [
+          "2026-01-01",
+          "opening",
+          "cash",
+          "1234.56",
+          "capital"
+        ],
+        [
+          "2026-02-03",
+          "normal",
+          "cash",
+          "89.01",
+          "sales"
+        ],
+        [
+          "2026-02-04",
+          "normal",
+          "expense",
+          "23.45",
+          "cash"
+        ],
+        [
+          "2027-01-06",
+          "normal",
+          "cash",
+          "7.89",
+          "sales"
+        ],
+        [
+          "2026-12-31",
+          "adjustment",
+          "expense",
+          "1.11",
+          "cash"
+        ],
+        [
+          "2027-01-07",
+          "normal",
+          "expense",
+          "0.12",
+          "cash"
+        ]
+      ],
+      "expected": {
+        "before_2026": {
+          "cash": "1300.12",
+          "income": "65.56",
+          "assets": "1300.12",
+          "equity": "1300.12"
+        },
+        "opening_2027_after_supplementary": {
+          "cash": "1299.01",
+          "capital": "1234.56",
+          "retained": "64.45"
+        },
+        "after_2027": {
+          "cash": "1306.78",
+          "income": "7.77",
+          "equity": "1306.78"
+        }
+      }
+    },
+    {
+      "id": "FR-04",
+      "criterion": "Closing and supplementary closing transfer only current remaining result; income remains original result; later-year opening carries persisted balances exactly once without generated opening; final 2027 then 2028 has no opening duplicate.",
+      "expected": {
+        "first_close": "65.56",
+        "supplementary": "-1.11",
+        "close_2027": "7.77",
+        "retained_end": "72.22",
+        "assets_2028": "1306.78",
+        "income_2028": "0.00",
+        "opening_entries": 1
+      }
+    },
+    {
+      "id": "FR-05",
+      "previous_findings": [
+        "F08"
+      ],
+      "criterion": "Employee same-branch ledger must agree with TB for balanced entry with null header and both lines assigned employee branch. Manager and matching-header controls show amounts correctly; missing header must not silently delete financial movement.",
+      "expected": {
+        "manager_ledger": "100.00",
+        "employee_tb": "100.00",
+        "employee_ledger": "100.00",
+        "employee_ledger_later_opening": "100.00",
+        "control_employee_ledger": "20.00"
+      }
+    },
+    {
+      "id": "FR-06",
+      "previous_findings": [
+        "F06"
+      ],
+      "criterion": "Company isolation for drafts, attachments and snapshots is mandatory. Branch sharing of these artifacts is recorded as policy observation, not denied by an invented universal policy. Contrast with live ledger branch scope and confirm exposed content actually includes other branch.",
+      "expected": {
+        "foreign_company_draft_denied": true,
+        "foreign_company_attachment_denied": true,
+        "foreign_company_snapshot_denied": true
+      },
+      "branch_policy": "Unresolved; observed access and exact company/branch source scope will be reported."
+    },
+    {
+      "id": "FR-07",
+      "previous_findings": [
+        "F16"
+      ],
+      "criterion": "Approval rejects an explicitly unbalanced branch trial balance; balanced company TB can be approved with same actor/action. Persisted approved label may not conceal balanced=false.",
+      "expected": {
+        "balanced_control_approved": true,
+        "unbalanced_refused": true,
+        "unbalanced_approved_snapshots": 0
+      }
+    },
+    {
+      "id": "FR-08",
+      "previous_findings": [
+        "F16"
+      ],
+      "criterion": "Equity approval cannot discard unbalanced underlying BS issue; balanced company equity control can be approved.",
+      "expected": {
+        "company_control_approved": true,
+        "branch_balance_sheet_balanced": false,
+        "branch_equity_refused": true
+      }
+    },
+    {
+      "id": "FR-09",
+      "previous_findings": [
+        "F16"
+      ],
+      "criterion": "Frozen content/hash remain unchanged after later posting; latest report differs; stale notification appears and app-role update is rejected.",
+      "expected": {
+        "frozen_unchanged": true,
+        "integrity_ok": true,
+        "latest_changed": true,
+        "stale": true,
+        "update_rejected": true
+      }
+    },
+    {
+      "id": "FR-10",
+      "previous_findings": [
+        "F16"
+      ],
+      "criterion": "Ledger and TB snapshots for same year both signal reopening even without a new financial movement. Ledger carries year association sufficient for status change.",
+      "expected": {
+        "ledger_year_associated": true,
+        "ledger_stale": true,
+        "tb_stale": true
+      }
+    },
+    {
+      "id": "FR-11",
+      "previous_findings": [
+        "F16"
+      ],
+      "criterion": "Two deterministic transactions: posting T1 begins before freeze T2, waits on barrier, then posts and commits after freeze. Frozen content remains stable, latest changes, stale detects committed change regardless of transaction-start now() timestamp.",
+      "expected": {
+        "older_posted_timestamp": true,
+        "frozen_unchanged": true,
+        "latest_changed": true,
+        "stale": true
+      },
+      "barriers": [
+        "T1 begin/select now; ready promise",
+        "T2 freeze complete commit",
+        "release T1 posting",
+        "await T1 commit",
+        "fresh connection read"
+      ]
+    }
+  ],
+  "mapping_correction": {
+    "FR-06": "Company/branch artifact scope belongs to F06 only. F07 is cross-company dimension ownership and is covered by the core-foundation suite. Acceptance criterion and expected values unchanged."
+  }
+}

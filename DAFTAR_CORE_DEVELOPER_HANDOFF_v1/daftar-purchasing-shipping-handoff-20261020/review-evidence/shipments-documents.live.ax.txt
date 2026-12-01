@@ -1,0 +1,712 @@
+Browser tab: 39, Title: "الفواتير والمستندات المرتبطة بالشحنات — دفتر", URL: "https://daftar-workspace-20261017.ahmed457901.chatgpt.site/?v=48#/shipments-documents".
+0 AXWebArea الفواتير والمستندات المرتبطة بالشحنات — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	1 link Description: انتقل إلى المحتوى, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+	2 container القائمة الرئيسية
+		3 link Description: دفتر — لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+		4 container Description: أقسام دفتر, ID: navigation
+			1008 link Description: لوحة المتابعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1009 button (collapsed) المبيعات, Secondary Actions: Expand
+			1010 button (expanded) المشتريات, Secondary Actions: Collapse
+			1011 container nav-purchases
+				1012 link Description: الموردون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1013 button إضافة جديدة — الموردون
+				1014 link Description: أوامر الشراء, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1015 button إضافة جديدة — أوامر الشراء
+				1016 link Description: فواتير المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1017 button إضافة جديدة — فواتير المشتريات
+				1018 link Description: مرتجعات المشتريات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1019 button إضافة جديدة — مرتجعات المشتريات
+				1020 link Description: إشعارات المورد الدائنة والمدينة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1021 button إضافة جديدة — إشعارات المورد الدائنة والمدينة
+				1022 link Description: سندات الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1023 button إضافة جديدة — سندات الموردين
+				1024 link Description: تخصيص الدفعات والمقدمات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1025 link Description: تسويات وأرصدة الموردين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1026 button إضافة جديدة — تسويات وأرصدة الموردين
+			1027 button (expanded) الشحنات, Secondary Actions: Collapse
+			1028 container nav-shipments
+				1029 link Description: قائمة الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1030 button إضافة جديدة — قائمة الشحنات
+				1031 link Description: الفواتير والمستندات المرتبطة بالشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1032 button إضافة جديدة — الفواتير والمستندات المرتبطة بالشحنات
+				1033 link Description: مستندات الاستيراد والجمارك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1034 button إضافة جديدة — مستندات الاستيراد والجمارك
+				1035 link Description: مركز تجميع وتخصيص التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1036 link Description: خطط توزيع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1037 button إضافة جديدة — خطط توزيع التكاليف
+				1038 link Description: مقارنة مسودات التوزيع واعتمادها, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1039 link Description: استلام الشحنات واللفات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1040 button إضافة جديدة — استلام الشحنات واللفات
+				1041 link Description: الفحص والعزل والإفراج, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1042 button إضافة جديدة — الفحص والعزل والإفراج
+				1043 link Description: مطابقة الفواتير والاستلام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1044 link Description: تسويات التكاليف المتأخرة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1045 button إضافة جديدة — تسويات التكاليف المتأخرة
+				1046 link Description: تسويات فروقات الشحنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1047 button إضافة جديدة — تسويات فروقات الشحنات
+				1048 link Description: مطالبات الموردين والناقلين, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1049 button إضافة جديدة — مطالبات الموردين والناقلين
+			1050 button (expanded) المنتجات والتكاليف, Secondary Actions: Collapse
+			1051 container nav-products
+				1052 link Description: الأصناف وبطاقات المنتجات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1053 button إضافة جديدة — الأصناف وبطاقات المنتجات
+				1054 link Description: تصنيفات وخصائص الأصناف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1055 button إضافة جديدة — تصنيفات وخصائص الأصناف
+				1056 link Description: الوحدات ووحدات التسعير, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1057 button إضافة جديدة — الوحدات ووحدات التسعير
+				1058 link Description: المستودعات والمواقع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1059 button إضافة جديدة — المستودعات والمواقع
+				1060 link Description: طلبات التحويل بين المستودعات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1061 button إضافة جديدة — طلبات التحويل بين المستودعات
+				1062 link Description: صرف التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1063 button إضافة جديدة — صرف التحويلات
+				1064 link Description: استلام التحويلات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1065 button إضافة جديدة — استلام التحويلات
+				1066 link Description: الجرد وتسوية الفروقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1067 button إضافة جديدة — الجرد وتسوية الفروقات
+				1068 link Description: التلف والإعدام, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1069 button إضافة جديدة — التلف والإعدام
+				1070 link Description: انخفاض قيمة المخزون, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1071 button إضافة جديدة — انخفاض قيمة المخزون
+				1072 link Description: التكلفة المتوقعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1073 button إضافة جديدة — التكلفة المتوقعة
+				1074 link Description: التكاليف المعلقة وتسويات المخزون السالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1075 button (collapsed) الأصول الثابتة, Secondary Actions: Expand
+			1076 button (collapsed) الرواتب, Secondary Actions: Expand
+			1077 button (expanded) المحاسبة, Secondary Actions: Collapse
+			1078 container nav-accounting
+				1079 link Description: شجرة الحسابات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1080 button إضافة جديدة — شجرة الحسابات
+				1081 link Description: تأسيس الدليل والأرصدة الافتتاحية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1082 button إضافة جديدة — تأسيس الدليل والأرصدة الافتتاحية
+				1083 link Description: القيود المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1084 button إضافة جديدة — القيود المحاسبية
+				1085 link Description: مسودات القيود والمراجعة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1086 link Description: قوالب القيود, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1087 button إضافة جديدة — قوالب القيود
+				1088 link Description: القيود الدورية والمتكررة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1089 button إضافة جديدة — القيود الدورية والمتكررة
+				1090 link Description: التسويات المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1091 button إضافة جديدة — التسويات المحاسبية
+				1092 link Description: البنوك والصناديق, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1093 button إضافة جديدة — البنوك والصناديق
+				1094 link Description: سندات القبض والصرف العامة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1095 button إضافة جديدة — سندات القبض والصرف العامة
+				1096 link Description: التحويلات النقدية الداخلية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1097 button إضافة جديدة — التحويلات النقدية الداخلية
+				1098 link Description: المطابقة والتسويات البنكية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1099 button إضافة جديدة — المطابقة والتسويات البنكية
+				1100 link Description: تسوية تحصيل البطاقات ووسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1101 button إضافة جديدة — تسوية تحصيل البطاقات ووسائل الدفع
+				1102 link Description: إعادة تقييم الأرصدة بالعملات الأجنبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1103 button إضافة جديدة — إعادة تقييم الأرصدة بالعملات الأجنبية
+				1104 link Description: إعداد ومراجعة الإقرارات الضريبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1105 button إضافة جديدة — إعداد ومراجعة الإقرارات الضريبية
+				1106 link Description: الموازنات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1107 button إضافة جديدة — الموازنات
+				1108 link Description: فحص الربط وجودة المحاسبة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1109 link Description: دورات المراجعة والتسويات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1110 button إضافة جديدة — دورات المراجعة والتسويات
+				1111 link Description: إقفال الفترات والسنة وترحيل الأرصدة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+			1112 button (collapsed) التقارير, Secondary Actions: Expand
+			1113 button (expanded) الإعدادات, Secondary Actions: Collapse
+			1114 container nav-settings
+				1115 link Description: الإعدادات العامة وبيانات المنشأة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1116 link Description: الفروع والأبعاد المحاسبية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1117 link Description: السنوات المالية والفترات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1118 link Description: العملات وأسعار الصرف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1119 link Description: الضرائب والاستقطاع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1120 link Description: تعيين الحسابات والربط المحاسبي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1121 link Description: إعدادات المبيعات والائتمان, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1122 link Description: إعدادات المشتريات والمطابقة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1123 link Description: إعدادات الشحنات وأنواع التكاليف, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1124 link Description: إعدادات المخزون والتكلفة والسالب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1125 link Description: إعدادات الأصول الثابتة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1126 link Description: إعدادات الرواتب, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1127 link Description: شروط الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1128 link Description: وسائل الدفع, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1129 link Description: ترقيم المستندات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1130 link Description: تفاصيل الفواتير وقوالب الطباعة, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1131 link Description: الربط الإلكتروني والتكاملات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1132 link Description: المستخدمون والأدوار والصلاحيات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1133 link Description: مستويات الموافقة والاعتماد, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1134 link Description: الحقول الإضافية, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1135 link Description: إدارة المرفقات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1136 link Description: التنبيهات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1137 link Description: سجل التعديلات والعمليات, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1138 link Description: إعدادات الاشتراك, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+				1139 link Description: الملف الشخصي, Value: daftar-workspace-20261017.ahmed457901.chatgpt.site/
+		137 text دفتر
+	138 container
+		139 text دفتر لتجارة الأقمشة إدارة الأعمال
+		140 search text field (settable) Description: البحث عن شاشة أو تقرير, ID: global-search
+		141 text ⌘ K
+		142 button Description: خريطة الشاشات, ID: open-map
+		143 button Description: المساعدة, ID: open-help
+		144 container المالك
+			145 text م
+	146 tab group Description: الشاشات المفتوحة, ID: work-tabs
+		1140 tab (selectable, settable, boolean) لوحة المتابعة, Value: 0, ID: tab-dashboard
+		1141 tab (selectable, settable, boolean) الموردون, Value: 0, ID: tab-purchases-suppliers
+		1142 button إغلاق تبويب الموردون
+		1143 tab (selectable, settable, boolean) أوامر الشراء, Value: 0, ID: tab-purchases-orders
+		1144 button إغلاق تبويب أوامر الشراء
+		1145 tab (selectable, settable, boolean) الضرائب والاستقطاع, Value: 0, ID: tab-settings-tax
+		1146 button إغلاق تبويب الضرائب والاستقطاع
+		1147 tab (selectable, settable, boolean) إعداد ومراجعة الإقرارات الضريبية, Value: 0, ID: tab-accounting-tax-returns
+		1148 button إغلاق تبويب إعداد ومراجعة الإقرارات الضريبية
+		1149 tab (selectable, settable, boolean) شجرة الحسابات, Value: 0, ID: tab-accounting-chart
+		1150 button إغلاق تبويب شجرة الحسابات
+		1151 tab (selectable, settable, boolean) الوحدات ووحدات التسعير, Value: 0, ID: tab-products-units
+		1152 button إغلاق تبويب الوحدات ووحدات التسعير
+		1153 tab (selectable, settable, boolean) الأصناف وبطاقات المنتجات, Value: 0, ID: tab-products-items
+		1154 button إغلاق تبويب الأصناف وبطاقات المنتجات
+		1155 tab (selectable, settable, boolean) تصنيفات وخصائص الأصناف, Value: 0, ID: tab-products-categories
+		1156 button إغلاق تبويب تصنيفات وخصائص الأصناف
+		1157 tab (selectable, settable, boolean) قائمة الشحنات, Value: 0, ID: tab-shipments-list
+		1158 button إغلاق تبويب قائمة الشحنات
+		1159 tab (selectable, settable, boolean) فواتير المشتريات, Value: 0, ID: tab-purchases-invoices
+		1160 button إغلاق تبويب فواتير المشتريات
+		1161 tab (selectable, settable, boolean) مقارنة مسودات التوزيع واعتمادها, Value: 0, ID: tab-shipments-allocation-comparison
+		1162 button إغلاق تبويب مقارنة مسودات التوزيع واعتمادها
+		1163 tab (selectable, settable, boolean) خطط توزيع التكاليف, Value: 0, ID: tab-shipments-allocation-plans
+		1164 button إغلاق تبويب خطط توزيع التكاليف
+		1165 container
+			1166 tab (selected, settable, boolean) الفواتير والمستندات المرتبطة بالشحنات, Value: 1, ID: tab-shipments-documents
+			1167 button إغلاق تبويب الفواتير والمستندات المرتبطة بالشحنات
+		1168 tab (selectable, settable, boolean) القيود المحاسبية, Value: 0, ID: tab-accounting-journals
+		1169 button إغلاق تبويب القيود المحاسبية
+		1170 tab (selectable, settable, boolean) مرتجعات المشتريات, Value: 0, ID: tab-purchases-returns
+		1171 button إغلاق تبويب مرتجعات المشتريات
+		1172 tab (selectable, settable, boolean) إشعارات المورد الدائنة والمدينة, Value: 0, ID: tab-purchases-notes
+		1173 button إغلاق تبويب إشعارات المورد الدائنة والمدينة
+		1174 tab (selectable, settable, boolean) سندات الموردين, Value: 0, ID: tab-purchases-vouchers
+		1175 button إغلاق تبويب سندات الموردين
+		1176 tab (selectable, settable, boolean) تخصيص الدفعات والمقدمات, Value: 0, ID: tab-purchases-payment-allocation
+		1177 button إغلاق تبويب تخصيص الدفعات والمقدمات
+		1178 tab (selectable, settable, boolean) تسويات وأرصدة الموردين, Value: 0, ID: tab-purchases-supplier-settlements
+		1179 button إغلاق تبويب تسويات وأرصدة الموردين
+	177 container الفواتير والمستندات المرتبطة بالشحنات, ID: page-content
+		1180 link Description: دفتر, Value: …
+		1181 text ›
+		1182 text الشحنات
+		1183 text ›
+		1184 text الفواتير والمستندات المرتبطة بالشحنات
+		1185 text الشحنات
+		1186 heading الفواتير والمستندات المرتبطة بالشحنات, Value: 1
+			1187 text الفواتير والمستندات المرتبطة بالشحنات
+		1188 button ملاحظات الشاشة
+		1189 link Description: ملف المبرمج, Value: …
+		1190 link Description: نسخة HTML, Value: …
+		1191 container business-page
+			1192 text دفتر موحّد لدورة الأقمشة
+			1193 text محاكاة محفوظة في هذا المتصفح؛ المشتريات والمخزون والمبيعات والقيود تستخدم النواة نفسها.
+			1194 link Description: فواتير المشتريات, Value: …
+			1195 link Description: الشحنات, Value: …
+			1196 link Description: تجميع التكاليف, Value: …
+			1197 link Description: مقارنة التوزيع, Value: …
+			1198 link Description: استلام اللفات, Value: …
+			1199 link Description: كشف المورد, Value: …
+			1200 button فاتورة بضاعة مرتبطة بشحنة
+			1201 button فاتورة خدمة أو تكلفة
+			1202 container
+				1203 heading الفواتير والمستندات المرتبطة بالشحنات, Value: 2
+					1204 text الفواتير والمستندات المرتبطة بالشحنات
+				1205 text مصادر أصلية مترابطة دون تكرار الفاتورة أو القيد
+				1206 text الشحنة
+				1207 pop up button (collapsed, settable) الشحنة, Value: جميع الشحنات, ID: epu-filterShipment, Secondary Actions: Expand
+					1208 menu
+						1209 (selected) جميع الشحنات
+						1210 DTR20-SH-01 — —
+						1211 DTR20-SH-02 — —
+						1212 DTR20-SH-03 — —
+						1213 DTR20-SH-04 — —
+						1214 DTR20-SH-05 — —
+						1215 DTR20-SH-06 — —
+						1216 DTR38-SH-07 — —
+						1217 QA-LINK43-SH01 — —
+				1218 text المورد
+				1219 pop up button (collapsed, settable) المورد, Value: جميع الموردين, ID: epu-filterSupplier, Secondary Actions: Expand
+					1220 menu
+						1221 (selected) جميع الموردين
+						1222 SUP-001 — مؤسسة النسيج الحديث — مثال
+						1223 SUP-002 — شركة أقمشة الشرق — مثال
+						1224 SUP-003 — شركة نقل الأقمشة — مثال
+						1225 DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1226 DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1227 DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1228 DTR38-MARGIN-SUP-G — مورد الأقمشة الثلاثة — تدريب الربح الموحد
+						1229 DTR38-MARGIN-SUP-C — شركة نقل الأقمشة — تدريب الربح الموحد
+				1230 button تطبيق
+				1231 button إعادة تعيين
+				1232 table
+					1233 row
+						1234 cell
+							1235 text الفاتورة
+						1236 cell
+							1237 text المورد
+						1238 cell
+							1239 text التاريخ
+						1240 cell
+							1241 text المسار
+						1242 cell
+							1243 text الأصلية
+						1244 cell
+							1245 text المتبقي
+						1246 cell
+							1247 text القيمة الدفترية · SAR
+						1248 cell
+							1249 text الخيارات
+					1250 row
+						1251 cell
+							1252 text DTR20-SH-01-PI-G1
+							1253 text DTR20-SH-01-PI-G1
+						1254 cell
+							1255 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1256 cell
+							1257 text 2026-10-18
+						1258 cell
+							1259 text DTR20-SH-01
+						1260 cell
+							1261 text 1,314.45  SAR
+						1262 cell
+							1263 text 1,314.45
+						1264 cell
+							1265 text 1,314.45
+						1266 cell
+							1267 button فتح
+					1268 row
+						1269 cell
+							1270 text DTR20-SH-01-PI-G2
+							1271 text DTR20-SH-01-PI-G2
+						1272 cell
+							1273 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1274 cell
+							1275 text 2026-10-18
+						1276 cell
+							1277 text DTR20-SH-01
+						1278 cell
+							1279 text 690.00  SAR
+						1280 cell
+							1281 text 690.00
+						1282 cell
+							1283 text 690.00
+						1284 cell
+							1285 button فتح
+					1286 row
+						1287 cell
+							1288 text DTR20-SH-01-PI-C1
+							1289 text DTR20-SH-01-PI-C1
+						1290 cell
+							1291 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1292 cell
+							1293 text 2026-10-18
+						1294 cell
+							1295 text DTR20-SH-01
+						1296 cell
+							1297 text 345.00  SAR
+						1298 cell
+							1299 text 345.00
+						1300 cell
+							1301 text 345.00
+						1302 cell
+							1303 button فتح
+					1304 row
+						1305 cell
+							1306 text DTR20-SH-01-PI-C2
+							1307 text DTR20-SH-01-PI-C2
+						1308 cell
+							1309 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1310 cell
+							1311 text 2026-10-18
+						1312 cell
+							1313 text DTR20-SH-01
+						1314 cell
+							1315 text 115.00  SAR
+						1316 cell
+							1317 text 115.00
+						1318 cell
+							1319 text 115.00
+						1320 cell
+							1321 button فتح
+					1322 row
+						1323 cell
+							1324 text DTR20-SH-02-PI-G1
+							1325 text DTR20-SH-02-PI-G1
+						1326 cell
+							1327 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1328 cell
+							1329 text 2026-10-18
+						1330 cell
+							1331 text DTR20-SH-02
+						1332 cell
+							1333 text 1,840.00  SAR
+						1334 cell
+							1335 text 1,840.00
+						1336 cell
+							1337 text 1,840.00
+						1338 cell
+							1339 button فتح
+					1340 row
+						1341 cell
+							1342 text DTR20-SH-02-PI-G2
+							1343 text DTR20-SH-02-PI-G2
+						1344 cell
+							1345 text DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1346 cell
+							1347 text 2026-10-18
+						1348 cell
+							1349 text DTR20-SH-02
+						1350 cell
+							1351 text 2,760.00  SAR
+						1352 cell
+							1353 text 2,760.00
+						1354 cell
+							1355 text 2,760.00
+						1356 cell
+							1357 button فتح
+					1358 row
+						1359 cell
+							1360 text DTR20-SH-02-PI-C1
+							1361 text DTR20-SH-02-PI-C1
+						1362 cell
+							1363 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1364 cell
+							1365 text 2026-10-18
+						1366 cell
+							1367 text DTR20-SH-02
+						1368 cell
+							1369 text 690.00  SAR
+						1370 cell
+							1371 text 690.00
+						1372 cell
+							1373 text 690.00
+						1374 cell
+							1375 button فتح
+					1376 row
+						1377 cell
+							1378 text DTR20-SH-03-PI-G1
+							1379 text DTR20-SH-03-PI-G1
+						1380 cell
+							1381 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1382 cell
+							1383 text 2026-10-18
+						1384 cell
+							1385 text DTR20-SH-03
+						1386 cell
+							1387 text 1,725.00  SAR
+						1388 cell
+							1389 text 1,725.00
+						1390 cell
+							1391 text 1,725.00
+						1392 cell
+							1393 button فتح
+					1394 row
+						1395 cell
+							1396 text DTR20-SH-03-PI-G2
+							1397 text DTR20-SH-03-PI-G2
+						1398 cell
+							1399 text DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1400 cell
+							1401 text 2026-10-18
+						1402 cell
+							1403 text DTR20-SH-03
+						1404 cell
+							1405 text 1,725.00  SAR
+						1406 cell
+							1407 text 1,725.00
+						1408 cell
+							1409 text 1,725.00
+						1410 cell
+							1411 button فتح
+					1412 row
+						1413 cell
+							1414 text DTR20-SH-03-PI-C1
+							1415 text DTR20-SH-03-PI-C1
+						1416 cell
+							1417 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1418 cell
+							1419 text 2026-10-18
+						1420 cell
+							1421 text DTR20-SH-03
+						1422 cell
+							1423 text 517.50  SAR
+						1424 cell
+							1425 text 517.50
+						1426 cell
+							1427 text 517.50
+						1428 cell
+							1429 button فتح
+					1430 row
+						1431 cell
+							1432 text DTR20-SH-03-PI-C2
+							1433 text DTR20-SH-03-PI-C2
+						1434 cell
+							1435 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1436 cell
+							1437 text 2026-10-18
+						1438 cell
+							1439 text DTR20-SH-03
+						1440 cell
+							1441 text 172.50  SAR
+						1442 cell
+							1443 text 172.50
+						1444 cell
+							1445 text 172.50
+						1446 cell
+							1447 button فتح
+					1448 row
+						1449 cell
+							1450 text DTR20-SH-04-PI-G1
+							1451 text DTR20-SH-04-PI-G1
+						1452 cell
+							1453 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1454 cell
+							1455 text 2026-10-18
+						1456 cell
+							1457 text DTR20-SH-04
+						1458 cell
+							1459 text 3,105.00  SAR
+						1460 cell
+							1461 text 3,105.00
+						1462 cell
+							1463 text 3,105.00
+						1464 cell
+							1465 button فتح
+					1466 row
+						1467 cell
+							1468 text DTR20-SH-04-PI-G2
+							1469 text DTR20-SH-04-PI-G2
+						1470 cell
+							1471 text DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1472 cell
+							1473 text 2026-10-18
+						1474 cell
+							1475 text DTR20-SH-04
+						1476 cell
+							1477 text 1,725.00  SAR
+						1478 cell
+							1479 text 1,725.00
+						1480 cell
+							1481 text 1,725.00
+						1482 cell
+							1483 button فتح
+					1484 row
+						1485 cell
+							1486 text DTR20-SH-04-PI-C1
+							1487 text DTR20-SH-04-PI-C1
+						1488 cell
+							1489 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1490 cell
+							1491 text 2026-10-18
+						1492 cell
+							1493 text DTR20-SH-04
+						1494 cell
+							1495 text 575.00  SAR
+						1496 cell
+							1497 text 575.00
+						1498 cell
+							1499 text 575.00
+						1500 cell
+							1501 button فتح
+					1502 row
+						1503 cell
+							1504 text DTR20-SH-05-PI-G1
+							1505 text DTR20-SH-05-PI-G1
+						1506 cell
+							1507 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1508 cell
+							1509 text 2026-10-18
+						1510 cell
+							1511 text DTR20-SH-05
+						1512 cell
+							1513 text 2,300.00  SAR
+						1514 cell
+							1515 text 2,300.00
+						1516 cell
+							1517 text 2,300.00
+						1518 cell
+							1519 button فتح
+					1520 row
+						1521 cell
+							1522 text DTR20-SH-05-PI-G2
+							1523 text DTR20-SH-05-PI-G2
+						1524 cell
+							1525 text DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1526 cell
+							1527 text 2026-10-18
+						1528 cell
+							1529 text DTR20-SH-05
+						1530 cell
+							1531 text 1,725.00  SAR
+						1532 cell
+							1533 text 1,725.00
+						1534 cell
+							1535 text 1,725.00
+						1536 cell
+							1537 button فتح
+					1538 row
+						1539 cell
+							1540 text DTR20-SH-05-PI-C1
+							1541 text DTR20-SH-05-PI-C1
+						1542 cell
+							1543 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1544 cell
+							1545 text 2026-10-18
+						1546 cell
+							1547 text DTR20-SH-05
+						1548 cell
+							1549 text 460.00  SAR
+						1550 cell
+							1551 text 460.00
+						1552 cell
+							1553 text 460.00
+						1554 cell
+							1555 button فتح
+					1556 row
+						1557 cell
+							1558 text DTR20-SH-06-PI-G1
+							1559 text DTR20-SH-06-PI-G1
+						1560 cell
+							1561 text DTR20-SUP-G1 — مورد أقمشة النسيج — تدريب
+						1562 cell
+							1563 text 2026-10-18
+						1564 cell
+							1565 text DTR20-SH-06
+						1566 cell
+							1567 text 1,380.00  SAR
+						1568 cell
+							1569 text 1,380.00
+						1570 cell
+							1571 text 1,380.00
+						1572 cell
+							1573 button فتح
+					1574 row
+						1575 cell
+							1576 text DTR20-SH-06-PI-G2
+							1577 text DTR20-SH-06-PI-G2
+						1578 cell
+							1579 text DTR20-SUP-G2 — مورد أقمشة الألوان — تدريب
+						1580 cell
+							1581 text 2026-10-18
+						1582 cell
+							1583 text DTR20-SH-06
+						1584 cell
+							1585 text 3,220.00  SAR
+						1586 cell
+							1587 text 3,220.00
+						1588 cell
+							1589 text 3,220.00
+						1590 cell
+							1591 button فتح
+					1592 row
+						1593 cell
+							1594 text DTR20-SH-06-PI-C1
+							1595 text DTR20-SH-06-PI-C1
+						1596 cell
+							1597 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1598 cell
+							1599 text 2026-10-18
+						1600 cell
+							1601 text DTR20-SH-06
+						1602 cell
+							1603 text 690.00  SAR
+						1604 cell
+							1605 text 690.00
+						1606 cell
+							1607 text 690.00
+						1608 cell
+							1609 button فتح
+					1610 row
+						1611 cell
+							1612 text DTR20-SH-06-PI-C2
+							1613 text DTR20-SH-06-PI-C2
+						1614 cell
+							1615 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1616 cell
+							1617 text 2026-10-18
+						1618 cell
+							1619 text DTR20-SH-06
+						1620 cell
+							1621 text 230.00  SAR
+						1622 cell
+							1623 text 230.00
+						1624 cell
+							1625 text 230.00
+						1626 cell
+							1627 button فتح
+					1628 row
+						1629 cell
+							1630 text DTR20-SH-02-PI-C2
+							1631 text DTR20-SH-02-PI-C2
+						1632 cell
+							1633 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1634 cell
+							1635 text 2026-10-19
+						1636 cell
+							1637 text DTR20-SH-02
+						1638 cell
+							1639 text 230.00  SAR
+						1640 cell
+							1641 text 230.00
+						1642 cell
+							1643 text 230.00
+						1644 cell
+							1645 button فتح
+					1646 row
+						1647 cell
+							1648 text DTR20-SH-02-PI-C3
+							1649 text DTR20-SH-02-PI-C3
+						1650 cell
+							1651 text DTR20-SUP-C1 — شركة نقل وتجهيز — تدريب
+						1652 cell
+							1653 text 2026-10-19
+						1654 cell
+							1655 text DTR20-SH-02
+						1656 cell
+							1657 text 115.00  SAR
+						1658 cell
+							1659 text 115.00
+						1660 cell
+							1661 text 115.00
+						1662 cell
+							1663 button فتح
+					1664 row
+						1665 cell
+							1666 text DTR38-SH-07-PI-G1
+							1667 text DTR38-SH-07-PI-G1
+						1668 cell
+							1669 text DTR38-MARGIN-SUP-G — مورد الأقمشة الثلاثة — تدريب الربح الموحد
+						1670 cell
+							1671 text 2026-10-19
+						1672 cell
+							1673 text DTR38-SH-07
+						1674 cell
+							1675 text 5,175.00  SAR
+						1676 cell
+							1677 text 5,175.00
+						1678 cell
+							1679 text 5,175.00
+						1680 cell
+							1681 button فتح
+					1682 row
+						1683 cell
+							1684 text DTR38-SH-07-PI-C1
+							1685 text DTR38-SH-07-PI-C1
+						1686 cell
+							1687 text DTR38-MARGIN-SUP-C — شركة نقل الأقمشة — تدريب الربح الموحد
+						1688 cell
+							1689 text 2026-10-19
+						1690 cell
+							1691 text DTR38-SH-07
+						1692 cell
+							1693 text 575.00  SAR
+						1694 cell
+							1695 text 575.00
+						1696 cell
+							1697 text 575.00
+						1698 cell
+							1699 button فتح
+	1007 text  دفتر
+
+The focused UI element is 0 AXWebArea الفواتير والمستندات المرتبطة بالشحنات — دفتر, URL: daftar-workspace-20261017.ahmed457901.chatgpt.site/

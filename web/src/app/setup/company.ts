@@ -4,15 +4,34 @@ import { Api } from '../core/api';
 import { Auth } from '../core/auth';
 import { Lookups } from '../core/lookups';
 import { Ui } from '../core/ui';
-import { today } from '../core/fmt';
-import { Tabs } from '../shell/tabs';
-import { LedgerView } from '../books/books';
+import { Icon } from '../core/icon';
+import { Pager, Paging } from '../core/pager';
 
 const ROLE: Record<string, string> = { manager: 'مدير الشركة', employee: 'موظف' };
+const OPS: [string, string][] = [
+  ['view', 'عرض'], ['draft', 'مسودة'], ['post', 'ترحيل'], ['approve', 'اعتماد'], ['reverse', 'عكس'],
+  ['export', 'تصدير وطباعة'], ['chart', 'الدليل'], ['periods', 'الفترات والإقفال'], ['invoice', 'فواتير'], ['fabric', 'أقمشة'],
+];
+const LEGACY = ['view', 'draft', 'post', 'reverse', 'export', 'invoice'];
+function effective(grants: string[] | null | undefined) {
+  if (grants == null) return new Set(LEGACY);
+  const s = new Set(grants.filter((g) => g !== 'journal'));
+  if (grants.includes('journal')) for (const k of ['view', 'draft', 'post', 'reverse', 'export']) s.add(k);
+  return s;
+}
 
 // المستخدمون والدعوات (§6): seats, invitations (24 h, link shown once), stop/reactivate, branch restriction
 @Component({
-  selector: 'members-view', imports: [DatePipe],
+  selector: 'members-view', imports: [Icon, DatePipe, Pager],
+  styles: [`
+    .ops { display: flex; flex-wrap: wrap; gap: 4px 14px; white-space: normal; min-width: 260px; max-width: 460px; padding: 6px 8px; }
+    .ops label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
+    td.ops-cell { white-space: normal; }
+    .br { min-width: 150px; height: 28px; }
+    .invite { display: grid; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px; }
+    .invite .row { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 8px; }
+    @media (max-width: 760px) { .invite .row { grid-template-columns: 1fr; } }
+  `],
   template: `
   <div class="win"><div class="win-body">
     @if (d(); as d) {
@@ -20,74 +39,192 @@ const ROLE: Record<string, string> = { manager: 'مدير الشركة', employe
         <div class="kpi"><div class="l">المقاعد المستخدمة</div><div class="v">{{ d.seats.used }} / {{ d.seats.limit }}</div><div class="s">{{ d.seats.active_employees }} موظف فعال + {{ d.seats.pending_invites }} دعوة معلقة</div></div>
       </div>
       <div class="banner info">مدير الشركة لا يُحتسب من المقاعد. زيادة الحد من إدارة المنصة. إيقاف موظف يحرر مقعده ويحفظ نسبة قيوده إليه.</div>
-      <table class="grid"><thead><tr><th>الاسم</th><th>اسم الدخول</th><th>الدور</th><th>الفرع</th><th>الحالة</th><th></th></tr></thead>
-        <tbody>@for (m of d.members; track m.id) {
+      <div class="banner info">الفرع منفصل عن العمليات. مدير الشركة يضبط العرض والمسودة والترحيل والاعتماد والعكس والتصدير والدليل والفترات والفواتير والأقمشة، دون موافقة المنصة ودون منح إدارة المنصة.</div>
+      <div class="grid-wrap"><table class="grid"><thead><tr><th>الاسم</th><th>اسم الدخول</th><th>الدور</th><th>الفرع</th><th>العمليات</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>@for (m of memberRows(); track m.id) {
           <tr><td>{{ m.full_name }}</td><td class="num">{{ m.username }}</td><td>{{ R[m.role] }}</td>
             <td>@if (m.role === 'employee') {
-              <select class="inp" style="height:28px" (change)="branch(m, $any($event.target).value)"><option value="">كل الشركة</option>
+              <select class="inp br" (change)="branch(m, $any($event.target).value)"><option value="">كل الشركة</option>
                 @for (b of lk.branches(); track b.id) { <option [value]="b.id" [selected]="b.id === m.branch_id">{{ b.name }}</option> }</select> } @else { الكل }</td>
+            <td class="ops-cell">@if (m.role === 'employee') { <div class="ops">
+              @for (op of ops; track op[0]) { <label><input type="checkbox" [checked]="allowed(m, op[0])" (change)="grant(m, op[0], $any($event.target).checked)" /> {{ op[1] }}</label> }
+            </div> } @else { كل العمليات }</td>
             <td>@if (m.status === 'active') { <span class="chip ok">فعّال</span> } @else { <span class="chip bad">موقوف</span> }</td>
             <td>@if (m.role === 'employee') { <button class="btn sm" (click)="toggle(m)">{{ m.status === 'active' ? 'إيقاف' : 'إعادة تفعيل' }}</button> }</td></tr>
-        }</tbody></table>
+        }</tbody></table></div>
+      <pager [paging]="membersPaging" (changed)="show()" />
       <h3 style="margin:6px 0 0">الدعوات</h3>
-      <table class="grid"><thead><tr><th>البريد</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th>تنتهي</th><th></th></tr></thead>
-        <tbody>@for (i of d.invitations; track i.id) {
-          <tr><td class="num">{{ i.email }}</td><td>{{ i.display_name }}</td><td>{{ R[i.role] }}</td><td>{{ S[i.status] }}</td><td class="num">{{ i.expires_at | date: 'yyyy-MM-dd HH:mm' }}</td>
-            <td>@if (i.status === 'pending') { <button class="btn sm" (click)="cancel(i)">إلغاء</button> }</td></tr>
-        } @empty { <tr><td colspan="6" class="muted">لا دعوات</td></tr> }</tbody></table>
+      <div class="grid-wrap"><table class="grid"><thead><tr><th>البريد</th><th>الاسم</th><th>الدور</th><th>الفرع</th><th>العمليات</th><th>الحالة</th><th>تنتهي</th><th></th></tr></thead>
+        <tbody>@for (i of inviteRows(); track i.id) {
+          <tr><td class="num">{{ i.email }}</td><td>{{ i.display_name }}</td><td>{{ R[i.role] }}</td><td>{{ i.branch_name || 'كل الشركة' }}</td><td style="white-space:normal">{{ grantText(i.operation_grants) }}</td><td>{{ S[i.status] }}</td><td class="num">{{ i.expires_at | date: 'yyyy-MM-dd HH:mm' }}</td>
+            <td>@if (i.status === 'pending') { <button class="btn sm" (click)="beginEdit(i)"><icon name="pencil" />تعديل النطاق</button> <button class="btn sm" (click)="cancel(i)">إلغاء</button> }</td></tr>
+        } @empty { <tr><td colspan="8" class="muted">لا دعوات</td></tr> }</tbody></table></div>
+      <pager [paging]="invitesPaging" (changed)="show()" />
+      @if (editing(); as ed) {
+        <div class="banner info">الرابط الحالي يبقى صالحًا. عند القبول تُطبق الصلاحيات والفرع الظاهران هنا، دون حجز مقعد جديد.</div>
+        <div class="filters">
+          <select class="inp" (change)="editBranch.set($any($event.target).value)">
+            <option value="" [selected]="!editBranch()">كل الشركة</option>
+            @for (br of lk.branches(); track br.id) { <option [value]="br.id" [selected]="editBranch() === '' + br.id">{{ br.name }}</option> }
+          </select>
+          @for (op of ops; track op[0]) { <label><input type="checkbox" [checked]="editGrants().has(op[0])" (change)="toggleEdit(op[0], $any($event.target).checked)" /> {{ op[1] }}</label> }
+          <button class="btn sm primary" (click)="saveInvite()"><icon name="save" />حفظ النطاق</button>
+          <button class="btn sm" (click)="editing.set(null)">إلغاء التعديل</button>
+        </div>
+      }
       @if (link()) { <div class="banner warn"><div>رابط الدعوة (يظهر مرة واحدة، صالح 24 ساعة) — أرسله للموظف بنفسك:<br /><input class="inp num" readonly [value]="link()" (focus)="$any($event.target).select()" /></div></div> }
       <h3 style="margin:6px 0 0">دعوة موظف</h3>
-      <div class="filters"><input class="inp" placeholder="الاسم" #n /><input class="inp num" placeholder="البريد الإلكتروني" #e />
-        <select class="inp" #b><option value="">كل الشركة</option>@for (br of lk.branches(); track br.id) { <option [value]="br.id">مقيد بفرع: {{ br.name }}</option> }</select>
-        <button class="btn sm primary" (click)="invite(n.value, e.value, b.value)" [disabled]="d.seats.used >= d.seats.limit">إنشاء دعوة</button></div>
+      <div class="invite">
+        <div class="row"><input class="inp" placeholder="الاسم" aria-label="الاسم" #n /><input class="inp num" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني" #e />
+          <select class="inp" aria-label="الفرع" #b><option value="">كل الشركة</option>@for (br of lk.branches(); track br.id) { <option [value]="br.id">مقيد بفرع: {{ br.name }}</option> }</select>
+          <button class="btn primary" (click)="invite(n.value, e.value, b.value)" [disabled]="d.seats.used >= d.seats.limit">إنشاء دعوة</button></div>
+        <div class="ops" style="max-width:none;padding:0"><span class="muted">العمليات المسموحة:</span>
+          @for (op of ops; track op[0]) { <label><input type="checkbox" [checked]="inviteGrants().has(op[0])" (change)="toggleInvite(op[0], $any($event.target).checked)" /> {{ op[1] }}</label> }</div>
+        @if (d.seats.used >= d.seats.limit) { <div class="muted">كل المقاعد مستخدمة. أوقف موظفًا أو اطلب زيادة الحد من إدارة المنصة.</div> }
+      </div>
     }
   </div></div>`,
 })
 export class MembersView implements OnInit {
   tabId = input.required<number>();
   api = inject(Api); lk = inject(Lookups); ui = inject(Ui);
-  R = ROLE; S: Record<string, string> = { pending: 'معلقة', accepted: 'مقبولة', cancelled: 'ملغاة', expired: 'منتهية' };
-  d = signal<any>(null); link = signal('');
+  R = ROLE; ops = OPS; S: Record<string, string> = { pending: 'معلقة', accepted: 'مقبولة', cancelled: 'ملغاة', expired: 'منتهية' };
+  d = signal<any>(null); link = signal(''); inviteGrants = signal(new Set(LEGACY));
+  editing = signal<any>(null); editBranch = signal(''); editGrants = signal(new Set<string>());
+  private gen = 0;
   async ngOnInit() { await this.lk.load(); await this.load(); }
-  async load() { this.d.set(await this.api.get('/members')); }
+  async load() {
+    const gen = ++this.gen;
+    const d = await this.api.get('/members');
+    if (gen !== this.gen) return;
+    this.d.set(d); this.show();
+  }
+  // members and invitations come whole (the seat counts need them all) and are shown a page at a time
+  membersPaging = new Paging(); invitesPaging = new Paging();
+  memberRows = signal<any[]>([]); inviteRows = signal<any[]>([]);
+  show() {
+    this.memberRows.set(this.membersPaging.slice(this.d()?.members ?? []));
+    this.inviteRows.set(this.invitesPaging.slice(this.d()?.invitations ?? []));
+  }
   async invite(display_name: string, email: string, branch: string) {
-    const r = await this.api.post('/members/invite', { role: 'employee', display_name, email, branch_id: branch ? +branch : null });
-    this.link.set(r.link); await this.load();
+    try {
+      const r = await this.api.post('/members/invite', { role: 'employee', display_name, email, branch_id: branch ? +branch : null, grants: [...this.inviteGrants()] });
+      this.link.set(r.link);
+    } finally { await this.load(); }
   }
   async cancel(i: any) { await this.api.post(`/invitations/id/${i.id}/cancel`); await this.load(); }
   async toggle(m: any) {
-    const reason = m.status === 'active' ? await this.ui.prompt('إيقاف العضوية', 'يُمنع إجراؤه التالي فورًا، ولا تتأثر عضوياته في شركات أخرى.', 'السبب', 'إيقاف', { danger: true }) : '';
+    const reason = m.status === 'active' ? await this.ui.prompt('إيقاف العضوية', 'يُمنع إجراؤه التالي فورًا، ولا تتأثر عضوياته في شركات أخرى.', 'السبب', 'إيقاف', { danger: true, required: true }) : '';
     if (reason === null) return;
     await this.api.patch(`/members/${m.id}`, { status: m.status === 'active' ? 'inactive' : 'active', reason }); await this.load();
   }
   async branch(m: any, v: string) { await this.api.patch(`/members/${m.id}`, { branch_id: v ? +v : null }); await this.load(); }
+  allowed(m: any, key: string) { return effective(m.operation_grants).has(key); }
+  grantText(grants: string[] | null) { const s = effective(grants); return OPS.filter((op) => s.has(op[0])).map((op) => op[1]).join('، ') || 'بلا عمليات'; }
+  async grant(m: any, key: string, on: boolean) {
+    const next = effective(m.operation_grants);
+    if (on) next.add(key); else next.delete(key);
+    await this.api.patch(`/members/${m.id}`, { grants: [...next] });
+    await this.load();
+  }
+  toggleInvite(key: string, on: boolean) { const next = new Set(this.inviteGrants()); if (on) next.add(key); else next.delete(key); this.inviteGrants.set(next); }
+  beginEdit(i: any) { this.editing.set(i); this.editBranch.set(i.branch_id ? String(i.branch_id) : ''); this.editGrants.set(effective(i.operation_grants)); }
+  toggleEdit(key: string, on: boolean) { const next = new Set(this.editGrants()); if (on) next.add(key); else next.delete(key); this.editGrants.set(next); }
+  async saveInvite() {
+    const i = this.editing(); if (!i) return;
+    await this.api.patch(`/invitations/id/${i.id}`, { branch_id: this.editBranch() ? +this.editBranch() : null, grants: [...this.editGrants()] });
+    this.editing.set(null);
+    await this.load();
+  }
 }
 
-// تأسيس دليل الحسابات (§7.2, §8.3): choose a published template (preview, confirm presentation policy, start date) or a manual chart
+const MODULE_LABEL: Record<string, string> = {
+  rent: 'الإيجارات وعقود حق الاستخدام', fx: 'العملات الأجنبية', benefits: 'منافع الموظفين', deferred_tax: 'الضريبة المؤجلة',
+};
+const LINK_FIELDS: [string, string][] = [
+  ['sales', 'مبيعات الأقمشة'], ['sales_returns', 'مردودات المبيعات'], ['allowances', 'خصومات المبيعات'],
+  ['cogs', 'تكلفة الأقمشة المباعة'], ['inventory', 'مخزون الأقمشة'], ['customers', 'العملاء المحليون'], ['customers_foreign', 'العملاء الخارجيون (اختياري — الربط يفعّل التعامل)'],
+  ['suppliers', 'الموردون المحليون'], ['suppliers_foreign', 'الموردون الخارجيون'],
+  ['cash', 'الصندوق'], ['bank', 'البنك'], ['input_vat', 'ضريبة المدخلات'], ['output_vat', 'ضريبة المخرجات'],
+];
+
+// تأسيس دليل الحسابات: the company manager applies a published template or starts a manual chart.
 @Component({
+  imports: [Icon, Pager],
   selector: 'chart-setup',
   template: `
   <div class="win"><div class="win-body">
     @if (co(); as co) {
       @if (co.chart_state !== 'pending_template') {
-        <div class="banner info">الدليل مؤسس ({{ co.chart_state === 'from_template' ? 'من القالب ' + co.template?.name + ' إصدار ' + co.template?.version : co.chart_state === 'manual' ? 'يدوي' : 'موروث' }}). لا يُستبدل دليل قائم ولا يُدمج بقالب.</div>
-      } @else if (!canChoose()) {
-        <div class="banner warn">اختيار القالب لهذه الشركة من صلاحية إدارة المنصة. لا يمكن ترحيل قيود قبل اكتمال التأسيس.</div>
+        <div class="banner info">الدليل مؤسس ({{ co.chart_state === 'from_template' ? 'من القالب ' + co.template_name + ' إصدار ' + co.template_version : co.chart_state === 'manual' ? 'يدوي' : 'موروث' }}) وبداية استخدامه {{ co.chart_start_date }}. لا يُستبدل دليل قائم. الحسابات الجديدة تُضاف من دليل الحسابات.</div>
+        @if (auth.isOwner() && co.chart_start_date) {
+          <div class="filters"><label>تقديم البداية لتسجيل فترة أقدم</label>
+            <input class="inp num" type="date" #earlier [value]="co.chart_start_date" />
+            <button class="btn sm" (click)="advance(earlier.value)">تقديم البداية</button></div>
+        }
+        @if (repair(); as rep) {
+          @if (rep.status === 'added') { <div class="banner info">أُضيف حساب الإيجار المصروف 54001 مرة واحدة، دون قيود أو أرصدة.</div> }
+          @if (rep.status === 'conflict') {
+            <div class="banner warn">{{ rep.reason }}
+              @if (rep.account_id) { <button class="btn sm" (click)="linkRepair(rep.account_id)">ربط هذا الحساب ببند الإيجار المصروف</button> }
+              @else {
+                <div class="filters"><select class="inp" #parent><option value="">اختر الأب</option>
+                  @for (a of groups(); track a.id) { <option [value]="a.id">{{ a.code }} — {{ a.name }}</option> }</select>
+                  <button class="btn sm" (click)="repairUnder(+parent.value)"><icon name="plus" />إضافة البند تحت هذا الأب</button></div>
+              }
+            </div>
+          }
+        }
+        @if (auth.isOwner() && (pv()?.modules?.length || co.template_id)) {
+          @if (pv()?.modules?.length) {
+            <b>وحدات اختيارية لم تُفعّل مع القالب</b>
+            <div class="filters">
+              @for (m of pv().modules; track m) {
+                <label><input type="checkbox" [checked]="mods().includes(m)" (change)="toggleMod(m, $any($event.target).checked)" /> {{ ML[m] ?? m }}</label>
+              }
+              <button class="btn sm primary" (click)="enable()"><icon name="plus" />إضافة الوحدات المختارة</button>
+            </div>
+          }
+        }
+        @if (auth.isOwner()) {
+          <b>ربط العمليات بالحسابات</b>
+          <div class="muted">كل عملية تشير إلى حساب حركة. ترك الحقل فارغًا يبقي الربط ناقصًا ولا يختار النظام حسابًا بديلًا.</div>
+          <div class="fields">
+            @for (f of links; track f[0]) {
+              <div class="f"><label>{{ f[1] }}</label>
+                <select class="inp" (change)="setLink(f[0], $any($event.target).value)">
+                  <option value="" [selected]="!link(f[0])">غير مربوط</option>
+                  @for (a of posting(); track a.id) { <option [value]="'' + a.id" [selected]="link(f[0]) === '' + a.id">{{ a.code }} — {{ a.name }}</option> }
+                </select>
+              </div>
+            }
+          </div>
+          <div><button class="btn primary" (click)="saveLinks()"><icon name="save" />حفظ الربط</button></div>
+        }
       } @else {
-        <div class="banner info">اختيار القالب لا ينشئ أي مبالغ أو أرصدة؛ يضيف الحسابات فقط. يبدأ التسجيل المالي بإجراء مستقل.</div>
+        <div class="banner info">مدير المنشأة يختار قالبًا منشورًا أو يبدأ دليلًا يدويًا. الاختيار لا ينشئ أرصدة. الوحدات الاختيارية تبقى موقفة حتى تختارها.</div>
         @for (t of templates(); track t.id) {
           <div style="border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:6px">
             <b>{{ t.name }} <span class="chip">الإصدار {{ t.version }}</span> <span class="chip">{{ t.accounts }} حساب</span></b><div class="muted">{{ t.description }}</div>
-            <div><button class="btn sm" (click)="preview(t.id)">معاينة الدليل</button></div>
+            <div><button class="btn sm" (click)="preview(t.id)"><icon name="eye" />معاينة الدليل</button></div>
           </div>
         }
         @if (pv(); as p) {
           <div class="kpis"><div class="kpi"><div class="l">إجمالي</div><div class="v">{{ p.counts.total }}</div></div><div class="kpi"><div class="l">تجميعي</div><div class="v">{{ p.counts.groups }}</div></div>
             <div class="kpi"><div class="l">قابل للترحيل</div><div class="v">{{ p.counts.postable }}</div></div></div>
+          @if (p.modules?.length) {
+            <div class="filters">
+              @for (m of p.modules; track m) {
+                <label><input type="checkbox" [checked]="mods().includes(m)" (change)="toggleMod(m, $any($event.target).checked)" /> تفعيل {{ ML[m] ?? m }}</label>
+              }
+            </div>
+          }
           <div class="grid-wrap" style="max-height:40vh"><table class="grid"><thead><tr><th>الرمز</th><th>الحساب</th><th>النوع</th><th>الطبيعة</th><th>الإقفال</th><th>الوصف</th></tr></thead>
-            <tbody>@for (a of p.accounts; track a.code) { <tr [class.group]="a.is_group"><td class="num">{{ a.code }}</td><td>{{ a.name }}</td><td>{{ a.is_group ? 'تجميعي' : 'قابل للترحيل' }}</td>
-              <td>{{ N[a.nature] ?? '—' }}</td><td>{{ a.closing === 'temporary' ? 'مؤقت' : a.closing === 'permanent' ? 'دائم' : '—' }}</td><td class="muted" style="white-space:normal">{{ a.description }}</td></tr> }</tbody></table></div>
+            <tbody>@for (a of pvRows(); track a.code) { <tr [class.group]="a.is_group"><td class="num">{{ a.code }}</td><td>{{ a.name }}</td><td>{{ a.is_group ? 'تجميعي' : 'قابل للترحيل' }}</td>
+              <td>{{ N[a.nature] ?? 'لا ينطبق' }}</td><td>{{ a.closing === 'temporary' ? 'مؤقت' : a.closing === 'permanent' ? 'دائم' : 'لا ينطبق' }}</td><td class="muted" style="white-space:normal">{{ a.description }}</td></tr> }</tbody></table></div>
+          <pager [paging]="pvPaging" (changed)="showPv()" />
           <div class="filters"><label>تاريخ بدء استخدام الحسابات</label><input class="inp num" type="date" [value]="start()" (change)="start.set($any($event.target).value)" />
+            <span class="muted">اختر أول تاريخ تريد تسجيل قيد فيه. ليس مفروضًا أن يكون 1 يناير من هذه السنة. الحساب يرفض أي قيد أقدم من بدايته.</span>
             @if (p.has_variable_presentation) { <label><input type="checkbox" (change)="policy.set($any($event.target).checked)" /> أؤكد سياسة العرض: الحسابات المتغيرة تُعرض بحسب رصيد كل حساب منفردًا دون مقاصة بين أطراف مستقلة</label> }
             <button class="btn primary" (click)="apply(p.id, p.has_variable_presentation)">تطبيق القالب</button></div>
         }
@@ -98,130 +235,72 @@ export class MembersView implements OnInit {
 })
 export class ChartSetup implements OnInit {
   tabId = input.required<number>();
-  api = inject(Api); auth = inject(Auth); ui = inject(Ui);
+  api = inject(Api); auth = inject(Auth); ui = inject(Ui); lk = inject(Lookups);
   N: Record<string, string> = { debit: 'مدين', credit: 'دائن', variable: 'متغير' };
-  co = signal<any>(null); templates = signal<any[]>([]); pv = signal<any>(null); start = signal(today().slice(0, 4) + '-01-01'); policy = signal(false);
-  canChoose = computed(() => this.auth.user()?.support_mode || (this.auth.isOwner() && this.co()?.template_choice === 'manager'));
+  ML = MODULE_LABEL; links = LINK_FIELDS;
+  co = signal<any>(null); templates = signal<any[]>([]); pv = signal<any>(null); accounts = signal<any[]>([]); repair = signal<any>(null);
+  start = signal(''); policy = signal(false); mods = signal<string[]>([]); linkVals = signal<Record<string, string>>({});
+  posting = computed(() => this.accounts().filter((a) => !a.is_group));
+  groups = computed(() => this.accounts().filter((a) => a.is_group));
   async ngOnInit() { await this.load(); }
-  async load() { this.co.set(await this.api.get('/company')); if (this.co().chart_state === 'pending_template') this.templates.set(await this.api.get('/templates')); }
-  async preview(id: number) { this.pv.set(await this.api.get(`/templates/${id}`)); }
+  async load() {
+    const co = await this.api.get('/company');
+    this.co.set(co);
+    this.mods.set([]);
+    if (co.chart_state === 'pending_template') this.templates.set(await this.api.get('/templates'));
+    else {
+      this.accounts.set(await this.api.get('/accounts'));
+      const pack = co.pack_accounts ?? {};
+      const vals: Record<string, string> = {};
+      for (const [k] of LINK_FIELDS) vals[k] = pack[k] ? String(pack[k]) : '';
+      this.linkVals.set(vals);
+      if (co.template_id) { this.pv.set(await this.api.get(`/templates/${co.template_id}`)); this.showPv(); }
+      if (this.auth.isOwner() && co.template_id) this.repair.set(await this.api.post('/company/chart-repair', {}));
+    }
+  }
+  async linkRepair(id: number) {
+    const r = await this.api.post('/company/chart-repair', { link_account_id: id });
+    this.ui.toast(r.status === 'linked' ? 'رُبط الحساب ببند الإيجار المصروف دون تغيير رمزه أو أرصدته' : (r.reason ?? 'تم'), r.status === 'conflict' ? 'bad' : 'ok');
+    await this.lk.load(); await this.load();
+  }
+  async repairUnder(id: number) {
+    if (!id) { this.ui.toast('اختر الحساب الأب', 'bad'); return; }
+    const r = await this.api.post('/company/chart-repair', { parent_id: id });
+    this.ui.toast(r.status === 'added' ? 'أُضيف حساب الإيجار المصروف دون قيود أو أرصدة' : (r.reason ?? 'تم'), r.status === 'conflict' ? 'bad' : 'ok');
+    await this.lk.load(); await this.load();
+  }
+  async preview(id: number) { this.mods.set([]); this.pv.set(await this.api.get(`/templates/${id}`)); this.pvPaging.reset(); this.showPv(); }
+  // the template's accounts come whole and are previewed a page at a time
+  pvPaging = new Paging(); pvRows = signal<any[]>([]);
+  showPv() { this.pvRows.set(this.pvPaging.slice(this.pv()?.accounts ?? [])); }
+  toggleMod(id: string, on: boolean) { const s = new Set(this.mods()); on ? s.add(id) : s.delete(id); this.mods.set([...s]); }
+  link(k: string) { return this.linkVals()[k] ?? ''; }
+  setLink(k: string, v: string) { this.linkVals.update((m) => ({ ...m, [k]: v })); }
+  async advance(date: string) {
+    if (!date || date >= this.co().chart_start_date) { this.ui.toast('اختر تاريخًا يسبق البداية الحالية', 'bad'); return; }
+    const reason = await this.ui.prompt('تقديم بداية الدليل', `ستصبح بداية الحسابات التي ما زالت على ${this.co().chart_start_date} هي ${date}. لا يتغير أي قيد أو رمز أو رصيد.`, 'السبب', 'تقديم');
+    if (!reason) return;
+    const r = await this.api.post('/company/chart-start', { start_date: date, reason });
+    this.ui.toast(`قُدّمت البداية إلى ${r.to} لـ ${r.accounts} حساب`, 'ok');
+    await this.load();
+  }
   async apply(id: number, variable: boolean) {
+    if (!this.start()) { this.ui.toast('حدد تاريخ بدء استخدام الحسابات', 'bad'); return; }
     if (variable && !this.policy()) { this.ui.toast('أكد سياسة العرض أولًا', 'bad'); return; }
     if (!(await this.ui.confirm('تطبيق القالب', 'سيُنشأ دليل مستقل لهذه الشركة من القالب. لا ينشئ أي أرصدة. متابعة؟', 'تطبيق'))) return;
-    const r = await this.api.post('/company/template', { template_id: id, start_date: this.start(), accept_policy: this.policy() });
-    this.ui.toast(`أُسس الدليل: ${r.accounts} حساب`, 'ok'); await this.auth.enter(this.co().id); await this.load();
+    const r = await this.api.post('/company/template', { template_id: id, start_date: this.start(), accept_policy: this.policy(), modules: this.mods() });
+    this.ui.toast(`أُسس الدليل: ${r.accounts} حساب`, 'ok'); await this.auth.enter(this.co().id); await this.lk.load(); await this.load();
   }
-  async manual() { if (await this.ui.confirm('دليل يدوي', 'ستنشئ الحسابات بنفسك من شاشة دليل الحسابات.', 'متابعة')) { await this.api.post('/company/manual-chart'); await this.auth.enter(this.co().id); await this.load(); } }
-}
-
-// دليل الحسابات + بطاقة الحساب (§9–11)
-@Component({
-  selector: 'accounts-view', imports: [DatePipe],
-  styles: [`.layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; } .card { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .tw { cursor: pointer; display: inline-block; width: 18px; color: var(--ink-3); } @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } }`],
-  template: `
-  <div class="win"><div class="win-body">
-    <div class="filters"><input class="inp" style="width:240px" placeholder="بحث بالرمز أو الاسم" (input)="q.set($any($event.target).value)" />
-      <label>كما في</label><input class="inp num" type="date" [value]="asOf()" (change)="asOf.set($any($event.target).value); load()" />
-      @if (auth.isOwner()) { <button class="btn sm primary" (click)="startNew()">حساب جديد</button> }</div>
-    <div class="layout">
-      <div class="grid-wrap" style="max-height:68vh"><table class="grid">
-        <thead><tr><th>الرمز</th><th>الحساب</th><th>الطبيعة</th><th>الإقفال</th></tr></thead>
-        <tbody>@for (a of visible(); track a.id) {
-          <tr class="click" [class.sel]="a.id === cur()?.id" [class.group]="a.is_group" (click)="open(a.id)">
-            <td class="num">{{ a.code }}</td>
-            <td [style.padding-inline-start.px]="8 + a.depth * 18">@if (a.is_group) { <span class="tw" (click)="toggle(a.id); $event.stopPropagation()">{{ collapsed().has(a.id) ? '◂' : '▾' }}</span> }
-              {{ a.name }} @if (!a.active && !a.is_group) { <span class="chip bad">موقوف</span> } @if (a.unmapped) { <span class="chip bad">بلا عرض</span> } @if (a.is_result_account) { <span class="chip ok">تحويل النتيجة</span> }</td>
-            <td class="muted">{{ N[a.nature] ?? '' }}</td><td class="muted">{{ a.closing === 'temporary' ? 'مؤقت' : a.closing === 'permanent' ? 'دائم' : '' }}</td></tr>
-        }</tbody></table></div>
-      <div class="card">
-        @if (creating()) {
-          <b>حساب جديد</b>
-          <div class="f"><label>الأب (تجميعي)</label><select class="inp" #p><option value="">جذر جديد</option>@for (g of groups(); track g.id) { <option [value]="g.id" [selected]="g.id === cur()?.id">{{ g.code }} — {{ g.name }}</option> }</select></div>
-          <div class="f"><label>الرمز</label><input class="inp num req" maxlength="50" #c /></div>
-          <div class="f"><label>الاسم</label><input class="inp req" maxlength="200" #n /></div>
-          <div class="f"><label>النوع</label><select class="inp" #g><option value="0">قابل للترحيل</option><option value="1">تجميعي</option></select></div>
-          <div class="f"><label>التصنيف (للجذر)</label><select class="inp" #cl>@for (k of classes; track k[0]) { <option [value]="k[0]">{{ k[1] }}</option> }</select></div>
-          <div class="f"><label>الطبيعة</label><select class="inp" #na><option value="debit">مدين</option><option value="credit">دائن</option><option value="variable">متغير</option></select></div>
-          <div class="f"><label>الإقفال</label><select class="inp" #cs><option value="permanent">دائم</option><option value="temporary">مؤقت ضمن النتيجة</option></select></div>
-          <div class="f"><label>بند العرض</label><input class="inp num" placeholder="رقم البند 1–37 أو مدين/دائن مثل 8/18" #pr /></div>
-          <div class="f"><label>بداية الاستخدام</label><input class="inp num" type="date" [value]="todayV" #sd /></div>
-          <div style="display:flex;gap:6px"><button class="btn primary" (click)="create(p.value, c.value, n.value, g.value === '1', cl.value, na.value, cs.value, pr.value, sd.value)">حفظ الحساب</button><button class="btn" (click)="creating.set(false)">إلغاء</button></div>
-        } @else if (cur(); as a) {
-          <b>{{ last(a).code }} — {{ last(a).name }}</b>
-          <div class="muted">التصنيف: {{ C[a.classification] }} · {{ a.is_group ? 'تجميعي' : 'قابل للترحيل' }} · الطبيعة: {{ N[a.nature] ?? '—' }} · الإقفال: {{ a.closing === 'temporary' ? 'مؤقت' : a.closing === 'permanent' ? 'دائم' : '—' }}</div>
-          <div class="muted">بداية الاستخدام {{ a.start_date }} @if (a.stop_date) { · موقوف بعد {{ a.stop_date }} } · الحركات: {{ a.usage.n }}</div>
-          @if (a.template_origin) { <div class="muted">من القالب: {{ a.template_origin }}</div> }
-          @if (a.ref_function) { <div class="muted">وظيفة مرجعية: {{ a.ref_function }}</div> }
-          <b style="margin-top:6px">تاريخ التعريف (الاسم والرمز والعرض)</b>
-          <table class="grid"><thead><tr><th>من</th><th>إلى</th><th>الرمز</th><th>الاسم</th><th>العرض</th></tr></thead>
-            <tbody>@for (d of a.definitions; track d.valid_from) { <tr><td class="num">{{ d.valid_from }}</td><td class="num">{{ d.valid_to ?? '—' }}</td><td class="num">{{ d.code }}</td><td>{{ d.name }}</td><td class="num">{{ pres(d.presentation) }}</td></tr> }</tbody></table>
-          @if (auth.isOwner()) {
-            <b style="margin-top:6px">تعريف جديد بتاريخ سريان</b>
-            <div class="filters"><input class="inp num" style="width:120px" placeholder="الرمز" [value]="last(a).code" #dc /><input class="inp" placeholder="الاسم" [value]="last(a).name" #dn />
-              <input class="inp num" style="width:110px" placeholder="العرض" [value]="pres(last(a).presentation)" #dp /><input class="inp num" type="date" #df />
-              <button class="btn sm" (click)="define(a, dc.value, dn.value, dp.value, df.value)">حفظ التعريف</button></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-              @if (!a.is_group) { <button class="btn sm" (click)="ledger(a)">دفتر الأستاذ</button> }
-              <button class="btn sm" (click)="stop(a)">{{ a.stop_date ? 'إعادة السماح بالاستخدام' : 'إيقاف الاستخدام الجديد' }}</button>
-              @if (!a.is_group && a.classification === 'equity' && a.closing === 'permanent') { <button class="btn sm" (click)="resultAcc(a)">تعيينه حساب تحويل النتيجة</button> }
-              <button class="btn sm danger" (click)="remove(a)">حذف (غير المستخدم فقط)</button>
-            </div>
-          }
-        } @else { <div class="muted">اختر حسابًا لعرض بطاقته وتاريخ تعريفاته.</div> }
-      </div>
-    </div>
-  </div></div>`,
-})
-export class AccountsView implements OnInit {
-  tabId = input.required<number>();
-  api = inject(Api); auth = inject(Auth); ui = inject(Ui); tabs = inject(Tabs);
-  N: Record<string, string> = { debit: 'مدين', credit: 'دائن', variable: 'متغير' };
-  C: Record<string, string> = { asset: 'أصول', liability: 'التزامات', equity: 'حقوق ملكية', revenue: 'إيرادات', expense: 'مصروفات' };
-  classes = Object.entries(this.C); todayV = today();
-  all = signal<any[]>([]); q = signal(''); asOf = signal(today()); cur = signal<any>(null); creating = signal(false);
-  collapsed = signal(new Set<number>());
-  groups = computed(() => this.all().filter((a) => a.is_group));
-  visible = computed(() => {
-    const byParent = new Map<number | null, any[]>();
-    for (const a of this.all()) { const k = a.parent_id ?? null; if (!byParent.has(k)) byParent.set(k, []); byParent.get(k)!.push(a); }
-    const out: any[] = []; const q = this.q().trim();
-    const walk = (p: number | null, depth: number) => {
-      for (const a of (byParent.get(p) ?? []).sort((x, y) => x.code.localeCompare(y.code, 'en'))) {
-        if (!q || a.code.startsWith(q) || a.name.includes(q)) out.push({ ...a, depth });
-        if (q || !this.collapsed().has(a.id)) walk(a.id, depth + 1);
-      }
-    };
-    walk(null, 0);
-    return out;
-  });
-  async ngOnInit() { await this.load(); }
-  async load() { this.all.set(await this.api.get('/accounts', { as_of: this.asOf() })); }
-  toggle(id: number) { const s = new Set(this.collapsed()); s.has(id) ? s.delete(id) : s.add(id); this.collapsed.set(s); }
-  async open(id: number) { this.creating.set(false); this.cur.set(await this.api.get(`/accounts/${id}`)); }
-  last(a: any) { return a.definitions[a.definitions.length - 1]; }
-  pres(p: any) { return !p ? '' : p.type === 'fixed' ? String(p.line) : `${p.debit_line}/${p.credit_line}`; }
-  parsePres(s: string) { s = s.trim(); if (!s) return null; const m = s.split('/').map(Number); return m.length === 2 ? { type: 'by_balance', debit_line: m[0], credit_line: m[1] } : { type: 'fixed', line: m[0] }; }
-  startNew() { this.creating.set(true); }
-  async create(parent: string, code: string, name: string, isGroup: boolean, classification: string, nature: string, closing: string, pres: string, start: string) {
-    await this.api.post('/accounts', { parent_id: parent ? +parent : null, code, name, is_group: isGroup, classification: parent ? undefined : classification, nature, closing, presentation: this.parsePres(pres), start_date: start });
-    this.ui.toast('أُضيف الحساب', 'ok'); this.creating.set(false); await this.load();
+  async enable() {
+    if (!this.mods().length) { this.ui.toast('اختر وحدة', 'bad'); return; }
+    const r = await this.api.post('/company/modules', { modules: this.mods() });
+    this.ui.toast(`أُضيف ${r.added} حساب`, 'ok'); await this.lk.load(); await this.load();
   }
-  async define(a: any, code: string, name: string, pres: string, from: string) {
-    if (!from) { this.ui.toast('حدد تاريخ السريان', 'bad'); return; }
-    this.cur.set(await this.api.post(`/accounts/${a.id}/definitions`, { code, name, presentation: a.is_group ? undefined : this.parsePres(pres), valid_from: from }));
-    this.ui.toast('حُفظ التعريف الجديد — الهوية والرصيد لم يتغيرا', 'ok'); await this.load();
+  async saveLinks() {
+    const body: Record<string, number | null> = {};
+    for (const [k] of LINK_FIELDS) body[k] = this.linkVals()[k] ? +this.linkVals()[k] : null;
+    await this.api.post('/company/posting-links', body);
+    this.ui.toast('حُفظ ربط العمليات', 'ok'); await this.auth.enter(this.co().id); await this.lk.load();
   }
-  async stop(a: any) {
-    if (a.stop_date) { this.cur.set(await this.api.post(`/accounts/${a.id}/stop`, { date: null })); await this.load(); return; }
-    const d = await this.ui.prompt('إيقاف الاستخدام الجديد', 'يبقى الحساب في التقارير والتاريخ؛ تُرفض القيود الجديدة بعد التاريخ.', 'آخر تاريخ مسموح (YYYY-MM-DD)', 'إيقاف');
-    if (!d) return;
-    this.cur.set(await this.api.post(`/accounts/${a.id}/stop`, { date: d })); await this.load();
-  }
-  async resultAcc(a: any) { await this.api.post('/company/result-account', { account_id: a.id }); this.ui.toast('عُيّن حساب تحويل النتيجة', 'ok'); await this.load(); }
-  async remove(a: any) {
-    if (!(await this.ui.confirm('حذف الحساب', 'يُحذف فقط حساب غير مستخدم بلا أبناء؛ يبقى رمزه محجوزًا تاريخيًا.', 'حذف', true))) return;
-    await this.api.del(`/accounts/${a.id}`); this.cur.set(null); await this.load();
-  }
-  ledger(a: any) { this.tabs.open(`led-${a.id}`, `أستاذ ${this.last(a).name}`, LedgerView, { accountId: a.id }); }
+  async manual() { if (await this.ui.confirm('دليل يدوي', 'ستنشئ الحسابات بنفسك من شاشة دليل الحسابات.', 'متابعة')) { await this.api.post('/company/manual-chart'); await this.auth.enter(this.co().id); await this.lk.load(); await this.load(); } }
 }

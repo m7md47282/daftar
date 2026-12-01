@@ -1,0 +1,17 @@
+{
+  "finding": "F13 limited channel intermediary arithmetic",
+  "observed_before_fix": {
+    "bounded_input_count": 1600,
+    "safe_output_mismatches": 70,
+    "first": {
+      "a": "9007199254740990",
+      "b": 3,
+      "d": 3,
+      "expected": "9007199254740990",
+      "actual": "9007199254740989"
+    }
+  },
+  "oracle": "independent exact integer rational product and symmetric half-away-from-zero rounding",
+  "change": "BigInt intermediary; exact safe-integer inputs and safe result or refusal; no change to commercial return/valuation rules",
+  "verification": "pending targeted live channel tests and independent reviewer"
+}

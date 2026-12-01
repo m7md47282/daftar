@@ -17,16 +17,18 @@ export function toCsv(type: string, d: any): string {
     out.push(row(['الرقم', 'التاريخ', 'الغرض', 'البيان', 'المرجع', 'الإجمالي', 'رحّله', 'وقت الترحيل']));
     for (const e of d) out.push(row([e.number, e.date, e.purpose_label, e.description, e.reference, e.total, e.posted_by_name, e.created_at], N(8, 5)));
   } else if (type === 'trial_balance') {
-    out.push(row([`ميزان المراجعة — ${d.mode_label}`, `${d.from} إلى ${d.to}`, 'SAR']));
-    out.push(row(['الرمز', 'الحساب', 'تجميعي', 'افتتاحي مدين', 'افتتاحي دائن', 'حركة مدين', 'حركة دائن', 'ختامي مدين', 'ختامي دائن']));
-    for (const r of d.rows) out.push(row([r.code, r.name, r.is_group ? 'نعم' : '', r.opening_debit, r.opening_credit, r.debit, r.credit, r.closing_debit, r.closing_credit], N(9, 3, 4, 5, 6, 7, 8)));
+    const viewLabel = d.view === 'leaves' ? 'حسابات الحركة فقط' : d.view === 'level' ? `المستوى ${d.level} فقط` : `حتى المستوى ${d.level ?? ''}`;
+    out.push(row([d.company_name ?? '', `ميزان المراجعة — ${d.mode_label}`, `${d.from} إلى ${d.to}`, 'SAR', d.branch_name ?? 'جميع الفروع', d.cycle_name ?? 'كل دورات المراجعة', d.group ? `${d.group.code} ${d.group.name}` : 'جميع الحسابات', viewLabel, d.include_zero ? 'مع الحسابات الصفرية' : 'دون الحسابات الصفرية', `إصدار القراءة ${d.book_version ?? ''}`, d.issued_at ?? '']));
+    out.push(row(['الرمز', 'الحساب', 'تجميعي', 'المستوى', 'افتتاحي مدين', 'افتتاحي دائن', 'حركة مدين', 'حركة دائن', 'ختامي مدين', 'ختامي دائن', 'صافي', 'جهة الصافي', 'ملاحظة']));
+    for (const r of d.rows) out.push(row([r.code, r.name, r.is_group ? 'نعم' : '', r.tree_level, r.opening_debit, r.opening_credit, r.debit, r.credit, r.closing_debit, r.closing_credit, r.net, r.net_side, r.short_leaf ? 'حساب حركة ينتهي قبل المستوى المختار' : ''], N(13, 3, 4, 5, 6, 7, 8, 9, 10)));
     const t = d.totals;
-    out.push(row(['', 'الإجمالي من الحسابات النهائية', '', t.opening_debit, t.opening_credit, t.debit, t.credit, t.closing_debit, t.closing_credit], N(9, 3, 4, 5, 6, 7, 8)));
+    out.push(row(['', 'الإجمالي من الحسابات النهائية', '', '', t.opening_debit, t.opening_credit, t.debit, t.credit, t.closing_debit, t.closing_credit, '', '', ''], N(13, 4, 5, 6, 7, 8, 9)));
   } else if (type === 'worksheet') {
+    out.push(row([d.company_name ?? '', `${d.from} إلى ${d.to}`, d.branch_name ?? 'جميع الفروع', d.cycle_name ?? 'كل دورات المراجعة', `إصدار القراءة ${d.book_version ?? ''}`, d.issued_at ?? '']));
     out.push(row(['الرمز', 'الحساب', 'قبل مدين', 'قبل دائن', 'تسوية مدين', 'تسوية دائن', 'بعد مدين', 'بعد دائن']));
     for (const r of d.rows) out.push(row([r.code, r.name, r.before.debit, r.before.credit, r.adjustments.debit, r.adjustments.credit, r.after.debit, r.after.credit], N(8, 2, 3, 4, 5, 6, 7)));
   } else if (type === 'ledger') {
-    out.push(row([`دفتر الأستاذ — ${d.account.code} ${d.account.name}`, `${d.from} إلى ${d.to}`, d.mode_label]));
+    out.push(row([d.company_name ?? '', `دفتر الأستاذ — ${d.account.code} ${d.account.name}`, `${d.from} إلى ${d.to}`, d.mode_label, d.branch_name ?? 'جميع الفروع', d.cycle_name ?? 'كل دورات المراجعة', `إصدار القراءة ${d.book_version ?? ''}`, d.issued_at ?? '']));
     out.push(row(['التاريخ', 'القيد', 'البيان', 'مدين', 'دائن', 'الرصيد', 'الجهة']));
     out.push(row(['', '', 'رصيد قبل المدة', '', '', d.opening, d.opening_side], N(7, 5)));
     for (const l of d.lines) out.push(row([l.date, l.number, l.description, l.debit, l.credit, l.balance, l.balance_side], N(7, 3, 4, 5)));

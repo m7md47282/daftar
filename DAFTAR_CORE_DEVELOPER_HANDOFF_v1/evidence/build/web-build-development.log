@@ -1,0 +1,19 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         | Raw size
+main.js             | main          |  2.11 MB | 
+styles.css          | styles        | 11.57 kB | 
+
+                    | Initial total |  2.12 MB
+
+Application bundle generation complete. [2.438 seconds] - 2026-10-14T16:50:40.189Z
+
+▲ [WARNING] NG8113: All imports are unused [plugin angular-compiler]
+
+    /workspace/daftar-accounting-audit/web/src/app/setup/company.ts:119:29:
+      119 │   selector: 'accounts-view', imports: [DatePipe],
+          ╵                              ~~~~~~~
+
+
+Output location: /workspace/daftar-accounting-audit/web/dist/web
+

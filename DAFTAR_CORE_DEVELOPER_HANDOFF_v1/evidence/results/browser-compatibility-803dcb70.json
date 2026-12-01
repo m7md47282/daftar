@@ -1,0 +1,872 @@
+{
+  "run_id": "803dcb70",
+  "chromium": "see environment observation",
+  "observations": [
+    {
+      "id": "UI-ENV",
+      "actual": {
+        "chromium": "Chrome/154.0.8037.57",
+        "web_origin": "http://127.0.0.1:35329",
+        "api_origin": "http://127.0.0.1:43929",
+        "browser_sandbox_disabled_for_cloud": false,
+        "database_role": "audit_handoff_app"
+      },
+      "limits": "loopback-only synthetic account; requests to every external host aborted, including fonts; no product security guard changed"
+    },
+    {
+      "id": "UI-01",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-02",
+      "expected": {
+        "cash": true,
+        "sales": true
+      },
+      "actual": {
+        "cash": true,
+        "sales": true
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-03",
+      "expected": {
+        "draft_status": "draft",
+        "financial_lines": 0
+      },
+      "actual": {
+        "draft_status": "draft",
+        "financial_lines": 0
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-04",
+      "expected": {
+        "posted_entry_id": 1,
+        "draft_id": 1,
+        "entries": 1,
+        "lines": 2
+      },
+      "actual": {
+        "posted_entry_id": 1,
+        "draft_id": 1,
+        "entries": 1,
+        "lines": 2
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-04-DOM",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-05",
+      "expected": {
+        "closing": "25.00",
+        "line_id": 1,
+        "line_no": 1,
+        "entry_id": 1
+      },
+      "actual": {
+        "closing": "25.00",
+        "line_id": 1,
+        "line_no": 1,
+        "entry_id": 1
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-05-DOM",
+      "expected": {
+        "amount": true,
+        "number": true
+      },
+      "actual": {
+        "amount": true,
+        "number": true
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-06",
+      "expected": {
+        "debit": "25.00",
+        "credit": "25.00",
+        "cash": "25.00",
+        "sales": "25.00"
+      },
+      "actual": {
+        "debit": "25.00",
+        "credit": "25.00",
+        "cash": "25.00",
+        "sales": "25.00"
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-07-income_statement",
+      "expected": "25.00",
+      "actual": "25.00",
+      "matches": true
+    },
+    {
+      "id": "UI-07-income_statement-DOM",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-07-income_statement-API",
+      "expected": {
+        "net_sales": "25.00",
+        "gross_profit": "25.00",
+        "operating_profit": "25.00",
+        "profit_before_tax": "25.00",
+        "net_result": "25.00",
+        "book_result": "25.00"
+      },
+      "actual": {
+        "net_sales": "25.00",
+        "gross_profit": "25.00",
+        "operating_profit": "25.00",
+        "profit_before_tax": "25.00",
+        "net_result": "25.00",
+        "book_result": "25.00"
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-07-balance_sheet",
+      "expected": "25.00",
+      "actual": "25.00",
+      "matches": true
+    },
+    {
+      "id": "UI-07-balance_sheet-DOM",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-07-balance_sheet-API",
+      "expected": {
+        "assets": "25.00",
+        "liabilities": "0.00",
+        "equity": "25.00",
+        "liabilities_and_equity": "25.00",
+        "permanent_equity": "0.00",
+        "unclosed_result": "25.00"
+      },
+      "actual": {
+        "assets": "25.00",
+        "liabilities": "0.00",
+        "equity": "25.00",
+        "liabilities_and_equity": "25.00",
+        "permanent_equity": "0.00",
+        "unclosed_result": "25.00"
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-07-equity_changes",
+      "expected": "25.00",
+      "actual": "25.00",
+      "matches": true
+    },
+    {
+      "id": "UI-07-equity_changes-DOM",
+      "expected": true,
+      "actual": true,
+      "matches": true
+    },
+    {
+      "id": "UI-07-equity_changes-API",
+      "expected": {
+        "closing": "25.00",
+        "closing_transfer": "0.00"
+      },
+      "actual": {
+        "closing": "25.00",
+        "closing_transfer": "0.00"
+      },
+      "matches": true
+    },
+    {
+      "id": "UI-08",
+      "expected": [],
+      "actual": [],
+      "matches": true
+    }
+  ],
+  "financial_api_responses": [
+    {
+      "path": "/api/books/ledger",
+      "params": {
+        "account_id": "4",
+        "from": "2026-01-01",
+        "to": "2026-10-14",
+        "mode": "raw"
+      },
+      "payload": {
+        "account": {
+          "id": 4,
+          "code": "110101",
+          "name": "البنك الرئيسي",
+          "classification": "asset"
+        },
+        "from": "2026-01-01",
+        "to": "2026-10-14",
+        "mode": "raw",
+        "mode_label": "الدفتر الخام",
+        "branch_id": null,
+        "year": {
+          "id": 1,
+          "name": "السنة المالية 2026",
+          "status": "open",
+          "start_date": "2026-01-01",
+          "end_date": "2026-12-31"
+        },
+        "currency": "SAR",
+        "finality": null,
+        "opening": "0.00",
+        "opening_side": "",
+        "total_debit": "25.00",
+        "total_credit": "0.00",
+        "closing": "25.00",
+        "closing_side": "مدين",
+        "lines": [
+          {
+            "date": "2026-06-01",
+            "entry_id": 1,
+            "line_id": 1,
+            "line_no": 1,
+            "number": 1,
+            "purpose": "normal",
+            "origin": "journal",
+            "entry_metadata_available": true,
+            "description": "رحلة توافق متصفح وهمية",
+            "party_name": null,
+            "debit": "25.00",
+            "credit": "0.00",
+            "balance": "25.00",
+            "balance_side": "مدين"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/books/trial-balance",
+      "params": {
+        "from": "2026-01-01",
+        "to": "2026-10-14",
+        "mode": "after_adjustments"
+      },
+      "payload": {
+        "from": "2026-01-01",
+        "to": "2026-10-14",
+        "mode": "after_adjustments",
+        "mode_label": "بعد التسويات وقبل الإقفال",
+        "year": {
+          "id": 1,
+          "name": "السنة المالية 2026",
+          "status": "open"
+        },
+        "cycle_id": null,
+        "branch_id": null,
+        "finality": null,
+        "currency": "SAR",
+        "rows": [
+          {
+            "account_id": 1,
+            "code": "1",
+            "name": "الأصول",
+            "is_group": true,
+            "level": 0,
+            "classification": "asset",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "25.00",
+            "credit": "0.00",
+            "closing_debit": "25.00",
+            "closing_credit": "0.00"
+          },
+          {
+            "account_id": 2,
+            "code": "11",
+            "name": "الأصول المتداولة",
+            "is_group": true,
+            "level": 1,
+            "classification": "asset",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "25.00",
+            "credit": "0.00",
+            "closing_debit": "25.00",
+            "closing_credit": "0.00"
+          },
+          {
+            "account_id": 3,
+            "code": "1101",
+            "name": "النقدية والأرصدة البنكية",
+            "is_group": true,
+            "level": 2,
+            "classification": "asset",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "25.00",
+            "credit": "0.00",
+            "closing_debit": "25.00",
+            "closing_credit": "0.00"
+          },
+          {
+            "account_id": 4,
+            "code": "110101",
+            "name": "البنك الرئيسي",
+            "is_group": false,
+            "level": 3,
+            "classification": "asset",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "25.00",
+            "credit": "0.00",
+            "closing_debit": "25.00",
+            "closing_credit": "0.00"
+          },
+          {
+            "account_id": 103,
+            "code": "4",
+            "name": "الإيرادات والحسابات المقابلة",
+            "is_group": true,
+            "level": 0,
+            "classification": "revenue",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "0.00",
+            "credit": "25.00",
+            "closing_debit": "0.00",
+            "closing_credit": "25.00"
+          },
+          {
+            "account_id": 104,
+            "code": "41",
+            "name": "مبيعات النشاط",
+            "is_group": true,
+            "level": 1,
+            "classification": "revenue",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "0.00",
+            "credit": "25.00",
+            "closing_debit": "0.00",
+            "closing_credit": "25.00"
+          },
+          {
+            "account_id": 105,
+            "code": "410101",
+            "name": "مبيعات أقمشة بالجملة",
+            "is_group": false,
+            "level": 2,
+            "classification": "revenue",
+            "opening_debit": "0.00",
+            "opening_credit": "0.00",
+            "debit": "0.00",
+            "credit": "25.00",
+            "closing_debit": "0.00",
+            "closing_credit": "25.00"
+          }
+        ],
+        "totals": {
+          "opening_debit": "0.00",
+          "opening_credit": "0.00",
+          "debit": "25.00",
+          "credit": "25.00",
+          "closing_debit": "25.00",
+          "closing_credit": "25.00"
+        },
+        "balanced": true
+      }
+    },
+    {
+      "path": "/api/statements/income_statement",
+      "params": {
+        "to": "2026-10-14",
+        "from": "2026-01-01"
+      },
+      "payload": {
+        "current": {
+          "type": "income_statement",
+          "from": "2026-01-01",
+          "to": "2026-10-14",
+          "branch_id": null,
+          "year": {
+            "id": 1,
+            "name": "السنة المالية 2026",
+            "status": "open"
+          },
+          "profile_version": "fabric-admin-profile@1.0.0",
+          "currency": "SAR",
+          "lines": [
+            {
+              "id": 27,
+              "name": "صافي المبيعات",
+              "amount": "25.00",
+              "accounts": [
+                {
+                  "account_id": 105,
+                  "code": "410101",
+                  "name": "مبيعات أقمشة بالجملة",
+                  "amount": "25.00"
+                }
+              ]
+            },
+            {
+              "id": 28,
+              "name": "تكلفة المبيعات",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 29,
+              "name": "خسائر وتخفيضات المخزون",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 30,
+              "name": "مصروفات البيع والتوزيع",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 31,
+              "name": "المصروفات الإدارية والعامة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 32,
+              "name": "إيرادات تشغيلية أخرى",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 33,
+              "name": "مكاسب تشغيلية أخرى",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 34,
+              "name": "خسائر تشغيلية أخرى",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 35,
+              "name": "تكاليف التمويل",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 36,
+              "name": "مصروف ضريبة الدخل",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 37,
+              "name": "مصروف الزكاة",
+              "amount": "0.00",
+              "accounts": []
+            }
+          ],
+          "totals": {
+            "net_sales": "25.00",
+            "gross_profit": "25.00",
+            "operating_profit": "25.00",
+            "profit_before_tax": "25.00",
+            "net_result": "25.00",
+            "book_result": "25.00"
+          },
+          "issues": []
+        },
+        "comparison": null
+      }
+    },
+    {
+      "path": "/api/statements/balance_sheet",
+      "params": {
+        "to": "2026-10-14"
+      },
+      "payload": {
+        "current": {
+          "type": "balance_sheet",
+          "to": "2026-10-14",
+          "branch_id": null,
+          "year": {
+            "id": 1,
+            "name": "السنة المالية 2026",
+            "status": "open",
+            "start_date": "2026-01-01"
+          },
+          "profile_version": "fabric-admin-profile@1.0.0",
+          "currency": "SAR",
+          "assets": [
+            {
+              "id": 1,
+              "group": "الأصول المتداولة",
+              "name": "النقدية والأرصدة البنكية",
+              "amount": "25.00",
+              "accounts": [
+                {
+                  "account_id": 4,
+                  "code": "110101",
+                  "name": "البنك الرئيسي",
+                  "amount": "25.00"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "group": "الأصول المتداولة",
+              "name": "حقوق وذمم أخرى",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 3,
+              "group": "الأصول المتداولة",
+              "name": "صافي الذمم التجارية",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 4,
+              "group": "الأصول المتداولة",
+              "name": "صافي المخزون",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 5,
+              "group": "الأصول المتداولة",
+              "name": "دفعات مقدمة للموردين",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 6,
+              "group": "الأصول المتداولة",
+              "name": "المصروفات المقدمة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 7,
+              "group": "الأصول المتداولة",
+              "name": "حقوق ودفعات ضريبية",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 8,
+              "group": "الأصول المتداولة",
+              "name": "مستحق من أطراف ذات علاقة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 9,
+              "group": "الأصول غير المتداولة",
+              "name": "صافي الممتلكات والمعدات",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 10,
+              "group": "الأصول غير المتداولة",
+              "name": "صافي الأصول غير الملموسة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 11,
+              "group": "الأصول غير المتداولة",
+              "name": "صافي أصول حق الاستخدام",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 12,
+              "group": "الأصول غير المتداولة",
+              "name": "أصول غير متداولة أخرى",
+              "amount": "0.00",
+              "accounts": []
+            }
+          ],
+          "liabilities": [
+            {
+              "id": 13,
+              "group": "الالتزامات المتداولة",
+              "name": "الدائنون التجاريون",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 14,
+              "group": "الالتزامات المتداولة",
+              "name": "المصروفات والمستحقات",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 15,
+              "group": "الالتزامات المتداولة",
+              "name": "الضرائب والزكاة المستحقة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 16,
+              "group": "الالتزامات المتداولة",
+              "name": "التمويل والإيجار — المتداول",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 17,
+              "group": "الالتزامات المتداولة",
+              "name": "دفعات العملاء والإيرادات المؤجلة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 18,
+              "group": "الالتزامات المتداولة",
+              "name": "مستحق لأطراف ذات علاقة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 19,
+              "group": "الالتزامات غير المتداولة",
+              "name": "التمويل والإيجار — غير المتداول",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 20,
+              "group": "الالتزامات غير المتداولة",
+              "name": "التزامات منافع الموظفين",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 21,
+              "group": "الالتزامات غير المتداولة",
+              "name": "التزامات غير متداولة أخرى",
+              "amount": "0.00",
+              "accounts": []
+            }
+          ],
+          "equity": [
+            {
+              "id": 22,
+              "group": "حقوق الملكية",
+              "name": "رأس المال والمساهمات",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 23,
+              "group": "حقوق الملكية",
+              "name": "الاحتياطيات",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 24,
+              "group": "حقوق الملكية",
+              "name": "الأرباح المبقاة والخسائر المتراكمة المرحلة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 25,
+              "group": "حقوق الملكية",
+              "name": "المسحوبات والتوزيعات المعتمدة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": 26,
+              "group": "حقوق الملكية",
+              "name": "حركات أخرى مباشرة على الحقوق",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": "prior_unclosed",
+              "name": "نتائج سنوات سابقة غير مقفلة",
+              "amount": "0.00",
+              "accounts": []
+            },
+            {
+              "id": "current_unclosed",
+              "name": "نتيجة السنة الحالية غير المقفلة",
+              "amount": "25.00",
+              "accounts": []
+            }
+          ],
+          "totals": {
+            "assets": "25.00",
+            "liabilities": "0.00",
+            "equity": "25.00",
+            "liabilities_and_equity": "25.00",
+            "permanent_equity": "0.00",
+            "unclosed_result": "25.00"
+          },
+          "balanced": true,
+          "issues": []
+        },
+        "comparison": null
+      }
+    },
+    {
+      "path": "/api/statements/equity_changes",
+      "params": {
+        "to": "2026-10-14",
+        "from": "2026-01-01"
+      },
+      "payload": {
+        "current": {
+          "type": "equity_changes",
+          "from": "2026-01-01",
+          "to": "2026-10-14",
+          "branch_id": null,
+          "year": {
+            "id": 1,
+            "name": "السنة المالية 2026",
+            "status": "open"
+          },
+          "profile_version": "fabric-admin-profile@1.0.0",
+          "currency": "SAR",
+          "categories": {
+            "result": "نتيجة الفترة",
+            "contribution": "مساهمات",
+            "distribution": "توزيعات أو مسحوبات",
+            "reserve_transfer": "تحويل احتياطي",
+            "prior_adjustment": "تعديل مباشر سابق",
+            "other": "حركات أخرى",
+            "unclassified": "غير مصنف",
+            "closing_transfer": "نقل الإقفال داخل الحقوق"
+          },
+          "components": [
+            {
+              "id": 22,
+              "name": "رأس المال والمساهمات",
+              "opening": "0.00",
+              "result": "0.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "0.00"
+            },
+            {
+              "id": 23,
+              "name": "الاحتياطيات",
+              "opening": "0.00",
+              "result": "0.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "0.00"
+            },
+            {
+              "id": 24,
+              "name": "الأرباح المبقاة والخسائر المتراكمة المرحلة",
+              "opening": "0.00",
+              "result": "0.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "0.00"
+            },
+            {
+              "id": 25,
+              "name": "المسحوبات والتوزيعات المعتمدة",
+              "opening": "0.00",
+              "result": "0.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "0.00"
+            },
+            {
+              "id": 26,
+              "name": "حركات أخرى مباشرة على الحقوق",
+              "opening": "0.00",
+              "result": "0.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "0.00"
+            },
+            {
+              "id": "unclosed",
+              "name": "نتائج غير محولة (سابقة وحالية)",
+              "opening": "0.00",
+              "result": "25.00",
+              "contribution": "0.00",
+              "distribution": "0.00",
+              "reserve_transfer": "0.00",
+              "prior_adjustment": "0.00",
+              "other": "0.00",
+              "unclassified": "0.00",
+              "closing_transfer": "0.00",
+              "closing": "25.00"
+            }
+          ],
+          "totals": {
+            "closing": "25.00",
+            "closing_transfer": "0.00"
+          },
+          "issues": []
+        },
+        "comparison": null
+      }
+    }
+  ],
+  "page_errors": [],
+  "external_hosts_blocked": [
+    "fonts.googleapis.com"
+  ],
+  "scope": "existing login/chart/draft/same-draft posting/ledger/TB/income/position/equity screens, bounded values; no cash-flow screen exists",
+  "credentials": "ephemeral, only memory; no cookies, passwords, tokens or login DOM persisted"
+}

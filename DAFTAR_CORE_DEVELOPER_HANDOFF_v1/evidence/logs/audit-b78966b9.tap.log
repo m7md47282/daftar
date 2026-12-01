@@ -1,0 +1,252 @@
+TAP version 13
+# Subtest: CF-T01 independent literal cash cycle, accrual settlements, repeated lines, reversal and three periods
+ok 1 - CF-T01 independent literal cash cycle, accrual settlements, repeated lines, reversal and three periods
+  ---
+  duration_ms: 1262.179889
+  type: 'test'
+  ...
+# Subtest: CF-T02 net-zero mixed cash is not an internal transfer; full allocations validate directions, capacities and pairs
+ok 2 - CF-T02 net-zero mixed cash is not an internal transfer; full allocations validate directions, capacities and pairs
+  ---
+  duration_ms: 292.953503
+  type: 'test'
+  ...
+# Subtest: CF-T03 actual year close and next-year carry preserve cash; closing and foundational opening are separate
+ok 3 - CF-T03 actual year close and next-year carry preserve cash; closing and foundational opening are separate
+  ---
+  duration_ms: 377.592423
+  type: 'test'
+  ...
+# Subtest: CF-T04 dated analytical meaning never leaks future policy backwards; membership changes block approval
+ok 4 - CF-T04 dated analytical meaning never leaks future policy backwards; membership changes block approval
+  ---
+  duration_ms: 392.895756
+  type: 'test'
+  ...
+# Subtest: CF-T05 ownership at company and line level; manager-only writes and company-only approval
+ok 5 - CF-T05 ownership at company and line level; manager-only writes and company-only approval
+  ---
+  duration_ms: 550.800504
+  type: 'test'
+  ...
+# Subtest: CF-T06 missing data and policy-semantic conflicts prevent approval; noncash revisions stay separate and immutable
+ok 6 - CF-T06 missing data and policy-semantic conflicts prevent approval; noncash revisions stay separate and immutable
+  ---
+  duration_ms: 557.298514
+  type: 'test'
+  ...
+# Subtest: CF-T07 existing cash API, CSV, frozen snapshot and as-issued comparison agree without live rewriting
+ok 7 - CF-T07 existing cash API, CSV, frozen snapshot and as-issued comparison agree without live rewriting
+  ---
+  duration_ms: 336.649313
+  type: 'test'
+  ...
+# Subtest: CF-T08 exact decimal text above Number halala range survives flow, ledger and BS
+ok 8 - CF-T08 exact decimal text above Number halala range survives flow, ledger and BS
+  ---
+  duration_ms: 150.177914
+  type: 'test'
+  ...
+# Subtest: CF-T09 annual fiscal start selects dated policy regime; cross-year and incompatible2027 choices reject
+ok 9 - CF-T09 annual fiscal start selects dated policy regime; cross-year and incompatible2027 choices reject
+  ---
+  duration_ms: 302.500271
+  type: 'test'
+  ...
+# (node:32383) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: CH-01 invoice intent replay, normalized money and conflicting contents after commit
+ok 10 - CH-01 invoice intent replay, normalized money and conflicting contents after commit
+  ---
+  duration_ms: 904.338375
+  type: 'test'
+  ...
+# Subtest: CH-02 voucher intent replay, different content and distinct legitimate request
+ok 11 - CH-02 voucher intent replay, different content and distinct legitimate request
+  ---
+  duration_ms: 328.965916
+  type: 'test'
+  ...
+# Subtest: CH-03 same invoice request on two real connections under proved company lock
+ok 12 - CH-03 same invoice request on two real connections under proved company lock
+  ---
+  duration_ms: 317.895491
+  type: 'test'
+  ...
+# Subtest: CH-04 same voucher request on two real connections under proved company lock
+ok 13 - CH-04 same voucher request on two real connections under proved company lock
+  ---
+  duration_ms: 353.711471
+  type: 'test'
+  ...
+# Subtest: CH-05 invoice controlled failure after real SQL stock
+ok 14 - CH-05 invoice controlled failure after real SQL stock
+  ---
+  duration_ms: 282.369391
+  type: 'test'
+  ...
+# Subtest: CH-06 invoice controlled failure after real SQL first_line
+ok 15 - CH-06 invoice controlled failure after real SQL first_line
+  ---
+  duration_ms: 313.025365
+  type: 'test'
+  ...
+# Subtest: CH-07 invoice controlled failure after real SQL tax_state
+ok 16 - CH-07 invoice controlled failure after real SQL tax_state
+  ---
+  duration_ms: 311.599896
+  type: 'test'
+  ...
+# Subtest: CH-08 voucher controlled failure after real SQL first_line
+ok 17 - CH-08 voucher controlled failure after real SQL first_line
+  ---
+  duration_ms: 312.940885
+  type: 'test'
+  ...
+# Subtest: CH-09 voucher controlled failure after real SQL document_link
+ok 18 - CH-09 voucher controlled failure after real SQL document_link
+  ---
+  duration_ms: 301.309468
+  type: 'test'
+  ...
+# Subtest: CH-10 AI changed valuation with identical sale total requires a fresh preview
+ok 19 - CH-10 AI changed valuation with identical sale total requires a fresh preview
+  ---
+  duration_ms: 398.465457
+  type: 'test'
+  ...
+# Subtest: CH-11 AI post-draft changed same total accounts requires new preview
+ok 20 - CH-11 AI post-draft changed same total accounts requires new preview
+  ---
+  duration_ms: 371.731583
+  type: 'test'
+  ...
+# Subtest: CH-12 AI callback failure restores pending and exact retry writes once
+ok 21 - CH-12 AI callback failure restores pending and exact retry writes once
+  ---
+  duration_ms: 381.627419
+  type: 'test'
+  ...
+# Subtest: CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+ok 22 - CH-13 AI confirmation rechecks a revoked current membership using stale internal context
+  ---
+  duration_ms: 350.283925
+  type: 'test'
+  ...
+# Subtest: CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+ok 23 - CH-14 server cash eligibility rejects noncash in cash group, expense and foreign company
+  ---
+  duration_ms: 559.822069
+  type: 'test'
+  ...
+# Subtest: CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+ok 24 - CH-15 source-owned voucher void is atomic and matches the exact original dimensions
+  ---
+  duration_ms: 377.690954
+  type: 'test'
+  ...
+# Subtest: CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+ok 25 - CH-16 legacy request identity with no proven content safely conflicts and exposes its saved reference
+  ---
+  duration_ms: 471.009889
+  type: 'test'
+  ...
+# Subtest: CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+ok 26 - CH-17 custom cash account eligibility is explicit and dated, including later noncash exclusion
+  ---
+  duration_ms: 339.673448
+  type: 'test'
+  ...
+# Subtest: CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+ok 27 - CH-18 real HTTP lexical subcent amounts reject across invoice price/paid and voucher amount without effect
+  ---
+  duration_ms: 385.800516
+  type: 'test'
+  ...
+# Subtest: CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+ok 28 - CH-19 exact large intermediary and aggregate numeric domain on real document and journal
+  ---
+  duration_ms: 358.334275
+  type: 'test'
+  ...
+# Subtest: CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+ok 29 - CH-20 legacy bigint read contract preserves raw text without rewriting financial rows
+  ---
+  duration_ms: 312.291026
+  type: 'test'
+  ...
+# (node:32415) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+ok 30 - IR-10 large quantity cannot lose milli and alter an otherwise safe money result; exact small quantity stays supported
+  ---
+  duration_ms: 832.271303
+  type: 'test'
+  ...
+# Subtest: IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+not ok 31 - IR-11 exact supplied quantity precision is checked before epsilon rounding or JSON Number collapse
+  ---
+  duration_ms: 450.723672
+  type: 'test'
+  location: '/workspace/audit-output/daftar-core-developer-handoff-v1/tests/quantity-boundary.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    IR-11: both excessive decimal inputs reject before rounding
+    + actual - expected
+    
+      [
+    +   false,
+    +   false
+    -   true,
+    -   true
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: true
+    1: true
+  actual:
+    0: false
+    1: false
+  operator: 'deepStrictEqual'
+  stack: |-
+    check (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/audit-helpers.ts:66:10)
+    TestContext.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/tests/quantity-boundary.test.ts:66:5)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.run (node:internal/test_runner/test:1389:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:960:7)
+  ...
+# Subtest: IR-06 cash composition change effective exactly on first report date cannot silently approve
+ok 32 - IR-06 cash composition change effective exactly on first report date cannot silently approve
+  ---
+  duration_ms: 670.217871
+  type: 'test'
+  ...
+# Subtest: IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+ok 33 - IR-07 real template apply rolls back faults after real account/configuration writes and succeeds exactly once on retry
+  ---
+  duration_ms: 270.578541
+  type: 'test'
+  ...
+# Subtest: IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+ok 34 - IR-08 company duplicate code and empty name reject atomically, with complete positive company fixture
+  ---
+  duration_ms: 54.952362
+  type: 'test'
+  ...
+# Subtest: IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+ok 35 - IR-09 template needs published version, authenticated trusted actor and actual boolean variable-presentation acknowledgement
+  ---
+  duration_ms: 415.424483
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 34
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 16243.207651

@@ -1,0 +1,23 @@
+
+STDERR:
+(node:39589) DeprecationWarning: Calling client.query() when the client is already executing a query is deprecated and will be removed in pg@9.0. Use async/await or an external async flow control mechanism instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/puppeteer/common/util.js:221
+            throw new TimeoutError(`Timed out after waiting ${ms}ms`, { cause });
+                  ^
+
+TimeoutError: Timed out after waiting 10000ms
+    at file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/puppeteer/common/util.js:221:19
+    at file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:1944:31
+    at OperatorSubscriber2._this._next (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:1001:9)
+    at Subscriber2.next (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:704:12)
+    at AsyncAction2.<anonymous> (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:2288:20)
+    at AsyncAction2._execute (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:1368:12)
+    at AsyncAction2.execute (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:1357:22)
+    at AsyncScheduler2.flush (file:///workspace/audit-output/daftar-core-developer-handoff-v1/package-rebuild-968abb1-e94f43/reconstructed-code/node_modules/.pnpm/puppeteer-core@25.13.0/node_modules/puppeteer-core/lib/third_party/rxjs/rxjs.js:1435:26)
+    at listOnTimeout (node:internal/timers:635:17)
+    at process.processTimers (node:internal/timers:571:7) {
+  [cause]: undefined
+}
+
+Node.js v24.19.0

@@ -41,43 +41,117 @@ export const hijri = (d: string) => new Intl.DateTimeFormat('ar-SA-u-ca-islamic-
 
 const css = `
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap');
-*{box-sizing:border-box} body{font-family:'IBM Plex Sans Arabic','Geeza Pro','Noto Naskh Arabic',Arial,sans-serif;direction:rtl;color:#1d2433;font-size:11px;margin:0}
-.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1d2433;padding-bottom:10px;margin-bottom:12px}
-.co h1{font-size:18px;margin:0 0 4px} .co div{color:#4a5468;line-height:1.6}
-.title{text-align:left} .title h2{margin:0;font-size:17px} .title .en{color:#4a5468;font-size:11px}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:12px;padding:8px 10px;background:#f4f5f7;border-radius:4px}
-.meta div{display:flex;gap:8px} .meta b{min-width:92px;color:#4a5468;font-weight:500}
-table{width:100%;border-collapse:collapse;margin-bottom:10px} th{background:#1d2433;color:#fff;font-weight:500;padding:6px 5px;font-size:10px}
+*{box-sizing:border-box} body{font-family:'IBM Plex Sans Arabic','Geeza Pro','Noto Naskh Arabic',Arial,sans-serif;direction:rtl;color:#0c0c0c;font-size:11px;margin:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0c0c0c;padding-bottom:10px;margin-bottom:12px}
+.co h1{font-size:18px;margin:0 0 4px} .co div{color:#555555;line-height:1.6}
+.title{text-align:left} .title h2{margin:0;font-size:17px} .title .en{color:#555555;font-size:11px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-bottom:12px;padding:8px 10px;background:#f3f3f3;border-radius:4px}
+.meta div{display:flex;gap:8px} .meta b{min-width:92px;color:#555555;font-weight:500}
+table{width:100%;border-collapse:collapse;margin-bottom:10px} th{background:#0c0c0c;color:#fff;font-weight:500;padding:6px 5px;font-size:10px}
 td{padding:6px 5px;border-bottom:1px solid #e3e6ec;text-align:center} td.l{text-align:right}
 .bottom{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.totals{min-width:260px} .totals div{display:flex;justify-content:space-between;padding:4px 8px;border-bottom:1px solid #e3e6ec}
-.totals .grand{background:#1d2433;color:#fff;font-weight:700;font-size:13px;border:0}
+.totals{min-width:320px} .totals div{display:flex;justify-content:space-between;gap:16px;padding:4px 8px;border-bottom:1px solid #e3e6ec}
+.totals .grand{background:#0c0c0c;color:#fff;font-weight:700;font-size:13px;border:0}
 .words{margin-top:8px;padding:6px 8px;background:#fff8dc;border-radius:4px}
-.foot{margin-top:18px;color:#4a5468;font-size:10px;border-top:1px solid #e3e6ec;padding-top:6px;display:flex;justify-content:space-between}
-.sign{display:flex;justify-content:space-around;margin-top:36px} .sign div{border-top:1px solid #1d2433;padding-top:4px;min-width:140px;text-align:center}
-.qr img{width:110px;height:110px}
+.foot{margin-top:18px;color:#555555;font-size:10px;border-top:1px solid #e3e6ec;padding-top:6px;display:flex;justify-content:space-between}
+.sign{display:flex;justify-content:space-around;margin-top:36px} .sign div{border-top:1px solid #0c0c0c;padding-top:4px;min-width:140px;text-align:center}
+.qr{margin:0} .qr img{width:110px;height:110px}
+.parties{display:flex;gap:10px;margin-bottom:10px}
+.box{flex:1;border:1px solid #d5d9e2;border-radius:4px;padding:8px 10px}
+.box h3{margin:0 0 6px;font-size:11px}
+.box div{line-height:1.7} .box b{color:#555555;font-weight:500;display:inline-block;min-width:168px}
+.qr figcaption{font-size:10px;color:#555555;margin-top:4px}
 @media print { .compact .meta{grid-template-columns:1fr} }`;
+
+const issuedStamp = (inv: any) => {
+  if (inv.issued_at) return String(inv.issued_at);
+  if (!inv.created_at) return String(inv.date ?? '');
+  const t = new Date(inv.created_at);
+  if (Number.isNaN(t.getTime())) return String(inv.date ?? '');
+  // 2026-11-24 13:15:30, Riyadh time
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(t);
+};
+
+// Phase 1 fields from the ZATCA simplified guideline: standard (B2B) and simplified (B2C).
+function taxTitle(inv: any): [string, string] {
+  const simplified = inv.zatca?.type === 'simplified' || (inv.zatca?.type !== 'standard' && !inv.party_vat);
+  const base = simplified ? 'فاتورة ضريبية مبسطة' : 'فاتورة ضريبية';
+  const baseEn = simplified ? 'Simplified Tax Invoice' : 'Tax Invoice';
+  const notice = inv.notice ?? (inv.kind === 'sale_return' ? 'credit' : 'invoice');
+  if (notice === 'credit') return [`إشعار دائن — ${base}`, `Credit Note — ${baseEn}`];
+  if (notice === 'debit') return [`إشعار مدين — ${base}`, `Debit Note — ${baseEn}`];
+  return [base, baseEn];
+}
+
+function partyBox(title: string, name: string, address: string, vat: string, extra: string) {
+  return `<div class="box"><h3>${title}</h3>
+    <div><b>الاسم</b>${esc(name || '—')}</div>
+    <div><b>العنوان</b>${esc(address || '—')}</div>
+    <div><b>رقم تسجيل ضريبة القيمة المضافة</b>${esc(vat || '—')}</div>
+    <div><b>المعرف الإضافي (السجل التجاري)</b>${esc(extra || '—')}</div></div>`;
+}
 
 export async function invoiceHtml(inv: any, company: any) {
   const qr = inv.qr ? await QRCode.toDataURL(inv.qr, { margin: 0, width: 220 }) : null;
   const isSale = inv.kind === 'sale' || inv.kind === 'sale_return';
   const titles: Record<string, [string, string]> = {
-    sale: [inv.zatca?.type === 'standard' ? 'فاتورة ضريبية' : 'فاتورة ضريبية مبسطة', inv.zatca?.type === 'standard' ? 'Tax Invoice' : 'Simplified Tax Invoice'],
-    sale_return: ['إشعار دائن (مرتجع مبيعات)', 'Credit Note'],
+    sale: taxTitle(inv),
+    sale_return: taxTitle(inv),
     purchase: ['فاتورة مشتريات', 'Purchase Invoice'],
     purchase_return: ['مرتجع مشتريات', 'Purchase Return'],
   };
   const [t, te] = titles[inv.kind];
-  const rows = inv.lines.map((l: any) => `<tr><td>${l.line_no}</td><td>${esc(l.item_code)}</td><td class="l">${esc(l.item_name)}</td><td>${esc(l.unit_name)}</td>
-    <td>${num(l.qty)}${l.free_qty ? ` <small>+${num(l.free_qty)} مجاني</small>` : ''}</td><td>${money(l.price)}</td><td>${l.discount ? money(l.discount) : '-'}</td>
-    <td>${money(l.net)}</td><td>${l.vat_rate_pct}%</td><td>${money(l.vat)}</td><td><b>${money(l.total)}</b></td></tr>`).join('');
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
-  <div class="head">
+  const rows = isSale
+    ? inv.lines.map((l: any) => `<tr><td class="l">${esc(l.item_name)}${l.item_code ? ` <small>(${esc(l.item_code)})</small>` : ''}</td>
+      <td>${money(l.price)}</td><td>${num(l.qty)} ${esc(l.unit_name || '')}${l.free_qty ? ` <small>+${num(l.free_qty)} مجاني</small>` : ''}</td>
+      <td>${l.discount ? money(l.discount) : '—'}</td><td>${money(l.net)}</td><td>${l.vat_rate_pct}%</td><td>${money(l.vat)}</td><td><b>${money(l.total ?? Number(l.net) + Number(l.vat))}</b></td></tr>`).join('')
+    : inv.lines.map((l: any) => `<tr><td>${l.line_no}</td><td>${esc(l.item_code)}</td><td class="l">${esc(l.item_name)}</td><td>${esc(l.unit_name)}</td>
+      <td>${num(l.qty)}${l.free_qty ? ` <small>+${num(l.free_qty)} مجاني</small>` : ''}</td><td>${money(l.price)}</td><td>${l.discount ? money(l.discount) : '-'}</td>
+      <td>${money(l.net)}</td><td>${l.vat_rate_pct}%</td><td>${money(l.vat)}</td><td><b>${money(l.total)}</b></td></tr>`).join('');
+  const simplified = isSale && (inv.zatca?.type === 'simplified' || (inv.zatca?.type !== 'standard' && !inv.party_vat));
+  const parties = isSale ? `<div class="parties">${partyBox('معلومات البائع', company.name, company.address || inv.seller_address, company.vat_number, company.cr_number)}
+    ${simplified ? '' : partyBox('معلومات المشتري', inv.party_name, inv.party_address, inv.party_vat, inv.party_cr)}</div>` : '';
+  const head = isSale ? `<div class="head">
+    <div class="title" style="text-align:right"><h2>${t}</h2><div class="en">${te}</div></div>
+    <div class="co" style="text-align:left"><div><b>${inv.notice === 'credit' || inv.notice === 'debit' ? 'رقم الإشعار' : 'الرقم التسلسلي للفاتورة'}</b></div><div style="font-size:16px"><b>${esc(inv.number)}</b></div></div>
+  </div>` : `<div class="head">
     <div class="co"><h1>${esc(company.name)}</h1><div>${esc(inv.branch_name)}</div>${company.address ? `<div>${esc(company.address)}</div>` : ''}
       <div>${company.vat_number ? 'الرقم الضريبي: ' + esc(company.vat_number) : ''}${company.cr_number ? ' &nbsp;|&nbsp; السجل التجاري: ' + esc(company.cr_number) : ''}</div>
       ${company.phone ? `<div>هاتف: ${esc(company.phone)}</div>` : ''}</div>
     <div class="title"><h2>${t}</h2><div class="en">${te}</div><div style="margin-top:6px;font-size:14px"><b>رقم ${inv.number}</b></div></div>
+  </div>`;
+  // article 53: the currency, the supply date when it differs from the issue date, and VAT in riyals for another currency
+  const cur = inv.currency || 'SAR', sar = cur === 'SAR';
+  const curName = sar ? 'ريال سعودي (SAR)' : esc(cur);
+  const issueDay = issuedStamp(inv).slice(0, 10);
+  if (isSale) return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
+  ${head}
+  ${parties}
+  <div class="meta">
+    <div><b>تاريخ ووقت الإصدار</b>${esc(issuedStamp(inv))}</div>
+    <div><b>العملة</b>${curName}${sar ? '' : ` — سعر الصرف ${esc(String(inv.rate ?? ''))}`}</div>
+    ${inv.supply_date && inv.supply_date !== issueDay ? `<div><b>تاريخ التوريد</b>${esc(inv.supply_date)}</div>` : ''}
+    ${inv.original_invoice_number ? `<div><b>الفاتورة المرتبطة</b>رقم ${esc(inv.original_invoice_number)}${inv.original_invoice_date ? ` بتاريخ ${esc(inv.original_invoice_date)}` : ''}</div>` : ''}
+    ${inv.notice_reason ? `<div><b>سبب الإشعار</b>${esc(inv.notice_reason)}</div>` : ''}
+    ${inv.payment_method ? `<div><b>طريقة الدفع</b>${inv.payment_method === 'cash' ? 'نقداً' : 'آجل'}</div>` : ''}
   </div>
+  <table><thead><tr><th>المنتج</th><th>سعر الوحدة</th><th>الكمية</th><th>الخصم</th><th>المبلغ الخاضع للضريبة</th><th>نسبة الضريبة</th><th>ضريبة القيمة المضافة</th><th>المجموع شامل الضريبة</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  <div class="bottom">
+    <figure class="qr">${qr ? `<img src="${qr}" alt=""><figcaption>رمز الاستجابة السريعة (QR Code)</figcaption>` : ''}</figure>
+    <div class="totals">
+      ${Number(inv.discount) ? `<div><span>إجمالي الخصم</span><span>${money(inv.discount)}</span></div>` : ''}
+      <div><span>المجموع (غير شامل ضريبة القيمة المضافة)</span><span>${money(inv.net)}</span></div>
+      <div><span>ضريبة القيمة المضافة</span><span>${money(inv.vat)}</span></div>
+      <div class="grand"><span>المجموع مع الضريبة (شامل ضريبة القيمة المضافة)${sar ? '' : ` (${esc(cur)})`}</span><span>${money(inv.total)}</span></div>
+      ${sar ? `<div class="words">${tafqit(inv.total)}</div>` : `<div><span>ضريبة القيمة المضافة بالريال السعودي</span><span>${money(inv.vat_sar ?? 0)}</span></div>`}
+    </div>
+  </div>
+  ${inv.notes ? `<div style="margin-top:8px"><b>ملاحظات:</b> ${esc(inv.notes)}</div>` : ''}
+  <div class="foot"><span>${esc(company.invoice_footer || '')}</span><span>${esc(company.phone ? 'هاتف: ' + company.phone : '')}</span></div>
+  </body></html>`;
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
+  ${head}
   <div class="meta">
     <div><b>التاريخ</b>${inv.date} م — ${hijri(inv.date)}</div>
     <div><b>طريقة الدفع</b>${inv.payment_method === 'cash' ? 'نقداً' : 'آجل'}</div>
@@ -146,5 +220,43 @@ export function entryHtml(e: any, company: any) {
   <table><thead><tr><th>رقم الحساب</th><th>اسم الحساب</th><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody>${rows}</tbody></table>
   <div class="bottom"><div></div><div class="totals"><div class="grand"><span>الإجمالي (ر.س)</span><span>${money(Number(e.total))}</span></div><div class="words">${tafqit(Number(e.total))}</div></div></div>
   <div class="foot"><span>أنشأه: ${esc(e.created_by_name)} · رحّله: ${esc(e.posted_by_name)}</span><span>وقت الترحيل: ${new Date(e.posted_at).toISOString().slice(0, 16).replace('T', ' ')}</span></div>
+  </body></html>`;
+}
+
+// A quotation (2026-11-18): the sale invoice's layout, titled «عرض سعر», with its validity and terms. Not a tax invoice.
+export function quoteHtml(q: any, company: any) {
+  const rows = q.lines.map((l: any, i: number) => `<tr><td>${i + 1}</td><td class="l">${esc(l.item_name)}${l.item_code ? ` <small>(${esc(l.item_code)})</small>` : ''}</td>
+    <td>${esc(l.unit_name || '')}</td><td>${num(l.qty)}</td><td>${money(l.price)}</td><td>${l.discount ? money(l.discount) : '—'}</td><td>${money(l.net)}</td><td>${l.vat_rate_pct}%</td><td>${money(l.vat)}</td><td><b>${money(l.net + l.vat)}</b></td></tr>`).join('');
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
+  <div class="head">
+    <div class="co"><h1>${esc(company.name)}</h1>${company.address ? `<div>${esc(company.address)}</div>` : ''}
+      <div>${company.vat_number ? 'الرقم الضريبي: ' + esc(company.vat_number) : ''}${company.cr_number ? ' &nbsp;|&nbsp; السجل التجاري: ' + esc(company.cr_number) : ''}</div>
+      ${company.phone ? `<div>هاتف: ${esc(company.phone)}</div>` : ''}</div>
+    <div class="title"><h2>عرض سعر</h2><div class="en">Quotation</div><div style="margin-top:6px;font-size:14px"><b>رقم ${esc(q.reference)}</b>${q.version > 1 ? ` — إصدار ${q.version}` : ''}</div></div>
+  </div>
+  <div class="meta">
+    <div><b>التاريخ</b>${esc(q.date)} م — ${hijri(q.date)}</div>
+    <div><b>صالح حتى</b>${esc(q.valid_until || '—')}</div>
+    <div><b>العميل</b>${esc(q.party_name)}${q.contact ? ` — ${esc(q.contact)}` : ''}</div>
+    <div><b>العملة</b>${esc(q.currency)}</div>
+    ${q.rep_name ? `<div><b>المندوب</b>${esc(q.rep_name)}</div>` : ''}
+    ${q.terms_days ? `<div><b>مدة السداد</b>${esc(q.terms_days)} يومًا</div>` : ''}
+  </div>
+  <table><thead><tr><th>#</th><th>الصنف / الخدمة</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>الصافي</th><th>نسبة الضريبة</th><th>الضريبة</th><th>الإجمالي</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  <div class="bottom"><div>
+    ${q.payment_terms ? `<div><b>شروط السداد:</b> ${esc(q.payment_terms)}</div>` : ''}
+    ${q.delivery_terms ? `<div><b>شروط التسليم:</b> ${esc(q.delivery_terms)}</div>` : ''}
+    ${q.notes ? `<div><b>ملاحظات:</b> ${esc(q.notes)}</div>` : ''}
+    <div style="margin-top:6px;color:#555555">هذا عرض سعر وليس فاتورة ضريبية.</div></div>
+    <div class="totals">
+      ${q.discount ? `<div><span>إجمالي الخصم</span><span>${money(q.discount)}</span></div>` : ''}
+      <div><span>الصافي (غير شامل الضريبة)</span><span>${money(q.net)}</span></div>
+      <div><span>ضريبة القيمة المضافة</span><span>${money(q.vat)}</span></div>
+      <div class="grand"><span>الإجمالي شامل الضريبة (${esc(q.currency)})</span><span>${money(q.total)}</span></div>
+      ${q.currency === 'SAR' ? `<div class="words">${tafqit(q.total)}</div>` : ''}
+    </div></div>
+  <div class="sign"><div>المندوب</div><div>المدير</div><div>توقيع العميل بالقبول</div></div>
+  <div class="foot"><span>${esc(company.invoice_footer || '')}</span><span>${esc(company.phone ? 'هاتف: ' + company.phone : '')}</span></div>
   </body></html>`;
 }

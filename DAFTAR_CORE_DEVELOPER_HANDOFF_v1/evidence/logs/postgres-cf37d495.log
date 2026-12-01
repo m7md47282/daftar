@@ -1,0 +1,69 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-10-14 17:06:40.021 UTC [49] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 17:06:40.022 UTC [49] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 17:06:40.023 UTC [52] LOG:  database system was shut down at 2026-10-14 17:06:39 UTC
+2026-10-14 17:06:40.025 UTC [49] LOG:  database system is ready to accept connections
+ done
+server started
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-10-14 17:06:40.126 UTC [49] LOG:  received fast shutdown request
+2026-10-14 17:06:40.126 UTC [49] LOG:  aborting any active transactions
+2026-10-14 17:06:40.127 UTC [49] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+2026-10-14 17:06:40.128 UTC [50] LOG:  shutting down
+2026-10-14 17:06:40.128 UTC [50] LOG:  checkpoint starting: shutdown immediate
+2026-10-14 17:06:40.128 UTC [50] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/14F7180, redo lsn=0/14F7180
+2026-10-14 17:06:40.130 UTC [49] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+sh: locale: not found
+2026-10-14 17:06:39.761 UTC [43] WARNING:  no usable system locales were found
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-10-14 17:06:40.237 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-10-14 17:06:40.238 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-10-14 17:06:40.239 UTC [63] LOG:  database system was shut down at 2026-10-14 17:06:40 UTC
+2026-10-14 17:06:40.240 UTC [1] LOG:  database system is ready to accept connections
+2026-10-14 17:06:41.907 UTC [61] LOG:  checkpoint starting: immediate force wait
+2026-10-14 17:06:41.912 UTC [61] LOG:  checkpoint complete: wrote 1246 buffers (7.6%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.005 s, sync=0.001 s, total=0.006 s; sync files=591, longest=0.001 s, average=0.000 s; distance=15178 kB, estimate=15178 kB; lsn=0/23C9AA0, redo lsn=0/23C9A68
+2026-10-14 17:06:43.741 UTC [82] ERROR:  القالب المنشور ثابت؛ انشر إصداراً جديداً بدل التعديل
+2026-10-14 17:06:43.741 UTC [82] CONTEXT:  PL/pgSQL function forbid_published_template_change() line 3 at RAISE
+2026-10-14 17:06:43.741 UTC [82] STATEMENT:  update chart_templates set name = 'x' where id = $1
+2026-10-14 17:06:47.373 UTC [82] ERROR:  permission denied for table journal_lines
+2026-10-14 17:06:47.373 UTC [82] STATEMENT:  update journal_lines set debit = 1 where true
+2026-10-14 17:06:47.383 UTC [82] ERROR:  permission denied for table journal_entries
+2026-10-14 17:06:47.383 UTC [82] STATEMENT:  delete from journal_entries
+2026-10-14 17:06:48.877 UTC [82] ERROR:  permission denied for table report_snapshots
+2026-10-14 17:06:48.877 UTC [82] STATEMENT:  update report_snapshots set content = $1
+2026-10-14 17:06:50.808 UTC [61] LOG:  checkpoint starting: immediate force wait
+2026-10-14 17:06:50.809 UTC [61] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=4, longest=0.001 s, average=0.000 s; distance=4848 kB, estimate=14145 kB; lsn=0/2885D68, redo lsn=0/2885D30
+2026-10-14 17:06:52.414 UTC [61] LOG:  checkpoint starting: immediate force wait
+2026-10-14 17:06:52.417 UTC [61] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.003 s, sync=0.001 s, total=0.004 s; sync files=7, longest=0.001 s, average=0.000 s; distance=7847 kB, estimate=13515 kB; lsn=0/302FC08, redo lsn=0/302FBD0
