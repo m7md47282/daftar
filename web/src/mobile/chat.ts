@@ -94,7 +94,7 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
     .failed .undo { color: var(--danger); font-weight: 600; }
     /* a new message slides up into place, as in WhatsApp and ChatGPT; history arrives still */
     /* in place at its full size from the first frame: it only rises a little and fades in (nothing grows or shrinks) */
-    .msg.in { animation: msg-in .2s ease-out both; }
+    .msg.arrive { animation: msg-in .2s ease-out both; }
     @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } }
     .ticks .icon { transition: color .25s; }
     .files { display: flex; flex-wrap: wrap; gap: 4px; margin: -2px -5px 4px; }
@@ -289,7 +289,7 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
         @switch (m.role) {
           @case ('user') {
             @let u = asUser(m);
-            <div class="msg me" [class.cont]="i > 0 && items()[i - 1].role === 'user'" [class.in]="u.fresh" [class.failed]="u.st === 'failed'">
+            <div class="msg me" [class.cont]="i > 0 && items()[i - 1].role === 'user'" [class.arrive]="u.fresh" [class.failed]="u.st === 'failed'">
               <div class="bubble" (click)="u.st === 'failed' && retry(u)">
                 @if (asUser(m).files.length) {
                   <div class="files">
@@ -317,7 +317,7 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
           @case ('note') { <div class="snote">{{ noteText(m.text) }}</div> }
           @default {
             @let a = asAi(m);
-            <div class="msg ai" [class.in]="a.fresh">
+            <div class="msg ai" [class.arrive]="a.fresh">
               <div class="bubble">
                 @if (a.plan; as pl) { <ai-plan [plan]="pl" /> }
                 @if (a.tools.length) {

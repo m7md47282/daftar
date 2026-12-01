@@ -320,6 +320,8 @@ function safeLabel(tool: { label: (i: any) => string }, input: any) { try { retu
 function providerError(e: any) {
   const status = e?.status ?? e?.statusCode;
   if (status === 401 || status === 403) return 'مفتاح مزود الذكاء الاصطناعي غير صالح — أبلغ إدارة المنصة';
+  // OpenAI answers 429 both when busy and when the account has no API credit left; only the first passes with time
+  if (status === 429 && /credit|quota|billing/i.test(String(e?.message ?? ''))) return 'انتهى رصيد حساب مزود الذكاء الاصطناعي — أبلغ إدارة المنصة لشحنه';
   if (status === 429) return 'مزود الذكاء الاصطناعي مشغول الآن — حاول بعد قليل';
   if (status === 400) return 'رفض مزود الذكاء الاصطناعي الطلب — قد يكون الملف كبيراً أو غير مدعوم';
   return 'تعذّر الاتصال بمزود الذكاء الاصطناعي — حاول مرة أخرى';
