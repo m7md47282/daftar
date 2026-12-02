@@ -161,7 +161,10 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
     .dlb { display: flex; align-items: center; gap: 10px; border: 0; border-radius: 10px; padding: 8px 10px; background: var(--surface-2); text-align: start; color: var(--ink); width: 100%; }
     .dlb .ic { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-size: 17px; flex: none; }
     .dlb .ic { background: var(--ink); color: var(--brand); }
-    .dlb span { flex: 1; min-width: 0; } .dlb b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dlb small { color: var(--ink-3); font-size: 11.5px; }
+    .dlb span { flex: 1; min-width: 0; }
+    /* the spinner is a span too: it keeps its own round size instead of stretching across the button */
+    .dlb .spin { flex: none; width: 20px; height: 20px; min-width: 20px; box-sizing: border-box; }
+    .dlb b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dlb small { color: var(--ink-3); font-size: 11.5px; }
     .ask { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
     .ask .qt { font-weight: 600; font-size: 14.5px; margin-bottom: 6px; } .ask .qt small { color: var(--ink-3); font-weight: 400; }
     .opts { display: flex; flex-direction: column; gap: 6px; }
@@ -185,7 +188,7 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
     .pf.bad { outline: 2px solid var(--danger); }
     .pf .x { position: absolute; top: 3px; inset-inline-end: 3px; width: 22px; height: 22px; border-radius: 50%; background: rgba(12,12,12,.75); color: #fff; border: 0; display: grid; place-items: center; font-size: 12px; }
     .pf .name { font-size: 10px; padding: 0 4px; text-align: center; overflow: hidden; max-height: 100%; color: var(--ink-2); }
-    .spin { width: 18px; height: 18px; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+    .spin { width: 18px; height: 18px; flex: none; box-sizing: border-box; aspect-ratio: 1; border: 2px solid var(--line); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .row { display: flex; align-items: flex-end; gap: 6px; }
     .field { flex: 1; min-width: 0; display: flex; align-items: flex-end; background: var(--surface); border-radius: 24px; padding: 0 4px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
@@ -979,7 +982,9 @@ export class MobileChat {
     if (this.opening()) return;
     this.opening.set(d.url);
     try {
-      const res = await fetch(this.api.url(d.url), { credentials: this.api.credentials, headers: this.api.headers() });
+      // the agent's links are full API paths (/api/invoices/…/pdf, /api/export/…); api.url() would add a second /api
+      const href = d.url.startsWith('/api/') ? this.api.base + d.url : this.api.url(d.url);
+      const res = await fetch(href, { credentials: this.api.credentials, headers: this.api.headers() });
       if (!res.ok) { const j = await res.json().catch(() => null); throw new Error(j?.error ?? 'تعذّر فتح الملف'); }
       await openFile(await res.blob(), `${d.label}.${d.kind === 'csv' ? 'csv' : 'pdf'}`);
     } catch (e: any) { if (!/cancel/i.test(String(e?.message))) this.ui.toast(e?.message ?? 'تعذّر فتح الملف', 'bad'); }
