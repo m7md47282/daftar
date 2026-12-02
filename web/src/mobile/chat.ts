@@ -10,7 +10,7 @@ import { AiPlan } from '../app/ai/plan';
 import { markdown } from '../app/ai/markdown';
 import { watchChat, type Card, type Download, type Job, type Plan, type Question, type Event as ChatEvent } from '../app/ai/stream';
 import { MobileSession } from './session';
-import { LINKS, appVersion, blobToBase64, haptic, openLink, hideKeyboard, native, onBack, onResume, openFile, pickPhotos, takePhoto, voice, type Picked, type Recording } from './native';
+import { LINKS, appVersion, blobToBase64, haptic, openLink, hideKeyboard, native, onBack, onResume, openFile, downloadFile, pickPhotos, takePhoto, voice, type Picked, type Recording } from './native';
 
 type Tool = { id: string; label: string; state: 'running' | 'done' | 'error' };
 // st: WhatsApp's ticks — sending (clock), sent (✓ the server has it), delivered (✓✓ the agent took it), failed (tap to retry).
@@ -163,6 +163,10 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
     .dlb .ic { background: var(--ink); color: var(--brand); }
     .dlb span { flex: 1; min-width: 0; }
     /* the spinner is a span too: it keeps its own round size instead of stretching across the button */
+    .dlrow { display: flex; gap: 6px; align-items: stretch; }
+    .dlrow .dlb { flex: 1; min-width: 0; }
+    .dlb .dlgo { flex: none; display: inline-flex; align-items: center; gap: 4px; background: var(--ink); color: var(--brand); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; }
+    .dlshare { flex: none; width: 44px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--ink-2); display: grid; place-items: center; font-size: 17px; }
     .dlb .spin { flex: none; width: 20px; height: 20px; min-width: 20px; box-sizing: border-box; }
     .dlb b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .dlb small { color: var(--ink-3); font-size: 11.5px; }
     .ask { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
@@ -554,11 +558,14 @@ const plain = (msg: string) => (/رصيد/.test(msg) && /نفد|انتهى|غي�
   </div>
 
   <ng-template #dlTpl let-d>
-    <button class="dlb" (click)="download(d)" [disabled]="opening() === d.url">
-      <span class="ic" [class]="d.kind"><icon [name]="d.kind === 'pdf' ? 'file-text' : 'table'" /></span>
-      <span><b>{{ d.label }}</b><small>{{ d.kind === 'pdf' ? 'PDF' : 'Excel' }} — اضغط للفتح أو المشاركة</small></span>
-      @if (opening() === d.url) { <span class="spin"></span> } @else { <icon name="share" /> }
-    </button>
+    <div class="dlrow">
+      <button class="dlb" (click)="download(d)" [disabled]="opening() === d.url" [attr.aria-label]="'تنزيل ' + d.label">
+        <span class="ic" [class]="d.kind"><icon [name]="d.kind === 'pdf' ? 'file-text' : 'table'" /></span>
+        <span><b>{{ d.label }}</b><small>{{ d.kind === 'pdf' ? 'PDF' : 'Excel' }} — اضغط للتنزيل</small></span>
+        @if (opening() === d.url) { <span class="spin"></span> } @else { <span class="dlgo"><icon name="download" />تنزيل</span> }
+      </button>
+      <button class="dlshare" (click)="download(d, true)" [disabled]="opening() === d.url" aria-label="مشاركة"><icon name="share" /></button>
+    </div>
   </ng-template>
   `,
 })
@@ -978,7 +985,7 @@ export class MobileChat {
   total(c: Card, side: 'debit' | 'credit') { return c.journal.reduce((s, j) => s + (Number(j[side]) || 0), 0).toFixed(2); }
 
   // a file the agent made: fetched with the person's token, then opened or shared the phone's way
-  async download(d: Download) {
+  async download(d: Download, share = false) {
     if (this.opening()) return;
     this.opening.set(d.url);
     try {
@@ -986,7 +993,9 @@ export class MobileChat {
       const href = d.url.startsWith('/api/') ? this.api.base + d.url : this.api.url(d.url);
       const res = await fetch(href, { credentials: this.api.credentials, headers: this.api.headers() });
       if (!res.ok) { const j = await res.json().catch(() => null); throw new Error(j?.error ?? 'تعذّر فتح الملف'); }
-      await openFile(await res.blob(), `${d.label}.${d.kind === 'csv' ? 'csv' : 'pdf'}`);
+      const name = `${d.label}.${d.kind === 'csv' ? 'csv' : 'pdf'}`;
+      if (share) await openFile(await res.blob(), name);
+      else { const where = await downloadFile(await res.blob(), name); haptic.ok(); this.ui.toast(`تم التنزيل — ${where}`, 'ok'); }
     } catch (e: any) { if (!/cancel/i.test(String(e?.message))) this.ui.toast(e?.message ?? 'تعذّر فتح الملف', 'bad'); }
     finally { this.opening.set(null); }
   }

@@ -8,6 +8,7 @@ import { App } from '@capacitor/app';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { Keyboard } from '@capacitor/keyboard';
 import { Browser } from '@capacitor/browser';
+import { FileOpener } from '@capacitor-community/file-opener';
 
 // The phone's own abilities, in one place. Each call works in a plain browser too (for testing the chat on a
 // computer): there it falls back to the web way or quietly does nothing.
@@ -169,6 +170,39 @@ export async function openFile(blob: Blob, name: string) {
   const safe = name.replace(/[\\/:*?"<>|]/g, '-');
   const w = await Filesystem.writeFile({ path: safe, data: await blobToBase64(blob), directory: Directory.Cache });
   await Share.share({ title: safe, files: [w.uri] });
+}
+
+// Downloading a file the agent made (2026-12-02): it is saved on the phone and opened at once.
+//   iPhone: the app's own folder, shown in the Files app under On My iPhone › Trenaza (Info.plist UIFileSharingEnabled).
+//   Android: the phone's Documents › Trenaza folder; where that is not allowed, the app's own files folder.
+// Returns where the file now lives, to tell the person.
+export async function downloadFile(blob: Blob, name: string): Promise<string> {
+  if (!native) {
+    const href = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = href; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(href), 60_000);
+    return 'التنزيلات';
+  }
+  const safe = name.replace(/[\\/:*?"<>|]/g, '-');
+  const data = await blobToBase64(blob);
+  const ios = platform === 'ios';
+  let uri: string, where: string;
+  if (ios) {
+    uri = (await Filesystem.writeFile({ path: safe, data, directory: Directory.Documents })).uri;
+    where = 'الملفات › على الـ iPhone › Trenaza';
+  } else {
+    try {
+      uri = (await Filesystem.writeFile({ path: `Trenaza/${safe}`, data, directory: Directory.Documents, recursive: true })).uri;
+      where = 'المستندات › Trenaza';
+    } catch {
+      uri = (await Filesystem.writeFile({ path: `Trenaza/${safe}`, data, directory: Directory.External, recursive: true })).uri;
+      where = 'ملفات التطبيق';
+    }
+  }
+  const type = /\.pdf$/i.test(safe) ? 'application/pdf' : /\.csv$/i.test(safe) ? 'text/csv' : blob.type || 'application/octet-stream';
+  // opening is a convenience: the file is already saved if no viewer is installed
+  await FileOpener.open({ filePath: uri, contentType: type, openWithDefault: true }).catch(() => {});
+  return where;
 }
 
 // ---------------------------------------------------------------- talking instead of typing
