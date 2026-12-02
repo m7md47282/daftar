@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
+  "versionCode": 5,
+  "versionName": "1.0.4",
   "url": "https://acc.trenaza.com/download/trenaza.apk",
-  "notes": "فتح ملفات PDF وExcel التي يرسلها المحاسب ومشاركتها، وإصلاح مؤشر التحميل."
+  "notes": "شارك الفواتير من واتساب أو أي تطبيق إلى ترينازا مباشرة، وزر تنزيل يحفظ ملفات PDF وExcel على الجوال ويفتحها."
 }

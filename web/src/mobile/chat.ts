@@ -10,7 +10,7 @@ import { AiPlan } from '../app/ai/plan';
 import { markdown } from '../app/ai/markdown';
 import { watchChat, type Card, type Download, type Job, type Plan, type Question, type Event as ChatEvent } from '../app/ai/stream';
 import { MobileSession } from './session';
-import { LINKS, appVersion, blobToBase64, haptic, openLink, hideKeyboard, native, onBack, onResume, openFile, downloadFile, pickPhotos, takePhoto, voice, type Picked, type Recording } from './native';
+import { LINKS, appVersion, blobToBase64, haptic, openLink, hideKeyboard, native, onBack, onResume, onShared, openFile, downloadFile, pickPhotos, takeShared, takePhoto, voice, type Picked, type Recording } from './native';
 
 type Tool = { id: string; label: string; state: 'running' | 'done' | 'error' };
 // st: WhatsApp's ticks — sending (clock), sent (✓ the server has it), delivered (✓✓ the agent took it), failed (tap to retry).
@@ -703,11 +703,14 @@ export class MobileChat {
   constructor() {
     void this.loadStatus();
     void this.loadList();
+    // files shared to the app (Android «Share → Trenaza»): at start, and whenever another app shares while it is open
+    void this.receiveShared();
+    const offShared = onShared(() => void this.receiveShared());
     const poll = setInterval(() => { if (this.convs().some((c) => c.running)) void this.loadList(); }, 5000);
     const offBack = onBack(() => this.back());
     // back from the background: catch up with the chat (it kept working on the server)
     const offResume = onResume(() => { const id = this.convId(); if (id && !this.sub) void this.watch(id); void this.loadList(); });
-    inject(DestroyRef).onDestroy(() => { clearInterval(poll); this.sub?.abort(); offBack(); offResume(); this.rec?.cancel(); if (this.recTimer) clearInterval(this.recTimer); for (const u of Object.values(this.blobs())) URL.revokeObjectURL(u); });
+    inject(DestroyRef).onDestroy(() => { clearInterval(poll); this.sub?.abort(); offBack(); offResume(); offShared(); this.rec?.cancel(); if (this.recTimer) clearInterval(this.recTimer); for (const u of Object.values(this.blobs())) URL.revokeObjectURL(u); });
   }
 
   // ---------------------------------------------------------------- data
@@ -746,6 +749,17 @@ export class MobileChat {
   }
   private reset() { this.sub?.abort(); this.sub = null; this.cur = null; this.rated.set(new Set()); this.busy.set(false); this.queue.set([]); this.items.set([]); this.convId.set(null); this.title.set(''); }
   newChat() { this.reset(); this.closeAll(); this.uploads.set([]); haptic.tap(); }
+  // a share from another app starts a new chat with the files attached, ready to send with a word or two
+  private async receiveShared() {
+    const s = await takeShared();
+    if (!s) return;
+    this.newChat();
+    for (const f of s.files) await this.upload(f);
+    if (s.text) this.draft.set(s.text);
+    if (s.skipped.length) this.ui.toast(`لم يُرفق: ${s.skipped.join('، ')} — الحد عشرة ملفات بحجم ١٠ ميجابايت`, 'bad');
+    else if (s.files.length) this.ui.toast('أُرفقت الملفات — اكتب ما تريد من المحاسب ثم أرسل', 'ok');
+    queueMicrotask(() => this.boxEl()?.nativeElement.focus());
+  }
 
   // ---------------------------------------------------------------- sending
   useIdea(text: string) { this.draft.set(text); queueMicrotask(() => { const el = this.boxEl()?.nativeElement; if (el) { el.focus(); this.autosize(el); } }); }

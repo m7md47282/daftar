@@ -1,4 +1,4 @@
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { Capacitor, SystemBars, SystemBarsStyle, registerPlugin } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
@@ -247,3 +247,25 @@ export const voice = {
     };
   },
 };
+
+// ---------------------------------------------------------------- «Share → Trenaza» (Android, 2026-12-02)
+// Files shared to the app from WhatsApp, Gmail or Files are read by the app's own Android plugin
+// (android/…/ShareInPlugin.java) and wait there until the chat takes them. iPhone has no share target yet.
+export type SharedIn = { files: Picked[]; skipped: string[]; text: string };
+type RawShare = { files?: { name: string; mime: string; data: string }[]; skipped?: string[]; text?: string };
+const ShareIn = registerPlugin<{ take(): Promise<RawShare>; addListener(e: 'shared', cb: () => void): Promise<{ remove(): Promise<void> }> }>('ShareIn');
+export async function takeShared(): Promise<SharedIn | null> {
+  if (platform !== 'android') return null;
+  try {
+    const r = await ShareIn.take();
+    const files = (r.files ?? []).map((f) => ({ name: f.name, mime: f.mime || 'application/octet-stream', data: f.data,
+      preview: /^image\//.test(f.mime) ? `data:${f.mime};base64,${f.data}` : '' }));
+    const out = { files, skipped: r.skipped ?? [], text: (r.text ?? '').trim() };
+    return out.files.length || out.skipped.length || out.text ? out : null;
+  } catch { return null; }
+}
+export function onShared(cb: () => void): () => void {
+  if (platform !== 'android') return () => {};
+  const h = ShareIn.addListener('shared', cb);
+  return () => { void h.then((x) => x.remove()); };
+}
