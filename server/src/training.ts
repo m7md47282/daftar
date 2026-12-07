@@ -90,6 +90,9 @@ export function signPass(claims: Omit<LaunchClaims, 'iat' | 'exp' | 'jti'> & Par
 // ------------------------------------------------------------------ the instance guard
 // A training instance holds only practice companies (TR-…), demos, and the expert accountant's own TRAIN company.
 async function assertTrainingInstance() {
+  // TRAINING_SHARED_WITH_LIVE=1: the live Daftar also hosts the practice companies. Safe because every training call
+  // only ever reaches a TR- company derived from the trainee's id (codeFor), never a customer's company.
+  if (process.env.TRAINING_SHARED_WITH_LIVE === '1') return;
   const { rows: [r] } = await platformTx((t) => t.query(
     `select count(*)::int as n from companies where not is_demo and code not like $1 and code <> 'TRAIN'`, [`${TRAINING_CODE_PREFIX}%`]));
   if (r.n > 0) fail('هذه النسخة من دفتر ليست نسخة التدريب — لا يمكن الدخول من منصة التدريب هنا', 403);
