@@ -2,6 +2,7 @@ import puppeteer, { type Browser } from 'puppeteer-core';
 import QRCode from 'qrcode';
 import { env } from '../env.ts';
 import { tafqit } from './tafqit.ts';
+import { applyBrand, type InvoiceBrand } from './template.ts';
 
 let browser: Promise<Browser> | null = null;
 function getBrowser() {
@@ -61,6 +62,11 @@ td{padding:6px 5px;border-bottom:1px solid #e3e6ec;text-align:center} td.l{text-
 .box h3{margin:0 0 6px;font-size:11px}
 .box div{line-height:1.7} .box b{color:#555555;font-weight:500;display:inline-block;min-width:168px}
 .qr figcaption{font-size:10px;color:#555555;margin-top:4px}
+.brand-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+.brand-copy{flex:1} img.logo{max-height:72px;max-width:180px;object-fit:contain}
+.brand-sign{display:flex;justify-content:flex-end;margin-top:14px} img.sign-img{max-height:72px;max-width:180px;object-fit:contain}
+.brand-foot{margin-top:8px;color:#555555;font-size:10px;border-top:1px solid #e3e6ec;padding-top:6px}
+.zatca-lock{display:block !important;visibility:visible !important;opacity:1 !important;position:static !important;height:auto !important;max-height:none !important;overflow:visible !important;transform:none !important}
 @media print { .compact .meta{grid-template-columns:1fr} }`;
 
 const issuedStamp = (inv: any) => {
@@ -91,7 +97,13 @@ function partyBox(title: string, name: string, address: string, vat: string, ext
     <div><b>المعرف الإضافي (السجل التجاري)</b>${esc(extra || '—')}</div></div>`;
 }
 
-export async function invoiceHtml(inv: any, company: any) {
+function finish(inner: string, company: any, template?: InvoiceBrand | null) {
+  const footer = [company.invoice_footer, company.phone ? 'هاتف: ' + company.phone : ''].filter(Boolean).join(' — ');
+  const body = template ? applyBrand(template, inner, esc(footer)) : inner;
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
+}
+
+export async function invoiceHtml(inv: any, company: any, template?: InvoiceBrand | null) {
   const qr = inv.qr ? await QRCode.toDataURL(inv.qr, { margin: 0, width: 220 }) : null;
   const isSale = inv.kind === 'sale' || inv.kind === 'sale_return';
   const titles: Record<string, [string, string]> = {
@@ -124,8 +136,8 @@ export async function invoiceHtml(inv: any, company: any) {
   const cur = inv.currency || 'SAR', sar = cur === 'SAR';
   const curName = sar ? 'ريال سعودي (SAR)' : esc(cur);
   const issueDay = issuedStamp(inv).slice(0, 10);
-  if (isSale) return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
-  ${head}
+  if (isSale) {
+    const inner = `${head}
   ${parties}
   <div class="meta">
     <div><b>تاريخ ووقت الإصدار</b>${esc(issuedStamp(inv))}</div>
@@ -148,9 +160,10 @@ export async function invoiceHtml(inv: any, company: any) {
     </div>
   </div>
   ${inv.notes ? `<div style="margin-top:8px"><b>ملاحظات:</b> ${esc(inv.notes)}</div>` : ''}
-  <div class="foot"><span>${esc(company.invoice_footer || '')}</span><span>${esc(company.phone ? 'هاتف: ' + company.phone : '')}</span></div>
-  </body></html>`;
-  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body>
+  ${template ? '' : `<div class="foot"><span>${esc(company.invoice_footer || '')}</span><span>${esc(company.phone ? 'هاتف: ' + company.phone : '')}</span></div>`}`;
+    return finish(inner, company, template);
+  }
+  const inner = `
   ${head}
   <div class="meta">
     <div><b>التاريخ</b>${inv.date} م — ${hijri(inv.date)}</div>
@@ -178,8 +191,19 @@ export async function invoiceHtml(inv: any, company: any) {
     </div>
   </div>
   <div class="sign"><div>المستلم</div><div>المحاسب</div></div>
-  <div class="foot"><span>${esc(company.invoice_footer || 'شكراً لتعاملكم معنا')}</span><span>أعدّها: ${esc(inv.created_by_name)}</span></div>
-  </body></html>`;
+  ${template ? '' : `<div class="foot"><span>${esc(company.invoice_footer || 'شكراً لتعاملكم معنا')}</span><span>أعدّها: ${esc(inv.created_by_name)}</span></div>`}`;
+  return finish(inner, company, template);
+}
+
+// A fixed standard invoice so a template can be seen before any real invoice is posted.
+export function previewInvoiceHtml(company: any, template: InvoiceBrand) {
+  return invoiceHtml({
+    kind: 'sale', number: '1001', date: '2026-11-16', created_at: '2026-11-16T12:00:00Z',
+    zatca: { type: 'standard' }, currency: 'SAR', payment_method: 'credit',
+    party_name: 'شركة الأفق التجارية', party_address: 'جدة', party_vat: '311258746900003', party_cr: '4030987654',
+    lines: [{ item_name: 'قماش قطن', item_code: 'CTN-150', price: 80, qty: 25, unit_name: 'متر', discount: 0, net: 2000, vat_rate_pct: 15, vat: 300, total: 2300 }],
+    discount: 0, net: 2000, vat: 300, total: 2300, qr: 'preview',
+  }, company, template);
 }
 
 export function voucherHtml(v: any, company: any) {

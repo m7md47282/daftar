@@ -25,6 +25,7 @@ import { StructureForm } from '../files/structure';
 import { VatReport, StockReport, ItemMovement, DocList, PartyBalances, TradingAccount, AgingReport, TaxInvoices, TaxJournal } from '../reports/reports';
 import { ReportsHub } from '../reports/hub';
 import { CompanySettings, AccessLog, AiSettings, PasswordSettings } from '../settings/settings';
+import { InvoiceTemplates } from '../settings/invoice-templates';
 import { CurrencyList, CurrencyNew } from '../settings/currencies';
 import { VatList, TaxCard, TaxAuthorization, ImportDisclosure } from '../settings/vat';
 import { EinvoiceSettings } from '../settings/einvoice';
@@ -283,7 +284,7 @@ export const NAV: NavSection[] = [
     row('شروط الدفع', 'settings-payment-terms', { icon: 'calendar-range' }),
     row('وسائل الدفع', 'settings-payment-methods', { icon: 'wallet' }),
     row('ترقيم المستندات', 'settings-numbering', { icon: 'file-text' }),
-    row('تفاصيل الفواتير وقوالب الطباعة', 'settings-invoice-layout', { icon: 'printer' }),
+    row('تفاصيل الفواتير وقوالب الطباعة', 'settings-invoice-layout', { icon: 'printer', owner: true, screen: s('settings/invoice-templates', 'قوالب طباعة الفاتورة', InvoiceTemplates) }),
     row('الربط الإلكتروني والتكاملات', 'settings-integrations', { icon: 'share' }),
     row('المستخدمون والأدوار والصلاحيات', 'settings-users', { icon: 'user-cog', owner: true, screen: s('settings/users', 'المستخدمون والأدوار والصلاحيات', MembersView) }),
     row('مستويات الموافقة والاعتماد', 'settings-approvals', { icon: 'clipboard-check' }),

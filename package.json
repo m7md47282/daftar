@@ -10,6 +10,7 @@
     "db:migrate": "node server/scripts/migrate.ts",
     "dev:api": "node --watch server/src/main.ts",
     "dev:web": "pnpm --filter web start",
+    "dev:training": "bash scripts/dev-training.sh",
     "deploy:demo": "bash deploy/demo.sh",
     "typecheck:server": "node web/node_modules/typescript/bin/tsc --noEmit -p server/tsconfig.json",
     "typecheck:web": "node web/node_modules/typescript/bin/tsc --noEmit -p web/tsconfig.app.json",

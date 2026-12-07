@@ -1,5 +1,6 @@
 node_modules
 .env
+.env.training
 dist
 
 # the Android app build output (published by web/scripts/release-android.sh) and local SDK path

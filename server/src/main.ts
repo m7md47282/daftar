@@ -5,6 +5,7 @@ import { pool } from './db/pools.ts';
 import { closeBrowser } from './pdf/render.ts';
 import { ensureIndex } from './ai/knowledge.ts';
 import { ensureTrainer } from './trainer.ts';
+import { refillPool } from './training.ts';
 import { startSweep } from './einvoice/service.ts';
 
 if (process.env.NODE_ENV === 'production') {
@@ -30,6 +31,8 @@ ensureIndex().catch((e) => console.error('knowledge reindex failed', e));
 // documents waiting for the authority go out every minute (clearance and reporting, oldest first)
 if (process.env.EINVOICE_SWEEP !== 'off') startSweep();
 ensureTrainer().then(() => console.log('trainer account ready')).catch((e) => console.error('trainer seed failed', e));
+// training instance only: keep a few practice companies filled so a trainee's first visit doesn't wait
+refillPool();
 
 // Cloud Run sends SIGTERM before stopping an instance: finish in-flight requests, then close pools.
 for (const sig of ['SIGTERM', 'SIGINT'] as const) {

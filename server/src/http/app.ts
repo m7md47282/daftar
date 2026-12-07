@@ -47,7 +47,9 @@ import * as VAT from '../trader/vat.ts';
 import * as UNIT from '../trader/units.ts';
 import * as CAT from '../trader/categories.ts';
 import * as PROD from '../trader/products.ts';
-import { htmlToPdf, invoiceHtml, voucherHtml, entryHtml, quoteHtml } from '../pdf/render.ts';
+import { htmlToPdf, invoiceHtml, previewInvoiceHtml, voucherHtml, entryHtml, quoteHtml } from '../pdf/render.ts';
+import * as BRAND from '../trader/invoice-templates.ts';
+import { readBrand } from '../pdf/template.ts';
 import { transcript, noteCard, effortFor, exchangeAt, buildSystem, onboardingOpen } from '../ai/agent.ts';
 import * as BRAIN from '../ai/brain.ts';
 import * as LIVE from '../ai/live.ts';
@@ -63,6 +65,7 @@ import { aiCallOf, markBefore, recordEffect, bindGateway } from '../ai/gateway.t
 import { toCsv } from './export.ts';
 import { parseRequestJson } from './json.ts';
 import { seedDemo } from '../demo.ts';
+import * as TRAIN from '../training.ts';
 
 const COOKIE = 'daftar_session';
 // the session: the browser's cookie, or the phone app's bearer token
@@ -224,6 +227,32 @@ export function buildApp() {
   });
   // The expert accountant used to open here with one click and no password. That account belongs to every real
   // company, so since 2026-12-01 it signs in with its username and password like anyone else (website and app).
+  // Training instance only: Tadreeb (منصة التدريب) sends the browser here with a one-click signed pass.
+  app.get('/api/training/launch', async (req, reply) => {
+    try {
+      const { token, companyId } = await TRAIN.launch(String(q(req).t ?? ''), req.ip);
+      setSession(reply, token);
+      return reply.redirect(`/?company=${companyId}`, 302);
+    } catch (e: any) {
+      const msg = e instanceof DomainError ? e.message : 'تعذّر فتح دفتر التدريب — حاول مرة أخرى';
+      if (!(e instanceof DomainError)) console.error('training launch failed', e);
+      const safe = msg.replace(/[&<>"]/g, (ch: string) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[ch]);
+      return reply.code(e?.status ?? 500).type('text/html; charset=utf-8').send(
+        `<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>دفتر — التدريب</title>` +
+        `<body style="font-family:system-ui;max-width:32rem;margin:15vh auto;padding:0 1rem;line-height:1.8"><h1 style="font-size:1.25rem">دفتر — التدريب</h1><p>${safe}</p></body></html>`);
+    }
+  });
+  // Training instance only: Tadreeb's server reads a trainee's records to check their work (signed, short-lived).
+  app.get('/api/training/catalog', async (req) => {
+    const h = String(req.headers.authorization ?? '');
+    if (!h.startsWith('Bearer ')) fail('مطلوب توقيع منصة التدريب', 401);
+    return TRAIN.catalog(h.slice(7));
+  });
+  app.get('/api/training/records', async (req) => {
+    const h = String(req.headers.authorization ?? '');
+    if (!h.startsWith('Bearer ')) fail('مطلوب توقيع منصة التدريب', 401);
+    return TRAIN.records(h.slice(7), { scope: q(req).scope });
+  });
   app.post('/api/auth/trainer', async () => fail('دخول المحاسب الخبير باسم المستخدم وكلمة المرور', 410));
   // invitations: public preview + acceptance (new person sets credentials; existing person must be logged in as themself)
   app.get('/api/invitations/:token', async (req) => platformTx((t) => CO.invitationInfo(t, p(req).token)));
@@ -247,6 +276,16 @@ export function buildApp() {
     return { ...co, role: c.role, branch_id: c.branchId, grants: c.grants ?? null, template: tpl, seats: await CO.seatUsage(t, c.companyId) };
   }));
   app.patch('/api/company', (req: Req) => T(req, (t, c) => M.updateCompany(t, c, b(req))));
+  app.get('/api/invoice-templates', (req: Req) => T(req, (t, c) => BRAND.list(t, c)));
+  app.post('/api/invoice-templates/preview', (req: Req) => T(req, async (t, c) => {
+    mgr(c);
+    return { html: await previewInvoiceHtml(await M.getCompany(t, c), readBrand(b(req))) };
+  }));
+  app.post('/api/invoice-templates', (req: Req) => T(req, (t, c) => BRAND.save(t, c, b(req))));
+  app.get('/api/invoice-templates/:id', (req: Req) => T(req, (t, c) => BRAND.get(t, c, id(req))));
+  app.patch('/api/invoice-templates/:id', (req: Req) => T(req, (t, c) => BRAND.save(t, c, b(req), id(req))));
+  app.post('/api/invoice-templates/:id/default', (req: Req) => T(req, (t, c) => BRAND.makeDefault(t, c, id(req))));
+  app.delete('/api/invoice-templates/:id', (req: Req) => T(req, (t, c) => BRAND.remove(t, c, id(req))));
   app.get('/api/structure', (req: Req) => T(req, (t, c) => M.structure(t, c)));
   app.post('/api/branches', (req: Req) => T(req, (t, c) => M.createBranch(t, c, b(req))));
   app.post('/api/cost-centers', (req: Req) => T(req, (t, c) => M.createSimple(t, c, 'cost_centers', b(req))));
@@ -774,7 +813,7 @@ export function buildApp() {
     const { pdf, name } = await T(req, async (t, c) => {
       const i = await SFIN.invoicePrint(t, c, id(req));
       const co = await M.getCompany(t, c);
-      return { pdf: await htmlToPdf(await invoiceHtml(i, co), co.paper), name: `sale-${i.number}.pdf` };
+      return { pdf: await htmlToPdf(await invoiceHtml(i, co, await BRAND.active(t, c)), co.paper), name: `sale-${i.number}.pdf` };
     });
     return reply.type('application/pdf').header('content-disposition', `inline; filename="${name}"`).send(pdf);
   });
@@ -785,7 +824,7 @@ export function buildApp() {
     const { pdf, name } = await T(req, async (t, c) => {
       const i = await SFIN.notePrint(t, c, id(req));
       const co = await M.getCompany(t, c);
-      return { pdf: await htmlToPdf(await invoiceHtml(i, co), co.paper), name: `${i.notice}-note-${i.number}.pdf` };
+      return { pdf: await htmlToPdf(await invoiceHtml(i, co, await BRAND.active(t, c)), co.paper), name: `${i.notice}-note-${i.number}.pdf` };
     });
     return reply.type('application/pdf').header('content-disposition', `inline; filename="${name}"`).send(pdf);
   });
@@ -849,7 +888,7 @@ export function buildApp() {
   const invoicePdf = async (t: Tx, c: Ctx, id: number) => {
     const i = await inv.getInvoice(t, c, id);
     const co = await M.getCompany(t, c);
-    return { pdf: await htmlToPdf(await invoiceHtml(i, co), co.paper), name: `${i.kind}-${i.number}.pdf` };
+    return { pdf: await htmlToPdf(await invoiceHtml(i, co, await BRAND.active(t, c)), co.paper), name: `${i.kind}-${i.number}.pdf` };
   };
   app.get('/api/invoices/id/:id/pdf', async (req: Req, reply) => {
     const { pdf, name } = await T(req, (t, c) => invoicePdf(t, c, Number(p(req).id)));

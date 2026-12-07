@@ -96,7 +96,7 @@ export async function login(username: string, password: string, ip?: string, hou
   if (recent.by_user >= LOGIN_MAX_PER_USER || recent.by_ip >= LOGIN_MAX_PER_IP) fail('محاولات دخول فاشلة كثيرة — حاول بعد ربع ساعة', 429);
   const { rows: [u] } = await pool.query('select * from users where lower(username) = lower($1)', [name]);
   // Demo users share a known password, so they can only enter through the demo session link, never this form.
-  if (!u || !u.active || /^demo-(mgr|emp)-/.test(u.username) || !verifyPassword(String(password ?? ''), u.password_hash)) {
+  if (!u || !u.active || /^(demo-(mgr|emp)-|tadreeb-)/.test(u.username) || !verifyPassword(String(password ?? ''), u.password_hash)) {
     await pool.query(`insert into platform_audit(user_id, action, detail) values ($1, 'login.failed', $2)`, [u?.id ?? null, JSON.stringify({ username: name, ip: ip ?? null })]);
     fail('اسم المستخدم أو كلمة المرور غير صحيحة', 401);
   }

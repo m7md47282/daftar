@@ -49,7 +49,7 @@ async function build() {
        ai_monthly_credits_milli = case when ai_monthly_credits_milli = 0 then 5000000 else ai_monthly_credits_milli end
      where id = $1`, [company.id]));
   // every other real company (companies created later join in createCompany)
-  const { rows: others } = await platformTx((t) => t.query('select id from companies where not is_demo and id <> $1', [company.id]));
+  const { rows: others } = await platformTx((t) => t.query(`select id from companies where not is_demo and id <> $1 and code not like 'TR-%'`, [company.id]));
   for (const o of others) await platformTx(async (t) => {
     await t.query(`select set_config('app.company_id', $1, true)`, [String(o.id)]);
     await joinTrainer(t, o.id);

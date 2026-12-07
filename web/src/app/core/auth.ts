@@ -36,6 +36,12 @@ export class Auth {
 
   // who am I + which company this window works in
   async load() {
+    // arriving from the training platform: the server already signed us in and says which company to open
+    const arrived = Number(new URLSearchParams(location.search).get('company') || 0);
+    if (arrived > 0) {
+      sessionStorage.setItem(KEY, String(arrived));
+      history.replaceState(history.state, '', location.pathname + location.hash);
+    }
     try {
       const r = await this.api.get<{ user: any; companies: Company[] }>('/auth/me', undefined, { quiet: true });
       this.me.set(r.user); this.companies.set(r.companies);

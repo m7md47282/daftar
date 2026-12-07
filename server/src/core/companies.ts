@@ -20,7 +20,7 @@ export type NewCompany = { code: string; name: string; activity?: string; seat_l
   vat_number?: string; cr_number?: string; manager_email: string; manager_name: string };
 
 // Runs on the platform path. Returns the manager's one-time invitation link token.
-export async function createCompany(tx: Tx, platformUserId: number, input: NewCompany, opts: { isDemo?: boolean } = {}) {
+export async function createCompany(tx: Tx, platformUserId: number, input: NewCompany, opts: { isDemo?: boolean; training?: boolean } = {}) {
   const code = input.code?.trim(), name = input.name?.trim();
   if (!code || !name) fail('رمز الشركة واسمها مطلوبان');
   const { rows: dup } = await tx.query('select 1 from companies where lower(code) = lower($1)', [code]);
@@ -41,7 +41,8 @@ export async function createCompany(tx: Tx, platformUserId: number, input: NewCo
   let token: string | null = null;
   if (input.manager_email) token = (await createInvitation(tx, co.id, platformUserId, { role: 'manager', email: input.manager_email, display_name: input.manager_name })).token;
   await tx.query('insert into platform_audit(user_id, company_id, action, detail) values ($1,$2,$3,$4)', [platformUserId, co.id, 'company.create', JSON.stringify({ code, name })]);
-  if (!opts.isDemo) await joinTrainer(tx, co.id);
+  // a trainee's practice company (training instance) is theirs alone: the expert accountant doesn't join it
+  if (!opts.isDemo && !opts.training) await joinTrainer(tx, co.id);
   return { company: co, manager_invite_token: token };
 }
 
