@@ -144,6 +144,7 @@ const blankCard = () => ({ reference: '', name: '', trade_name: '', scope: 'loca
     <button class="btn" [disabled]="busy()" (click)="preview()"><icon name="search" />معاينة بيانات العميل</button>
     @if (saved(); as s) {
       @if (s.card.stopped) { <button class="btn" (click)="status('activate')">إعادة تفعيل العميل</button> } @else { <button class="btn" (click)="status('stop')">إيقاف العميل</button> }
+      @if (!s.documents?.length) { <button class="btn danger" [disabled]="busy()" (click)="remove()" title="للبطاقة التي لم تُستخدم في أي عملية"><icon name="trash" />حذف العميل</button> }
       <button class="btn" [disabled]="s.card.stopped" (click)="tabs.go('/sales/quotes/new?party=' + s.card.id)">إنشاء عرض سعر</button>
       <button class="btn" [disabled]="s.card.stopped" (click)="tabs.go('/sales/orders/new?party=' + s.card.id)">إنشاء أمر بيع</button>
       <button class="btn" [disabled]="s.card.stopped" (click)="tabs.go('/sales/invoices/new?party=' + s.card.id)">إنشاء فاتورة مبيعات</button>
@@ -236,6 +237,20 @@ export class CustomerCard implements OnInit {
     await this.cat.load(true);
     if (!this.cur()) { this.rid.set(s.card.id); this.tabs.retarget(this.tabId(), `/sales/customers/${s.card.id}`, s.card.name); }
     await this.reload();
+  }
+  // only a card no document, entry or voucher ever used; the server checks every use and refuses with what it found
+  async remove() {
+    const s = this.saved();
+    if (!s) return;
+    if (!(await this.ui.confirm('حذف بطاقة العميل', `ستُحذف بطاقة «${s.card.name}» (${s.card.reference}) نهائياً. الحذف متاح فقط لبطاقة لم تُستخدم في أي مستند أو قيد أو سند؛ للبطاقة المستخدمة استخدم «إيقاف العميل».`, 'حذف', true))) return;
+    this.busy.set(true);
+    try {
+      await this.api.del(`/sales/customers/${s.card.id}`);
+      this.ui.toast(`حُذفت بطاقة العميل ${s.card.reference}`, 'ok');
+      await this.cat.load(true);
+      this.dirty.set(false);
+      this.tabs.close(this.tabId());
+    } catch (e) { this.fail(e); } finally { this.busy.set(false); }
   }
   async status(action: 'stop' | 'activate') {
     const reason = await this.ui.prompt(action === 'stop' ? 'إيقاف العميل' : 'إعادة تفعيل العميل', action === 'stop' ? 'يوقف التعاملات الجديدة؛ الديون والقبض باقية.' : 'يعيد إتاحة التعامل الجديد.',

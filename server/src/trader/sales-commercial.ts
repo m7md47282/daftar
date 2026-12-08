@@ -387,6 +387,56 @@ export async function setCustomerStatus(tx: Tx, c: Ctx, id: number, input: { act
   return readCustomer(tx, c, id);
 }
 
+// Deleting a customer card is for a card entered by mistake that nothing ever used. Every table that refers to a party
+// (found in the catalogue, so a table added later is covered too) is checked, plus the drafts that keep the customer
+// in their JSON. A card with any trace is refused with what uses it; stopping it (إيقاف العميل) is then the way.
+const PARTY_OWNED = new Set(['party_branches', 'customer_addresses']);
+const USE_LABEL: Record<string, string> = {
+  journal_lines: 'قيود يومية', invoices: 'فواتير', voucher_lines: 'سندات', sal_documents: 'فواتير ومستندات مبيعات', sal_open: 'أرصدة مفتوحة',
+  sales_quotes: 'عروض أسعار', sales_orders: 'أوامر بيع', sales_reservations: 'حجوزات', sal_reservations: 'حجوزات', sales_dispatches: 'أذونات صرف',
+  sales_delivery_parts: 'تسليمات', sales_issue_lines: 'صرف بضاعة', sales_returns: 'مرتجعات', sales_advance_requests: 'طلبات دفعات مقدمة',
+  sales_writeoffs: 'شطب ديون', sales_ecl: 'مخصص خسائر ائتمانية', sales_exceptions: 'استثناءات مبيعات', attachments: 'مرفقات', price_lists: 'قوائم أسعار',
+  fabric_documents: 'مستندات أقمشة', pur_documents: 'مستندات مشتريات', pur_drafts: 'مسودات مشتريات', purchase_orders: 'أوامر شراء', supplier_open: 'أرصدة موردين',
+  settlement_documents: 'تسويات', cargo_shipments: 'شحنات', trade_plans: 'خطط تجارية', unallocated_cost: 'تكاليف غير موزعة', supplier_claims: 'مطالبات',
+  party_account_log: 'سجل حسابات الطرف', shipments: 'شحنات', parties: 'بطاقة مورد مرتبطة به', drafts: 'مسودات قيود', sales_drafts: 'مسودات مبيعات',
+};
+export async function customerUsage(tx: Tx, c: Ctx, id: number) {
+  const { rows: refs } = await tx.query(
+    `select k.conrelid::regclass::text as tbl, a.attname as col from pg_constraint k
+       join pg_attribute a on a.attrelid = k.conrelid and a.attnum = any(k.conkey)
+      where k.contype = 'f' and k.confrelid = 'parties'::regclass and a.attname <> 'company_id'`);
+  const used = new Set<string>();
+  for (const r of refs) {
+    if (PARTY_OWNED.has(r.tbl) || !/^[a-z_][a-z0-9_]*$/.test(r.tbl) || !/^[a-z_][a-z0-9_]*$/.test(r.col)) continue;
+    const { rows } = await tx.query(`select 1 from ${r.tbl} where ${r.col} = $1 limit 1`, [id]);
+    if (rows.length) used.add(USE_LABEL[r.tbl] ?? r.tbl);
+  }
+  const { rows: [d] } = await tx.query(
+    `select exists (select 1 from sales_drafts where company_id = $1 and payload->>'party_id' = $2::text) as sales,
+            exists (select 1 from drafts where company_id = $1 and status in ('draft','deferred') and exists (select 1 from jsonb_array_elements(case when jsonb_typeof(lines) = 'array' then lines else '[]'::jsonb end) e where e->>'party_id' = $2::text)) as journal`,
+    [c.companyId, id]);
+  if (d.sales) used.add(USE_LABEL.sales_drafts);
+  if (d.journal) used.add(USE_LABEL.drafts);
+  return [...used];
+}
+export async function deleteCustomer(tx: Tx, c: Ctx, id: number) {
+  requireWrite(c);
+  const { rows: [p] } = await tx.query(`select * from parties where id = $1 and company_id = $2 and kind = 'customer' for update`, [id, c.companyId]);
+  if (!p) fail('العميل غير موجود', 404);
+  if (c.role === 'employee' && c.branchId) {
+    // a branch accountant removes only a card of his own branch, as he may only create those
+    const { rows: br } = await tx.query('select branch_id from party_branches where party_id = $1', [id]);
+    if (p.branch_access !== 'selected' || br.some((b) => b.branch_id !== c.branchId)) fail('حذف بطاقة عميل متاحة لفروع أخرى للمدير', 403, { code: 'not_permitted' });
+  }
+  const used = await customerUsage(tx, c, id);
+  if (used.length) fail(`لا يمكن حذف بطاقة العميل «${p.name}» لأنها مستخدمة في: ${used.join('، ')}. الحذف للبطاقة التي لم تُستخدم في أي عملية؛ استخدم «إيقاف العميل» بدلاً منه.`, 409, { code: 'in_use', uses: used });
+  await tx.query('delete from party_branches where party_id = $1', [id]);
+  await tx.query('delete from customer_addresses where party_id = $1', [id]);
+  await tx.query('delete from parties where id = $1 and company_id = $2', [id, c.companyId]);
+  await audit(tx, c, 'customer.delete', 'party', id, { before: { reference: p.reference, name: p.name, billing: p.billing, vat_number: p.vat_number } });
+  return { ok: true, id, name: p.name, reference: p.reference };
+}
+
 // What a customer owes and is owed, read from the sales engine and the older invoices; never a field on the card.
 export async function customerBalances(tx: Tx, c: Ctx, partyId: number, asOf = today()) {
   const { rows } = await tx.query(

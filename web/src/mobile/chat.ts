@@ -980,8 +980,11 @@ export class MobileChat {
       const owner = this.items().find((m): m is AiItem => m.role === 'assistant' && (m as AiItem).cards.includes(c));
       if (owner) { owner.happy = true; setTimeout(() => { owner.happy = false; this.touch(); }, 1800); }
       haptic.ok();
-      this.ui.toast(`تم الحفظ${r.result?.number ? ' — رقم ' + r.result.number : ''}`, 'ok');
+      this.ui.toast(`تم الحفظ${r.result?.number ? ' — رقم ' + r.result.number : ''}${r.readback ? ' — ' + (r.readback.split('. ').pop() ?? '') : ''}`, 'ok');
       void this.loadStatus();
+      // the task has more steps: the agent carries on by itself instead of waiting for "كمّل"
+      if (r.resume && !this.busy() && this.convId()) void this.api.post('/ai/chat', { conversation_id: this.convId(), message: 'تم التأكيد — كمّل الخطوة التالية', file_ids: [], effort: this.effort(), detach: true }, { quiet: true })
+        .then((x: any) => { this.awaiting.add(x.job.id); if (!this.sub) void this.watch(x.conversation_id); }).catch(() => {});
     } catch (e: any) {
       haptic.bad();
       const gone = e instanceof ApiError && (e.status === 410 || e.status === 409);

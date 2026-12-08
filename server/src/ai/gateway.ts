@@ -38,11 +38,13 @@ export async function invoke(s: Session, method: string, url: string, body: unkn
   const call: Call = { mode, expect, effects: [] };
   calls.set(nonce, call);
   try {
+    // a DELETE carries no body, so it carries no JSON content type either (Fastify refuses an empty JSON body)
+    const bodyless = method === 'GET' || method === 'DELETE';
     const res = await app!.inject({
       method: method as any, url,
-      ...(method === 'GET' || method === 'DELETE' ? {} : { payload: JSON.stringify(body ?? {}) }),
+      ...(bodyless ? {} : { payload: JSON.stringify(body ?? {}) }),
       headers: {
-        cookie: `daftar_session=${s.token}`, 'x-company-id': String(s.companyId), 'content-type': 'application/json',
+        cookie: `daftar_session=${s.token}`, 'x-company-id': String(s.companyId), ...(bodyless ? {} : { 'content-type': 'application/json' }),
         'x-daftar-ai': SECRET, 'x-daftar-ai-call': nonce,
       },
     });
@@ -62,13 +64,19 @@ export async function markBefore(t: Tx, c: Ctx) {
 // Keys whose value is assigned by the system on each run (ids, numbers, clocks, sequences, tokens). They are left out
 // of the fingerprint so the same input gives the same fingerprint; the journal lines carry the accounting effect.
 // References to existing master data are kept: they are part of what the person confirmed.
-const GENERATED = /^(id|number|no|doc_no|code|uuid|token|qr|zatca|version|book_version|revision|request_hash|construction_xid|link|url|issued_at)$|(_id|_ids|_at|_number|_no|_seq|_hash|_token|_xid|_version)$/;
+// The e-invoice record of a sale (sales_tax_documents) is one of them: its uuid is random, its hash chains that uuid and
+// its counter (icv) is the next free one, so a confirmed sales invoice never matched its own preview before `hash` and
+// `icv` were listed here. A value shaped like a UUID or a clock is left out whatever its key.
+const GENERATED = /^(id|number|no|doc_no|code|uuid|token|qr|zatca|version|book_version|revision|request_hash|construction_xid|link|url|issued_at|hash|icv|pih|signature|signed_xml|xml|stamp|timestamp)$|(_id|_ids|_at|_number|_no|_seq|_hash|_token|_xid|_version|_uuid|_stamp)$/;
 const KEEP_IDS = new Set(['account_id', 'party_id', 'item_id', 'branch_id', 'warehouse_id', 'cost_center_id', 'unit_id', 'currency_id', 'tax_id']);
+const RANDOM_VALUE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/i;
 function stableResult(value: any): any {
   if (Array.isArray(value)) return value.map(stableResult);
+  if (value instanceof Date) return null;
   if (value !== null && typeof value === 'object') {
     return Object.fromEntries(Object.keys(value).filter((k) => KEEP_IDS.has(k) || !GENERATED.test(k)).sort().map((k) => [k, KEEP_IDS.has(k) ? value[k] : stableResult(value[k])]));
   }
+  if (typeof value === 'string' && RANDOM_VALUE.test(value)) return null;
   return value;
 }
 

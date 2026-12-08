@@ -93,22 +93,37 @@ const SCOPES = ['local', 'foreign'];
 export const canEditParties = (c: Ctx) => hasGrant(c, 'draft') || hasGrant(c, 'invoice') || hasGrant(c, 'fabric');
 export const requirePartyEdit = (c: Ctx) => { if (!canEditParties(c)) fail('لا تملك صلاحية إنشاء بطاقات العملاء والموردين وتعديلها', 403); };
 
+// One tax number for a card: vat_number (older screens and reports) and billing.taxNumber (the billing profile) are
+// written together. A number given on its own fills the profile and marks the buyer VAT-registered; a profile given on
+// its own sets vat_number. When both are given they must agree.
+export function syncTax(vatNumber: string | null | undefined, billing: Record<string, unknown> | null | undefined) {
+  const b: Record<string, unknown> = { ...(billing ?? {}) };
+  const given = vatNumber === undefined || vatNumber === null ? null : String(vatNumber).replace(/\s/g, '');
+  const inProfile = String(b.taxNumber ?? '').replace(/\s/g, '');
+  if (given === '') { delete b.taxNumber; if (b.vatStatus === 'registered') delete b.vatStatus; return { vat: null, billing: b }; }
+  if (given && inProfile && given !== inProfile) fail('الرقم الضريبي في البطاقة يختلف عن الرقم الضريبي في بيانات الفوترة');
+  const vat = given || inProfile || null;
+  if (vat) { b.taxNumber = vat; if (!b.vatStatus) b.vatStatus = 'registered'; }
+  return { vat, billing: b };
+}
+
 export async function createParty(tx: Tx, c: Ctx, input: { kind: 'customer' | 'supplier'; scope?: 'local' | 'foreign'; name: string; phone?: string; email?: string; vat_number?: string; address?: string; branch_id?: number | null; billing?: Record<string, unknown>; stopped?: boolean; credit_limit?: string | null; credit_days?: number | null }) {
   requirePartyEdit(c);
   let branchId = input.branch_id ?? null;
   if (c.role === 'employee' && c.branchId) branchId = c.branchId;
   if (!input.name?.trim()) fail('الاسم مطلوب');
-  if (input.vat_number && !/^3\d{13}3$/.test(input.vat_number)) fail('الرقم الضريبي يجب أن يكون 15 رقماً يبدأ وينتهي بـ 3');
+  const { vat, billing: synced } = syncTax(input.vat_number, input.billing);
+  if (vat && !/^3\d{13}3$/.test(vat)) fail('الرقم الضريبي يجب أن يكون 15 رقماً يبدأ وينتهي بـ 3');
   const scope = input.scope ?? 'local';
   if (!SCOPES.includes(scope)) fail('التصنيف: محلي أو خارجي');
   const { rows: dup } = await tx.query('select id from parties where company_id = $1 and kind = $2 and name = $3', [c.companyId, input.kind, input.name.trim()]);
   if (dup.length) fail(`يوجد ${input.kind === 'customer' ? 'عميل' : 'مورد'} بنفس الاسم (رقم ${dup[0].id})`);
-  const billing = { ...(input.billing ?? {}), profileVersion: 1 };
+  const billing = { ...(synced ?? {}), profileVersion: 1 };
   const limit = parseAmount(input.credit_limit, 'حد الائتمان')?.toString() ?? null;
   const { rows: [p] } = await tx.query(
     `insert into parties(company_id, kind, name, phone, email, vat_number, address, branch_id, billing, stopped, credit_limit, credit_days, scope)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning *`,
-    [c.companyId, input.kind, input.name.trim(), input.phone ?? null, input.email ?? null, input.vat_number ?? null, input.address ?? null, branchId,
+    [c.companyId, input.kind, input.name.trim(), input.phone ?? null, input.email ?? null, vat, input.address ?? null, branchId,
       JSON.stringify(billing), !!input.stopped, limit, input.credit_days ?? null, scope]);
   await audit(tx, c, `party.create`, 'party', p.id, { after: input });
   return p;
@@ -118,7 +133,11 @@ export async function updateParty(tx: Tx, c: Ctx, id: number, patch: { scope?: '
   requirePartyEdit(c);
   const { rows: [p] } = await tx.query('select * from parties where id = $1 and company_id = $2', [id, c.companyId]);
   if (!p) fail('الطرف غير موجود', 404);
-  if (patch.vat_number && !/^3\d{13}3$/.test(patch.vat_number)) fail('الرقم الضريبي يجب أن يكون 15 رقماً يبدأ وينتهي بـ 3');
+  // the tax number lives in the billing profile (what the card's billing tab and invoice readiness read) and in vat_number,
+  // kept equal on every write: a new vat_number updates the profile, a new profile sets vat_number (or clears it)
+  const touched = patch.vat_number !== undefined || patch.billing !== undefined;
+  const { vat, billing: synced } = touched ? syncTax(patch.vat_number, patch.billing ?? (patch.vat_number !== undefined ? { ...(p.billing ?? {}), taxNumber: undefined } : p.billing) ?? {}) : { vat: p.vat_number, billing: null };
+  if (vat && !/^3\d{13}3$/.test(vat)) fail('الرقم الضريبي يجب أن يكون 15 رقماً يبدأ وينتهي بـ 3');
   const scope = patch.scope ?? p.scope;
   if (!SCOPES.includes(scope)) fail('التصنيف: محلي أو خارجي');
   if (scope !== p.scope) {
@@ -130,13 +149,13 @@ export async function updateParty(tx: Tx, c: Ctx, id: number, patch: { scope?: '
        group by account_id having sum(debit - credit) <> 0 limit 1`, [c.companyId, id, ids]);
     if (open.length) fail('للطرف رصيد قائم على حساب الذمم الحالي — سوِّه أولًا؛ تغيير التصنيف لا ينقل الأرصدة ولا يعيد كتابة المستندات السابقة');
   }
-  const billing = patch.billing ? { ...patch.billing, profileVersion: Number(p.billing?.profileVersion ?? 0) + 1 } : p.billing;
+  const billing = touched ? { ...synced, profileVersion: Number(p.billing?.profileVersion ?? 0) + 1 } : p.billing;
   const limit = patch.credit_limit === undefined ? p.credit_limit : parseAmount(patch.credit_limit, 'حد الائتمان')?.toString() ?? null;
   const { rows: [u] } = await tx.query(
-    `update parties set name = coalesce($2, name), phone = coalesce($3, phone), email = coalesce($4, email), vat_number = coalesce($5, vat_number), address = coalesce($6, address),
+    `update parties set name = coalesce($2, name), phone = coalesce($3, phone), email = coalesce($4, email), vat_number = $5, address = coalesce($6, address),
        billing = $7, stopped = $8, credit_limit = $9, credit_days = $10, scope = $11, version = version + 1, updated_by = $12, updated_at = now()
      where id = $1 returning *`,
-    [id, patch.name ?? null, patch.phone ?? null, patch.email ?? null, patch.vat_number ?? null, patch.address ?? null,
+    [id, patch.name ?? null, patch.phone ?? null, patch.email ?? null, vat || null, patch.address ?? null,
       JSON.stringify(billing), patch.stopped ?? p.stopped, limit, patch.credit_days === undefined ? p.credit_days : patch.credit_days, scope, c.userId]);
   await audit(tx, c, 'party.update', 'party', id, { before: p, after: patch });
   return u;

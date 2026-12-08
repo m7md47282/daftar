@@ -685,6 +685,7 @@ export const SHAPES: Record<string, { body?: string; query?: string }> = {
  "POST /api/sales/customers/:id/status": {
   "body": "{ action?: string; reason?: string; version?: number }"
  },
+ "DELETE /api/sales/customers/:id": {},
  "GET /api/sales/customers/:id/statement": {
   "query": "{ party_id?: unknown; from?: string; to?: string }"
  },

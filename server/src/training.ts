@@ -11,7 +11,8 @@ import { createCompany, hashPassword } from './core/companies.ts';
 import { fail } from './core/errors.ts';
 import { seedDemo } from './demo.ts';
 import { newToken, sha256 } from './platform.ts';
-import { readInvoice as readSalesInvoice } from './trader/sales-finance.ts';
+import { readInvoice as readSalesInvoice, readNote, readReceipt } from './trader/sales-finance.ts';
+import { readiness } from './trader/sales-common.ts';
 
 export const TRAINING_USER_PREFIX = 'tadreeb-';
 export const TRAINING_CODE_PREFIX = 'TR-';
@@ -137,6 +138,7 @@ async function buildFilled(managerId: number, managerName: string, opts: { code?
   await platformTx((t) => t.query(`insert into memberships(company_id, user_id, role, ai_access) values ($1,$2,'manager',true)`, [company.id, managerId]));
   await seedDemo({ userId: managerId, userName: managerName, companyId: company.id, role: 'manager', branchId: null, via: 'seed' });
   await completePracticeBilling(company.id);
+  await trainingPolicies(company.id);
   if (!opts.code) await platformTx((t) => t.query('update companies set code = $2 where id = $1', [company.id, READY + suffix]));
   return company.id;
 }
@@ -145,6 +147,17 @@ async function buildFilled(managerId: number, managerName: string, opts: { code?
 // for a customer whose card is incomplete. A training company's practice customers get a complete card — the same
 // fields Daftar's customer import fills: registered businesses (with a VAT number) and walk-in consumers.
 // Only empty fields are filled; anything a trainee entered stays.
+// Practice companies may sell beyond stock (a trainee repeating an exercise must not hit «الحر في المستودع … فقط»):
+// the legacy invoice switch and the sales screen's policy are both turned on. Daftar still asks for a reason.
+async function trainingPolicies(companyId: number) {
+  await tx({ companyId, branchScope: 'all' }, async (t) => {
+    await t.query('update companies set allow_negative_stock = true where id = $1 and not allow_negative_stock', [companyId]);
+    await t.query(
+      `insert into sales_settings(company_id, allow_negative) values ($1, true)
+       on conflict (company_id) do update set allow_negative = true where not sales_settings.allow_negative`, [companyId]);
+  });
+}
+
 async function completePracticeBilling(companyId: number, traineeId?: number) {
   await tx({ companyId, branchScope: 'all' }, async (t) => {
     // practice customers only: those that existed before the company became the trainee's
@@ -227,6 +240,7 @@ async function findOrMake(code: string, c: LaunchClaims, userId: number): Promis
     if (co.chart_state === 'pending_template')
       await seedDemo({ userId, userName: c.name, companyId: co.id, role: 'manager', branchId: null, via: 'seed' });
     await completePracticeBilling(co.id, userId); // companies made before this was added
+    await trainingPolicies(co.id);
     return co.id;
   }
   const claimed = await claimReady(code, c, userId);
@@ -249,6 +263,7 @@ export async function launch(passToken: string, ip?: string) {
   await assertTrainingInstance();
   const userId = await ensureUser(claims);
   const companyId = await ensureCompany(claims, userId);
+  await trainingPolicies(companyId);
 
   // the AI accountant follows the task's policy (read-only enforcement arrives with the AI-policy step)
   await tx({ companyId }, (t) => t.query(
@@ -292,10 +307,32 @@ export async function records(bearer: string, opts: { scope?: string } = {}) {
     const notSeed = all ? '' : `and via <> 'seed'`;
 
     const parties = (await t.query(
-      `select id, kind, name, trade_name, vat_number, phone, email, address, credit_limit, credit_days, created_at
+      `select id, kind, name, trade_name, vat_number, phone, email, address, credit_limit, credit_days, terms_days, billing, reference, created_at
        from parties where company_id = $1 ${after('created_at')} order by id`, args)).rows;
-    const party = (p: any) => ({ id: p.id, name: p.name, trade_name: p.trade_name, vat_number: p.vat_number, phone: p.phone, email: p.email,
-      address: p.address, credit_limit: p.credit_limit == null ? null : sar(p.credit_limit), credit_days: p.credit_days, created_at: p.created_at });
+    const party = (p: any) => {
+      const b = p.billing ?? {};
+      const nat = [b.city, b.district, b.street, b.buildingNumber && `مبنى ${b.buildingNumber}`, b.postalCode && `الرمز البريدي ${b.postalCode}`,
+        b.additionalNumber && `الرقم الإضافي ${b.additionalNumber}`].filter(Boolean).join('، ');
+      const ready = p.kind === 'customer' ? readiness(p, 'standard') : null;
+      return {
+        id: p.id, key: `party:${p.id}`, reference: p.reference, name: p.name, trade_name: p.trade_name,
+        // one tax number: the billing profile's (what invoices use), else the card's older field
+        vat_number: b.taxNumber || p.vat_number || null, phone: p.phone, email: p.email,
+        address: nat || p.address, credit_limit: p.credit_limit == null ? null : sar(p.credit_limit), credit_days: p.terms_days ?? p.credit_days,
+        legal_name: b.legalName ?? null, entity_type: b.entityType ?? null, dealing: b.dealing ?? null, vat_status: b.vatStatus ?? null,
+        identifier_type: b.identifierType ?? null, identifier_number: b.identifierNumber ?? null, country: b.country ?? null,
+        city: b.city ?? null, district: b.district ?? null, street: b.street ?? null, building_number: b.buildingNumber ?? null,
+        postal_code: b.postalCode ?? null, additional_number: b.additionalNumber ?? null,
+        ready_standard: ready ? ready.ready : null, gaps: ready ? ready.gaps.map((g: any) => g.name) : [], created_at: p.created_at,
+      };
+    };
+    // every party card of the company (practice ones too), for the tax number on documents
+    const allParties = new Map<number, any>((await t.query(
+      'select id, name, vat_number, billing from parties where company_id = $1', [co.id])).rows.map((p) => [p.id, p]));
+    const vatOf = (id: number | null | undefined) => {
+      const p = id ? allParties.get(id) : null;
+      return p ? (p.billing?.taxNumber || p.vat_number || null) : null;
+    };
 
     const items = (await t.query(
       `select code, name_ar, name_en, kind, base_unit, vat_rate_bp, created_at from items where company_id = $1 ${after('created_at')} order by id`, args)).rows;
@@ -316,27 +353,129 @@ export async function records(bearer: string, opts: { scope?: string } = {}) {
        left join lateral (select code, name from account_definitions ad where ad.account_id = l.account_id order by valid_from desc limit 1) d on true
        where l.company_id = $1 and l.voucher_id = any($2) order by l.voucher_id, l.id`, [co.id, vch.map((r) => r.id)])).rows : [];
 
-    // invoices from the sales screen («فاتورة مبيعات جديدة»), kept in sal_documents
-    const salesDocs = m ? (await t.query(
-      `select id from sal_documents where company_id = $1 and kind = 'invoice' ${since ? 'and created_at >= $2' : ''} order by id desc limit 60`, args)).rows : [];
     const ctx = { userId: m?.user_id ?? 0, userName: '', companyId: co.id, role: 'manager' as const, branchId: null, via: 'system' as const };
+    const daysBetween = (a: any, b: any) => (a && b ? String(Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000)) : null);
+
+    // the sales screen («فاتورة مبيعات جديدة» and its notes), kept in sal_documents; the seed made none of them
+    const salDocs = m ? (await t.query(
+      `select id, kind from sal_documents where company_id = $1 and kind in ('invoice','credit_note','collection') ${since ? 'and created_at >= $2' : ''}
+       order by id desc limit 150`, args)).rows.reverse() : [];
     const salesInvoices: any[] = [];
-    for (const { id } of salesDocs.reverse()) {
+    const salesVouchers: any[] = [];
+    for (const { id, kind } of salDocs) {
       try {
-        const r: any = await readSalesInvoice(t, ctx as any, id);
-        if (r.invoice.cancelled) continue;
-        const ls = r.lines ?? [];
-        const sum = (k: string) => ls.reduce((a: number, l: any) => a + Number(l[k] ?? 0), 0);
-        const net = sum('net'), vat = sum('vat');
-        salesInvoices.push({
-          source: 'sales', kind: 'sale', number: r.invoice.number, date: r.invoice.date, party_name: r.invoice.party_name, party_vat: null,
-          payment_method: r.invoice.paid === 'paid' ? 'cash' : 'credit', subtotal: net.toFixed(2), discount: sum('discount').toFixed(2),
-          vat: vat.toFixed(2), total: (net + vat).toFixed(2), paid: (net + vat - Number(r.invoice.remaining ?? 0)).toFixed(2),
-          ref: r.invoice.ref, notes: r.invoice.notes, path: r.invoice.path, via: 'web', created_by: null, created_at: null,
-          lines: ls.map((l: any) => ({ item_code: l.item_code, item_name: l.item_name, unit: l.unit_name, qty: Number(l.qty), price: l.price,
-            discount: l.discount, net: l.net, vat_rate: l.tax_snapshot?.rate != null ? Number(l.tax_snapshot.rate) : null, vat: l.vat, total: l.total })),
+        if (kind === 'invoice') {
+          const r: any = await readSalesInvoice(t, ctx as any, id);
+          if (r.invoice.cancelled) continue;
+          const ls = r.lines ?? [];
+          const tot = r.totals ?? {};
+          const sum = (k: string) => ls.reduce((a: number, l: any) => a + Number(l[k] ?? 0), 0);
+          const net = sum('net'), vat = sum('vat');
+          // «نقد» when it was collected in full when issued (a receipt on the invoice's date), otherwise «آجل»
+          const cash = Number(r.invoice.remaining ?? 0) === 0 && (r.allocations ?? []).some((a: any) => a.date === r.invoice.date);
+          const orderRefs = (await t.query(
+            `select distinct o.reference from sales_order_lines ol join sales_orders o on o.id = ol.order_id
+             where ol.id = any($1::int[])`, [ls.map((l: any) => l.order_line_id).filter(Boolean)])).rows.map((x: any) => x.reference);
+          salesInvoices.push({
+            key: `sales:${id}`, id, source: 'sales', kind: 'sale', status: 'posted', number: r.invoice.number, date: r.invoice.date,
+            party_name: r.invoice.party_name, party_vat: r.invoice.billing?.taxNumber || vatOf(r.invoice.party_id),
+            payment_method: cash ? 'cash' : 'credit', payment_terms: daysBetween(r.invoice.date, r.invoice.due_date),
+            linked_ref: [...orderRefs, ...(r.invoice.quote?.reference ? [r.invoice.quote.reference] : [])].join('، ') || null,
+            branch: r.invoice.branch_name, invoice_type: r.invoice.invoice_type,
+            subtotal: net.toFixed(2), discount: (Number(tot.line_discounts ?? sum('discount')) + Number(tot.header_discount ?? 0)).toFixed(2),
+            vat: vat.toFixed(2), total: (net + vat).toFixed(2), paid: (net + vat - Number(r.invoice.remaining ?? 0)).toFixed(2),
+            ref: r.invoice.ref, notes: r.invoice.notes, path: r.invoice.path, via: 'web', created_by: null, created_at: null,
+            lines: ls.map((l: any) => ({ item_code: l.item_code, item_name: l.item_name, unit: l.unit_name, qty: Number(l.qty), price: l.price,
+              discount: l.discount, net: l.net, vat_rate: l.tax_snapshot?.rate != null ? Number(l.tax_snapshot.rate) : null, vat: l.vat, total: l.total })),
+          });
+        } else if (kind === 'credit_note') {
+          const r: any = await readNote(t, ctx as any, id);
+          const ls = r.lines ?? [];
+          const net = ls.reduce((a: number, l: any) => a + Number(l.net ?? 0), 0), vat = ls.reduce((a: number, l: any) => a + Number(l.vat ?? 0), 0);
+          salesInvoices.push({
+            key: `salnote:${id}`, id, source: 'sales', kind: 'sale_return', status: 'posted', number: r.note.number, date: r.note.date,
+            party_name: r.note.party_name, party_vat: vatOf(r.note.party_id), payment_method: null, payment_terms: null,
+            linked_ref: r.note.invoice_number ? `فاتورة مبيعات ${r.note.invoice_number}` : null, branch: null,
+            subtotal: net.toFixed(2), discount: '0.00', vat: vat.toFixed(2), total: (net + vat).toFixed(2), paid: null, ref: r.note.reason, notes: null,
+            lines: ls.map((l: any) => ({ item_code: l.item_snapshot?.code ?? null, item_name: l.item_name, unit: l.item_snapshot?.unit ?? null,
+              qty: l.qty == null ? null : Number(l.qty), price: l.price ?? null, discount: '0.00', net: l.net, vat: l.vat,
+              total: (Number(l.net ?? 0) + Number(l.vat ?? 0)).toFixed(2) })),
+          });
+        } else {
+          const r: any = await readReceipt(t, ctx as any, id);
+          if (r.receipt.voided) continue;
+          const part = (r.parts ?? []).find((x: any) => x.status === 'confirmed') ?? r.parts?.[0] ?? {};
+          salesVouchers.push({
+            key: `receipt:${id}`, id, kind: 'receipt', number: r.receipt.number, date: r.receipt.date, counterparty: r.receipt.party_name,
+            method: part.method ?? null, about: null, notes: null, total: r.receipt.total, status: 'posted', branch: r.receipt.branch_name,
+            account_code: part.account_code ?? null, account_name: part.account_name ?? null,
+            allocations: (r.allocations ?? []).map((a: any) => ({ document: `فاتورة مبيعات ${a.number}`, number: a.number, amount: a.amount, remaining: a.remaining })),
+            lines: (r.parts ?? []).map((x: any) => ({ account_code: x.account_code, account_name: x.account_name, party_name: r.receipt.party_name, description: x.ref, amount: x.amount })),
+          });
+        }
+      } catch { /* a document that can't be read is left out */ }
+    }
+
+    // purchasing: supplier invoices, returns / supplier notes and supplier payments (pur_documents). Amounts are halalas,
+    // metres are tenths of a millimetre (10000 per metre).
+    const pur = m ? (await t.query(
+      `select d.id, d.kind, d.number, d.date, d.due_date, d.state, d.external_ref, d.party_id, d.supplier_snapshot, d.payload, d.created_at,
+         p.name as party_name, o.reference as order_ref, b.name as branch_name, src.number as source_number,
+         (select remaining_original::text from supplier_open so where so.document_id = d.id order by so.id limit 1) as remaining
+       from pur_documents d left join parties p on p.id = d.party_id left join purchase_orders o on o.id = d.order_id
+       left join branches b on b.id = d.branch_id left join pur_documents src on src.id = d.source_document_id
+       where d.company_id = $1 and d.kind in ('invoice','supplier_return','supplier_credit_note','payment') and d.reversed_by is null
+         ${since ? 'and d.created_at >= $2' : ''} order by d.id`, args)).rows : [];
+    const purLines = pur.length ? (await t.query(
+      `select l.document_id, l.line_no, l.kind, l.description, l.metres::text, l.original_net::text, l.original_discount::text, l.original_tax::text,
+         l.tax_snapshot, l.unit_snapshot, i.code as item_code, i.name_ar as item_name, ol_o.reference as order_ref
+       from purchasing_document_lines l left join items i on i.id = l.item_id
+       left join purchase_orders ol_o on ol_o.id = l.order_id
+       where l.company_id = $1 and l.document_id = any($2::int[]) order by l.document_id, l.line_no`, [co.id, pur.map((r) => r.id)])).rows : [];
+    const purchaseInvoices: any[] = [];
+    const purchaseVouchers: any[] = [];
+    for (const d of pur) {
+      if (d.kind === 'payment') {
+        let fp: any = {};
+        try { fp = JSON.parse(d.payload?.fingerprint ?? '{}'); } catch { /* none */ }
+        // `pay` is the supplier open item (supplier_open) the payment settled; its document is the invoice
+        const lot = fp.pay ? (await t.query(
+          `select so.document_id, so.remaining_original::text as remaining, d.number from supplier_open so
+           left join pur_documents d on d.id = so.document_id where so.id = $1 and so.company_id = $2`, [Number(fp.pay), co.id])).rows[0] : null;
+        const target = lot?.document_id ? { number: lot.number, remaining: lot.remaining } : null;
+        const acct = fp.cash ? (await t.query(
+          'select code, name from account_definitions where account_id = $1 order by valid_from desc limit 1', [Number(fp.cash)])).rows[0] : null;
+        purchaseVouchers.push({
+          key: `purpay:${d.id}`, id: d.id, kind: 'payment', number: d.number, date: d.date, counterparty: d.party_name, method: null,
+          about: 'سداد مورد', notes: null, total: fp.amount ?? null, status: d.state === 'posted' ? 'posted' : d.state, branch: d.branch_name,
+          account_code: acct?.code ?? null, account_name: acct?.name ?? null,
+          allocations: target ? [{ document: `فاتورة مشتريات ${target.number}`, number: target.number, amount: fp.amount ?? null,
+            remaining: target.remaining == null ? null : sar(target.remaining) }] : [],
+          lines: acct ? [{ account_code: acct.code, account_name: acct.name, party_name: d.party_name, description: 'سداد مورد', amount: fp.amount ?? null }] : [],
         });
-      } catch { /* an invoice that can't be read is left out */ }
+        continue;
+      }
+      const ls = purLines.filter((l) => l.document_id === d.id);
+      const h = (k: string) => ls.reduce((a, l) => a + Number(l[k] ?? 0), 0);
+      const net = h('original_net'), disc = h('original_discount'), vat = h('original_tax');
+      const orderRefs = [...new Set([d.order_ref, ...ls.map((l) => l.order_ref)].filter(Boolean))];
+      purchaseInvoices.push({
+        key: `pur:${d.id}`, id: d.id, source: 'purchase', kind: d.kind === 'invoice' ? 'purchase' : 'purchase_return',
+        status: d.state === 'posted' ? 'posted' : d.state === 'draft' ? 'draft' : d.state, number: d.number, date: d.date,
+        party_name: d.party_name, party_vat: d.supplier_snapshot?.vat_number || vatOf(d.party_id),
+        payment_method: d.kind === 'invoice' ? (d.remaining != null && Number(d.remaining) === 0 ? 'cash' : 'credit') : null,
+        payment_terms: daysBetween(d.date, d.due_date),
+        linked_ref: (d.kind === 'invoice' ? orderRefs : [d.source_number ? `فاتورة مشتريات ${d.source_number}` : null].filter(Boolean)).join('، ') || null,
+        branch: d.branch_name, subtotal: sar(net), discount: sar(disc), vat: sar(vat), total: sar(net + vat), paid: null,
+        ref: d.external_ref, notes: null,
+        lines: ls.map((l) => {
+          const q = Number(l.metres) / 10000;
+          return { item_code: l.item_code, item_name: l.item_name ?? l.description, unit: l.unit_snapshot?.name_ar ?? null, qty: q,
+            price: q ? (Number(l.original_net) + Number(l.original_discount)) / 100 / q : null, discount: sar(l.original_discount),
+            net: sar(l.original_net), vat_rate: l.tax_snapshot?.rate != null ? Number(l.tax_snapshot.rate) : null, vat: sar(l.original_tax),
+            total: sar(Number(l.original_net) + Number(l.original_tax)) };
+        }),
+      });
     }
 
     const ent = (await t.query(
@@ -353,30 +492,53 @@ export async function records(bearer: string, opts: { scope?: string } = {}) {
       since,
       customers: parties.filter((p) => p.kind === 'customer').map(party),
       suppliers: parties.filter((p) => p.kind === 'supplier').map(party),
-      products: items.map((i) => ({ code: i.code, name: i.name_ar, name_en: i.name_en, kind: i.kind, unit: i.base_unit, vat_rate: i.vat_rate_bp / 100, created_at: i.created_at })),
+      products: items.map((i) => ({ key: `item:${i.code}`, code: i.code, name: i.name_ar, name_en: i.name_en, kind: i.kind, unit: i.base_unit, vat_rate: i.vat_rate_bp / 100, created_at: i.created_at })),
       invoices: [...inv.map((r) => ({
-        source: 'legacy', kind: r.kind, number: r.number, date: r.date, party_name: r.party_name, party_vat: r.party_vat, payment_method: r.payment_method,
+        key: `legacy:${r.id}`, id: r.id, source: 'legacy', kind: r.kind, status: 'posted', number: r.number, date: r.date, party_name: r.party_name,
+        party_vat: r.party_vat, payment_method: r.payment_method, payment_terms: null, linked_ref: null, branch: null,
         subtotal: sar(r.subtotal), discount: sar(r.discount), vat: sar(r.vat), total: sar(r.total), paid: sar(r.paid), ref: r.ref, notes: r.notes,
         via: r.via, created_by: r.created_by_name, created_at: r.created_at,
         lines: invLines.filter((l) => l.invoice_id === r.id).map((l) => ({
           item_code: l.item_code, item_name: l.item_name, unit: l.unit_name, qty: qty(l.qty_milli), price: sar(l.price), discount: sar(l.discount),
           net: sar(l.net), vat_rate: l.vat_rate_bp / 100, vat: sar(l.vat), total: sar(l.total) })),
-      })), ...salesInvoices],
-      vouchers: vch.map((r) => ({
-        kind: r.kind, number: r.number, date: r.date, counterparty: r.counterparty, method: r.method, about: r.about, notes: r.notes,
-        total: sar(r.total), status: r.status, via: r.via, created_by: r.created_by_name, created_at: r.created_at,
+      })), ...salesInvoices, ...purchaseInvoices],
+      vouchers: [...vch.map((r) => ({
+        key: `voucher:${r.id}`, id: r.id, kind: r.kind, number: r.number, date: r.date, counterparty: r.counterparty, method: r.method, about: r.about, notes: r.notes,
+        total: sar(r.total), status: r.status, via: r.via, created_by: r.created_by_name, created_at: r.created_at, allocations: [],
+        account_code: null, account_name: null,
         lines: vchLines.filter((l) => l.voucher_id === r.id).map((l) => ({
           account_code: l.account_code, account_name: l.account_name, party_name: l.party_name, description: l.description, amount: sar(l.amount) })),
-      })),
+      })), ...salesVouchers, ...purchaseVouchers],
       entries: ent.map((r) => ({
-        number: r.number, date: r.date, description: r.description, purpose: r.purpose, origin: r.origin, reference: r.reference,
-        via: r.via, created_by: r.created_by_name, posted_at: r.posted_at,
+        key: `entry:${r.id}`, id: r.id, number: r.number, date: r.date, description: r.description, purpose: r.purpose, origin: r.origin, reference: r.reference,
+        manual: r.origin === 'journal', via: r.via, created_by: r.created_by_name, posted_at: r.posted_at,
         lines: entLines.filter((l) => l.entry_id === r.id).map((l) => ({
           account_code: l.account_code, account_name: l.account_name, party_name: l.party_name, description: l.description,
           debit: Number(l.debit).toFixed(2), credit: Number(l.credit).toFixed(2) })),
       })),
     };
   });
+}
+
+// ------------------------------------------------------------------ reset (Tadreeb's «إعادة تعيين منشأتي»)
+// The trainee's practice company is set aside (kept, renamed TR-X-…, no longer theirs) and the next «دفتر» click gives
+// them a fresh one from the pool. Nothing is deleted.
+export async function resetWorkspace(bearer: string) {
+  if (!trainingEnabled()) fail('غير مفعّل', 404);
+  const claims = verifyPass(bearer, undefined, RECORDS_AUDIENCE);
+  await assertTrainingInstance();
+  const code = codeFor(claims.ws);
+  const moved = await platformTx(async (t) => {
+    const { rows: [co] } = await t.query(
+      `update companies set code = $2, name = name || ' (أرشيف)' where code = $1 returning id`,
+      [code, `${TRAINING_CODE_PREFIX}X-${randomBytes(5).toString('hex').toUpperCase()}`]);
+    if (!co) return null;
+    await t.query(`select set_config('app.company_id', $1, true)`, [String(co.id)]);
+    await t.query(`update memberships set status = 'inactive', ended_at = now() where company_id = $1 and status = 'active'`, [co.id]);
+    return co.id as number;
+  });
+  setTimeout(() => void refillPool(), 50);
+  return { reset: moved != null };
 }
 
 // ------------------------------------------------------------------ catalog (Tadreeb's trainee forms)
@@ -399,7 +561,9 @@ export async function catalog(bearer: string) {
        join lateral (select code, name from account_definitions ad where ad.account_id = a.id order by valid_from desc limit 1) d on true
        where a.company_id = $1 and not a.is_group and a.deleted_at is null and (a.stop_date is null or a.stop_date >= current_date)
        order by d.code`, [companyId])).rows;
+    const branches = (await t.query('select name from branches where company_id = $1 order by id', [companyId])).rows.map((b) => b.name);
     return {
+      branches,
       customers: parties.filter((p) => p.kind === 'customer').map((p) => ({ name: p.name, vat_number: p.vat_number })),
       suppliers: parties.filter((p) => p.kind === 'supplier').map((p) => ({ name: p.name, vat_number: p.vat_number })),
       items: items.map((i) => ({ code: i.code, name: i.name_ar, unit: i.base_unit, kind: i.kind, vat_rate: i.vat_rate_bp / 100 })),

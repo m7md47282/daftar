@@ -253,6 +253,11 @@ export function buildApp() {
     if (!h.startsWith('Bearer ')) fail('مطلوب توقيع منصة التدريب', 401);
     return TRAIN.records(h.slice(7), { scope: q(req).scope });
   });
+  app.post('/api/training/reset', async (req) => {
+    const h = String(req.headers.authorization ?? '');
+    if (!h.startsWith('Bearer ')) fail('مطلوب توقيع منصة التدريب', 401);
+    return TRAIN.resetWorkspace(h.slice(7));
+  });
   app.post('/api/auth/trainer', async () => fail('دخول المحاسب الخبير باسم المستخدم وكلمة المرور', 410));
   // invitations: public preview + acceptance (new person sets credentials; existing person must be logged in as themself)
   app.get('/api/invitations/:token', async (req) => platformTx((t) => CO.invitationInfo(t, p(req).token)));
@@ -722,6 +727,7 @@ export function buildApp() {
   app.get('/api/sales/customers/:id', (req: Req) => T(req, (t, c) => SCOM.readCustomer(t, c, id(req))));
   app.put('/api/sales/customers/:id', (req: Req) => T(req, (t, c) => SCOM.saveCustomer(t, c, b(req), id(req))));
   app.post('/api/sales/customers/:id/status', (req: Req) => T(req, (t, c) => SCOM.setCustomerStatus(t, c, id(req), b(req))));
+  app.delete('/api/sales/customers/:id', (req: Req) => T(req, (t, c) => SCOM.deleteCustomer(t, c, id(req))));
   app.get('/api/sales/customers/:id/statement', (req: Req) => T(req, (t, c) => SFIN.customerStatement(t, c, { ...q(req), party_id: id(req) })));
   app.get('/api/sales/customers/:id/sources', (req: Req) => T(req, (t, c) => SFIN.customerSources(t, c, id(req))));
   app.get('/api/sales/open-invoices', (req: Req) => T(req, (t, c) => SFIN.openInvoices(t, c, q(req))));
@@ -1206,10 +1212,11 @@ export function buildApp() {
       token = (await tx({ companyId: c.companyId }, (t) => issueReauth(t, c.userId, c.companyId, op.reauth!, password))) ?? undefined;
       if (!token) fail('كلمة المرور غير صحيحة', 401);
     }
-    const { result: brief, downloads } = await confirmPending({ c, session: x.session, conversationId: pending.conversation_id ?? '' }, pending, 'user', token);
+    const { result: brief, downloads, readback, resume } = await confirmPending({ c, session: x.session, conversationId: pending.conversation_id ?? '' }, pending, 'user', token);
     const title = pending.card.title;
     await P.logAccess(c, `المساعد الذكي: ${title}${brief.number ? ` رقم ${brief.number}` : ''}`, req.ip);
-    return { result: brief, downloads };
+    // readback: the saved card as the system now holds it; resume: the agent's task has more steps, so the page carries it on
+    return { result: brief, downloads, readback, resume };
   });
   app.post('/api/ai/reject/:pid', async (req: Req) => {
     const { c } = await aiAccess(req);

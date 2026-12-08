@@ -35,11 +35,13 @@ export async function known(c: Ctx, conversationId: string | null): Promise<Know
     (await t.query(`select title, summary, updated_at::date::text as at from ai_conversations
        where company_id = $1 and user_id = $2 and format = 2 and summary is not null and id is distinct from $3 order by updated_at desc limit 6`, [c.companyId, c.userId, conversationId])).rows,
   ]);
-  const { rows: lessons } = await pool.query(`select id, topic, trigger, text from ai_lessons where active order by topic, id`);
+  // when the lessons outgrow the budget the newest stay (a correction usually refines an older lesson); shown by topic
+  const { rows: newest } = await pool.query(`select id, topic, trigger, text from ai_lessons where active order by updated_at desc, id desc`);
+  const lessons = fit(newest as Lesson[], LIMITS.lessons).sort((a, b) => a.topic.localeCompare(b.topic) || a.id - b.id);
   return {
     person: fit(mine.filter((m: Memory) => m.about === 'user'), LIMITS.person),
     company: fit(mine.filter((m: Memory) => m.about === 'company'), LIMITS.company),
-    lessons: fit(lessons, LIMITS.lessons),
+    lessons,
     recent: fit(recent, LIMITS.recent, (r) => r.summary),
     expert: await isExpert(c.userId),
   };

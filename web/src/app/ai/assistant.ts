@@ -793,14 +793,25 @@ export class AiAssistant {
       c.state = 'confirmed'; c.result = { ...r.result, downloads: r.downloads };
       const owner = this.items().find((m): m is AiItem => m.role === 'assistant' && (m as AiItem).cards.includes(c));
       if (owner) { owner.happy = true; setTimeout(() => { owner.happy = false; this.touch(); }, 1800); }
-      this.ui.toast(`تم الحفظ${r.result?.number ? ' — رقم ' + r.result.number : ''}`, 'ok');
+      this.ui.toast(`تم الحفظ${r.result?.number ? ' — رقم ' + r.result.number : ''}${r.readback ? ' — ' + (r.readback.split('. ').pop() ?? '') : ''}`, 'ok');
       void this.loadStatus();
+      // the task has more steps: the agent carries on by itself instead of waiting for "كمّل"
+      if (r.resume && !this.busy()) void this.resume();
     } catch (e: any) {
       const gone = e instanceof ApiError && (e.status === 410 || e.status === 409);
       if (e instanceof ApiError && e.status === 401 && c.password) { c.state = 'open'; c.error = e.message; }
       else { c.state = gone || (e instanceof ApiError && e.status >= 400) ? 'failed' : 'open'; c.error = e?.message ?? 'تعذّر الحفظ'; }
     }
     this.touch();
+  }
+  private async resume() {
+    const id = this.convId();
+    if (!id) return;
+    try {
+      const r = await this.api.post('/ai/chat', { conversation_id: id, message: 'تم التأكيد — كمّل الخطوة التالية', file_ids: [], effort: this.effort(), detach: true }, { quiet: true });
+      this.awaiting.add(r.job.id);
+      if (!this.sub) void this.watch(r.conversation_id);
+    } catch { /* the person can still type "كمّل" */ }
   }
   async reject(c: CardView) {
     await this.api.post(`/ai/reject/${c.id}`, {}, { quiet: true }).catch(() => {});

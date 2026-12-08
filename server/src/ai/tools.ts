@@ -9,6 +9,8 @@ import { OPS, AREA_LABEL, opByName, visible, fillPath, withQuery, type Op, type 
 import { searchKnowledge, readSections, outline } from './knowledge.ts';
 import { remember, forget, teach } from './memory.ts';
 import type { Msg } from './providers.ts';
+import { billingGaps } from '../trader/billing.ts';
+import { BUYER_ID_SCHEMES, buyerScheme, buyerIdProblem } from '../core/id-schemes.ts';
 
 // The tools the model sees. Each one that touches company data ends in an API route through the gateway, so the agent
 // can only do what the signed-in person can do on screen (the reference library is platform-wide and read-only). Reads answer at once. A write never saves: it runs as a preview and returns a
@@ -77,8 +79,12 @@ export async function runOp(x: ToolCtx, op: Op, call: Call): Promise<Outcome> {
   const journal = r.effects.flatMap((e) => e.journal);
   const card = await savePending(x, { op: op.name, method: op.method, url, body, expect: r.effects.map((e) => e.fingerprint) }, {
     title: op.title, area: AREA_LABEL[op.area], ...describeResult(r.body, body), journal });
+  const party = partyOf(r.body);
   return { card, content: `PREVIEW ONLY — nothing was saved. A confirmation card (id ${card.id}) now shows the user the exact result${journal.length ? ' and the journal entry' : ''}. `
-    + `Summarise it in one or two lines and ask them to press "تأكيد". Document numbers in a preview may change. Do not repeat this call. Preview: ${clip(r.body).slice(0, 12_000)}` };
+    + `Summarise it in one or two lines and ask them to press "تأكيد". Document numbers in a preview may change. Do not repeat this call. `
+    + (party ? `Billing readiness once saved: ${readinessText(party.billing)}. ` : '')
+    + `If the task has more steps after this save, keep its stepper open (show_steps, not done): when the user confirms, you are resumed automatically to carry on. `
+    + `Preview: ${clip(r.body).slice(0, 12_000)}` };
 }
 
 // ---------------------------------------------------------------- confirmation cards (server-built, single use)
@@ -140,6 +146,8 @@ const LINE_COLS: [string[], string][] = [
   [['unit_name', 'unit'], 'الوحدة'], [['price', 'unit_price'], 'السعر'], [['vat', 'tax'], 'الضريبة'], [['total', 'amount', 'net', 'line_total'], 'الإجمالي'],
 ];
 function describeResult(result: any, body: any): Pick<Card, 'summary' | 'lines'> {
+  const party = partyOf(result);
+  if (party) return { summary: partySummary(party) };
   const summary = digest(result);
   if (summary.length < 3) for (const row of digest(body)) if (!summary.some((s) => s.label === row.label)) summary.push(row);
   const src = Array.isArray(result?.lines) ? result.lines : Array.isArray(body?.lines) ? body.lines : null;
@@ -148,6 +156,129 @@ function describeResult(result: any, body: any): Pick<Card, 'summary' | 'lines'>
   if (!cols.length) return { summary };
   return { summary, lines: { head: cols.map((c) => c.head), rows: src.slice(0, 40).map((l: any) => cols.map((c) => (scalar(l?.[c.key!]) ? String(l[c.key!]) : ''))) } };
 }
+
+// ---------------------------------------------------------------- customer and supplier cards
+// A card is read back as { card, readiness } (the customer card routes) or as the parties row (the simple routes). Either
+// way the confirmation card lists every field that will be saved, and the invoice readiness the card will have.
+const ENTITY_LABEL: Record<string, string> = { company: 'شركة', establishment: 'مؤسسة', individual: 'فرد', government: 'جهة حكومية' };
+const DEALING_LABEL: Record<string, string> = { business: 'منشأة', consumer: 'مستهلك' };
+const STATUS_LABEL: Record<string, string> = { registered: 'مسجل في ضريبة القيمة المضافة', unregistered: 'غير مسجل' };
+const SCHEME_LABEL = new Map(BUYER_ID_SCHEMES.map(([code, label]) => [code, label]));
+type PartyView = { id?: number; name: string; reference?: string | null; phone?: string | null; email?: string | null; billing: Record<string, any>; kind?: string };
+function partyOf(r: any): PartyView | null {
+  if (r?.card && typeof r.card === 'object' && r.readiness && typeof r.card.name === 'string') return { ...r.card, billing: r.card.billing ?? {} };
+  if (r && typeof r === 'object' && typeof r.name === 'string' && (r.kind === 'customer' || r.kind === 'supplier') && 'billing' in r) return { ...r, billing: r.billing ?? {} };
+  return null;
+}
+export function readinessText(billing: Record<string, any>) {
+  const gaps = billingGaps(billing ?? {}, { invoiceType: 'standard' });
+  return gaps.length ? `نواقص الفاتورة العادية (${gaps.length}): ${gaps.map((g) => g.name).join('، ')}` : 'جاهز للفاتورة العادية';
+}
+function partySummary(p: PartyView) {
+  const b = p.billing ?? {};
+  const t = (v: unknown) => (v === null || v === undefined ? '' : String(v).trim());
+  const rows: { label: string; value: string }[] = [];
+  const add = (label: string, v: unknown) => { if (t(v)) rows.push({ label, value: t(v) }); };
+  add('اسم التعامل', p.name);
+  add('رمز العميل', p.reference);
+  add('الاسم القانوني', b.legalName);
+  add('نوع الكيان', ENTITY_LABEL[t(b.entityType)] ?? b.entityType);
+  add('صفة التعامل', DEALING_LABEL[t(b.dealing)] ?? b.dealing);
+  add('حالة التسجيل', STATUS_LABEL[t(b.vatStatus)] ?? b.vatStatus);
+  add('الرقم الضريبي', b.taxNumber);
+  if (t(b.identifierType) || t(b.identifierNumber)) add('المعرّف البديل', `${SCHEME_LABEL.get(t(b.identifierType)) ?? t(b.identifierType)} ${t(b.identifierNumber)}`);
+  add('الدولة', b.country);
+  add('المدينة', b.city);
+  add('الحي', b.district);
+  add('الشارع', b.street);
+  add('رقم المبنى', b.buildingNumber);
+  add('الرمز البريدي', b.postalCode);
+  add('الرقم الإضافي', b.additional);
+  add('الجوال', p.phone);
+  add('البريد', p.email);
+  rows.push({ label: 'جاهزية الفاتورة', value: readinessText(b) });
+  return rows;
+}
+
+// The billing profile the agent sends, checked before any preview so a wrong value is refused with a clear reason
+// instead of being saved: the VAT number's shape (and the certificate's 10-digit "الرقم المميز" that is not it), the
+// entity type, and the buyer identifier type (CR is the commercial register, CRN).
+const toLatin = (v: unknown) => String(v ?? '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).trim();
+const ENTITY_ALIAS: [RegExp, string][] = [
+  [/^(company|llc|شركة|شركه|ذات مسؤولية محدودة|شركة ذات مسؤولية محدودة|مساهمة|شركة مساهمة|تضامن|توصية)/i, 'company'],
+  [/^(establishment|est|sole|مؤسسة|مؤسسه|مؤسسة فردية)/i, 'establishment'],
+  [/^(individual|person|consumer|فرد|شخص|مستهلك)/i, 'individual'],
+  [/^(government|gov|جهة حكومية|حكومي|حكومية|جهة)/i, 'government'],
+];
+const SCHEME_ALIAS: Record<string, string> = { CR: 'CRN', 'C.R': 'CRN', 'C.R.': 'CRN', COMMERCIAL_REGISTER: 'CRN', 'سجل': 'CRN', 'السجل التجاري': 'CRN', 'سجل تجاري': 'CRN',
+  NID: 'NAT', NATIONAL_ID: 'NAT', ID: 'NAT', IQAMA: 'IQA', PASSPORT: 'PAS', UNIFIED: '700' };
+const billingFields = {
+  legal_name: z.string().max(200).optional().describe('الاسم القانوني as on the commercial register or VAT certificate. Defaults to name.'),
+  entity_type: z.string().max(60).optional().describe('company = شركة (ذات مسؤولية محدودة، مساهمة…), establishment = مؤسسة, individual = فرد, government = جهة حكومية'),
+  dealing: z.enum(['business', 'consumer']).optional().describe('business = منشأة (default for company, establishment, government); consumer = مستهلك فرد'),
+  vat_status: z.enum(['registered', 'unregistered']).optional().describe('set automatically to registered when vat_number is given'),
+  vat_number: z.string().max(40).optional().describe('الرقم الضريبي: 15 digits starting and ending with 3. NOT the 10-digit "الرقم المميز" printed on a VAT certificate, and not the commercial register number.'),
+  identifier_type: z.string().max(40).optional().describe(`buyer identifier: ${BUYER_ID_SCHEMES.map(([c, l]) => `${c}=${l}`).join(', ')}. The commercial register (السجل التجاري) is CRN.`),
+  identifier_number: z.string().max(40).optional().describe('the number of identifier_type, e.g. the 10-digit commercial register number'),
+  country: z.string().max(2).optional().describe('ISO country code of the national address; default SA'),
+  city: z.string().max(100).optional(), district: z.string().max(100).optional().describe('الحي'), street: z.string().max(200).optional(),
+  building_number: z.string().max(20).optional().describe('رقم المبنى'), postal_code: z.string().max(10).optional().describe('الرمز البريدي, 5 digits in Saudi Arabia'),
+  additional_number: z.string().max(20).optional().describe('الرقم الإضافي'),
+};
+const BILLING_KEYS = Object.keys(billingFields);
+export function billingFromAgent(i: Record<string, any>, name: string): Record<string, string> | null {
+  if (!BILLING_KEYS.some((k) => i[k] !== undefined && String(i[k]).trim() !== '')) return null;
+  const problems: string[] = [];
+  const t = (k: string) => (i[k] === undefined || i[k] === null ? '' : String(i[k]).trim());
+  const out: Record<string, string> = {};
+  out.legalName = t('legal_name') || name.trim();
+  if (t('entity_type')) {
+    const hit = ENTITY_ALIAS.find(([re]) => re.test(t('entity_type')));
+    if (hit) out.entityType = hit[1];
+    else problems.push(`نوع الكيان "${t('entity_type')}" غير معروف: company (شركة) أو establishment (مؤسسة) أو individual (فرد) أو government (جهة حكومية)`);
+  }
+  if (t('dealing')) out.dealing = t('dealing');
+  else if (out.entityType && out.entityType !== 'individual') out.dealing = 'business';
+  const vat = toLatin(i.vat_number).replace(/[\s-]/g, '');
+  if (vat) {
+    if (/^3\d{13}3$/.test(vat)) out.taxNumber = vat;
+    else if (/^\d{10}$/.test(vat)) problems.push(`الرقم ${vat} من 10 أرقام وليس رقماً ضريبياً: الرقم الضريبي 15 رقماً يبدأ وينتهي بـ 3 ("الرقم المميز" في الشهادة الضريبية والسجل التجاري ليسا الرقم الضريبي)`);
+    else problems.push(`الرقم الضريبي ${vat} غير صحيح: 15 رقماً يبدأ وينتهي بـ 3`);
+  }
+  if (t('vat_status') === 'unregistered' && vat) problems.push('حالة التسجيل "غير مسجل" لا تجتمع مع رقم ضريبي');
+  out.vatStatus = vat ? 'registered' : t('vat_status');
+  if (out.vatStatus === 'registered' && !vat) problems.push('العميل المسجل في الضريبة يحتاج رقمه الضريبي (15 رقماً يبدأ وينتهي بـ 3)');
+  const rawType = t('identifier_type'), idNumber = toLatin(i.identifier_number).replace(/[\s-]/g, '');
+  if (rawType) {
+    const code = buyerScheme(SCHEME_ALIAS[rawType.toUpperCase()] ?? SCHEME_ALIAS[rawType] ?? rawType);
+    if (!code) problems.push(`نوع المعرّف "${rawType}" غير معروف. المسموح: ${BUYER_ID_SCHEMES.map(([c, l]) => `${c} (${l})`).join('، ')}`);
+    else {
+      out.identifierType = code;
+      if (!idNumber) problems.push(`أدخل رقم ${SCHEME_LABEL.get(code)}`);
+      else { const bad = buyerIdProblem(code, idNumber); if (bad) problems.push(bad); else out.identifierNumber = idNumber; }
+    }
+  } else if (idNumber) problems.push('حدد نوع المعرّف البديل (identifier_type)، مثل CRN للسجل التجاري');
+  out.country = (t('country') || 'SA').toUpperCase();
+  for (const [from, to] of [['city', 'city'], ['district', 'district'], ['street', 'street'], ['building_number', 'buildingNumber'], ['postal_code', 'postalCode'], ['additional_number', 'additional']] as const) {
+    const v = from === 'building_number' || from === 'postal_code' || from === 'additional_number' ? toLatin(i[from]) : t(from);
+    if (v) out[to] = v;
+  }
+  if (out.postalCode && out.country === 'SA' && !/^\d{5}$/.test(out.postalCode)) problems.push(`الرمز البريدي ${out.postalCode} غير صحيح: خمسة أرقام`);
+  if (problems.length) fail(`لم أجهّز البطاقة لأن في البيانات ما يحتاج تصحيحاً: ${problems.join('؛ ')}`);
+  for (const k of Object.keys(out)) if (!out[k]) delete out[k];
+  return out;
+}
+const customerFields = {
+  name: z.string().min(1).max(200).describe('اسم التعامل (the name used on screens)'), trade_name: z.string().max(200).optional(),
+  phone: z.string().max(40).optional(), email: z.string().max(200).optional(), contact_name: z.string().max(200).optional(),
+  terms_days: z.number().int().min(0).max(3650).optional().describe('payment terms in days'), notes: z.string().max(4000).optional(),
+};
+const customerBody = (i: any, billing: Record<string, string> | null) => {
+  const body: Record<string, unknown> = {};
+  for (const k of Object.keys(customerFields)) if (i[k] !== undefined && i[k] !== '') body[k] = i[k];
+  if (billing) body.billing = billing;
+  return body;
+};
 
 // ---------------------------------------------------------------- tool definitions
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('YYYY-MM-DD');
@@ -252,7 +383,53 @@ const SHORTCUTS: ToolDef[] = [
     input: z.object({ number: z.number().int().positive(), date: date.optional(), reason: z.string().min(1).max(500) }),
     map: async (i, x) => ({ params: { id: (await lookup(x, 'get_journal_entry', { params: { n: i.number } })).id }, body: { date: i.date, reason: i.reason } }),
   }),
-  shortcut('create_party', { input: z.object({ kind: z.enum(['customer', 'supplier']), name: z.string().min(1), phone: z.string().optional(), vat_number: z.string().optional().describe('15 digits, starts and ends with 3'), address: z.string().optional() }) }),
+  shortcut('create_customer', {
+    description: 'Create a customer card with everything known about it in ONE preview and ONE confirmation: name, contact, and the billing profile '
+      + '(legal name, entity type, dealing, VAT registration and number, alternative identifier such as the commercial register CRN, national address). '
+      + 'Use it for every new customer; give every field the user stated or that you read from their document. Nothing is saved until the user confirms.',
+    input: z.object({ ...customerFields, ...billingFields }),
+    map: (i) => ({ body: customerBody(i, billingFromAgent(i, i.name)) }),
+  }),
+  shortcut('update_customer', {
+    description: 'Change a customer card (by its id from search_parties): only the fields you pass change, the rest of the card is kept. '
+      + 'Billing fields (legal name, entity type, VAT number, identifier, national address) are merged into its billing profile. One preview, one confirmation.',
+    input: z.object({ id, ...Object.fromEntries(Object.entries(customerFields).map(([k, v]) => [k, (v as z.ZodTypeAny).optional()])), ...billingFields }),
+    map: async (i, x) => {
+      const cur = await lookup(x, 'get_customer', { params: { id: i.id } });
+      const card = cur.card;
+      const given = billingFromAgent(i, i.name ?? card.name) ?? {};
+      // a field the agent did not pass keeps its value (the defaults billingFromAgent fills are not passed values);
+      // a new VAT number marks the buyer registered, and "unregistered" drops the old number
+      if (!i.legal_name) delete given.legalName;
+      if (!i.country) delete given.country;
+      const billing: Record<string, unknown> = { ...(card.billing ?? {}), ...given };
+      if (given.vatStatus === 'unregistered') delete billing.taxNumber;
+      if (Object.keys(given).length && !billing.legalName) billing.legalName = card.name;
+      if (Object.keys(given).length && !billing.country) billing.country = 'SA';
+      delete billing.profileVersion;
+      const keep = ['reference', 'name', 'trade_name', 'scope', 'phone', 'email', 'contact_name', 'rep_id', 'category', 'currency', 'allowed_currencies', 'terms_days',
+        'price_list_id', 'contract_discount', 'branch_access', 'branch_ids', 'notes', 'version'];
+      const body: Record<string, unknown> = Object.fromEntries(keep.map((k) => [k, card[k]]));
+      Object.assign(body, customerBody(i, null), { billing, addresses: cur.addresses ?? [] });
+      return { params: { id: i.id }, body };
+    },
+  }),
+  {
+    name: 'create_party', op: 'create_party', label: () => 'إضافة عميل أو مورد',
+    description: 'Create a customer or supplier. A customer gets the full customer card (same as create_customer): pass every field you know, '
+      + 'including the billing profile, so it is saved in one confirmation. [WRITE: shows the user a preview card; saved only when they confirm]',
+    input: z.object({ kind: z.enum(['customer', 'supplier']), ...customerFields, ...billingFields, address: z.string().max(500).optional().describe('free-text address (suppliers); prefer the national address fields') }),
+    run: async (x, i) => {
+      const billing = billingFromAgent(i, i.name);
+      if (i.kind === 'customer') {
+        const r = await runOp(x, opByName.get('create_customer')!, { body: customerBody(i, billing) });
+        if (!(r.error && /REFUSED|\(403/.test(r.content))) return r;
+      }
+      // a supplier (or a person who may only keep the simple list): the simple card, with the same billing profile
+      return runOp(x, opByName.get('create_party')!, { body: { kind: i.kind, name: i.name, phone: i.phone, email: i.email, address: i.address,
+        ...(billing ? { billing, vat_number: billing.taxNumber } : {}) } });
+    },
+  },
   shortcut('create_item', {
     input: z.object({ code: z.string().optional(), name_ar: z.string().min(1), category: z.string().optional(), vat_rate_pct: z.number().optional(),
       units: z.array(z.object({ name: z.string(), factor: z.number().positive(), price: z.number().min(0), barcode: z.string().optional(), is_default: z.boolean().optional() })).min(1) }),
@@ -375,7 +552,8 @@ const CONFIRM: ToolDef[] = [{
     if (!pending.input.attach && opOf(pending.input.op)?.reauth) return { error: true, content: 'REFUSED: this card needs the user\'s password. Ask them to enter it on the card and press "تأكيد".' };
     const r = await confirmPending(x, pending, 'agent');
     return { settled: { id: pending.id, state: 'confirmed', result: { ...r.result, downloads: r.downloads } },
-      content: `SAVED at the user's request: "${pending.card.title}"${r.result.number ? ` number ${r.result.number}` : ''}${r.result.id ? ` (id ${r.result.id})` : ''}. Tell them it is saved${r.downloads.length ? '; the card now offers the PDF' : ''}.` };
+      content: `SAVED at the user's request: "${pending.card.title}"${r.result.number ? ` number ${r.result.number}` : ''}${r.result.id ? ` (id ${r.result.id})` : ''}. Tell them it is saved${r.downloads.length ? '; the card now offers the PDF' : ''}.`
+        + (r.readback ? ` ${r.readback} Report this saved state (and any gaps) to the user, not the preview.` : '') };
   },
 }];
 
@@ -536,11 +714,40 @@ export async function confirmPending(x: ToolCtx, pending: Pending, by: 'user' | 
     fail(msg, r.status, typeof r.body === 'object' && r.body?.code ? { code: r.body.code } : undefined);
   }
   const body = r.body ?? {};
-  const result = { id: body.id, number: body.number ?? body.entry_number ?? body.doc_no ?? null, label: body.label ?? null };
+  const party = partyOf(body);
+  const result = { id: body.id ?? party?.id ?? null, number: body.number ?? body.entry_number ?? body.doc_no ?? null, label: body.label ?? null };
   const downloads = op ? downloadsFor(op.name, body) : [];
+  // a customer or supplier card is read back from the system after the save, so the chat states what was really saved
+  const readback = party ? await readBack(x, party) : null;
   await noteCard(x.c, pending.conversation_id, pending.id, 'confirmed',
-    `${who} "${title}" وتم الحفظ${result.number ? ` (رقم ${result.number})` : ''}${result.id ? ` — المعرّف ${result.id}` : ''}.`, { ...result, downloads });
-  return { result, downloads };
+    `${who} "${title}" وتم الحفظ${result.number ? ` (رقم ${result.number})` : ''}${result.id ? ` — المعرّف ${result.id}` : ''}.${readback ? ` ${readback}` : ''}`, { ...result, downloads });
+  const resume = by === 'user' ? await unfinished(x.c, pending.conversation_id) : false;
+  return { result, downloads, readback, resume };
+}
+// Whether the agent should carry on by itself after the person's click: the run that made the card showed a stepper
+// that is not done, and no other card of that run still waits for the person. (A save at the person's word happens
+// inside a run, which simply goes on.)
+export async function unfinished(c: Ctx, conversationId: string | null) {
+  if (!conversationId) return false;
+  const { rows: [conv] } = await tx(scopeOf(c), (t) => t.query('select messages from ai_conversations where id = $1 and company_id = $2 and user_id = $3', [conversationId, c.companyId, c.userId]));
+  const messages: Msg[] = conv?.messages ?? [];
+  const real = (m: Msg) => m.role === 'user' && !m.note && !m.parts.some((p) => p.type === 'tool_result');
+  let start = messages.length - 1;
+  while (start >= 0 && !real(messages[start])) start--;
+  const run = messages.slice(Math.max(0, start));
+  if (run.some((m) => (m.ui?.cards ?? []).some((card: any) => card.state === 'open'))) return false;
+  const plan = [...run].reverse().find((m) => m.ui?.plan)?.ui?.plan;
+  return !!plan && !plan.done;
+}
+async function readBack(x: ToolCtx, saved: PartyView & { id?: number }) {
+  let p: PartyView = saved;
+  if (saved.id && saved.kind !== 'supplier') {
+    const r = await invoke(x.session, 'GET', `/api/sales/customers/${saved.id}`, undefined, 'read').catch(() => null);
+    const again = r && r.status < 400 ? partyOf(r.body) : null;
+    if (again) p = again;
+  }
+  const fields = partySummary(p).filter((row) => row.label !== 'جاهزية الفاتورة').map((row) => `${row.label}: ${row.value}`).join('، ');
+  return `قراءة البطاقة من النظام بعد الحفظ — ${fields}. ${readinessText(p.billing)}.`;
 }
 
 // After a card is confirmed or cancelled: mark it on the conversation and leave a note the model reads next.
