@@ -10,6 +10,7 @@ import { fail } from '../core/errors.ts';
 import { audit, today } from '../core/audit.ts';
 import { openInvoiceReceivables } from './invoices.ts';
 import { roundRatio } from './purchase-math.ts';
+import { buyerScheme } from '../core/id-schemes.ts';
 import {
   D, RATE, bad, blank, dec8, dec8Text, fromNumeric, money, moneyText, percentBp, bpText, dateOf, dateOrNull, day, textOrNull, rateOf, rateText,
   baseOf, isRoll, lineItem, lineDiscount, lineTotals, headerShares, partOf, saleTax, taxSnap, rateBpOf, nextRef, hashOf, replayed, requestOf,
@@ -206,14 +207,64 @@ export async function customerOptions(tx: Tx, c: Ctx) {
   };
 }
 
-function billingIn(b: any) {
+// The customer's billing profile as the card stores it. These names are what the AI accountant sees (shapes.generated.ts),
+// so it fills the real fields instead of guessing (2026-12-10: it wrote cr_number / vat_number, which were dropped).
+export type CustomerBilling = {
+  legalName?: string; entityType?: 'individual' | 'establishment' | 'company' | 'government'; dealing?: 'consumer' | 'business';
+  country?: string; vatStatus?: 'registered' | 'unregistered'; taxNumber?: string;
+  identifierType?: 'NAT' | 'IQA' | 'PAS' | 'GCC' | 'CRN' | 'MOM' | 'MLS' | '700' | 'SAG' | 'OTH'; identifierNumber?: string;
+  city?: string; district?: string; street?: string; buildingNumber?: string; postalCode?: string; additional?: string;
+  evidence?: string; evidenceDate?: string;
+};
+export type CustomerAddress = {
+  id?: number; label: string; country?: string; city: string; district?: string; street: string; building?: string; postal_code?: string;
+  extra?: string; recipient?: string; phone?: string; is_default?: boolean;
+};
+const BILLING_KEYS = ['legalName', 'entityType', 'dealing', 'country', 'vatStatus', 'taxNumber', 'identifierType', 'identifierNumber', 'city', 'district',
+  'street', 'buildingNumber', 'postalCode', 'additional', 'evidence', 'evidenceDate'];
+// common names for the same fields (from people, files and the AI accountant), read as the card's own
+const BILLING_ALIAS: Record<string, string> = {
+  legal_name: 'legalName', legalname: 'legalName', entity_type: 'entityType', legal_form: 'entityType', vat_status: 'vatStatus',
+  vat_number: 'taxNumber', vatNumber: 'taxNumber', tax_number: 'taxNumber', vat: 'taxNumber', trn: 'taxNumber',
+  identifier_type: 'identifierType', identifier_number: 'identifierNumber', building_number: 'buildingNumber', building: 'buildingNumber',
+  postal_code: 'postalCode', zip: 'postalCode', additional_number: 'additional',
+};
+const ID_ALIAS: Record<string, string> = {
+  cr_number: 'CRN', crNumber: 'CRN', cr: 'CRN', commercial_register: 'CRN', commercialRegister: 'CRN', national_id: 'NAT', nationalId: 'NAT',
+  iqama: 'IQA', iqama_number: 'IQA', passport: 'PAS', unified_number: '700',
+};
+const ENTITY_WORDS: Record<string, string> = { 'فرد': 'individual', 'مؤسسة': 'establishment', 'مؤسسة فردية': 'establishment', 'شركة': 'company',
+  'جهة حكومية': 'government', 'حكومي': 'government', 'حكومية': 'government', 'establishment': 'establishment', 'company': 'company',
+  'individual': 'individual', 'government': 'government', 'llc': 'company' };
+
+function billingIn(b: any, stored: Record<string, unknown> | null = null) {
   const t = (v: unknown) => (blank(v) ? '' : String(v).trim());
+  // read the common names into the card's fields; a field the card does not have is refused, not dropped in silence
+  if (b && typeof b === 'object' && !Array.isArray(b)) {
+    const read: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(b)) {
+      if (BILLING_KEYS.includes(k) || k === 'profileVersion') { if (read[k] === undefined || !blank(v)) read[k] = v; }
+      else if (BILLING_ALIAS[k]) { if (blank(read[BILLING_ALIAS[k]])) read[BILLING_ALIAS[k]] = v; }
+      else if (ID_ALIAS[k]) { if (!blank(v) && blank(read.identifierNumber)) { read.identifierType = ID_ALIAS[k]; read.identifierNumber = v; } }
+      else if (stored && k in stored) read[k] = v; // kept from an older card as it was
+      else bad(`billing.${k}`, `الحقل «${k}» ليس من حقول فوترة العميل. الحقول: ${BILLING_KEYS.join('، ')} — السجل التجاري: identifierType = CRN مع identifierNumber`);
+    }
+    b = read;
+  }
+  const entityWord = t(b?.entityType);
+  const entity = ENTITY_WORDS[entityWord] ?? ENTITY_WORDS[entityWord.toLowerCase()] ?? entityWord;
+  const idType = t(b?.identifierType);
   const out: Record<string, unknown> = {
-    legalName: t(b?.legalName), entityType: t(b?.entityType), dealing: t(b?.dealing), country: t(b?.country).toUpperCase(), vatStatus: t(b?.vatStatus),
-    taxNumber: t(b?.taxNumber), identifierType: t(b?.identifierType), identifierNumber: t(b?.identifierNumber), city: t(b?.city), district: t(b?.district),
+    legalName: t(b?.legalName), entityType: entity, dealing: t(b?.dealing), country: t(b?.country).toUpperCase(), vatStatus: t(b?.vatStatus),
+    taxNumber: t(b?.taxNumber).replace(/\s/g, ''), identifierType: idType ? (buyerScheme(idType) ?? idType) : '', identifierNumber: t(b?.identifierNumber),
+    city: t(b?.city), district: t(b?.district),
     street: t(b?.street), buildingNumber: t(b?.buildingNumber), postalCode: t(b?.postalCode), additional: t(b?.additional),
     evidence: t(b?.evidence), evidenceDate: t(b?.evidenceDate),
   };
+  // what a filled card implies, when the field was left empty
+  if (!out.vatStatus && out.taxNumber) out.vatStatus = 'registered';
+  if (!out.dealing && out.entityType) out.dealing = out.entityType === 'individual' ? 'consumer' : 'business';
+  if (!out.country && (out.city || out.taxNumber || out.postalCode)) out.country = 'SA';
   if (out.entityType && !ENTITY.includes(String(out.entityType))) bad('billing.entityType', 'نوع الكيان غير معروف');
   if (out.taxNumber && !/^3\d{13}3$/.test(String(out.taxNumber))) bad('billing.taxNumber', 'الرقم الضريبي 15 رقمًا يبدأ وينتهي بـ 3');
   if (out.postalCode && String(out.country) === 'SA' && !/^\d{5}$/.test(String(out.postalCode))) bad('billing.postalCode', 'الرمز البريدي خمسة أرقام');
@@ -223,8 +274,8 @@ function billingIn(b: any) {
 export type CustomerInput = {
   reference?: string; name?: string; trade_name?: string; scope?: string; phone?: string; email?: string; contact_name?: string; rep_id?: unknown; category?: string;
   currency?: string; allowed_currencies?: string[]; terms_days?: unknown; price_list_id?: unknown; contract_discount?: unknown; credit_limit?: unknown;
-  credit_unlimited?: boolean; credit_policy?: string; guarantee?: any; branch_access?: string; branch_ids?: number[]; billing?: any; notes?: string;
-  addresses?: any[]; version?: number; duplicate_reason?: string; request_id?: string; draft_id?: unknown;
+  credit_unlimited?: boolean; credit_policy?: string; guarantee?: any; branch_access?: string; branch_ids?: number[]; billing?: CustomerBilling; notes?: string;
+  addresses?: CustomerAddress[]; version?: number; duplicate_reason?: string; request_id?: string; draft_id?: unknown;
 };
 
 async function normaliseCustomer(tx: Tx, c: Ctx, input: CustomerInput, before: any | null) {
@@ -272,7 +323,7 @@ async function normaliseCustomer(tx: Tx, c: Ctx, input: CustomerInput, before: a
   }
   const discountBp = blank(input.contract_discount) ? null : percentBp(input.contract_discount, 'contract_discount', 'الحسم التعاقدي');
   const scope = input.scope === 'foreign' ? 'foreign' : input.scope === 'local' ? 'local' : (before?.scope ?? 'local');
-  const billing = billingIn(input.billing ?? before?.billing ?? {});
+  const billing = input.billing ? billingIn(input.billing, before?.billing ?? null) : billingIn(before?.billing ?? {}, before?.billing ?? null);
   const addresses = (input.addresses ?? []).map((a: any, i: number) => {
     const label = textOrNull(a.label, 100, `addresses.${i}.label`, 'اسم العنوان');
     if (!label) bad(`addresses.${i}.label`, 'أكمل اسم العنوان وحقوله المطلوبة قبل حفظ البطاقة');

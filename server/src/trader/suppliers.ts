@@ -498,8 +498,37 @@ const billingOf = (old: Record<string, unknown>, n: Awaited<ReturnType<typeof no
   profileVersion: Number(old.profileVersion ?? 0) + 1,
 });
 
+// The AI accountant's supplier card (2026-12-10): common names are read as the card's fields, and a field the card does
+// not have is refused instead of dropped, so the agent corrects itself. The screen's own requests are left as they are.
+const SUPPLIER_KEYS = ['reference', 'name', 'legal_name', 'trade_name', 'contact_name', 'status', 'scope', 'currency', 'phone', 'phone2', 'email', 'email2',
+  'website', 'payables_account_id', 'advance_account_id', 'account_reason', 'terms_mode', 'terms_days', 'branch_access', 'branch_ids', 'vat_status',
+  'tax_number', 'address', 'bank', 'customer', 'custom_fields', 'notes', 'request_id', 'ack', 'version'];
+const SUPPLIER_ALIAS: Record<string, string> = { vat_number: 'tax_number', vatNumber: 'tax_number', vat: 'tax_number', taxNumber: 'tax_number',
+  legalName: 'legal_name', tradeName: 'trade_name', contact: 'contact_name', mobile: 'phone', iban: 'bank.iban' };
+const SUPPLIER_IDS: Record<string, string> = { cr_number: 'السجل التجاري', crNumber: 'السجل التجاري', commercial_register: 'السجل التجاري',
+  cr: 'السجل التجاري', unified_number: 'الرقم الموحد 700', national_id: 'الهوية الوطنية' };
+function agentSupplier(c: Ctx, input: SupplierInput): SupplierInput {
+  if (c.via !== 'ai' || !input || typeof input !== 'object') return input;
+  const out: any = {};
+  const extra: { name: string; value: string }[] = [];
+  for (const [k, v] of Object.entries(input as Record<string, unknown>)) {
+    if (SUPPLIER_KEYS.includes(k)) out[k] = v;
+    else if (SUPPLIER_ALIAS[k] === 'bank.iban') out.bank = { ...(out.bank ?? (input as any).bank ?? {}), iban: v };
+    else if (SUPPLIER_ALIAS[k]) { if (out[SUPPLIER_ALIAS[k]] == null || out[SUPPLIER_ALIAS[k]] === '') out[SUPPLIER_ALIAS[k]] = v; }
+    else if (SUPPLIER_IDS[k]) { if (v != null && String(v).trim()) extra.push({ name: SUPPLIER_IDS[k], value: String(v).trim() }); }
+    else fail(`الحقل «${k}» ليس من حقول بطاقة المورد. الحقول: ${SUPPLIER_KEYS.join('، ')} — السجل التجاري يُحفظ في custom_fields`, 400, { field: k });
+  }
+  if (extra.length) {
+    const have = Array.isArray(out.custom_fields) ? out.custom_fields : [];
+    out.custom_fields = [...have, ...extra.filter((e) => !have.some((h: any) => h?.name === e.name))];
+  }
+  if (out.tax_number && !out.vat_status) out.vat_status = 'registered';
+  return out;
+}
+
 export async function createSupplier(tx: Tx, c: Ctx, input: SupplierInput) {
   requireEdit(c);
+  input = agentSupplier(c, input);
   const requestId = str(input.request_id, 100);
   if (requestId) {
     const { rows: [seen] } = await tx.query(`select id from parties where company_id = $1 and request_id = $2`, [c.companyId, requestId]);
@@ -545,6 +574,7 @@ export async function createSupplier(tx: Tx, c: Ctx, input: SupplierInput) {
 
 export async function updateSupplier(tx: Tx, c: Ctx, id: number, input: SupplierInput) {
   requireEdit(c);
+  input = agentSupplier(c, input);
   const row = await load(tx, c, id, true);
   if (input.version == null || Number(input.version) !== row.version) fail(MSG.stale, 409);
   const before = shape(row);
